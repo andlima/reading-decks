@@ -58,8 +58,9 @@ hand-off.
    `python3 scripts/build_index.py` to regenerate the book's `index.html` and
    the root one, and to refill the `<span class="decknav">` slot in every
    deck's control bar with previous / index / next links to the neighbouring
-   decks. Run it again whenever a deck is added, renamed or removed. Publish the file as a plain HTML artifact (or push to the GitHub Pages
-   repo when the user has one) and record the artifact URL and the next unit in
+   decks. Run it again whenever a deck is added, renamed or removed. Commit and push to `main` of `andlima/reading-decks` when the user asks;
+   GitHub Pages serves https://andlima.github.io/reading-decks/ from it.
+   Publish as a claude.ai artifact only if the user wants that too. Record the artifact URL and the next unit in
    the project memory. READMEs are public (the index pages link to them): no
    artifact URLs, local paths or personal details in them. Memory holds state only (URLs, reading
    position, what is next); everything procedural belongs in this skill.

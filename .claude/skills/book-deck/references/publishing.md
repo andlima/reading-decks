@@ -35,8 +35,11 @@ III). This is the user's chosen policy, agreed 2026-11-28.
 - **claude.ai artifact**: publish the HTML file as a plain artifact (not the
   Slides type). Republish to the same URL on edits (read it first if this
   session has not published it). Record the URL in the book's README.
-- **GitHub Pages**: the single files are directly hostable; an index page
-  linking the decks is enough. Keep the repo free of screenshots.
+- **GitHub Pages** (the main channel since 2026-11-28): repo
+  `andlima/reading-decks`, site https://andlima.github.io/reading-decks/ ,
+  served from the `main` branch root with `.nojekyll`. To publish: run
+  `build_index.py`, lint, commit, push; the build takes about a minute. Only
+  push when the user asks. `.gitignore` keeps archives, tools and images out.
 
 ## If a rights holder objects
 
