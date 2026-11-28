@@ -1,0 +1,1227 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Time and Space</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;1,9..144,300;1,9..144,400&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a deck. One slide fills the viewport at a time; a thin progress bar on top, controls at the bottom.
+   Diagrams keep the book's grayscale language: light heaven, dark earth, gray ring; one gold accent. */
+:root{
+  --bg:#f1f2ef; --surface:#fbfbfa; --ink:#1c1e21; --muted:#5f656c; --line:#d3d7d1;
+  --heaven:#eef1f6; --earth:#37322e; --ring:#a7aba5; --accent:#9c6d0c; --accent-soft:#f3e6c4;
+  --font-display:"Fraunces",Georgia,"Times New Roman",serif;
+  --font-body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
+  --font-mono:"IBM Plex Mono","SFMono-Regular",Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#141618; --surface:#1d2023; --ink:#e7e5e0; --muted:#a0a6ac; --line:#30353a;
+  --heaven:#d6dbe3; --earth:#1b1917; --ring:#666c72; --accent:#dcae43; --accent-soft:#3a3118; color-scheme:dark }}
+:root[data-theme="dark"]{
+  --bg:#141618; --surface:#1d2023; --ink:#e7e5e0; --muted:#a0a6ac; --line:#30353a;
+  --heaven:#d6dbe3; --earth:#1b1917; --ring:#666c72; --accent:#dcae43; --accent-soft:#3a3118; color-scheme:dark }
+
+:root{--dot1:#ffffff;--dot2:#c9cdd3;--dot3:#7a7f85;--dot4:#161616}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+img,svg{max-width:100%}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:17px;line-height:1.5;overflow:hidden}
+h1,h2,h3{font-family:var(--font-display);font-weight:500;line-height:1.1;text-wrap:balance;margin:0}
+p{margin:0}
+.eyebrow{font-family:var(--font-mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+svg{height:auto;display:block;overflow:visible}
+.glyph{color:var(--ink)}
+button{font:inherit;color:inherit}
+button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* deck chrome */
+.bar{position:fixed;left:0;right:0;top:env(safe-area-inset-top,0px);height:3px;background:var(--line);z-index:6}
+.bar i{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.deck{position:absolute;inset:0;overflow:hidden}
+.slide{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-block:calc(env(safe-area-inset-top,0px) + 2rem) calc(env(safe-area-inset-bottom,0px) + 5rem)}
+.slide .in{max-width:1080px;margin-inline:auto;min-height:100%;display:grid;align-content:center;gap:1.4rem;
+  animation:enter .35s ease-out}
+@keyframes enter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){ .slide .in{animation:none} .bar i{transition:none} }
+.ctl{position:fixed;left:0;right:0;bottom:0;z-index:6;display:flex;align-items:center;justify-content:space-between;gap:1rem;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-block:.6rem calc(env(safe-area-inset-bottom,0px) + .6rem);
+  background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(6px);border-top:1px solid var(--line)}
+.ctl .where{font-family:var(--font-mono);font-size:12px;color:var(--muted);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ctl .nav{display:flex;align-items:center;gap:.5rem}
+.ctl .count{font-family:var(--font-mono);font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;min-width:4.5ch;text-align:center}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:999px;width:38px;height:38px;display:grid;place-items:center;cursor:pointer}
+.btn:hover{border-color:var(--accent)}
+.btn:disabled{opacity:.35;cursor:default}
+.btn svg{width:16px;height:16px}
+.hint{font-family:var(--font-mono);font-size:12px;color:var(--muted)}
+.ctl .home{font-family:var(--font-mono);font-size:12px;color:var(--muted);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:.3rem .8rem;white-space:nowrap}
+.ctl .home:hover{border-color:var(--accent)}
+.ctl .decknav{display:flex;gap:.4rem;flex:none}
+kbd{font-family:var(--font-mono);font-size:11px;border:1px solid var(--line);border-radius:4px;padding:0 .3em;background:var(--surface)}
+
+/* slide content */
+.head{display:grid;gap:.5rem}
+.head h2{font-size:clamp(1.8rem,4.2vw,3rem)}
+.verse{font-family:var(--font-display);font-style:italic;font-weight:300;font-size:1.15rem;color:var(--muted);max-width:48ch}
+.prose{max-width:60ch;display:grid;gap:.9rem}
+.prose strong{font-weight:600}
+.big{font-family:var(--font-display);font-weight:300;font-size:clamp(1.35rem,2.6vw,1.9rem);line-height:1.3;max-width:34ch}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2.5rem;align-items:center}
+@media (max-width:820px){ .two{grid-template-columns:1fr;gap:1.5rem} }
+figure{margin:0;display:grid;gap:.6rem}
+figcaption{font-size:.92rem;color:var(--muted);max-width:52ch}
+
+/* title */
+.title h1{font-size:clamp(2.4rem,6.5vw,4.8rem);font-weight:300;letter-spacing:-.01em}
+.title h1 em{font-style:italic;font-weight:400}
+.title .lede{font-size:1.1rem;max-width:44ch;color:var(--muted)}
+.meta{display:flex;flex-wrap:wrap;gap:.5rem 1.4rem;font-family:var(--font-mono);font-size:13px;color:var(--muted)}
+.meta b{color:var(--ink);font-weight:500}
+.title .fig{max-width:380px;width:100%;justify-self:center}
+
+/* contents */
+.toc{display:grid;gap:0;padding:0;list-style:none;max-width:720px}
+.toc li{display:grid;grid-template-columns:3.2rem 1fr auto;gap:.8rem;align-items:baseline;padding:.8rem 0;border-top:1px solid var(--line)}
+.toc li:last-child{border-bottom:1px solid var(--line)}
+.toc button{background:none;border:0;padding:0;text-align:left;font-family:var(--font-display);font-size:1.35rem;cursor:pointer}
+.toc button:hover{color:var(--accent)}
+.toc .n,.toc .pg{font-family:var(--font-mono);font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+
+/* two eyes */
+.eyes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem;max-width:760px}
+@media (max-width:620px){ .eyes{grid-template-columns:1fr} }
+.eye{display:grid;justify-items:center;text-align:center;gap:.5rem;padding:1.4rem 1rem;border:1px solid var(--line);background:var(--surface)}
+.eye svg{width:72px}
+.eye h3{font-size:1.2rem}
+.eye .q{font-family:var(--font-display);font-style:italic;color:var(--muted)}
+.eye.spirit{border-top:3px solid var(--accent)}
+.eye.matter{border-top:3px solid var(--ring)}
+
+/* word explorer */
+.tabs{display:flex;flex-wrap:wrap;gap:.5rem}
+.tab{font-size:.95rem;padding:.45rem .9rem;border:1px solid var(--line);background:var(--surface);border-radius:999px;cursor:pointer}
+.tab[aria-selected="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.lenses{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem}
+@media (max-width:620px){ .lenses{grid-template-columns:1fr} }
+.lens{background:var(--surface);border:1px solid var(--line);padding:1.1rem 1.2rem;display:grid;gap:.6rem;align-content:start}
+.lens h3{font-size:1.1rem;display:flex;align-items:center;gap:.5rem}
+.lens .q{font-family:var(--font-display);font-style:italic;color:var(--muted)}
+.lens .a{font-size:.98rem}
+.lens.spirit{border-top:3px solid var(--accent)}
+.lens.matter{border-top:3px solid var(--ring)}
+
+/* sequence stepper */
+.seq{display:grid;gap:1rem}
+.row{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;gap:.4rem;max-width:760px}
+.lbl{font-family:var(--font-mono);font-size:12px;color:var(--muted);text-align:center;margin-bottom:.2rem}
+.step{background:none;border:1px solid transparent;padding:.4rem;cursor:pointer;border-radius:6px}
+.step[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.step:hover{border-color:var(--line)}
+.arrow{font-family:var(--font-mono);font-size:12px;color:var(--muted);text-align:center;display:grid;justify-items:center}
+.arrow svg{width:34px}
+.cap{background:var(--surface);border:1px solid var(--line);padding:1rem 1.2rem;display:grid;gap:.4rem;align-content:start}
+.cap h3{font-size:1.15rem}
+.cap p{font-size:.98rem}
+.cap .pair{font-family:var(--font-mono);font-size:12px;color:var(--accent)}
+.seqwrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:2rem;align-items:center}
+@media (max-width:900px){ .seqwrap{grid-template-columns:1fr} }
+
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{text-align:left;padding:.55rem .6rem;border-top:1px solid var(--line);vertical-align:top}
+th{font-family:var(--font-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:500}
+tr:last-child td{border-bottom:1px solid var(--line)}
+.tablewrap{overflow-x:auto}
+
+/* four words */
+.words{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+@media (max-width:620px){ .words{grid-template-columns:1fr} }
+.wcard{border:1px solid var(--line);background:var(--surface);padding:1rem 1.1rem;display:grid;grid-template-columns:64px 1fr;gap:1rem;align-items:center}
+.wcard h3{font-size:1.3rem}
+.wcard p{font-size:.95rem;color:var(--muted)}
+.wcard .was{font-family:var(--font-mono);font-size:12px;color:var(--muted);margin-top:.3rem}
+.wcard .was s{opacity:.7}
+.views{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2rem;align-items:start}
+@media (max-width:620px){ .views{grid-template-columns:1fr} }
+.word{font-family:var(--font-display);font-size:1.3rem}
+.word q{quotes:"\2018" "\2019"}
+
+/* closing */
+.legend{display:grid;gap:1rem}
+.lg{display:grid;grid-template-columns:52px 1fr;gap:.9rem;align-items:center;font-size:.95rem}
+.lg b{display:block;font-weight:600}
+.lg span{color:var(--muted)}
+.formula{font-family:var(--font-display);font-size:clamp(1.3rem,3vw,1.9rem);font-weight:300;border-left:3px solid var(--accent);padding-left:1rem;max-width:36ch}
+</style>
+<style>
+/* Part II additions */
+.ladder{display:grid;justify-items:center;gap:.15rem;font-family:var(--font-mono);max-width:520px;margin-inline:auto}
+.rung{display:grid;grid-template-columns:1fr auto;gap:1.2rem;align-items:center;width:100%}
+.rung .t{font-weight:500;letter-spacing:.14em;text-align:center}
+.rung .c{font-size:12px;color:var(--muted);white-space:nowrap}
+.rise{display:grid;grid-template-columns:1fr auto;width:100%;align-items:center}
+.rise span{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:.4rem;justify-self:center}
+.rise svg{width:12px;height:18px}
+.marks{width:100%;max-width:260px}
+.ybox{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2rem;align-items:center}
+@media (max-width:820px){ .ybox{grid-template-columns:1fr} }
+.ysvg{max-width:340px;width:100%;justify-self:center}
+.procs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;max-width:620px}
+.procs figure{justify-items:center;text-align:center}
+.procs figcaption{font-family:var(--font-mono);font-size:12px}
+.switch{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.switch button{border:0;background:var(--surface);padding:.4rem .9rem;cursor:pointer;font-size:.95rem}
+.switch button[aria-pressed="true"]{background:var(--accent-soft);color:var(--ink)}
+.layers{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2rem;align-items:center}
+@media (max-width:820px){ .layers{grid-template-columns:1fr} }
+.btnw{border:1px solid var(--accent);background:var(--accent-soft);border-radius:999px;padding:.5rem 1.1rem;cursor:pointer;font-size:.95rem}
+.btnw:hover{filter:brightness(1.05)}
+.pill{display:inline-block;font-family:var(--font-mono);font-size:12px;border:1px solid var(--line);border-radius:999px;padding:.1rem .6rem;color:var(--muted)}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+@media (max-width:820px){ .three{grid-template-columns:1fr} }
+.card{border:1px solid var(--line);background:var(--surface);padding:1rem 1.1rem;display:grid;gap:.4rem;align-content:start}
+.card h3{font-size:1.1rem}
+.card p{font-size:.95rem;color:var(--muted)}
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker>
+    <marker id="ah-ring" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--ring)"/></marker>
+    <marker id="ah-acc" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--accent)"/></marker>
+    <marker id="ah-ink" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--earth)"/></marker>
+    <marker id="ah-hv" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--heaven)"/></marker>
+    <symbol id="ring" viewBox="0 0 200 200"><circle cx="100" cy="105" r="80" fill="none" stroke="var(--ring)" stroke-width="9"/></symbol>
+    <symbol id="halves" viewBox="0 0 200 200">
+      <circle cx="100" cy="105" r="63" fill="var(--heaven)" stroke="currentColor" stroke-width="1.5"/>
+      <path d="M37,105 A63,63 0 0 0 163,105 Z" fill="var(--earth)" stroke="currentColor" stroke-width="1.5"/>
+      <line x1="37" y1="105" x2="163" y2="105" stroke="currentColor" stroke-width="1.5"/>
+    </symbol>
+    <!-- universe: heaven / earth labelled -->
+    <symbol id="universe" viewBox="0 0 200 200">
+      <use href="#ring" width="200" height="200"/><use href="#halves" width="200" height="200"/>
+      <text x="100" y="82" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="13" fill="var(--earth)">Heaven</text>
+      <text x="100" y="137" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="13" fill="var(--heaven)">Earth</text>
+    </symbol>
+    <!-- knowledge: inform/cover down, support/express up -->
+    <symbol id="knowledge" viewBox="0 0 200 200">
+      <use href="#ring" width="200" height="200"/><use href="#halves" width="200" height="200"/>
+      <line x1="100" y1="66" x2="100" y2="97" stroke="var(--earth)" stroke-width="4" marker-end="url(#ah-ink)"/>
+      <line x1="100" y1="144" x2="100" y2="113" stroke="var(--heaven)" stroke-width="4" marker-end="url(#ah-hv)"/>
+      <text x="100" y="60" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="12" fill="var(--earth)">Inform</text>
+      <text x="108" y="88" font-family="IBM Plex Sans, sans-serif" font-size="12" fill="var(--earth)">Cover</text>
+      <text x="108" y="128" font-family="IBM Plex Sans, sans-serif" font-size="12" fill="var(--heaven)">Support</text>
+      <text x="100" y="158" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="12" fill="var(--heaven)">Express</text>
+    </symbol>
+    <!-- symbol: inner circle on the horizon -->
+    <symbol id="symcircle" viewBox="0 0 200 200">
+      <use href="#ring" width="200" height="200"/><use href="#halves" width="200" height="200"/>
+      <line x1="100" y1="58" x2="100" y2="74" stroke="var(--earth)" stroke-width="4" marker-end="url(#ah-ink)"/>
+      <line x1="100" y1="152" x2="100" y2="136" stroke="var(--heaven)" stroke-width="4" marker-end="url(#ah-hv)"/>
+      <circle cx="100" cy="105" r="27" fill="var(--bg)" stroke="currentColor" stroke-width="1.5"/>
+      <text x="100" y="54" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="12" fill="var(--earth)">Heaven</text>
+      <text x="100" y="164" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="12" fill="var(--heaven)">Earth</text>
+    </symbol>
+    <!-- Y template body (no labels): top principle, fork, two concrete examples -->
+    <symbol id="ybody" viewBox="0 0 200 200">
+      <circle cx="100" cy="34" r="11" fill="var(--surface)" stroke="currentColor" stroke-width="1.5"/>
+      <circle cx="48" cy="160" r="12" fill="var(--earth)" stroke="currentColor" stroke-width="1.5"/>
+      <circle cx="152" cy="160" r="12" fill="var(--earth)" stroke="currentColor" stroke-width="1.5"/>
+    </symbol>
+    <symbol id="y-sym" viewBox="0 0 200 200">
+      <use href="#ybody" width="200" height="200"/>
+      <g stroke="var(--ring)" stroke-width="5" stroke-linecap="round">
+        <line x1="100" y1="46" x2="100" y2="88" marker-end="url(#ah-ring)"/>
+        <line x1="57" y1="150" x2="93" y2="103" marker-end="url(#ah-ring)"/>
+        <line x1="143" y1="150" x2="107" y2="103" marker-end="url(#ah-ring)"/>
+      </g>
+    </symbol>
+    <symbol id="y-spec" viewBox="0 0 200 200">
+      <g stroke="var(--ring)" stroke-width="5" stroke-linecap="round">
+        <line x1="100" y1="30" x2="100" y2="90" marker-end="url(#ah-ring)"/>
+        <line x1="100" y1="100" x2="60" y2="152" marker-end="url(#ah-ring)"/>
+        <line x1="100" y1="100" x2="140" y2="152" marker-end="url(#ah-ring)"/>
+      </g>
+    </symbol>
+    <symbol id="y-mid" viewBox="0 0 200 200">
+      <g stroke="var(--ring)" stroke-width="5" stroke-linecap="round">
+        <line x1="100" y1="30" x2="100" y2="90" marker-end="url(#ah-ring)"/>
+        <line x1="60" y1="152" x2="96" y2="104" marker-end="url(#ah-ring)"/>
+        <line x1="140" y1="152" x2="104" y2="104" marker-end="url(#ah-ring)"/>
+      </g>
+    </symbol>
+    <symbol id="y-gen" viewBox="0 0 200 200">
+      <g stroke="var(--ring)" stroke-width="5" stroke-linecap="round">
+        <line x1="100" y1="92" x2="100" y2="32" marker-end="url(#ah-ring)"/>
+        <line x1="96" y1="104" x2="60" y2="152" marker-end="url(#ah-ring)"/>
+        <line x1="104" y1="104" x2="140" y2="152" marker-end="url(#ah-ring)"/>
+      </g>
+    </symbol>
+    <symbol id="sunrays" viewBox="0 0 40 40">
+      <g stroke="var(--accent)" stroke-width="2" stroke-linecap="round">
+        <line x1="20" y1="1" x2="20" y2="6"/><line x1="20" y1="34" x2="20" y2="39"/>
+        <line x1="1" y1="20" x2="6" y2="20"/><line x1="34" y1="20" x2="39" y2="20"/>
+        <line x1="6.5" y1="6.5" x2="10" y2="10"/><line x1="30" y1="30" x2="33.5" y2="33.5"/>
+        <line x1="6.5" y1="33.5" x2="10" y2="30"/><line x1="30" y1="10" x2="33.5" y2="6.5"/>
+      </g>
+    </symbol>
+    <!-- scrambled marks -->
+    <symbol id="marks" viewBox="0 0 260 24">
+      <g stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none">
+        <path d="M4,6 l6,12"/><path d="M14,18 l5,-12 l4,8"/><path d="M28,5 v14"/><path d="M34,12 h8"/><path d="M48,6 l-5,10 l9,2"/>
+        <path d="M58,18 l6,-12"/><path d="M66,8 l8,8"/><path d="M78,5 v12 h5"/><path d="M90,15 l6,-10 l3,13"/><path d="M104,6 h7 v10"/>
+        <path d="M116,18 l4,-12 l4,12"/><path d="M128,7 l9,0 l-9,10"/><path d="M142,5 v13"/><path d="M148,9 l8,8"/><path d="M156,9 l-8,8"/>
+        <path d="M164,17 h9 l-4,-11"/><path d="M178,6 l5,12"/><path d="M186,6 v12"/><path d="M194,12 h9"/><path d="M208,5 l-4,13 l8,-3"/>
+        <path d="M218,8 l9,9"/><path d="M232,5 v6 h6 v6"/><path d="M244,18 l5,-13"/><path d="M252,7 l5,11"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+<style>
+/* Part IV additions */
+.toc{max-width:none;display:grid;grid-template-columns:1fr 1fr;column-gap:2.5rem;row-gap:0}
+@media (max-width:820px){ .toc{grid-template-columns:1fr} }
+.toc li{padding:.4rem 0}
+.toc button{font-size:1.05rem}
+.toc li:last-child{border-bottom:0}
+.duo{max-width:420px;width:100%;justify-self:center}
+.duo-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2rem;align-items:center}
+@media (max-width:820px){ .duo-wrap{grid-template-columns:1fr} }
+.flow{max-width:640px;width:100%}
+.ledger{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:2rem;align-items:start}
+@media (max-width:900px){ .ledger{grid-template-columns:1fr} }
+.ledger .tabs{gap:.4rem}
+.ledger .tab{font-size:.88rem;padding:.35rem .75rem}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:1rem;max-width:620px}
+.cols div{border:1px solid var(--line);background:var(--surface);padding:.9rem 1rem;font-size:.95rem}
+.cols h3{font-size:1rem;margin-bottom:.4rem}
+.cols p{margin:0;color:var(--muted)}
+.cols .t{border-top:3px solid var(--ring)}
+.cols .s{border-top:3px solid var(--accent)}
+.q{font-family:var(--font-display);font-style:italic;font-weight:300;font-size:1.05rem;color:var(--muted)}
+.three{align-items:start}
+.note{font-size:.95rem;color:var(--muted);max-width:60ch}
+.btnw{border:1px solid var(--accent);background:var(--accent-soft);border-radius:999px;padding:.5rem 1.1rem;cursor:pointer;font-size:.95rem}
+.stages{display:flex;flex-wrap:wrap;gap:.5rem}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="dn" viewBox="0 0 20 60"><path d="M6,2 H14 V38 H19 L10,58 L1,38 H6 Z" fill="var(--heaven)" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+    <symbol id="up" viewBox="0 0 20 60"><path d="M6,58 H14 V22 H19 L10,2 L1,22 H6 Z" fill="var(--earth)" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+    <symbol id="q" viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="var(--dot4)" stroke="currentColor" stroke-width="1"/><text x="10" y="14" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-weight="700" font-size="12" fill="var(--dot1)">?</text></symbol>
+    <symbol id="tree2" viewBox="0 0 200 200">
+      <g stroke="var(--ring)" stroke-width="5" stroke-linecap="round">
+        <line x1="100" y1="42" x2="68" y2="88" marker-end="url(#ah-ring)"/><line x1="100" y1="42" x2="132" y2="88" marker-end="url(#ah-ring)"/>
+        <line x1="60" y1="112" x2="40" y2="150" marker-end="url(#ah-ring)"/><line x1="60" y1="112" x2="80" y2="150" marker-end="url(#ah-ring)"/>
+        <line x1="140" y1="112" x2="120" y2="150" marker-end="url(#ah-ring)"/><line x1="140" y1="112" x2="160" y2="150" marker-end="url(#ah-ring)"/>
+      </g>
+      <circle cx="100" cy="30" r="11" fill="var(--surface)" stroke="currentColor" stroke-width="1.5"/>
+      <circle cx="60" cy="100" r="11" fill="var(--dot3)" stroke="currentColor" stroke-width="1.5"/><circle cx="140" cy="100" r="11" fill="var(--dot3)" stroke="currentColor" stroke-width="1.5"/>
+      <circle cx="36" cy="162" r="10" fill="var(--earth)" stroke="currentColor" stroke-width="1.5"/><circle cx="84" cy="162" r="10" fill="var(--earth)" stroke="currentColor" stroke-width="1.5"/>
+      <circle cx="116" cy="162" r="10" fill="var(--earth)" stroke="currentColor" stroke-width="1.5"/><circle cx="164" cy="162" r="10" fill="var(--earth)" stroke="currentColor" stroke-width="1.5"/>
+    </symbol>
+    <!-- waves: a wavy band, 200 wide -->
+    <symbol id="wave" viewBox="0 0 200 20"><path d="M2,10 Q14,0 26,10 T50,10 T74,10 T98,10 T122,10 T146,10 T170,10 T194,10" fill="none" stroke="var(--ring)" stroke-width="5" stroke-linecap="round"/></symbol>
+    <!-- 120x120 glyphs -->
+    <symbol id="g-time" viewBox="0 0 120 120">
+      <circle cx="60" cy="62" r="47" fill="none" stroke="var(--ring)" stroke-width="7"/>
+      <path d="M72,10 L56,15 L70,26" fill="none" stroke="var(--ring)" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+      <circle cx="60" cy="62" r="4" fill="var(--dot4)"/>
+    </symbol>
+    <symbol id="g-space" viewBox="0 0 120 120">
+      <rect x="14" y="16" width="92" height="92" fill="var(--surface)" stroke="var(--ring)" stroke-width="7"/>
+      <g stroke="var(--accent)" stroke-width="4" stroke-linecap="round">
+        <line x1="60" y1="62" x2="60" y2="30" marker-end="url(#ah-acc)"/><line x1="60" y1="62" x2="60" y2="94" marker-end="url(#ah-acc)"/>
+        <line x1="60" y1="62" x2="28" y2="62" marker-end="url(#ah-acc)"/><line x1="60" y1="62" x2="92" y2="62" marker-end="url(#ah-acc)"/>
+      </g>
+      <circle cx="60" cy="62" r="5" fill="var(--dot1)" stroke="currentColor" stroke-width="1.5"/>
+    </symbol>
+    <symbol id="g-xspace" viewBox="0 0 120 120">
+      <rect x="14" y="16" width="92" height="92" fill="var(--surface)" stroke="var(--ring)" stroke-width="7"/>
+      <g stroke="var(--accent)" stroke-width="4" stroke-linecap="round">
+        <line x1="60" y1="62" x2="30" y2="32" marker-end="url(#ah-acc)"/><line x1="60" y1="62" x2="90" y2="32" marker-end="url(#ah-acc)"/>
+        <line x1="60" y1="62" x2="30" y2="92" marker-end="url(#ah-acc)"/><line x1="60" y1="62" x2="90" y2="92" marker-end="url(#ah-acc)"/>
+      </g>
+      <circle cx="60" cy="62" r="5" fill="var(--dot1)" stroke="currentColor" stroke-width="1.5"/>
+    </symbol>
+    <symbol id="g-flood" viewBox="0 0 120 120">
+      <clipPath id="cf"><circle cx="60" cy="62" r="44"/></clipPath>
+      <circle cx="60" cy="62" r="44" fill="var(--surface)"/>
+      <path clip-path="url(#cf)" d="M10,56 Q22,46 34,56 T58,56 T82,56 T106,56 T130,56 V120 H10 Z" fill="var(--dot3)"/>
+      <path clip-path="url(#cf)" d="M10,56 Q22,46 34,56 T58,56 T82,56 T106,56 T130,56" fill="none" stroke="var(--ring)" stroke-width="5"/>
+      <circle cx="60" cy="62" r="47" fill="none" stroke="var(--ring)" stroke-width="7"/>
+      <path d="M72,10 L56,15 L70,26" fill="none" stroke="var(--ring)" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="g-dry" viewBox="0 0 120 120">
+      <rect x="14" y="16" width="92" height="92" fill="var(--surface)" stroke="var(--ring)" stroke-width="7"/>
+      <rect x="18" y="66" width="84" height="38" fill="var(--dot3)"/>
+      <path d="M60,28 L88,92 L32,92 Z" fill="var(--dot1)" stroke="currentColor" stroke-width="1.5"/>
+      <path d="M46,60 L74,60 L88,92 L32,92 Z" fill="var(--dot2)" stroke="currentColor" stroke-width="1.5"/>
+      <path d="M38,76 L82,76 L88,92 L32,92 Z" fill="var(--dot3)" stroke="currentColor" stroke-width="1.5"/>
+    </symbol>
+    <symbol id="g-sqring" viewBox="0 0 120 120">
+      <circle cx="60" cy="62" r="52" fill="none" stroke="var(--ring)" stroke-width="6"/>
+      <path d="M72,5 L56,10 L70,21" fill="none" stroke="var(--ring)" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+      <rect x="26" y="28" width="68" height="68" fill="var(--surface)" stroke="var(--ring)" stroke-width="6"/>
+      <g stroke="var(--accent)" stroke-width="3.5" stroke-linecap="round">
+        <line x1="60" y1="62" x2="60" y2="38" marker-end="url(#ah-acc)"/><line x1="60" y1="62" x2="60" y2="86" marker-end="url(#ah-acc)"/>
+        <line x1="60" y1="62" x2="36" y2="62" marker-end="url(#ah-acc)"/><line x1="60" y1="62" x2="84" y2="62" marker-end="url(#ah-acc)"/>
+      </g>
+      <circle cx="60" cy="62" r="4.5" fill="var(--dot1)" stroke="currentColor" stroke-width="1.5"/>
+    </symbol>
+    <symbol id="g-horn" viewBox="0 0 120 120">
+      <circle cx="60" cy="62" r="47" fill="var(--surface)" stroke="var(--ring)" stroke-width="7"/>
+      <path d="M72,10 L56,15 L70,26" fill="none" stroke="var(--ring)" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M32,38 L88,38 L60,96 Z" fill="var(--dot4)" stroke="currentColor" stroke-width="1.5"/>
+      <path d="M40,55 L80,55" stroke="var(--dot2)" stroke-width="1.5"/><path d="M48,72 L72,72" stroke="var(--dot2)" stroke-width="1.5"/>
+    </symbol>
+    <symbol id="g-tool" viewBox="0 0 120 120">
+      <rect x="14" y="16" width="92" height="92" fill="var(--surface)" stroke="var(--ring)" stroke-width="7"/>
+      <path d="M60,30 L88,92 L32,92 Z" fill="var(--dot1)" stroke="currentColor" stroke-width="1.5"/>
+      <path d="M46,60 L74,60" stroke="currentColor" stroke-width="1.5"/><path d="M38,76 L82,76" stroke="currentColor" stroke-width="1.5"/>
+    </symbol>
+    <symbol id="g-hybrid" viewBox="0 0 120 120">
+      <circle cx="60" cy="62" r="44" fill="var(--surface)"/>
+      <path d="M18,62 Q30,52 42,62 T66,62 T90,62 T114,62" fill="none" stroke="var(--ring)" stroke-width="5" clip-path="url(#cf)"/>
+      <circle cx="60" cy="62" r="47" fill="none" stroke="var(--ring)" stroke-width="7"/>
+      <path d="M72,10 L56,15 L70,26" fill="none" stroke="var(--ring)" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+      <text x="60" y="48" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-weight="500" font-size="14" fill="currentColor">???</text>
+      <text x="60" y="88" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-weight="500" font-size="14" fill="currentColor">???</text>
+    </symbol>
+    <symbol id="g-meta" viewBox="0 0 120 120">
+      <circle cx="60" cy="22" r="16" fill="none" stroke="var(--ring)" stroke-width="5"/>
+      <path d="M68,4 L58,6 L66,13" fill="none" stroke="var(--ring)" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+      <g stroke="var(--ring)" stroke-width="4" stroke-linecap="round">
+        <line x1="60" y1="36" x2="38" y2="62" marker-end="url(#ah-ring)"/><line x1="60" y1="36" x2="82" y2="62" marker-end="url(#ah-ring)"/>
+        <line x1="34" y1="74" x2="22" y2="96" marker-end="url(#ah-ring)"/><line x1="34" y1="74" x2="46" y2="96" marker-end="url(#ah-ring)"/>
+        <line x1="86" y1="74" x2="74" y2="96" marker-end="url(#ah-ring)"/><line x1="86" y1="74" x2="98" y2="96" marker-end="url(#ah-ring)"/>
+      </g>
+      <circle cx="60" cy="28" r="7" fill="var(--surface)" stroke="currentColor" stroke-width="1.5"/>
+      <circle cx="34" cy="68" r="7" fill="var(--dot3)" stroke="currentColor" stroke-width="1.5"/><circle cx="86" cy="68" r="7" fill="var(--dot3)" stroke="currentColor" stroke-width="1.5"/>
+      <circle cx="20" cy="102" r="6" fill="var(--earth)" stroke="currentColor" stroke-width="1.5"/><circle cx="48" cy="102" r="6" fill="var(--earth)" stroke="currentColor" stroke-width="1.5"/>
+      <circle cx="72" cy="102" r="6" fill="var(--earth)" stroke="currentColor" stroke-width="1.5"/><circle cx="100" cy="102" r="6" fill="var(--earth)" stroke="currentColor" stroke-width="1.5"/>
+      <use href="#wave" x="8" y="106" width="104" height="12"/>
+    </symbol>
+    <symbol id="g-seal" viewBox="0 0 120 120">
+      <path d="M14,14 q10,-8 20,0 t20,0 t20,0 t20,0 t12,0 M14,106 q10,8 20,0 t20,0 t20,0 t20,0 t12,0 M14,14 q-8,10 0,20 t0,20 t0,20 t0,20 t0,12 M106,14 q8,10 0,20 t0,20 t0,20 t0,20 t0,12" fill="none" stroke="var(--ring)" stroke-width="4" stroke-linecap="round"/>
+      <rect x="22" y="24" width="76" height="76" fill="var(--surface)" stroke="var(--ring)" stroke-width="6"/>
+      <g stroke="var(--accent)" stroke-width="3.5" stroke-linecap="round">
+        <line x1="60" y1="62" x2="60" y2="36" marker-end="url(#ah-acc)"/><line x1="60" y1="62" x2="60" y2="88" marker-end="url(#ah-acc)"/>
+        <line x1="60" y1="62" x2="34" y2="62" marker-end="url(#ah-acc)"/><line x1="60" y1="62" x2="86" y2="62" marker-end="url(#ah-acc)"/>
+      </g>
+      <circle cx="60" cy="62" r="4.5" fill="var(--dot1)" stroke="currentColor" stroke-width="1.5"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="bar" aria-hidden="true"><i id="bar"></i></div>
+
+<main class="deck" id="deck">
+
+<!-- 0 title -->
+<section class="slide" data-where="Part IV">
+  <div class="in two title">
+    <div style="display:grid;gap:1.2rem">
+      <p class="eyebrow">The Language of Creation · Matthieu Pageau · Part IV</p>
+      <h1>Time and Space in <em>Biblical Cosmology</em></h1>
+      <p class="lede">Twenty-two chapters on the second duality. Not another pair of halves, but two ways heaven and earth get joined: the dry land where meaning and fact agree, and the flood where they mix.</p>
+      <div class="meta"><span>Chapters <b>31 to 52</b></span><span>Print pages <b>99 to 166</b></span></div>
+      <p class="hint">Use <kbd>→</kbd> <kbd>←</kbd>, <kbd>Space</kbd>, or swipe. <kbd>Home</kbd> returns here.</p>
+    </div>
+    <figure class="fig">
+      <div data-duo='{"top":"God","ll":"Time","rl":"Space","l":"g-time","r":"g-space","lc":["Concealed point","The wheel"],"rc":["Revealed point","The house"],"aria":"God above a fork: time as a ring with a hidden point, space as a square with a revealed point"}'></div>
+      <figcaption>The two glyphs of Part IV. The ring of time turns around a hidden point; the square of space radiates from a revealed one.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- 1 contents -->
+<section class="slide" data-where="Contents">
+  <div class="in">
+    <div class="head"><p class="eyebrow">Part IV · twenty-two chapters</p><h2>The route</h2></div>
+    <ol class="toc">
+      <li><span class="n">Ch 31</span><button type="button" data-go="2">Time and Space: A Spiritual Perspective</button><span class="pg">p. 99</span></li>
+      <li><span class="n">Ch 32</span><button type="button" data-go="3">Flooded Land versus Dry Land</button><span class="pg">p. 102</span></li>
+      <li><span class="n">Ch 33</span><button type="button" data-go="4">Time and Space As Mediators of Knowledge</button><span class="pg">p. 106</span></li>
+      <li><span class="n">Ch 34</span><button type="button" data-go="4">Pillar and Axle</button><span class="pg">p. 109</span></li>
+      <li><span class="n">Ch 35</span><button type="button" data-go="5">Foundation Stone and Scandal Stone</button><span class="pg">p. 112</span></li>
+      <li><span class="n">Ch 36</span><button type="button" data-go="6">Time As Mixture, Space As Purity</button><span class="pg">p. 115</span></li>
+      <li><span class="n">Ch 37</span><button type="button" data-go="6">Time As Continuous, Space As Discrete</button><span class="pg">p. 117</span></li>
+      <li><span class="n">Ch 38</span><button type="button" data-go="7">Creator of Space and Time: Revealed and Concealed</button><span class="pg">p. 120</span></li>
+      <li><span class="n">Ch 39</span><button type="button" data-go="8">Example: Nebuchadnezzar's Dreams III</button><span class="pg">p. 123</span></li>
+      <li><span class="n">Ch 40</span><button type="button" data-go="9">Example: The Cherubim of Ezekiel III</button><span class="pg">p. 125</span></li>
+      <li><span class="n">Ch 41</span><button type="button" data-go="10">Work and Rest in Ancient Cosmology</button><span class="pg">p. 128</span></li>
+      <li><span class="n">Ch 42</span><button type="button" data-go="11">Tools and Instruments</button><span class="pg">p. 131</span></li>
+      <li><span class="n">Ch 43</span><button type="button" data-go="12">Time As Absurdity, Space As Reason</button><span class="pg">p. 134</span></li>
+      <li><span class="n">Ch 44</span><button type="button" data-go="13">Time As Irrationality, Space As Rationality</button><span class="pg">p. 137</span></li>
+      <li><span class="n">Ch 45</span><button type="button" data-go="14">Creator of Space and Time: Positive and Negative</button><span class="pg">p. 140</span></li>
+      <li><span class="n">Ch 46</span><button type="button" data-go="15">Example: Wisdom versus Folly</button><span class="pg">p. 143</span></li>
+      <li><span class="n">Ch 47</span><button type="button" data-go="16">Example: Mount Gerizim and Mount Ebal</button><span class="pg">p. 147</span></li>
+      <li><span class="n">Ch 48</span><button type="button" data-go="17">Example: Jubilee and the Walls of Jericho I</button><span class="pg">p. 152</span></li>
+      <li><span class="n">Ch 49</span><button type="button" data-go="18">The Sabbath As Balance of Time and Space</button><span class="pg">p. 155</span></li>
+      <li><span class="n">Ch 50</span><button type="button" data-go="19">The Pinnacle Stone</button><span class="pg">p. 158</span></li>
+      <li><span class="n">Ch 51</span><button type="button" data-go="20">Seals and Ornaments</button><span class="pg">p. 161</span></li>
+      <li><span class="n">Ch 52</span><button type="button" data-go="21">Example: Nebuchadnezzar's Dreams IV</button><span class="pg">p. 164</span></li>
+    </ol>
+    <p class="note">Chapters 47 to 52 are new since you stopped at chapter 46. The lexicon of opposites sits on slide 23.</p>
+  </div>
+</section>
+
+<!-- 2 ch31 -->
+<section class="slide" data-where="Ch 31 · Time and Space · p. 99">
+  <div class="in">
+    <div class="head"><p class="eyebrow">Chapter 31 · p. 99</p><h2>Time is a cause, space is a resistance</h2>
+      <p class="verse">God divided the light from the darkness and called the light day and the darkness night. (Genesis 1:4 to 5)</p></div>
+    <div class="duo-wrap">
+      <div class="two" style="gap:1rem">
+        <figure><svg class="glyph" viewBox="0 0 120 120" role="img" aria-label="Time glyph: a ring with an arrowhead turning around a hidden central point"><use href="#g-time" width="120" height="120"/></svg><figcaption><strong>Time.</strong> Not a coordinate but a cosmic cause of cyclical change that turns things into their opposites. The centre is hidden; the periphery turns.</figcaption></figure>
+        <figure><svg class="glyph" viewBox="0 0 120 120" role="img" aria-label="Space glyph: a square with a four-way cross from a revealed central point"><use href="#g-space" width="120" height="120"/></svg><figcaption><strong>Space.</strong> Not empty extension but a stabilizing power that resists that change. A revealed point radiating in four directions.</figcaption></figure>
+      </div>
+      <div class="prose">
+        <p>Part II and III built everything on heaven and earth. The second half of the book introduces a second duality that governs <em>how</em> heaven and earth are joined. It is drawn, in Part I's master diagram, as the ring around the circle and the cross through it.</p>
+        <p><strong>Stable centre, unstable periphery.</strong> Near the axis things keep their identity; at the rim they flip. Day and night, summer and winter, life and death are the outward signs of a hidden wheel.</p>
+        <p class="note">The chapters that follow give this pair name after name: flood and dry land, axle and pillar, stumbling stone and foundation stone, mixture and purity, rest and work, horn and tool, folly and wisdom.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 ch32 -->
+<section class="slide" data-where="Ch 32 · Flooded Land versus Dry Land · p. 102">
+  <div class="in">
+    <div class="head"><p class="eyebrow">Chapter 32 · p. 102</p><h2>Two stages of creation</h2>
+      <p class="verse">Let the waters be gathered to one place, and let the dry land appear. (Genesis 1:9)</p></div>
+    <div class="duo-wrap">
+      <figure>
+        <svg class="flow glyph" viewBox="0 0 400 150" role="img" aria-label="Flooded land, a ring of waves, becomes dry land, a square with a mountain, by drying; the reverse arrow is flooding">
+          <use href="#g-flood" x="20" y="10" width="120" height="120"/>
+          <use href="#g-dry" x="260" y="10" width="120" height="120"/>
+          <line x1="160" y1="56" x2="240" y2="56" stroke="currentColor" stroke-width="2" marker-end="url(#ah)"/><text x="200" y="48" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="12" fill="currentColor">Drying</text>
+          <line x1="240" y1="84" x2="160" y2="84" stroke="currentColor" stroke-width="2" marker-end="url(#ah)"/><text x="200" y="100" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="12" fill="currentColor">Flooding</text>
+          <text x="80" y="146" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="var(--muted)">Stage 1 · Flooded land</text>
+          <text x="320" y="146" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="var(--muted)">Stage 2 · Dry land</text>
+        </svg>
+        <figcaption>Genesis 1:1 to 5 describes a placeless, flooded world ruled by time. Genesis 1:6 to 13 splits the waters and raises dry land: space, an artificial stabilization.</figcaption>
+      </figure>
+      <div class="prose">
+        <p><strong>Water is change.</strong> A wave is a cycle in miniature; the Hebrew for wave, <em>gal</em>, is kin to <em>galgal</em>, wheel. The flood of Noah returns the world to stage 1, and space is re-founded from Ararat.</p>
+        <p><strong>The axis of space</strong> is the mountain and the tree: what rises out of the water and holds a place. Psalm 104 has God set a boundary the waters may not cross, so that they do not return to cover the earth.</p>
+        <p class="note">Dry land is never natural. It is held up, and everything built on it has to be maintained against the tide. That is the whole theme of Part IV.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 ch33-34 -->
+<section class="slide" data-where="Ch 33 to 34 · Mediators of Knowledge, Pillar and Axle · pp. 106 to 111">
+  <div class="in">
+    <div class="head"><p class="eyebrow">Chapters 33 and 34 · pp. 106 to 111</p><h2>Certainty and confusion, pillar and axle</h2></div>
+    <div class="three">
+      <figure>
+        <div data-duo='{"top":"Knowledge","ll":"Confused","rl":"Certain","l":"g-flood","r":"g-dry","lc":["Divination","circumstantial"],"rc":["Legislation","direct"],"aria":"Knowledge forks into confused mediation, the flood, and certain mediation, the dry land"}'></div>
+        <figcaption><strong>Chapter 33.</strong> On dry land, meaning and fact agree and knowledge becomes law. In the flood, fog and mire fill the gap, and knowledge becomes divination from signs and circumstances. Science builds controlled spaces.</figcaption>
+      </figure>
+      <figure>
+        <svg class="glyph" viewBox="0 0 400 150" role="img" aria-label="A wheel turned by a hidden axle beside a house held up by a visible pillar">
+          <use href="#g-time" x="20" y="10" width="120" height="120"/>
+          <text x="80" y="146" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="var(--muted)">Wheel · hidden axle</text>
+          <rect x="274" y="54" width="92" height="70" fill="var(--surface)" stroke="var(--ring)" stroke-width="6"/>
+          <path d="M268,56 L320,18 L372,56 Z" fill="var(--dot2)" stroke="var(--ring)" stroke-width="5" stroke-linejoin="round"/>
+          <rect x="314" y="60" width="12" height="62" fill="var(--accent)"/>
+          <text x="320" y="146" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="var(--muted)">House · visible pillar</text>
+          <text x="200" y="50" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="currentColor">Losing the land</text>
+          <line x1="240" y1="60" x2="160" y2="60" stroke="currentColor" stroke-width="2" marker-end="url(#ah)"/>
+          <line x1="160" y1="88" x2="240" y2="88" stroke="currentColor" stroke-width="2" marker-end="url(#ah)"/>
+          <text x="200" y="106" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="currentColor">Seizing the land</text>
+        </svg>
+        <figcaption><strong>Chapter 34.</strong> Space is a house held by a pillar you can see. Time is a wheel turned by an axle you cannot. Mountain and cavern, box and cup.</figcaption>
+      </figure>
+      <div class="prose">
+        <p><strong>Exile is the move from space to time.</strong> Losing the land, wandering, serving strangers. Return is the move back: seizing the land, building, settling.</p>
+        <p>The pillar holds the roof of meaning over the floor of matter. The axle is the empty hub around which the rim turns; the sea has one too, somewhere under the waves.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 ch35 -->
+<section class="slide" data-where="Ch 35 · Foundation Stone and Scandal Stone · p. 112">
+  <div class="in">
+    <div class="head"><p class="eyebrow">Chapter 35 · p. 112</p><h2>Every space leaves a remainder</h2>
+      <p class="verse">I will lay stumbling blocks before this people, and fathers and sons shall fall over them together. (Jeremiah 6:21)</p></div>
+    <div class="duo-wrap">
+      <figure>
+        <svg class="flow glyph" viewBox="0 0 560 176" role="img" aria-label="Raw matter as a ring with a question mark; work builds a square inside the ring; fixed matter as a square with leftovers as waves and a question mark below">
+          <use href="#g-time" x="10" y="20" width="120" height="120"/><use href="#q" x="62" y="72" width="16" height="16"/>
+          <text x="70" y="14" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="currentColor">Raw matter</text>
+          <line x1="140" y1="70" x2="200" y2="70" stroke="currentColor" stroke-width="2" marker-end="url(#ah)"/><text x="170" y="62" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="currentColor">Work</text>
+          <line x1="200" y1="96" x2="140" y2="96" stroke="currentColor" stroke-width="2" marker-end="url(#ah)"/><text x="170" y="112" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="currentColor">Rest</text>
+          <use href="#g-sqring" x="210" y="20" width="120" height="120"/>
+          <line x1="340" y1="70" x2="400" y2="70" stroke="currentColor" stroke-width="2" marker-end="url(#ah)"/><text x="370" y="62" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="currentColor">Work</text>
+          <line x1="400" y1="96" x2="340" y2="96" stroke="currentColor" stroke-width="2" marker-end="url(#ah)"/><text x="370" y="112" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="currentColor">Rest</text>
+          <use href="#g-xspace" x="410" y="10" width="120" height="120"/>
+          <text x="470" y="14" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="currentColor">Fixed matter</text>
+          <use href="#wave" x="400" y="128" width="140" height="14"/><use href="#q" x="462" y="138" width="16" height="16"/>
+          <text x="470" y="168" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="currentColor">The rest, or leftovers</text>
+        </svg>
+        <figcaption>Integrating raw matter into a space means removing what will not fit. The by-product is the remainder. Chapter 41 reuses this figure for work and rest.</figcaption>
+      </figure>
+      <div class="prose">
+        <p><strong>Foundation stone.</strong> The principle that orders matter: the seed, the plan, the first point. Everything in the house rests on it.</p>
+        <p><strong>Stumbling stone.</strong> The fact that will not fit, the anomaly. If it stays outside it is a mere leftover. If it is strong enough it topples the whole structure: the space floods and must be rebuilt on a new foundation.</p>
+        <p class="note">Subversion and renewal are the same event seen from two sides. Footnote: phlogiston was such a stone for chemistry, and so was the planet that would not keep to its orbit.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 ch36-37 -->
+<section class="slide" data-where="Ch 36 to 37 · Mixture and Purity, Continuous and Discrete · pp. 115 to 119">
+  <div class="in">
+    <div class="head"><p class="eyebrow">Chapters 36 and 37 · pp. 115 to 119</p><h2>Purity is staying yourself; mixture is becoming other</h2>
+      <p class="verse">You shall not sow your field with mingled seed, nor wear a garment of linen and wool. (Leviticus 19:19)</p></div>
+    <div class="three">
+      <div class="card"><h3>Formation and transformation</h3><p>Formation is more of oneself: a seed grows into its own tree. Transformation is change into something else. Space forms, time transforms.</p><p>Purity integrates only what supports an identity. Impurity admits foreign elements, and foreign elements are the lever of transformation.</p></div>
+      <div class="card"><h3>Discrete and continuous</h3><p>Change needs intermediate states; stability removes them. Splitting the waters is a discrete cut. Separating milk from meat, linen from wool, establishes space. Hybrids, from Leviticus 19 to the Nephilim, summon the flood.</p><p>Zeno's paradoxes, Parmenides against Heraclitus: the same quarrel.</p></div>
+      <div class="card"><h3>What stability costs</h3><p>Consistency is bought with incompleteness. The ambiguous cases are exiled as remainders: the scapegoat of Leviticus 16 carries them into the wilderness.</p><p>Exile is simply the logical consequence of living by the laws of time inside a space built on the laws of space.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 ch38 -->
+<section class="slide" data-where="Ch 38 · Revealed and Concealed · p. 120">
+  <div class="in">
+    <div class="head"><p class="eyebrow">Chapter 38 · p. 120</p><h2>God creates both</h2>
+      <p class="verse">He restrains the waters, and they dry out; he unleashes them, and they overturn the earth. (Job 12:15)</p></div>
+    <div class="three">
+      <figure>
+        <div data-duo='{"top":"Axis","ll":"Axle","rl":"Pillar","l":"g-time","r":"g-space","lc":["Negative concealed point","indirect knowledge"],"rc":["Positive revealed point","direct knowledge"],"aria":"The axis forks into axle and pillar: the wheel with a concealed point and the house with a revealed point"}'></div>
+        <figcaption>Dry land is founded on direct revelation, Mount Horeb: a clear covenant agreed from below. The flood is total concealment, the book of Esther: a hidden God turning the wheel of fortune.</figcaption>
+      </figure>
+      <figure>
+        <div data-duo='{"top":"God","ll":"Lenient","rl":"Rigorous","l":"g-flood","r":"g-dry","lc":["Loose mediation","Completeness"],"rc":["Firm mediation","Consistency"],"aria":"God forks into lenient creation of the flood, completeness, and rigorous creation of dry land, consistency"}'></div>
+        <figcaption>Space is built with rigor: language and fact must agree. The flood is God's kindness: it lets everything subsist, including inconsistency and ambiguity.</figcaption>
+      </figure>
+      <div class="prose">
+        <p>Two summary diagrams close the first half of Part IV. Space gives consistency without completeness; time gives completeness without consistency.</p>
+        <p><strong>Fire and water.</strong> Fire cuts through confusion with light and dries the earth with heat. Water confuses heaven and earth into fog and mire. Strange to mechanistic ears, self-evident when meaning was the primary concern.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 ch39 -->
+<section class="slide" data-where="Ch 39 · Nebuchadnezzar's Dreams III · p. 123">
+  <div class="in">
+    <div class="head"><p class="eyebrow">Chapter 39 · p. 123</p><h2>The stone cut without hands is both stones</h2>
+      <p class="verse">A stone was cut without hands and smote the image at its feet, and the stone became a great mountain which filled the whole earth. (Daniel 2:34 to 35)</p></div>
+    <div class="duo-wrap">
+      <figure>
+        <div data-duo='{"top":"God","ll":"","rl":"","l":"g-time","r":"g-space","lc":["Stumbling stone","Time"],"rc":["Foundation stone","Space"],"aria":"God above a fork to the stumbling stone, time, and the foundation stone, space"}'></div>
+        <figcaption>One stone, two roles. Uncut and irregular, it is the stumbling stone that topples the statue. Then it grows into a mountain: the foundation stone of a new space.</figcaption>
+      </figure>
+      <div class="prose">
+        <p>The statue of chapters 12 and 21 is a built space: gold at the head, iron and clay at the feet. It is destroyed by the power of a stone "cut without hands", time overturning spatial reality, and from the rubble the same stone founds the earth anew.</p>
+        <p><strong>The metaphysical point.</strong> That these opposite stones are one means God is the creator of both time and space. The paradox runs through the rest of the book.</p>
+        <p class="note">The sages of Babylon cannot read the dream because "no man on earth" can declare it; the God of heaven reveals deep and secret things, knows what is in the darkness, and the light dwells with him.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 9 ch40 -->
+<section class="slide" data-where="Ch 40 · The Cherubim of Ezekiel III · p. 125">
+  <div class="in">
+    <div class="head"><p class="eyebrow">Chapter 40 · p. 125</p><h2>Square cherubim and wheels full of eyes</h2>
+      <p class="verse">As I looked at the living creatures, I saw a wheel on the ground beside each one. (Ezekiel 1:15)</p></div>
+    <div class="three">
+      <figure>
+        <svg class="glyph" viewBox="0 0 420 160" role="img" aria-label="A hybrid cherub, a ring with question marks above and below a wave, becomes by revelation a square cherub with Eagle north, Man south, Bull west and Lion east">
+          <use href="#g-hybrid" x="10" y="20" width="120" height="120"/>
+          <text x="70" y="14" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="currentColor">Hybrid cherub · unanswered</text>
+          <line x1="150" y1="80" x2="230" y2="80" stroke="currentColor" stroke-width="2" marker-end="url(#ah)"/><text x="190" y="72" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="currentColor">Revelation</text>
+          <use href="#g-space" x="260" y="20" width="120" height="120"/>
+          <g font-family="IBM Plex Sans, sans-serif" font-size="11" fill="currentColor"><text x="320" y="14" text-anchor="middle">Eagle</text><text x="320" y="156" text-anchor="middle">Man</text><text x="256" y="86" text-anchor="end">Bull</text><text x="384" y="86">Lion</text></g>
+        </svg>
+        <figcaption>Four corners and four faces at the cardinal points: the creatures have been made into a proper space for divine revelation, an answered riddle. The sphinx-like hybrid is the unanswered one.</figcaption>
+      </figure>
+      <figure>
+        <div data-duo='{"top":"God&#39;s Spirit","ll":"","rl":"","l":"g-time","r":"g-space","lc":["Concealed (silence)","The wheel"],"rc":["Revealed (speech)","The tetramorph"],"aria":"The chariot of Ezekiel: God&#39;s spirit forks into the concealed wheel and the revealed tetramorph"}'></div>
+        <figcaption>The wheels, "wheel within a wheel", rims full of eyes, are the outer expression of God's hidden intentions: what is not explicitly revealed to the prophet.</figcaption>
+      </figure>
+      <div class="prose">
+        <p><strong>Round and square.</strong> Pointless shapes belong to continuity and change; pointy shapes to discontinuity and stability. The edges of a square are the clear outer expression of a revealed inner point; the pointless cycle hints at a hidden one. Hence the altar, the ark and the tablets are square.</p>
+        <p>The vision is a meta-prophecy: it shows the inner workings of revelation, and so it is also a vision of the cosmos with God as creator of cyclical time and square space.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 ch41 -->
+<section class="slide" data-where="Ch 41 · Work and Rest · p. 128">
+  <div class="in">
+    <div class="head"><p class="eyebrow">Chapter 41 · p. 128</p><h2>Work builds space, rest lets the flood back in</h2>
+      <p class="verse">By wisdom a house is built. By laziness the rafters sink; by idleness the house leaks. (Proverbs 24:3, Ecclesiastes 10:18)</p></div>
+    <div class="duo-wrap">
+      <figure>
+        <svg class="flow glyph" viewBox="0 0 460 190" role="img" aria-label="A small tree over waves and four question marks becomes, by work, a larger tree over waves; rest reverses it">
+          <use href="#y-sym" x="10" y="0" width="150" height="150"/>
+          <use href="#wave" x="10" y="138" width="150" height="14"/>
+          <g><use href="#q" x="22" y="160" width="16" height="16"/><use href="#q" x="56" y="160" width="16" height="16"/><use href="#q" x="90" y="160" width="16" height="16"/><use href="#q" x="124" y="160" width="16" height="16"/></g>
+          <line x1="180" y1="70" x2="260" y2="70" stroke="currentColor" stroke-width="2" marker-end="url(#ah)"/><text x="220" y="62" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="12" fill="currentColor">Work</text>
+          <line x1="260" y1="98" x2="180" y2="98" stroke="currentColor" stroke-width="2" marker-end="url(#ah)"/><text x="220" y="114" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="12" fill="currentColor">Rest</text>
+          <use href="#tree2" x="280" y="0" width="170" height="170"/>
+          <use href="#wave" x="280" y="160" width="170" height="14"/>
+        </svg>
+        <figcaption>Work is the construction of space at every scale: expressing a plan into matter and integrating raw matter into familiar space. Even God's dry land took work.</figcaption>
+      </figure>
+      <div class="prose">
+        <p><strong>Rest returns things to the primitive stage.</strong> Flooded conditions at the cosmic scale, wilderness at the human: wild vines overflowing onto dilapidated buildings. The leftovers of work creep back in, bringing fluidity, instability and pointless change.</p>
+        <p><strong>Destructive, and re-creative.</strong> Time is what returns the cosmos to a natural state, so it destroys. But it also restores a land in need of renewal. The flooded world is a land in slumber; at human scale the cyclical returns are distraction, recreation, sleep and death.</p>
+        <p class="note">Houses and boxes expand to host a central plan. The flood topples the erect, curves the straight and loosens the tightly bound.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 ch42 -->
+<section class="slide" data-where="Ch 42 · Tools and Instruments · p. 131">
+  <div class="in">
+    <div class="head"><p class="eyebrow">Chapter 42 · p. 131</p><h2>The tool and the horn</h2>
+      <p class="verse">He restrains the waters [work tools]; he unleashes them [musical instruments].</p></div>
+    <div class="three">
+      <figure>
+        <svg class="glyph" viewBox="0 0 300 172" role="img" aria-label="Recreation, time: an inverted horn inside the ring. Work, space: an upright pointed tool inside the square">
+          <use href="#g-horn" x="10" y="20" width="120" height="120"/><use href="#g-tool" x="170" y="20" width="120" height="120"/>
+          <g font-family="IBM Plex Sans, sans-serif" font-size="11" fill="currentColor" text-anchor="middle"><text x="70" y="14">Recreation · Time</text><text x="230" y="14">Work · Space</text></g>
+          <g font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--muted)" text-anchor="middle"><text x="70" y="154">Dynamic: horn</text><text x="70" y="167">Passive: axle</text><text x="230" y="154">Dynamic: tool</text><text x="230" y="167">Passive: pillar</text></g>
+        </svg>
+        <figcaption>Pillar and axle are the passive axes. Their active principles are work tools and musical instruments.</figcaption>
+      </figure>
+      <figure>
+        <svg class="glyph" viewBox="-44 0 388 206" role="img" aria-label="A tree from the point at the top to the mass at the bottom; distribute point on the left arrow down, focus power on the right arrow up">
+          <use href="#tree2" x="60" y="10" width="180" height="180"/>
+          <text x="150" y="12" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="currentColor">The point</text>
+          <text x="150" y="198" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="currentColor">The mass</text>
+          <use href="#dn" x="24" y="50" width="14" height="90"/><text x="18" y="100" text-anchor="end" font-family="IBM Plex Sans, sans-serif" font-size="10.5" fill="currentColor">Distribute</text><text x="18" y="113" text-anchor="end" font-family="IBM Plex Sans, sans-serif" font-size="10.5" fill="currentColor">point</text>
+          <use href="#up" x="262" y="50" width="14" height="90"/><text x="282" y="100" font-family="IBM Plex Sans, sans-serif" font-size="10.5" fill="currentColor">Focus</text><text x="282" y="113" font-family="IBM Plex Sans, sans-serif" font-size="10.5" fill="currentColor">power</text>
+        </svg>
+        <figcaption>A pointy tool is a microcosm of work: "focusing power to distribute a point". The hierarchy of tools is one macro-tool, all of technology. Nail and hammer are point and mass.</figcaption>
+      </figure>
+      <div class="prose">
+        <p><strong>The horn</strong> is one of the oldest symbols of the axle. Horns are wild outgrowths that twist as they grow, and a horn becomes an instrument by being hollowed, de-pointed and curved: empty, pointless, curved, the marks of cyclical time. Drinking horn, trumpet, inkhorn all count.</p>
+        <p>All music makes the universe pointlessly turn and dance: diversion, rest, sleep, death, and also renewal and resurrection. The harp suits rest, the trumpet reawakening. Not metaphors, but the axes of time and space at human scale.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 12 ch43 -->
+<section class="slide" data-where="Ch 43 · Absurdity and Reason · p. 134">
+  <div class="in">
+    <div class="head"><p class="eyebrow">Chapter 43 · p. 134</p><h2>Minus times minus: why time is a circle</h2>
+      <p class="verse">Vanity of vanities, all is vanity. What profit has man in all his work under the sun? (Ecclesiastes 1:2 to 3)</p></div>
+    <div class="duo-wrap">
+      <figure>
+        <svg class="glyph" viewBox="-44 0 484 180" role="img" aria-label="Left: the law of time, a ring with a question mark, invert and revert, negative. Right: the law of space, a tree, positive">
+          <use href="#g-time" x="30" y="30" width="120" height="120"/><use href="#q" x="82" y="82" width="16" height="16"/>
+          <g font-family="IBM Plex Sans, sans-serif" font-size="11" fill="currentColor"><text x="90" y="14" text-anchor="middle">The law of time</text><text x="90" y="26" text-anchor="middle" fill="var(--muted)">absurd pattern of contradiction</text>
+            <text x="24" y="88" text-anchor="end">Invert</text><text x="24" y="100" text-anchor="end" fill="var(--muted)">subversion</text><text x="156" y="88">Revert</text><text x="156" y="100" fill="var(--muted)">renewal</text>
+            <text x="90" y="170" text-anchor="middle">Negative ( − )</text></g>
+          <use href="#tree2" x="250" y="30" width="150" height="130"/>
+          <g font-family="IBM Plex Sans, sans-serif" font-size="11" fill="currentColor"><text x="325" y="14" text-anchor="middle">The law of space</text><text x="325" y="26" text-anchor="middle" fill="var(--muted)">rational pattern of consistency</text><text x="325" y="170" text-anchor="middle">Positive ( + )</text></g>
+        </svg>
+        <figcaption>Transformation taken to its limit means changing into the opposite. Negation repeated returns to the start, so time is cyclical: an inversion of an inversion, and nothing has been gained.</figcaption>
+      </figure>
+      <div class="prose">
+        <p><strong>Circular argument.</strong> Summer derives from spring, which derives from winter, which derives from fall, which derives from summer. Life under time adds up to vanity and naught: plus one, minus one, zero.</p>
+        <p><strong>According to its kind.</strong> The cosmic tree never contradicts or returns on itself. Every fruit carries the seed; every implication is a consistent expression of the first principle. Space is additive, it produces more of itself.</p>
+        <p class="note">Footnotes: zero is a complete symbol of time, one of space; the plus and minus signs do the same. And in modern mathematics a tree has no loops and a cycle has no branches, so the association of space with a tree is not metaphor.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 13 ch44 -->
+<section class="slide" data-where="Ch 44 · Irrationality and Rationality · p. 137">
+  <div class="in">
+    <div class="head"><p class="eyebrow">Chapter 44 · p. 137</p><h2>Straight, crooked, cyclical</h2>
+      <p class="verse">That which is crooked cannot be rectified, and that which is wanting cannot be numbered. (Ecclesiastes 1:15)</p></div>
+    <div class="three">
+      <figure>
+        <svg class="glyph" viewBox="0 0 360 150" role="img" aria-label="Three journeys from the same start: a full circle, total waste; a crooked arc around an obstacle stone; a straight line over a stepping stone, total efficiency">
+          <circle cx="60" cy="80" r="46" fill="none" stroke="var(--ring)" stroke-width="6"/><path d="M70,32 L56,37 L68,47" fill="none" stroke="var(--ring)" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+          <circle cx="60" cy="126" r="5" fill="var(--dot3)" stroke="currentColor" stroke-width="1.5"/><use href="#q" x="52" y="72" width="16" height="16"/>
+          <text x="60" y="14" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="currentColor">Cyclical</text>
+          <path d="M150,126 Q150,50 220,34" fill="none" stroke="var(--ring)" stroke-width="6" marker-end="url(#ah-ring)"/><line x1="150" y1="126" x2="220" y2="34" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 3"/>
+          <circle cx="150" cy="126" r="5" fill="var(--dot3)" stroke="currentColor" stroke-width="1.5"/><circle cx="220" cy="34" r="5" fill="var(--dot1)" stroke="currentColor" stroke-width="1.5"/><use href="#q" x="176" y="72" width="16" height="16"/>
+          <text x="185" y="14" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="currentColor">Crooked</text>
+          <line x1="270" y1="126" x2="340" y2="34" stroke="var(--ring)" stroke-width="6" marker-end="url(#ah-ring)"/>
+          <circle cx="270" cy="126" r="5" fill="var(--dot3)" stroke="currentColor" stroke-width="1.5"/><circle cx="305" cy="80" r="5" fill="var(--dot2)" stroke="currentColor" stroke-width="1.5"/><circle cx="340" cy="34" r="5" fill="var(--dot1)" stroke="currentColor" stroke-width="1.5"/>
+          <text x="300" y="14" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="currentColor">Straight</text>
+        </svg>
+        <figcaption>A straight path is determined only by its destination (stepping stone); every step is work. A crooked path was deflected by an obstacle stone; the extra length is waste. A full circle ends where it began: total waste.</figcaption>
+      </figure>
+      <figure>
+        <svg class="glyph" viewBox="0 0 390 150" role="img" aria-label="A circle divided into six parts plus a seventh remainder, with its radius drawn; beside it a bar of six measured units and a seventh labelled rest">
+          <circle cx="70" cy="78" r="46" fill="none" stroke="var(--ring)" stroke-width="6"/>
+          <line x1="70" y1="78" x2="116" y2="78" stroke="currentColor" stroke-width="1.5"/><circle cx="70" cy="78" r="3" fill="currentColor"/>
+          <text x="92" y="92" font-family="IBM Plex Sans, sans-serif" font-size="10" fill="currentColor">Radius</text>
+          <g font-family="IBM Plex Mono, monospace" font-size="11" fill="currentColor" text-anchor="middle"><text x="118" y="46">1</text><text x="128" y="96">2</text><text x="92" y="136">3</text><text x="42" y="130">4</text><text x="14" y="86">5</text><text x="30" y="40">6</text><text x="66" y="20" fill="var(--accent)">7</text></g>
+          <g transform="translate(30 0)"><g stroke="var(--accent)" stroke-width="3"><line x1="170" y1="90" x2="300" y2="90" marker-end="url(#ah-acc)"/></g>
+          <line x1="170" y1="110" x2="330" y2="110" stroke="var(--ring)" stroke-width="3" marker-end="url(#ah-ring)"/>
+          <g stroke="currentColor" stroke-width="1" stroke-dasharray="3 2"><line x1="170" y1="60" x2="170" y2="120"/><line x1="300" y1="60" x2="300" y2="120"/><line x1="330" y1="60" x2="330" y2="120"/></g>
+          <g font-family="IBM Plex Mono, monospace" font-size="10" fill="currentColor" text-anchor="middle"><text x="181" y="76">1</text><text x="203" y="76">2</text><text x="225" y="76">3</text><text x="247" y="76">4</text><text x="269" y="76">5</text><text x="291" y="76">6</text><text x="315" y="76">7</text></g>
+          <g font-family="IBM Plex Sans, sans-serif" font-size="10.5" fill="currentColor" text-anchor="middle"><text x="235" y="52">6 · measured</text><text x="315" y="52">7 · rest</text><text x="164" y="94" text-anchor="end">Rational</text><text x="164" y="114" text-anchor="end">Irrational</text></g></g>
+        </svg>
+        <figcaption>Measuring the cycle with its radius yields six and a little more. The seventh part is the remainder where end becomes beginning: Sabbath, Jubilee, carnival.</figcaption>
+      </figure>
+      <div class="prose">
+        <p>Travelling, counting and measuring are all work: they impose reason on raw quantity. The complete cycle is an unanswerable riddle, because the circumference cannot be measured by the radius. Footnote: pi was probably known in the ancient world, and kept secret.</p>
+        <p class="note">Being determined by an alien cause is "serving strange gods in exile", "turning after other gods".</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 14 ch45 -->
+<section class="slide" data-where="Ch 45 · Positive and Negative · p. 140">
+  <div class="in">
+    <div class="head"><p class="eyebrow">Chapter 45 · p. 140</p><h2>"I Am what I Am" and its negation</h2>
+      <p class="verse">Who forms light and creates darkness? Who makes peace and creates evil? I am the Lord who makes them all. (Isaiah 45:7)</p></div>
+    <div class="duo-wrap">
+      <figure>
+        <div data-duo='{"top":"God","ll":"Negative","rl":"Positive","l":"g-flood","r":"g-dry","lc":["False or wrong","complete, not consistent"],"rc":["True or right","consistent, not complete"],"aria":"God forks into negative, the flood, false or wrong, and positive, dry land, true or right"}'></div>
+        <figcaption>"I Am what I Am" means outward fact perfectly expresses inward meaning: the definition of space, and of all things straight, true and correct. "I Am not what I Am" is the principle of time: every expression hides its opposite.</figcaption>
+      </figure>
+      <div class="prose">
+        <p><strong>Right and wrong are cosmological</strong>, not only moral, because the universe is the union of meaning and fact. The tides of time are founded on contradiction: the seed of summer hides in the dead of winter. Dry land is the embodiment of righteousness: strict agreement of meaning with fact.</p>
+        <p><strong>The flood is divine self-contradiction.</strong> "God regretted making the human." A retraction of what he had created. Blaming free will solves it locally, not cosmically: God created Adam's mediation too.</p>
+        <p class="note">Two wrongs make a right: Tamar, Esther 9:1 ("it was turned into its opposite"), the deceitful spirit of 1 Kings 22. A temporary evil ironically reverted into a greater good. Footnote: "wrong" and "ring", "true" and "tree".</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 15 ch46 -->
+<section class="slide" data-where="Ch 46 · Wisdom versus Folly · p. 143">
+  <div class="in">
+    <div class="head"><p class="eyebrow">Chapter 46 · p. 143</p><h2>The fool eats his own flesh</h2>
+      <p class="verse">The heart of the wise is on his right, and the heart of the fool is on his left. (Ecclesiastes 10:2)</p></div>
+    <div class="three">
+      <figure>
+        <div data-duo='{"top":"God","ll":"Folly","rl":"Wisdom","l":"g-time","r":"g-space","lc":["Pointless cycle","Recreative rest"],"rc":["Reasonable space","Productive work"],"aria":"God forks into folly, the pointless cycle, and wisdom, reasonable space"}'></div>
+        <figcaption>Wisdom is the revealed first point of creation, the principle of work. Folly is founded on nothing: "the fool says in his heart, God is naught."</figcaption>
+      </figure>
+      <figure>
+        <svg class="flow glyph" viewBox="0 0 460 190" role="img" aria-label="The wise, a small tree over waves and five question marks, becomes by construction a large tree; distraction reverses it toward the fool">
+          <use href="#y-sym" x="10" y="0" width="150" height="150"/><text x="85" y="12" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="currentColor">The wise</text>
+          <use href="#wave" x="10" y="138" width="150" height="14"/>
+          <g><use href="#q" x="16" y="160" width="16" height="16"/><use href="#q" x="46" y="160" width="16" height="16"/><use href="#q" x="76" y="160" width="16" height="16"/><use href="#q" x="106" y="160" width="16" height="16"/><use href="#q" x="136" y="160" width="16" height="16"/></g>
+          <line x1="180" y1="70" x2="260" y2="70" stroke="currentColor" stroke-width="2" marker-end="url(#ah)"/><text x="220" y="62" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="12" fill="currentColor">Construction</text>
+          <line x1="260" y1="98" x2="180" y2="98" stroke="currentColor" stroke-width="2" marker-end="url(#ah)"/><text x="220" y="114" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="12" fill="currentColor">Distraction</text>
+          <use href="#tree2" x="280" y="0" width="170" height="170"/>
+          <use href="#wave" x="280" y="160" width="170" height="14"/><use href="#q" x="357" y="172" width="16" height="16"/>
+          <text x="400" y="186" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="currentColor">The fool</text>
+        </svg>
+        <figcaption>"The fool folds his arms together and eats his own flesh": the self-swallowing cycle at human scale. Idleness, pointlessness, distraction, irreverence, and debt.</figcaption>
+      </figure>
+      <div class="prose">
+        <p><strong>Folly also renews.</strong> The jester and clown oscillate between sadness and joy, fool others and end up fooled themselves. Their red noses and dishevelled look are those of drunken wanderers who have lost the house of wisdom. The circus and carnival keep the flood's symbols: juggling, fire-swallowing, tamed beasts, giants.</p>
+        <p class="note">All entertainment is cyclical to some degree: theatre is founded on lies, music makes the universe turn, games of chance are the cycle itself. Intoxication waits for chapter 80.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 16 ch47 -->
+<section class="slide" data-where="Ch 47 · Mount Gerizim and Mount Ebal · p. 147">
+  <div class="in">
+    <div class="head"><p class="eyebrow">Chapter 47 · p. 147 · new since you stopped</p><h2>Two mountains, one law stated twice</h2>
+      <p class="verse">You shall set up these stones on Mount Ebal and write upon them all the words of this law very clearly. (Deuteronomy 27:4)</p></div>
+    <div class="three">
+      <div class="prose">
+        <p>Gerizim, the mount of blessing, is the spatial pillar that upholds stability and reason in the land. Ebal, the mount of the curse, is the axle of time: instability and exile. The ritual of Deuteronomy 27 negates Ebal's natural symbolism and affirms Gerizim's, so that <strong>both</strong> mountains become pillars of space, one positive and one negative.</p>
+        <p>"Thou shalt be true" is a natural law of space; "thou shalt be false" a natural law of time. Invert the second into "thou shalt not be false" and you have a negative expression of the law of space. The cursed landmark-mover, incest, idolatry and perverted justice are all negations of cyclical time.</p>
+      </div>
+      <div class="cols">
+        <div class="t"><h3>The curse</h3><p>Turning from the law · the dominion of time · sickness and death · not benefiting from work · falling under the stranger · wandering in foreign lands · serving unknown gods</p></div>
+        <div class="s"><h3>The blessing</h3><p>Following the law · the dominion of space · health and life · benefiting from work · rising over the stranger · inhabiting the homeland · serving the known God</p></div>
+      </div>
+      <figure>
+        <svg class="flow glyph" viewBox="0 0 516 182" role="img" aria-label="The identity as a point over waves and question marks; bless and curse arrows lead to a small tree and then to a large tree, with the stranger as a question mark below">
+          <text x="60" y="12" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="currentColor">The identity</text>
+          <circle cx="60" cy="28" r="7" fill="var(--surface)" stroke="currentColor" stroke-width="1.5"/>
+          <use href="#wave" x="10" y="60" width="110" height="14"/>
+          <g><use href="#q" x="14" y="84" width="14" height="14"/><use href="#q" x="40" y="96" width="14" height="14"/><use href="#q" x="66" y="84" width="14" height="14"/><use href="#q" x="92" y="98" width="14" height="14"/><use href="#q" x="56" y="116" width="14" height="14"/></g>
+          <line x1="132" y1="50" x2="176" y2="50" stroke="currentColor" stroke-width="2" marker-end="url(#ah)"/><text x="154" y="42" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="currentColor">Bless</text>
+          <line x1="176" y1="74" x2="132" y2="74" stroke="currentColor" stroke-width="2" marker-end="url(#ah)"/><text x="154" y="90" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="currentColor">Curse</text>
+          <use href="#y-sym" x="180" y="0" width="110" height="110"/><use href="#wave" x="180" y="104" width="110" height="14"/>
+          <g><use href="#q" x="190" y="124" width="14" height="14"/><use href="#q" x="232" y="134" width="14" height="14"/><use href="#q" x="268" y="124" width="14" height="14"/></g>
+          <line x1="302" y1="50" x2="346" y2="50" stroke="currentColor" stroke-width="2" marker-end="url(#ah)"/><text x="324" y="42" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="currentColor">Bless</text>
+          <line x1="346" y1="74" x2="302" y2="74" stroke="currentColor" stroke-width="2" marker-end="url(#ah)"/><text x="324" y="90" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="currentColor">Curse</text>
+          <use href="#tree2" x="350" y="0" width="140" height="140"/><use href="#wave" x="350" y="130" width="140" height="14"/>
+          <use href="#q" x="413" y="146" width="14" height="14"/><text x="440" y="166" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="currentColor">The stranger</text>
+        </svg>
+        <figcaption>God is the identity that raised this nation from exile and breathed the law into it. Following the law builds familiar space; turning away "serves time in exile" for the benefit of a stranger. "Do not make me contradict myself, because I will."</figcaption>
+      </figure>
+    </div>
+    <p class="note" style="margin-top:.5rem">The curse ends in cannibalism and "no rest for the sole of your foot": cyclical influences are only restful inside a space that still holds. Once space is fully flooded, the land rests and the inhabitants suffer every swing. "The secret things belong to the Lord, but the revealed belong to us."</p>
+  </div>
+</section>
+
+<!-- 17 ch48 -->
+<section class="slide" data-where="Ch 48 · Jubilee and the Walls of Jericho I · p. 152">
+  <div class="in">
+    <div class="head"><p class="eyebrow">Chapter 48 · p. 152</p><h2>Jubilee: time unleashed on purpose</h2>
+      <p class="verse">You shall proclaim liberty throughout the land, and return every man to his tribal possession. You are but strangers and sojourners with me. (Leviticus 25)</p></div>
+    <div class="three">
+      <figure>
+        <svg class="flow glyph" viewBox="0 0 400 160" role="img" aria-label="Artificial space, a square, becomes a square inside a ring, then ruined space, a ring with a question mark, each step labelled Jubilee">
+          <use href="#g-time" x="10" y="20" width="120" height="120"/><use href="#q" x="62" y="72" width="16" height="16"/>
+          <text x="70" y="14" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="currentColor">Ruined space</text>
+          <line x1="200" y1="80" x2="140" y2="80" stroke="currentColor" stroke-width="2" marker-end="url(#ah)"/><text x="170" y="72" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="currentColor">Jubilee</text>
+          <use href="#g-sqring" x="140" y="20" width="120" height="120"/>
+          <line x1="330" y1="80" x2="270" y2="80" stroke="currentColor" stroke-width="2" marker-end="url(#ah)"/><text x="300" y="72" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="currentColor">Jubilee</text>
+          <use href="#g-space" x="270" y="20" width="120" height="120"/>
+          <text x="330" y="14" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="currentColor">Artificial space</text>
+        </svg>
+        <figcaption>Jericho's wall is artificial space; the seven days of marching, seven priests, seven horns and seven circuits are the primitive influences of time, used strictly as a weapon.</figcaption>
+      </figure>
+      <figure>
+        <div data-duo='{"top":"God","ll":"Axle","rl":"Pillar","l":"g-horn","r":"g-tool","lc":["The trumpet","Recreative disintegration"],"rc":["The tool","Constructive integration"],"aria":"God forks into the axle, the trumpet that overturns the walls, and the pillar, the tool that builds them"}'></div>
+        <figcaption>The same influence that restores in the Jubilee overturns at Jericho. Cyclical time is both destroyer and renewer of space.</figcaption>
+      </figure>
+      <div class="prose">
+        <p><strong>Wheels within wheels.</strong> The weekly Sabbath, the sabbatical year and the fiftieth-year Jubilee are the same cycle at three scales. Each loosens what is tightly bound: fields rest, debts are released, slaves go free, land returns to its ancestral owners and ultimately to God.</p>
+        <p>For a moment the whole nation becomes "sojourners on a land not theirs", which is exactly the condition of exile. Rest and re-creation always carry some destruction.</p>
+        <p class="note">Footnote: jubilee (yovel) sits near flood (mabul) and foolishness (naval), beside confuse, waste, naught and vanity. Judges is the book of cyclical powers in warfare: Samson the sun's, David the moon's.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 18 ch49 -->
+<section class="slide" data-where="Ch 49 · The Sabbath As Balance · p. 155">
+  <div class="in">
+    <div class="head"><p class="eyebrow">Chapter 49 · p. 155</p><h2>The Sabbath is a treaty between land and sea</h2>
+      <p class="verse">In six days God made heaven and earth and the sea with everything in it, and he rested on the seventh day. (Exodus 20:11)</p></div>
+    <div class="three">
+      <figure>
+        <svg class="flow glyph" viewBox="0 0 400 160" role="img" aria-label="Flood land, extreme time; the Sabbath, a square balanced inside a ring; dry land, extreme space; work arrows point right and rest arrows left">
+          <use href="#g-time" x="10" y="20" width="120" height="120"/><use href="#q" x="62" y="72" width="16" height="16"/>
+          <text x="70" y="14" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="currentColor">Flood · extreme time</text>
+          <line x1="132" y1="70" x2="148" y2="70" stroke="currentColor" stroke-width="2" marker-end="url(#ah)"/><line x1="148" y1="92" x2="132" y2="92" stroke="currentColor" stroke-width="2" marker-end="url(#ah)"/>
+          <use href="#g-sqring" x="140" y="20" width="120" height="120"/>
+          <text x="200" y="14" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="var(--accent)">The Sabbath · balance</text>
+          <line x1="262" y1="70" x2="278" y2="70" stroke="currentColor" stroke-width="2" marker-end="url(#ah)"/><line x1="278" y1="92" x2="262" y2="92" stroke="currentColor" stroke-width="2" marker-end="url(#ah)"/>
+          <use href="#g-xspace" x="270" y="20" width="120" height="120"/>
+          <text x="330" y="14" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="currentColor">Dry land · extreme space</text>
+          <g font-family="IBM Plex Mono, monospace" font-size="9" fill="var(--muted)" text-anchor="middle"><text x="140" y="156">work → · ← rest</text><text x="270" y="156">work → · ← rest</text></g>
+        </svg>
+        <figcaption>The sabbatical rest does not flood the land. It balances the natural flow of time with the artificial stability of space, so renewal is possible without losing the gains of work.</figcaption>
+      </figure>
+      <figure>
+        <div data-duo='{"top":"God · The meta-space","mid":"Sabbath","ll":"","rl":"","l":"g-flood","r":"g-dry","lc":["The pillar of time","rest, natural change"],"rc":["The pillar of space","work, artificial stability"],"aria":"God above the Sabbath, which forks into the pillar of time, rest, and the pillar of space, work"}'></div>
+        <figcaption>The creator of time and space cannot be hosted by regular space, only by its transcendence. The Sabbath makes peace between the two and so hosts the creator within creation: a meta-space.</figcaption>
+      </figure>
+      <div class="prose">
+        <p>Two clauses: time must not overextend into space (the flood), and space must not overextend into time (subsuming nature into the square patterns of reason). Without the treaty, countless worlds would be flooded and rebuilt in endless succession.</p>
+        <p>This sacred space can host the single principle of cyclical and straight, foreign and familiar, irrational and rational, hidden and revealed.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 19 ch50 -->
+<section class="slide" data-where="Ch 50 · The Pinnacle Stone · p. 158">
+  <div class="in">
+    <div class="head"><p class="eyebrow">Chapter 50 · p. 158 · try it</p><h2>The stone the builders rejected</h2>
+      <p class="verse">The stone rejected by the builders has become the pinnacle stone. (Psalm 118:22)</p></div>
+    <div class="duo-wrap">
+      <figure>
+        <div class="stages" role="group" aria-label="Stages">
+          <button type="button" class="tab" role="tab" aria-selected="true" data-pin="0">Enigmas</button>
+          <button type="button" class="tab" role="tab" aria-selected="false" data-pin="1">Answering</button>
+          <button type="button" class="tab" role="tab" aria-selected="false" data-pin="2">Wondering</button>
+          <button type="button" class="tab" role="tab" aria-selected="false" data-pin="3">Meta-space</button>
+        </div>
+        <svg class="glyph" style="max-width:300px" viewBox="0 0 240 230" role="img" aria-label="The inclined plane tree at the selected stage">
+          <g id="pin0">
+            <use href="#y-sym" x="20" y="10" width="200" height="150"/>
+            <text x="120" y="12" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="12" fill="currentColor">Inclined plane</text>
+            <text x="62" y="140" text-anchor="end" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="currentColor">Ramp</text><text x="178" y="140" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="currentColor">Wedge</text>
+            <use href="#dn" x="94" y="118" width="12" height="44"/><use href="#up" x="134" y="118" width="12" height="44"/>
+            <g><use href="#q" x="22" y="176" width="16" height="16"/><use href="#q" x="62" y="176" width="16" height="16"/><use href="#q" x="102" y="176" width="16" height="16"/><use href="#q" x="142" y="176" width="16" height="16"/><use href="#q" x="182" y="176" width="16" height="16"/></g>
+            <g font-family="IBM Plex Sans, sans-serif" font-size="10" fill="currentColor" text-anchor="middle"><text x="30" y="208">Stairs</text><text x="70" y="208">Slide</text><text x="110" y="208">Bell</text><text x="150" y="208">Saw</text><text x="190" y="208">Knife</text></g>
+          </g>
+          <g id="pin1" hidden>
+            <use href="#tree2" x="30" y="0" width="180" height="180"/>
+            <text x="120" y="12" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="12" fill="currentColor">Inclined plane</text>
+            <g font-family="IBM Plex Sans, sans-serif" font-size="10" fill="currentColor" text-anchor="middle"><text x="62" y="170">Stairs</text><text x="106" y="170">Slide</text><text x="134" y="170">Saw</text><text x="178" y="170">Knife</text></g>
+            <use href="#q" x="112" y="184" width="16" height="16"/><text x="120" y="216" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10" fill="currentColor">Bell</text>
+          </g>
+          <g id="pin2" hidden>
+            <use href="#tree2" x="30" y="20" width="180" height="180"/>
+            <line x1="120" y1="20" x2="120" y2="38" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 2"/>
+            <text x="120" y="14" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="12" fill="currentColor">? (Crown) ?</text>
+            <line x1="120" y1="166" x2="120" y2="186" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 2"/>
+            <use href="#q" x="112" y="186" width="16" height="16"/><text x="120" y="222" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="12" fill="currentColor">? (Tail) ?</text>
+          </g>
+          <g id="pin3" hidden>
+            <use href="#g-meta" x="20" y="10" width="200" height="200"/>
+            <text x="120" y="226" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="12" fill="var(--accent)">Space crowned by time</text>
+          </g>
+        </svg>
+        <figcaption id="pin-cap"></figcaption>
+      </figure>
+      <div class="prose">
+        <p>Everything connected to the foundation stone is regular space; anything left over is potentially a stumbling stone. When a space reaches the limits of reasonable integration it meets the stone the builders rejected, and the builders are left in wonder.</p>
+        <p><strong>Three ways out.</strong> Preserve consistency and cut the remainders off entirely. Preserve completeness and let the foreign elements dissolve the bonds: disintegration, death. Or let the Creator subsume both time and space under a higher identity.</p>
+        <p class="note">That third option is the meta-space, with the pinnacle stone as its principle: one stone that is both stumbling stone and foundation stone. Footnotes: remainders and crowns can become the devil's horns and tail; "crown" permutes "cut off", and also means strange or secret.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 20 ch51 -->
+<section class="slide" data-where="Ch 51 · Seals and Ornaments · p. 161">
+  <div class="in">
+    <div class="head"><p class="eyebrow">Chapter 51 · p. 161</p><h2>The final touch</h2>
+      <p class="verse">On the seventh day, God completed his work and rested from all the work he had done. (Genesis 2:2)</p></div>
+    <div class="three">
+      <figure>
+        <svg class="glyph" viewBox="-14 0 328 150" role="img" aria-label="A square of space bordered by vines, the seal keeping consistency and the ornament keeping completeness; beside it a square inside a ring">
+          <use href="#g-seal" x="10" y="12" width="124" height="124"/>
+          <use href="#g-sqring" x="170" y="12" width="124" height="124"/>
+          <g font-family="IBM Plex Sans, sans-serif" font-size="10.5" fill="currentColor" text-anchor="middle"><text x="72" y="148">Seal · keep consistency</text><text x="232" y="148">Ornament · keep completeness</text></g>
+        </svg>
+        <figcaption>The Sabbath is the time in which God "completed his work". At human scale that final touch is a seal and an ornament around the edge of what was built.</figcaption>
+      </figure>
+      <div class="prose">
+        <p><strong>Seal.</strong> It keeps the floodwaters from leaking back into space. <strong>Ornament.</strong> It keeps reason from forcefully integrating everything pointless, fluid or strange. Carpentry and masonry always ended with loops and twists like wild vines: primitive nature preserved at the margins of artificial space, a final touch of vanity that admits the limits of reason.</p>
+        <p>Festivals that mark the end of work are ornaments in the broad sense: merrymaking, games of chance, pointless distraction, a share of cyclical renewal without overturning familiar space.</p>
+      </div>
+      <div class="prose">
+        <p><strong>A periphery that seals itself off.</strong> The vaccine seals off disease through contact with a manageable version of it. Sabbaths and Jubilees are ancient vaccines against pointless change, exile, flooding and death. Gargoyles and grotesques guard buildings against greater monsters and channel the floodwater away; the margins of old manuscripts teem with hybrids and inversions around the box of the text; the sheepdog is a manageable wolf guarding sheep from wolves.</p>
+        <p class="note">The strange saving the familiar, the impure the pure, the wild the tamed, the crooked the straight: the covenant between space and time is the margin that guards the meta-space against both extremes. Part V is full of this imagery.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 21 ch52 -->
+<section class="slide" data-where="Ch 52 · Nebuchadnezzar's Dreams IV · p. 164">
+  <div class="in">
+    <div class="head"><p class="eyebrow">Chapter 52 · p. 164</p><h2>A statue all of gold, a furnace seven times hotter</h2>
+      <p class="verse">Whoever does not worship the image will be cast into a fiery furnace. What God shall deliver you? (Daniel 3)</p></div>
+    <div class="duo-wrap">
+      <figure>
+        <div data-duo='{"top":"The meta-space · Angel of God","ll":"","rl":"","l":"g-horn","r":"g-tool","lc":["Sound of music","Remainders"],"rc":["Golden statue","Furnace"],"aria":"The angel of God in the meta-space, above the sound of music and the remainders on the time side, the golden statue and the furnace on the space side"}'></div>
+        <figcaption>The attempt to subsume time into space fails, because there is always a remainder. The failure opens a higher space, and in it "a fourth, resembling a son of gods" walks with the three.</figcaption>
+      </figure>
+      <div class="prose">
+        <p>In Daniel 2 the king's empire was a golden head on a body that succumbs to foreign influence. In Daniel 3 he answers the dream by building a statue entirely of gold, sixty cubits by six, so that every part conforms to the head. Six is work, measurement, the six sides of a cube.</p>
+        <p><strong>Music is time</strong> at human scale. "At the sound of music you must worship the image" means: when change is afoot, everyone must still conform to the statue, or be cut off by the fires of extreme integration. Daniel's companions are strangers, remainders, and the furnace heated "seven times more" is the seventh part, the irrational rest, forced into the square.</p>
+        <p class="note">The closing decree is not a threat but a realization: whoever does not recognize the creator of both time and space will eventually be overturned by the mystery of time.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 22 lexicon -->
+<section class="slide" data-where="Lexicon · the opposites of Part IV">
+  <div class="in">
+    <div class="head"><p class="eyebrow">Chapters 31 to 52 · look up</p><h2>The lexicon of opposites</h2></div>
+    <div class="ledger">
+      <div>
+        <div class="tabs" role="tablist" aria-label="Pairs" id="lex-tabs"></div>
+        <p class="hint" style="margin-top:.8rem">Each pair is one chapter's name for the same two glyphs. Time is always on the left.</p>
+      </div>
+      <div>
+        <div id="lex-fig"></div>
+        <div class="cap" aria-live="polite" style="margin-top:.6rem"><p class="pair" id="lex-ref"></p><h3 id="lex-h"></h3><p id="lex-p"></p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 23 carry forward -->
+<section class="slide" id="sources" data-where="Sources">
+  <div class="in">
+    <div class="head"><p class="eyebrow">Sources</p><h2>About these notes</h2></div>
+    <div class="prose">
+      <p>Matthieu Pageau, <em>The Language of Creation: Cosmic Symbolism in Genesis</em> (2018). Part IV, “Time and Space in Biblical Cosmology” (chapters 31 to 52).</p>
+      <p>Unofficial study notes written in our own words, not affiliated with the author or publisher. Short quotations are Pageau's and are marked as such; chapter and page numbers refer to the print edition. The diagrams are our own schematics of ideas in the book, not reproductions of its illustrations. The book is worth buying and reading in full.</p>
+      <p class="hint">Notes text © the deck author, CC BY-NC-SA 4.0. Quoted passages remain © their copyright holders.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-where="Carry forward">
+  <div class="in">
+    <div class="head"><p class="eyebrow">Carry forward</p><h2>What Part IV hands to Part V</h2></div>
+    <div class="two" style="align-items:start">
+      <div class="legend">
+        <div class="lg"><svg class="glyph" viewBox="0 0 120 120" aria-hidden="true"><use href="#g-time" width="120" height="120"/></svg><div><b>The ring</b><span>Flood, wheel, axle, horn, stumbling stone, remainder, folly, the stranger. Negative: "I Am not what I Am."</span></div></div>
+        <div class="lg"><svg class="glyph" viewBox="0 0 120 120" aria-hidden="true"><use href="#g-space" width="120" height="120"/></svg><div><b>The square</b><span>Dry land, house, pillar, tool, foundation stone, work, wisdom, the homeland. Positive: "I Am what I Am."</span></div></div>
+        <div class="lg"><svg class="glyph" viewBox="0 0 120 120" aria-hidden="true"><use href="#g-sqring" width="120" height="120"/></svg><div><b>The balance</b><span>Sabbath, Jubilee, seal and ornament: space held inside a ring of time, neither extreme allowed to swallow the other.</span></div></div>
+        <div class="lg"><svg class="glyph" viewBox="0 0 120 120" aria-hidden="true"><use href="#g-meta" width="120" height="120"/></svg><div><b>The meta-space</b><span>Space crowned by time, founded on the pinnacle stone. The only space that can host the creator of both.</span></div></div>
+      </div>
+      <div class="prose">
+        <p class="formula">God is the creator of both time and space, and the stone rejected by the builders is the one that holds them together.</p>
+        <p>Part V runs this second duality at human scale, the way Part III ran the first: the garden, blood and bones, left and right, sin, forbidden fruit, nakedness and clothing, sleep and work, dreams and wandering, snakes, eyes, cooking, sexuality, giants, the rainbow, wine.</p>
+        <p class="hint">Next: Part V, Time and Space on the Human Scale, chapter 53, page 168.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<div class="ctl">
+  <span class="where" id="where"></span>
+  <span class="decknav"><a class="home" href="part3-deck.html" title="Previous: The Human Scale">‹ Part 3</a><a class="home" href="index.html" title="This book's decks">index</a></span>
+  <div class="nav">
+    <button type="button" class="btn" id="prev" aria-label="Previous slide"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 2 L4 8 L10 14" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+    <span class="count" id="count"></span>
+    <button type="button" class="btn" id="next" aria-label="Next slide"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2 L12 8 L6 14" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+  </div>
+</div>
+
+<script>
+(function(){
+  function esc(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  // duo: a principle on top forking into a time glyph (left) and a space glyph (right)
+  function duo(o){
+    var f = 'font-family="IBM Plex Sans, sans-serif" fill="currentColor"';
+    var topY = o.mid ? 14 : 16, forkTop = o.mid ? 52 : 26;
+    var s = '<svg class="duo glyph" viewBox="0 0 360 230" role="img" aria-label="' + esc(o.aria || '') + '">';
+    s += '<text x="180" y="' + topY + '" text-anchor="middle" ' + f + ' font-size="12">' + esc(o.top) + '</text>';
+    if (o.mid) {
+      s += '<line x1="180" y1="20" x2="180" y2="36" stroke="var(--ring)" stroke-width="5" stroke-linecap="round" marker-end="url(#ah-ring)"/>';
+      s += '<text x="180" y="50" text-anchor="middle" ' + f + ' font-size="12">' + esc(o.mid) + '</text>';
+    }
+    s += '<g stroke="var(--ring)" stroke-width="5" stroke-linecap="round" fill="none">';
+    s += '<line x1="180" y1="' + forkTop + '" x2="180" y2="' + (forkTop + 36) + '"/>';
+    s += '<line x1="180" y1="' + (forkTop + 36) + '" x2="118" y2="' + (forkTop + 76) + '" marker-end="url(#ah-ring)"/>';
+    s += '<line x1="180" y1="' + (forkTop + 36) + '" x2="242" y2="' + (forkTop + 76) + '" marker-end="url(#ah-ring)"/></g>';
+    if (o.ll) s += '<text x="138" y="' + (forkTop + 48) + '" text-anchor="end" ' + f + ' font-size="11">' + esc(o.ll) + '</text>';
+    if (o.rl) s += '<text x="222" y="' + (forkTop + 48) + '" ' + f + ' font-size="11">' + esc(o.rl) + '</text>';
+    var gy = forkTop + 70;
+    s += '<use href="#' + esc(o.l) + '" x="6" y="' + gy + '" width="112" height="112"/>';
+    s += '<use href="#' + esc(o.r) + '" x="242" y="' + gy + '" width="112" height="112"/>';
+    (o.lc || []).forEach(function(t, i){ s += '<text x="62" y="' + (gy + 122 + i * 13) + '" text-anchor="middle" ' + f + ' font-size="10.5"' + (i ? ' fill="var(--muted)"' : '') + '>' + esc(t) + '</text>'; });
+    (o.rc || []).forEach(function(t, i){ s += '<text x="298" y="' + (gy + 122 + i * 13) + '" text-anchor="middle" ' + f + ' font-size="10.5"' + (i ? ' fill="var(--muted)"' : '') + '>' + esc(t) + '</text>'; });
+    var lines = Math.max((o.lc || []).length, (o.rc || []).length);
+    var H = gy + 112 + (lines ? 10 + lines * 13 + 4 : 4);
+    return s.replace('viewBox="0 0 360 230"', 'viewBox="-20 0 400 ' + H + '"') + '</svg>';
+  }
+  document.querySelectorAll('[data-duo]').forEach(function(el){
+    try { el.innerHTML = duo(JSON.parse(el.getAttribute('data-duo'))); } catch (e) { el.textContent = 'diagram unavailable'; }
+  });
+
+  // pinnacle stone stages
+  var pinCaps = [
+    "Five enigmas lie below the tree. The principle 'inclined plane' is known, but only ramp and wedge have been named so far.",
+    "Answering. Stairs and slide become ramps, saw and knife become wedges. The bell will not fit: it is the remainder.",
+    "Wondering. The remainder opens a question below (a tail) and a question above (a crown): is there a stranger, higher identity that would account for it?",
+    "Meta-space. The Creator subsumes time and space under a higher identity. The tree is crowned by the ring: space crowned by the mystery of time, founded on the pinnacle stone."
+  ];
+  var pinTabs = document.querySelectorAll('[data-pin]');
+  function pin(i){
+    pinTabs.forEach(function(t){ t.setAttribute('aria-selected', String(Number(t.dataset.pin) === i)); });
+    for (var k = 0; k < 4; k++) document.getElementById('pin' + k).hidden = (k !== i);
+    document.getElementById('pin-cap').textContent = pinCaps[i];
+  }
+  pinTabs.forEach(function(t){ t.addEventListener('click', function(){ pin(Number(t.dataset.pin)); }); });
+  pin(0);
+
+  // lexicon
+  var lex = [
+    { k:"Flooded land · Dry land", ref:"Chapter 32 · p. 102", top:"Creation", l:"g-flood", r:"g-dry", ll:"Stage 1", rl:"Stage 2", lc:["Placeless, ruled by time"], rc:["Raised, artificial, held up"], h:"The two stages of Genesis 1", p:"Water is the symbol of change; a wave is a cycle. Dry land is raised out of it and must be maintained against the tide." },
+    { k:"Confusion · Certainty", ref:"Chapter 33 · p. 106", top:"Knowledge", l:"g-flood", r:"g-dry", ll:"Loose", rl:"Firm", lc:["Divination, signs"], rc:["Legislation, law"], h:"Two ways of joining heaven and earth", p:"On dry land meaning and fact agree. In the flood, fog and mire fill the gap and knowledge is read from circumstances." },
+    { k:"Axle · Pillar", ref:"Chapter 34 · p. 109", top:"Axis", l:"g-time", r:"g-space", ll:"Hidden", rl:"Visible", lc:["The wheel", "cavern, cup"], rc:["The house", "mountain, box"], h:"Passive axes of time and space", p:"Losing the land moves from pillar to axle; seizing it moves back. Exile and return are changes of axis." },
+    { k:"Stumbling stone · Foundation stone", ref:"Chapter 35 · p. 112", top:"The stone", l:"g-time", r:"g-space", ll:"Anomaly", rl:"Principle", lc:["Topples, floods", "then renews"], rc:["Orders matter", "leaves a remainder"], h:"Every space leaves a remainder", p:"The fact that will not fit can stay a leftover or grow strong enough to overturn the whole structure. Daniel 2 shows the two stones as one." },
+    { k:"Mixture · Purity", ref:"Chapter 36 · p. 115", top:"Change", l:"g-flood", r:"g-dry", ll:"Transformation", rl:"Formation", lc:["Becoming other"], rc:["More of oneself"], h:"Foreign elements are the lever of change", p:"Purity integrates only what supports an identity. Choosing the laws of time inside a space leads logically to exile." },
+    { k:"Continuous · Discrete", ref:"Chapter 37 · p. 117", top:"Order", l:"g-time", r:"g-space", ll:"Intermediate states", rl:"Clear cuts", lc:["Hybrids summon the flood"], rc:["Split waters, separated kinds"], h:"Stability costs completeness", p:"Milk and meat, linen and wool, the scapegoat carrying the ambiguous cases into the wilderness." },
+    { k:"Concealed · Revealed", ref:"Chapter 38 · p. 120", top:"God", l:"g-time", r:"g-space", ll:"Lenient", rl:"Rigorous", lc:["Esther, wheel of fortune", "complete but inconsistent"], rc:["Horeb, covenant", "consistent but incomplete"], h:"Levels of divine revelation", p:"Space is built with rigor; the flood is God's kindness that lets all things subsist. Fire and water." },
+    { k:"Wheel · Tetramorph", ref:"Chapter 40 · p. 125", top:"God's Spirit", l:"g-hybrid", r:"g-space", ll:"Silence", rl:"Speech", lc:["Unanswered riddle", "wheels full of eyes"], rc:["Answered riddle", "square cherubim"], h:"Ezekiel's chariot as meta-prophecy", p:"Round is continuity and change; square is stability and certainty. Altar, ark and tablets are square." },
+    { k:"Rest · Work", ref:"Chapter 41 · p. 128", top:"The land", l:"g-flood", r:"g-xspace", ll:"Natural", rl:"Artificial", lc:["Leftovers return", "slumber, renewal"], rc:["Space constructed", "plan expressed"], h:"Work builds space; rest lets the flood back", p:"Even God's dry land took work. Idleness returns the land to wilderness, which destroys but also restores." },
+    { k:"Instrument · Tool", ref:"Chapter 42 · p. 131", top:"Dynamic axis", l:"g-horn", r:"g-tool", ll:"Horn", rl:"Point", lc:["Hollow, curved, pointless", "music, dance, sleep"], rc:["Focus power, distribute a point", "nail and hammer"], h:"Active principles of the two axes", p:"A horn is a wild outgrowth hollowed and de-pointed. A tool rectifies matter to a purpose." },
+    { k:"Absurdity · Reason", ref:"Chapter 43 · p. 134", top:"Pattern", l:"g-time", r:"g-space", ll:"Negative", rl:"Positive", lc:["Invert, revert: zero", "vanity, irony"], rc:["According to its kind", "accumulation"], h:"Why time is a circle", p:"Negation repeated returns to the start. A tree has no loops and a cycle has no branches." },
+    { k:"Cyclical · Straight", ref:"Chapter 44 · p. 137", top:"Journey", l:"g-time", r:"g-space", ll:"Obstacle", rl:"Destination", lc:["Total waste", "seven, the rest"], rc:["Total efficiency", "six, the measured"], h:"Rationality is straightness", p:"The cycle cannot be measured by its radius; the remainder is the seventh, where end becomes beginning." },
+    { k:"Negative · Positive", ref:"Chapter 45 · p. 140", top:"God", l:"g-flood", r:"g-dry", ll:"I Am not what I Am", rl:"I Am what I Am", lc:["False, crooked, wrong"], rc:["True, straight, right"], h:"Right and wrong are cosmological", p:"Every cyclical expression hides its opposite. The Flood is divine self-contradiction; two wrongs make a right." },
+    { k:"Folly · Wisdom", ref:"Chapter 46 · p. 143", top:"God", l:"g-time", r:"g-space", ll:"Rest", rl:"Work", lc:["Founded on nothing", "the fool eats his flesh"], rc:["Founded on a point", "the house is built"], h:"The fool is time at human scale", p:"Clowns, carnival, theatre, music and gambling are all cyclical: destructive and re-creative." },
+    { k:"Ebal · Gerizim", ref:"Chapter 47 · p. 147", top:"The law", l:"g-time", r:"g-space", ll:"Curse", rl:"Blessing", lc:["Exile, the stranger", "negated into a pillar"], rc:["Homeland", "the pillar"], h:"Negating the law of time yields the law of space", p:"'Thou shalt not be false' is a negative expression of space. Both mountains become pillars." },
+    { k:"Sojourner · Owner", ref:"Chapter 48 · p. 152", top:"The land", l:"g-horn", r:"g-tool", ll:"Jubilee", rl:"Work", lc:["Freed, released, returned", "walls overturned"], rc:["Possessed, built", "walls raised"], h:"Time unleashed on purpose", p:"Sabbath, sabbatical year and Jubilee are one cycle at three scales. At Jericho the same power is a weapon." },
+    { k:"Rest · Work, balanced", ref:"Chapter 49 · p. 155", top:"The Sabbath", l:"g-flood", r:"g-dry", ll:"Pillar of time", rl:"Pillar of space", lc:["Natural change"], rc:["Artificial stability"], h:"A treaty between land and sea", p:"Neither side may overextend into the other. The balance is a meta-space that hosts the creator of both." },
+    { k:"Ornament · Seal", ref:"Chapter 51 · p. 161", top:"The final touch", l:"g-sqring", r:"g-seal", ll:"Keep completeness", rl:"Keep consistency", lc:["Vines at the margin", "festivals, gargoyles"], rc:["Floodwaters kept out", "the box of the text"], h:"A periphery that seals itself off", p:"Sabbaths and Jubilees as vaccines: contact with a manageable version of the flood." }
+  ];
+  var tabsEl = document.getElementById('lex-tabs');
+  lex.forEach(function(d, i){
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'tab'; b.setAttribute('role', 'tab');
+    b.textContent = d.k; b.dataset.i = i; b.addEventListener('click', function(){ pickLex(i); }); tabsEl.appendChild(b);
+  });
+  function pickLex(i){
+    var d = lex[i];
+    Array.prototype.forEach.call(tabsEl.children, function(b, k){ b.setAttribute('aria-selected', String(k === i)); });
+    document.getElementById('lex-fig').innerHTML = duo({ top: d.top, ll: d.ll, rl: d.rl, l: d.l, r: d.r, lc: d.lc, rc: d.rc, aria: d.k });
+    document.getElementById('lex-ref').textContent = d.ref; document.getElementById('lex-h').textContent = d.h; document.getElementById('lex-p').textContent = d.p;
+  }
+  pickLex(0);
+
+  // deck
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var n = slides.length, cur = -1;
+  var bar = document.getElementById('bar'), where = document.getElementById('where'), count = document.getElementById('count');
+  var prev = document.getElementById('prev'), next = document.getElementById('next');
+  function show(i, silent){
+    i = Math.max(0, Math.min(n - 1, i));
+    if (i === cur) return;
+    cur = i;
+    slides.forEach(function(s, k){ s.hidden = (k !== i); if (k === i) s.scrollTop = 0; });
+    bar.style.width = ((i + 1) / n * 100) + '%';
+    where.textContent = slides[i].dataset.where || '';
+    count.textContent = String(i + 1).padStart(2, '0') + ' / ' + String(n).padStart(2, '0');
+    prev.disabled = (i === 0); next.disabled = (i === n - 1);
+    if (!silent) { try { location.hash = 's' + (i + 1); } catch (e) {} }
+  }
+  function fromHash(){
+    var m = /^#s(\d+)$/.exec(location.hash || '');
+    show(m ? Number(m[1]) - 1 : 0, true);
+  }
+  prev.addEventListener('click', function(){ show(cur - 1); });
+  next.addEventListener('click', function(){ show(cur + 1); });
+  document.querySelectorAll('[data-go]').forEach(function(b){ b.addEventListener('click', function(){ show(Number(b.dataset.go)); }); });
+  window.addEventListener('hashchange', fromHash);
+  document.addEventListener('keydown', function(e){
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+    var k = e.key;
+    if (k === 'ArrowRight' || k === 'PageDown' || k === ' ' || k === 'j' || k === 'l' || k === 'n') { e.preventDefault(); show(cur + 1); }
+    else if (k === 'ArrowLeft' || k === 'PageUp' || k === 'Backspace' || k === 'k' || k === 'h' || k === 'p') { e.preventDefault(); show(cur - 1); }
+    else if (k === 'Home') { e.preventDefault(); show(0); }
+    else if (k === 'End') { e.preventDefault(); show(n - 1); }
+  });
+  var tx = null, ty = null;
+  document.addEventListener('touchstart', function(e){ var t = e.changedTouches[0]; tx = t.clientX; ty = t.clientY; }, { passive: true });
+  document.addEventListener('touchend', function(e){
+    if (tx === null) return;
+    var t = e.changedTouches[0], dx = t.clientX - tx, dy = t.clientY - ty;
+    tx = ty = null;
+    if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) show(dx < 0 ? cur + 1 : cur - 1);
+  }, { passive: true });
+  fromHash();
+})();
+</script>
+</body>
+</html>

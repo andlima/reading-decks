@@ -1,0 +1,732 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Heaven and Earth</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;1,9..144,300;1,9..144,400&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a deck. One slide fills the viewport at a time; a thin progress bar on top, controls at the bottom.
+   Diagrams keep the book's grayscale language: light heaven, dark earth, gray ring; one gold accent. */
+:root{
+  --bg:#f1f2ef; --surface:#fbfbfa; --ink:#1c1e21; --muted:#5f656c; --line:#d3d7d1;
+  --heaven:#eef1f6; --earth:#37322e; --ring:#a7aba5; --accent:#9c6d0c; --accent-soft:#f3e6c4;
+  --font-display:"Fraunces",Georgia,"Times New Roman",serif;
+  --font-body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
+  --font-mono:"IBM Plex Mono","SFMono-Regular",Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#141618; --surface:#1d2023; --ink:#e7e5e0; --muted:#a0a6ac; --line:#30353a;
+  --heaven:#d6dbe3; --earth:#1b1917; --ring:#666c72; --accent:#dcae43; --accent-soft:#3a3118; color-scheme:dark }}
+:root[data-theme="dark"]{
+  --bg:#141618; --surface:#1d2023; --ink:#e7e5e0; --muted:#a0a6ac; --line:#30353a;
+  --heaven:#d6dbe3; --earth:#1b1917; --ring:#666c72; --accent:#dcae43; --accent-soft:#3a3118; color-scheme:dark }
+
+:root{--dot1:#ffffff;--dot2:#c9cdd3;--dot3:#7a7f85;--dot4:#161616}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+img,svg{max-width:100%}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:17px;line-height:1.5;overflow:hidden}
+h1,h2,h3{font-family:var(--font-display);font-weight:500;line-height:1.1;text-wrap:balance;margin:0}
+p{margin:0}
+.eyebrow{font-family:var(--font-mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+svg{height:auto;display:block;overflow:visible}
+.glyph{color:var(--ink)}
+button{font:inherit;color:inherit}
+button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* deck chrome */
+.bar{position:fixed;left:0;right:0;top:env(safe-area-inset-top,0px);height:3px;background:var(--line);z-index:6}
+.bar i{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.deck{position:absolute;inset:0;overflow:hidden}
+.slide{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-block:calc(env(safe-area-inset-top,0px) + 2rem) calc(env(safe-area-inset-bottom,0px) + 5rem)}
+.slide .in{max-width:1080px;margin-inline:auto;min-height:100%;display:grid;align-content:center;gap:1.4rem;
+  animation:enter .35s ease-out}
+@keyframes enter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){ .slide .in{animation:none} .bar i{transition:none} }
+.ctl{position:fixed;left:0;right:0;bottom:0;z-index:6;display:flex;align-items:center;justify-content:space-between;gap:1rem;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-block:.6rem calc(env(safe-area-inset-bottom,0px) + .6rem);
+  background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(6px);border-top:1px solid var(--line)}
+.ctl .where{font-family:var(--font-mono);font-size:12px;color:var(--muted);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ctl .nav{display:flex;align-items:center;gap:.5rem}
+.ctl .count{font-family:var(--font-mono);font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;min-width:4.5ch;text-align:center}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:999px;width:38px;height:38px;display:grid;place-items:center;cursor:pointer}
+.btn:hover{border-color:var(--accent)}
+.btn:disabled{opacity:.35;cursor:default}
+.btn svg{width:16px;height:16px}
+.hint{font-family:var(--font-mono);font-size:12px;color:var(--muted)}
+.ctl .home{font-family:var(--font-mono);font-size:12px;color:var(--muted);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:.3rem .8rem;white-space:nowrap}
+.ctl .home:hover{border-color:var(--accent)}
+.ctl .decknav{display:flex;gap:.4rem;flex:none}
+kbd{font-family:var(--font-mono);font-size:11px;border:1px solid var(--line);border-radius:4px;padding:0 .3em;background:var(--surface)}
+
+/* slide content */
+.head{display:grid;gap:.5rem}
+.head h2{font-size:clamp(1.8rem,4.2vw,3rem)}
+.verse{font-family:var(--font-display);font-style:italic;font-weight:300;font-size:1.15rem;color:var(--muted);max-width:48ch}
+.prose{max-width:60ch;display:grid;gap:.9rem}
+.prose strong{font-weight:600}
+.big{font-family:var(--font-display);font-weight:300;font-size:clamp(1.35rem,2.6vw,1.9rem);line-height:1.3;max-width:34ch}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2.5rem;align-items:center}
+@media (max-width:820px){ .two{grid-template-columns:1fr;gap:1.5rem} }
+figure{margin:0;display:grid;gap:.6rem}
+figcaption{font-size:.92rem;color:var(--muted);max-width:52ch}
+
+/* title */
+.title h1{font-size:clamp(2.4rem,6.5vw,4.8rem);font-weight:300;letter-spacing:-.01em}
+.title h1 em{font-style:italic;font-weight:400}
+.title .lede{font-size:1.1rem;max-width:44ch;color:var(--muted)}
+.meta{display:flex;flex-wrap:wrap;gap:.5rem 1.4rem;font-family:var(--font-mono);font-size:13px;color:var(--muted)}
+.meta b{color:var(--ink);font-weight:500}
+.title .fig{max-width:380px;width:100%;justify-self:center}
+
+/* contents */
+.toc{display:grid;gap:0;padding:0;list-style:none;max-width:720px}
+.toc li{display:grid;grid-template-columns:3.2rem 1fr auto;gap:.8rem;align-items:baseline;padding:.8rem 0;border-top:1px solid var(--line)}
+.toc li:last-child{border-bottom:1px solid var(--line)}
+.toc button{background:none;border:0;padding:0;text-align:left;font-family:var(--font-display);font-size:1.35rem;cursor:pointer}
+.toc button:hover{color:var(--accent)}
+.toc .n,.toc .pg{font-family:var(--font-mono);font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+
+/* two eyes */
+.eyes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem;max-width:760px}
+@media (max-width:620px){ .eyes{grid-template-columns:1fr} }
+.eye{display:grid;justify-items:center;text-align:center;gap:.5rem;padding:1.4rem 1rem;border:1px solid var(--line);background:var(--surface)}
+.eye svg{width:72px}
+.eye h3{font-size:1.2rem}
+.eye .q{font-family:var(--font-display);font-style:italic;color:var(--muted)}
+.eye.spirit{border-top:3px solid var(--accent)}
+.eye.matter{border-top:3px solid var(--ring)}
+
+/* word explorer */
+.tabs{display:flex;flex-wrap:wrap;gap:.5rem}
+.tab{font-size:.95rem;padding:.45rem .9rem;border:1px solid var(--line);background:var(--surface);border-radius:999px;cursor:pointer}
+.tab[aria-selected="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.lenses{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem}
+@media (max-width:620px){ .lenses{grid-template-columns:1fr} }
+.lens{background:var(--surface);border:1px solid var(--line);padding:1.1rem 1.2rem;display:grid;gap:.6rem;align-content:start}
+.lens h3{font-size:1.1rem;display:flex;align-items:center;gap:.5rem}
+.lens .q{font-family:var(--font-display);font-style:italic;color:var(--muted)}
+.lens .a{font-size:.98rem}
+.lens.spirit{border-top:3px solid var(--accent)}
+.lens.matter{border-top:3px solid var(--ring)}
+
+/* sequence stepper */
+.seq{display:grid;gap:1rem}
+.row{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;gap:.4rem;max-width:760px}
+.lbl{font-family:var(--font-mono);font-size:12px;color:var(--muted);text-align:center;margin-bottom:.2rem}
+.step{background:none;border:1px solid transparent;padding:.4rem;cursor:pointer;border-radius:6px}
+.step[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.step:hover{border-color:var(--line)}
+.arrow{font-family:var(--font-mono);font-size:12px;color:var(--muted);text-align:center;display:grid;justify-items:center}
+.arrow svg{width:34px}
+.cap{background:var(--surface);border:1px solid var(--line);padding:1rem 1.2rem;display:grid;gap:.4rem;align-content:start}
+.cap h3{font-size:1.15rem}
+.cap p{font-size:.98rem}
+.cap .pair{font-family:var(--font-mono);font-size:12px;color:var(--accent)}
+.seqwrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:2rem;align-items:center}
+@media (max-width:900px){ .seqwrap{grid-template-columns:1fr} }
+
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{text-align:left;padding:.55rem .6rem;border-top:1px solid var(--line);vertical-align:top}
+th{font-family:var(--font-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:500}
+tr:last-child td{border-bottom:1px solid var(--line)}
+.tablewrap{overflow-x:auto}
+
+/* four words */
+.words{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+@media (max-width:620px){ .words{grid-template-columns:1fr} }
+.wcard{border:1px solid var(--line);background:var(--surface);padding:1rem 1.1rem;display:grid;grid-template-columns:64px 1fr;gap:1rem;align-items:center}
+.wcard h3{font-size:1.3rem}
+.wcard p{font-size:.95rem;color:var(--muted)}
+.wcard .was{font-family:var(--font-mono);font-size:12px;color:var(--muted);margin-top:.3rem}
+.wcard .was s{opacity:.7}
+.views{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2rem;align-items:start}
+@media (max-width:620px){ .views{grid-template-columns:1fr} }
+.word{font-family:var(--font-display);font-size:1.3rem}
+.word q{quotes:"\2018" "\2019"}
+
+/* closing */
+.legend{display:grid;gap:1rem}
+.lg{display:grid;grid-template-columns:52px 1fr;gap:.9rem;align-items:center;font-size:.95rem}
+.lg b{display:block;font-weight:600}
+.lg span{color:var(--muted)}
+.formula{font-family:var(--font-display);font-size:clamp(1.3rem,3vw,1.9rem);font-weight:300;border-left:3px solid var(--accent);padding-left:1rem;max-width:36ch}
+</style>
+<style>
+/* Part II additions */
+.ladder{display:grid;justify-items:center;gap:.15rem;font-family:var(--font-mono);max-width:520px;margin-inline:auto}
+.rung{display:grid;grid-template-columns:1fr auto;gap:1.2rem;align-items:center;width:100%}
+.rung .t{font-weight:500;letter-spacing:.14em;text-align:center}
+.rung .c{font-size:12px;color:var(--muted);white-space:nowrap}
+.rise{display:grid;grid-template-columns:1fr auto;width:100%;align-items:center}
+.rise span{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:.4rem;justify-self:center}
+.rise svg{width:12px;height:18px}
+.marks{width:100%;max-width:260px}
+.ybox{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2rem;align-items:center}
+@media (max-width:820px){ .ybox{grid-template-columns:1fr} }
+.ysvg{max-width:340px;width:100%;justify-self:center}
+.procs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;max-width:620px}
+.procs figure{justify-items:center;text-align:center}
+.procs figcaption{font-family:var(--font-mono);font-size:12px}
+.switch{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.switch button{border:0;background:var(--surface);padding:.4rem .9rem;cursor:pointer;font-size:.95rem}
+.switch button[aria-pressed="true"]{background:var(--accent-soft);color:var(--ink)}
+.layers{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2rem;align-items:center}
+@media (max-width:820px){ .layers{grid-template-columns:1fr} }
+.btnw{border:1px solid var(--accent);background:var(--accent-soft);border-radius:999px;padding:.5rem 1.1rem;cursor:pointer;font-size:.95rem}
+.btnw:hover{filter:brightness(1.05)}
+.pill{display:inline-block;font-family:var(--font-mono);font-size:12px;border:1px solid var(--line);border-radius:999px;padding:.1rem .6rem;color:var(--muted)}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+@media (max-width:820px){ .three{grid-template-columns:1fr} }
+.card{border:1px solid var(--line);background:var(--surface);padding:1rem 1.1rem;display:grid;gap:.4rem;align-content:start}
+.card h3{font-size:1.1rem}
+.card p{font-size:.95rem;color:var(--muted)}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker>
+    <marker id="ah-ring" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--ring)"/></marker>
+    <marker id="ah-acc" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--accent)"/></marker>
+    <marker id="ah-ink" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--earth)"/></marker>
+    <marker id="ah-hv" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--heaven)"/></marker>
+    <symbol id="ring" viewBox="0 0 200 200"><circle cx="100" cy="105" r="80" fill="none" stroke="var(--ring)" stroke-width="9"/></symbol>
+    <symbol id="halves" viewBox="0 0 200 200">
+      <circle cx="100" cy="105" r="63" fill="var(--heaven)" stroke="currentColor" stroke-width="1.5"/>
+      <path d="M37,105 A63,63 0 0 0 163,105 Z" fill="var(--earth)" stroke="currentColor" stroke-width="1.5"/>
+      <line x1="37" y1="105" x2="163" y2="105" stroke="currentColor" stroke-width="1.5"/>
+    </symbol>
+    <!-- universe: heaven / earth labelled -->
+    <symbol id="universe" viewBox="0 0 200 200">
+      <use href="#ring" width="200" height="200"/><use href="#halves" width="200" height="200"/>
+      <text x="100" y="82" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="13" fill="var(--earth)">Heaven</text>
+      <text x="100" y="137" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="13" fill="var(--heaven)">Earth</text>
+    </symbol>
+    <!-- knowledge: inform/cover down, support/express up -->
+    <symbol id="knowledge" viewBox="0 0 200 200">
+      <use href="#ring" width="200" height="200"/><use href="#halves" width="200" height="200"/>
+      <line x1="100" y1="66" x2="100" y2="97" stroke="var(--earth)" stroke-width="4" marker-end="url(#ah-ink)"/>
+      <line x1="100" y1="144" x2="100" y2="113" stroke="var(--heaven)" stroke-width="4" marker-end="url(#ah-hv)"/>
+      <text x="100" y="60" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="12" fill="var(--earth)">Inform</text>
+      <text x="108" y="88" font-family="IBM Plex Sans, sans-serif" font-size="12" fill="var(--earth)">Cover</text>
+      <text x="108" y="128" font-family="IBM Plex Sans, sans-serif" font-size="12" fill="var(--heaven)">Support</text>
+      <text x="100" y="158" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="12" fill="var(--heaven)">Express</text>
+    </symbol>
+    <!-- symbol: inner circle on the horizon -->
+    <symbol id="symcircle" viewBox="0 0 200 200">
+      <use href="#ring" width="200" height="200"/><use href="#halves" width="200" height="200"/>
+      <line x1="100" y1="58" x2="100" y2="74" stroke="var(--earth)" stroke-width="4" marker-end="url(#ah-ink)"/>
+      <line x1="100" y1="152" x2="100" y2="136" stroke="var(--heaven)" stroke-width="4" marker-end="url(#ah-hv)"/>
+      <circle cx="100" cy="105" r="27" fill="var(--bg)" stroke="currentColor" stroke-width="1.5"/>
+      <text x="100" y="54" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="12" fill="var(--earth)">Heaven</text>
+      <text x="100" y="164" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="12" fill="var(--heaven)">Earth</text>
+    </symbol>
+    <!-- Y template body (no labels): top principle, fork, two concrete examples -->
+    <symbol id="ybody" viewBox="0 0 200 200">
+      <circle cx="100" cy="34" r="11" fill="var(--surface)" stroke="currentColor" stroke-width="1.5"/>
+      <circle cx="48" cy="160" r="12" fill="var(--earth)" stroke="currentColor" stroke-width="1.5"/>
+      <circle cx="152" cy="160" r="12" fill="var(--earth)" stroke="currentColor" stroke-width="1.5"/>
+    </symbol>
+    <symbol id="y-sym" viewBox="0 0 200 200">
+      <use href="#ybody" width="200" height="200"/>
+      <g stroke="var(--ring)" stroke-width="5" stroke-linecap="round">
+        <line x1="100" y1="46" x2="100" y2="88" marker-end="url(#ah-ring)"/>
+        <line x1="57" y1="150" x2="93" y2="103" marker-end="url(#ah-ring)"/>
+        <line x1="143" y1="150" x2="107" y2="103" marker-end="url(#ah-ring)"/>
+      </g>
+    </symbol>
+    <symbol id="y-spec" viewBox="0 0 200 200">
+      <g stroke="var(--ring)" stroke-width="5" stroke-linecap="round">
+        <line x1="100" y1="30" x2="100" y2="90" marker-end="url(#ah-ring)"/>
+        <line x1="100" y1="100" x2="60" y2="152" marker-end="url(#ah-ring)"/>
+        <line x1="100" y1="100" x2="140" y2="152" marker-end="url(#ah-ring)"/>
+      </g>
+    </symbol>
+    <symbol id="y-mid" viewBox="0 0 200 200">
+      <g stroke="var(--ring)" stroke-width="5" stroke-linecap="round">
+        <line x1="100" y1="30" x2="100" y2="90" marker-end="url(#ah-ring)"/>
+        <line x1="60" y1="152" x2="96" y2="104" marker-end="url(#ah-ring)"/>
+        <line x1="140" y1="152" x2="104" y2="104" marker-end="url(#ah-ring)"/>
+      </g>
+    </symbol>
+    <symbol id="y-gen" viewBox="0 0 200 200">
+      <g stroke="var(--ring)" stroke-width="5" stroke-linecap="round">
+        <line x1="100" y1="92" x2="100" y2="32" marker-end="url(#ah-ring)"/>
+        <line x1="96" y1="104" x2="60" y2="152" marker-end="url(#ah-ring)"/>
+        <line x1="104" y1="104" x2="140" y2="152" marker-end="url(#ah-ring)"/>
+      </g>
+    </symbol>
+    <symbol id="sunrays" viewBox="0 0 40 40">
+      <g stroke="var(--accent)" stroke-width="2" stroke-linecap="round">
+        <line x1="20" y1="1" x2="20" y2="6"/><line x1="20" y1="34" x2="20" y2="39"/>
+        <line x1="1" y1="20" x2="6" y2="20"/><line x1="34" y1="20" x2="39" y2="20"/>
+        <line x1="6.5" y1="6.5" x2="10" y2="10"/><line x1="30" y1="30" x2="33.5" y2="33.5"/>
+        <line x1="6.5" y1="33.5" x2="10" y2="30"/><line x1="30" y1="10" x2="33.5" y2="6.5"/>
+      </g>
+    </symbol>
+    <!-- scrambled marks -->
+    <symbol id="marks" viewBox="0 0 260 24">
+      <g stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none">
+        <path d="M4,6 l6,12"/><path d="M14,18 l5,-12 l4,8"/><path d="M28,5 v14"/><path d="M34,12 h8"/><path d="M48,6 l-5,10 l9,2"/>
+        <path d="M58,18 l6,-12"/><path d="M66,8 l8,8"/><path d="M78,5 v12 h5"/><path d="M90,15 l6,-10 l3,13"/><path d="M104,6 h7 v10"/>
+        <path d="M116,18 l4,-12 l4,12"/><path d="M128,7 l9,0 l-9,10"/><path d="M142,5 v13"/><path d="M148,9 l8,8"/><path d="M156,9 l-8,8"/>
+        <path d="M164,17 h9 l-4,-11"/><path d="M178,6 l5,12"/><path d="M186,6 v12"/><path d="M194,12 h9"/><path d="M208,5 l-4,13 l8,-3"/>
+        <path d="M218,8 l9,9"/><path d="M232,5 v6 h6 v6"/><path d="M244,18 l5,-13"/><path d="M252,7 l5,11"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="bar" aria-hidden="true"><i id="bar"></i></div>
+
+<main class="deck" id="deck">
+
+<!-- 1 title -->
+<section class="slide" data-where="Part II">
+  <div class="in two title">
+    <div style="display:grid;gap:1.2rem">
+      <p class="eyebrow">The Language of Creation · Matthieu Pageau · Part II</p>
+      <h1>Heaven and Earth in <em>Biblical Cosmology</em></h1>
+      <p class="lede">Nine chapters that define the book's primary polarity, meaning over matter, and derive from it a single reusable template for reading any symbol.</p>
+      <div class="meta"><span>Chapters <b>5 to 13</b></span><span>Print pages <b>21 to 44</b></span></div>
+      <p class="hint">Use <kbd>→</kbd> <kbd>←</kbd>, <kbd>Space</kbd>, or swipe. <kbd>Home</kbd> returns here.</p>
+    </div>
+    <figure class="fig">
+      <svg class="glyph" viewBox="0 0 200 200" role="img" aria-label="Knowledge diagram: heaven informs and covers earth with a downward arrow; earth supports and expresses heaven with an upward arrow">
+        <use href="#knowledge" width="200" height="200"/>
+      </svg>
+      <figcaption>Knowledge, the joining of heaven and earth. The most fundamental notion of the cosmology, from chapter 5.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- 2 contents -->
+<section class="slide" data-where="Contents">
+  <div class="in">
+    <div class="head"><p class="eyebrow">Part II · nine chapters</p><h2>The route</h2></div>
+    <ol class="toc">
+      <li><span class="n">Ch 5</span><button type="button" data-go="2">Heaven and Earth: A Spiritual Perspective</button><span class="pg">p. 21</span></li>
+      <li><span class="n">Ch 6</span><button type="button" data-go="3">The Universe As a Language</button><span class="pg">p. 24</span></li>
+      <li><span class="n">Ch 7</span><button type="button" data-go="4">Symbolism and the Spiritual Worldview</button><span class="pg">p. 27</span></li>
+      <li><span class="n">Ch 8</span><button type="button" data-go="5">The Linguistic Rules of Symbolism</button><span class="pg">p. 30</span></li>
+      <li><span class="n">Ch 9</span><button type="button" data-go="6">Example: The Cherubim of Ezekiel I</button><span class="pg">p. 33</span></li>
+      <li><span class="n">Ch 10</span><button type="button" data-go="7">Light and Darkness: A Spiritual Perspective</button><span class="pg">p. 35</span></li>
+      <li><span class="n">Ch 11</span><button type="button" data-go="8">The Spiritual and Material Dimensions</button><span class="pg">p. 38</span></li>
+      <li><span class="n">Ch 12</span><button type="button" data-go="8">Example: Nebuchadnezzar's Dream I</button><span class="pg">p. 40</span></li>
+      <li><span class="n">Ch 13</span><button type="button" data-go="9">Example: Wisdom and Understanding</button><span class="pg">p. 42</span></li>
+    </ol>
+    <p class="prose" style="color:var(--muted)">Three chapters set the polarity, two give the grammar, and four work examples. Click a chapter to jump.</p>
+  </div>
+</section>
+
+<!-- 3 ch5 -->
+<section class="slide" data-where="Ch 5 · Heaven and Earth · p. 21">
+  <div class="in">
+    <div class="head"><p class="eyebrow">Chapter 5 · p. 21</p><h2>Meaning and matter, joined by knowledge</h2>
+      <p class="verse">By wisdom the Lord founded the earth; by understanding he established the heavens. (Proverbs 3:19)</p></div>
+    <div class="three">
+      <figure>
+        <svg class="glyph" viewBox="0 0 200 200" aria-hidden="true"><use href="#universe" width="200" height="200"/></svg>
+        <figcaption><strong>The universe.</strong> Heaven is the upper half, earth the lower. Raw earth is matter without meaning; pure heaven is meaning without body. Everything is a mix of the two.</figcaption>
+      </figure>
+      <figure>
+        <svg class="glyph" viewBox="0 0 200 200" aria-hidden="true"><use href="#knowledge" width="200" height="200"/></svg>
+        <figcaption><strong>Knowledge.</strong> The two halves interact both ways. Heaven informs and covers the earth; earth supports and expresses heaven. Every phenomenon can be read with this pattern.</figcaption>
+      </figure>
+      <div class="card">
+        <h3>Why this and not matter and energy</h3>
+        <p>Each worldview builds its basic polarity from the questions it asks. Ask what a thing is made of and how it works, and you get matter and energy. Ask what it means and what truth it embodies, and you get matter and meaning.</p>
+        <p>So 'earth' is not the matter of physics, and 'heaven' is not energy. The halves answer a different question.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 ch6 -->
+<section class="slide" data-where="Ch 6 · The Universe As a Language · p. 24">
+  <div class="in">
+    <div class="head"><p class="eyebrow">Chapter 6 · p. 24</p><h2>Not a machine, a written language</h2>
+      <p class="verse">And God said, Let there be light: and there was light. (Genesis 1:3)</p></div>
+    <div class="two" style="align-items:start">
+      <div class="ladder" role="img" aria-label="A ladder from 36 scrambled marks, through 13 letters and 3 words, up to the sentence THERE WAS LIGHT, with alphabet, vocabulary and grammar as the steps">
+        <div class="rise"><span><svg viewBox="0 0 12 18" aria-hidden="true"><line x1="6" y1="16" x2="6" y2="3" stroke="currentColor" stroke-width="2" marker-end="url(#ah)"/></svg>heavenly meaning</span><span></span></div>
+        <div class="rung"><span class="t">THERE WAS LIGHT</span><span class="c">1 sentence</span></div>
+        <div class="rise"><span><svg viewBox="0 0 12 18" aria-hidden="true"><line x1="6" y1="16" x2="6" y2="3" stroke="currentColor" stroke-width="2" marker-end="url(#ah)"/></svg>grammar</span><span></span></div>
+        <div class="rung"><span class="t">WAS THERE LIGHT</span><span class="c">3 words</span></div>
+        <div class="rise"><span><svg viewBox="0 0 12 18" aria-hidden="true"><line x1="6" y1="16" x2="6" y2="3" stroke="currentColor" stroke-width="2" marker-end="url(#ah)"/></svg>vocabulary</span><span></span></div>
+        <div class="rung"><span class="t">A E E G H H I L R S T T W</span><span class="c">13 letters</span></div>
+        <div class="rise"><span><svg viewBox="0 0 12 18" aria-hidden="true"><line x1="6" y1="16" x2="6" y2="3" stroke="currentColor" stroke-width="2" marker-end="url(#ah)"/></svg>alphabet</span><span></span></div>
+        <div class="rung"><svg class="marks glyph" viewBox="0 0 260 24" aria-hidden="true"><use href="#marks" width="260" height="24"/></svg><span class="c">36 marks</span></div>
+        <div class="rise"><span><svg viewBox="0 0 12 18" aria-hidden="true"><line x1="6" y1="16" x2="6" y2="3" stroke="currentColor" stroke-width="2" marker-end="url(#ah)"/></svg>earthly matter</span><span></span></div>
+      </div>
+      <div class="prose">
+        <p>From the material side the universe looks like a gigantic machine of meaningless matter and mindless energy. From the spiritual side it is a written language: physical marks that support an invisible meaning.</p>
+        <p><strong>The analogy.</strong> A jumble of marks is ordered level by level, by alphabet, vocabulary and grammar, until it points at a reality far beyond the page. The written word is the union of marks and meaning, and marks support the breath of the spoken word.</p>
+        <p><strong>At cosmic scale</strong> the divine language orders facts and events instead of ink, so that concrete reality is arranged by cosmic law and then infused with meaning. Accepting this means dropping the assumption that facts are empty of meaning.</p>
+        <p class="hint">Pageau adds that neither view is complete alone. One knows how the universe works, the other what it means.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 ch7 -->
+<section class="slide" data-where="Ch 7 · Symbolism and the Spiritual Worldview · p. 27">
+  <div class="in">
+    <div class="head"><p class="eyebrow">Chapter 7 · p. 27</p><h2>A symbol is a fact that carries a truth</h2></div>
+    <div class="two" style="align-items:start">
+      <figure>
+        <svg class="glyph" viewBox="0 0 200 200" role="img" aria-label="A smaller circle sits on the horizon of the heaven and earth circle, receiving a downward arrow from heaven and an upward arrow from earth; it is labelled Symbol">
+          <use href="#symcircle" width="200" height="200"/>
+          <text x="100" y="109" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="12" fill="currentColor">Symbol</text>
+        </svg>
+        <figcaption><strong>Symbol.</strong> A physical embodiment of spiritual meaning, sitting where the halves meet. Every event is factual and meaningful at once.</figcaption>
+      </figure>
+      <figure>
+        <svg class="glyph" viewBox="0 0 200 200" role="img" aria-label="The same figure with the inner circle itself split into Meaning above and Marks below, a microcosm of the whole">
+          <use href="#symcircle" width="200" height="200"/>
+          <path d="M73,105 A27,27 0 0 0 127,105 Z" fill="var(--earth)" stroke="currentColor" stroke-width="1.5"/>
+          <text x="100" y="100" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="currentColor">Meaning</text>
+          <text x="100" y="120" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="var(--heaven)">Marks</text>
+        </svg>
+        <figcaption><strong>Microcosm.</strong> A miniature re-presentation of the cosmos. The written word, meaning over marks, is the first example.</figcaption>
+      </figure>
+    </div>
+    <div class="three">
+      <div class="card"><h3>Not metaphor</h3><p>A microcosm is a translation of cosmic influences to a smaller scale, not a figure of speech. The Mosaic Law is cosmic language rendered as human law; miracles are cosmic patterns at human scale.</p></div>
+      <div class="card"><h3>The Red Sea</h3><p>Moses dividing the sea into dry land is a miniature of God dividing the primordial waters in Genesis 1. All of Moses' powers are small versions of God's powers in creation.</p></div>
+      <div class="card"><h3>Two mistakes to avoid</h3><p>Calling everything "metaphorical" to shed doubt on the facts, or abolishing higher meaning to protect the facts. The framework needs both at once.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 ch8 template -->
+<section class="slide" data-where="Ch 8 · The Linguistic Rules of Symbolism · p. 30">
+  <div class="in">
+    <div class="head"><p class="eyebrow">Chapter 8 · p. 30</p><h2>The template</h2>
+      <p class="verse">In the beginning God created the heaven [abstract principles] and the earth [concrete examples].</p></div>
+    <div class="ybox">
+      <figure>
+        <svg class="ysvg glyph" viewBox="0 0 330 200" role="img" aria-label="Y-shaped template: an abstract principle at the top joins a pair of concrete examples at the bottom through a fork node, the symbol; a downward arrow labelled inform and an upward arrow labelled express sit beside it, with knowledge between them">
+          <use href="#y-sym" x="0" y="0" width="200" height="200"/>
+          <text x="100" y="16" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="currentColor">Abstract principle</text>
+          <text x="100" y="186" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="currentColor">Concrete examples</text>
+          <line x1="22" y1="82" x2="88" y2="92" stroke="currentColor" stroke-width="1" stroke-dasharray="2 2"/>
+          <text x="4" y="78" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="currentColor">Symbol</text>
+          <line x1="240" y1="56" x2="240" y2="90" stroke="currentColor" stroke-width="3" marker-end="url(#ah)"/>
+          <line x1="240" y1="146" x2="240" y2="112" stroke="currentColor" stroke-width="3" marker-end="url(#ah)"/>
+          <text x="252" y="72" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="currentColor">Inform</text>
+          <text x="252" y="105" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="currentColor">Knowledge</text>
+          <text x="252" y="138" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="currentColor">Express</text>
+        </svg>
+        <figcaption>The most basic pattern of symbolic representation: one principle, a pair of examples, and the symbol where they meet. Used throughout the rest of the book.</figcaption>
+      </figure>
+      <div class="prose">
+        <p>At cosmic scale the language orders facts into symbols the way letters are ordered into words. But unlike phonetic language, symbolism is not arbitrary: it follows the shape of knowledge itself. Asking why "table" has a B is absurd; asking why a boat and a chariot pair up is not.</p>
+        <div class="procs">
+          <figure><svg class="glyph" viewBox="0 0 200 200" aria-hidden="true"><use href="#y-spec" width="200" height="200"/></svg><figcaption>Specialize</figcaption></figure>
+          <figure><svg class="glyph" viewBox="0 0 200 200" aria-hidden="true"><use href="#y-mid" width="200" height="200"/></svg><figcaption>Symbolize</figcaption></figure>
+          <figure><svg class="glyph" viewBox="0 0 200 200" aria-hidden="true"><use href="#y-gen" width="200" height="200"/></svg><figcaption>Generalize</figcaption></figure>
+        </div>
+        <p style="font-size:.95rem;color:var(--muted)">Principles are grasped from tangible experience (generalize); experiences are seen as instances of a principle (specialize); the two meet in a symbol. Probably humanity's oldest language.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 ch8-9 interactive -->
+<section class="slide" data-where="Ch 8 to 9 · one template, many fillings · pp. 31 to 34">
+  <div class="in">
+    <div class="head"><p class="eyebrow">Chapters 8, 9 and 13 · try it</p><h2>One template, many fillings</h2></div>
+    <div class="tabs" role="tablist" aria-label="Examples">
+      <button type="button" class="tab" role="tab" aria-selected="true" data-y="vehicle">Vehicle</button>
+      <button type="button" class="tab" role="tab" aria-selected="false" data-y="cherub">Ezekiel's cherub</button>
+      <button type="button" class="tab" role="tab" aria-selected="false" data-y="plane">Inclined plane</button>
+      <button type="button" class="tab" role="tab" aria-selected="false" data-y="wisdom">Wisdom and understanding</button>
+    </div>
+    <div class="ybox">
+      <svg class="ysvg glyph" viewBox="0 0 200 200" role="img" aria-label="The Y template with the labels of the selected example">
+        <use href="#y-sym" width="200" height="200"/>
+        <text id="y-top" x="100" y="16" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="12" fill="currentColor"></text>
+        <text id="y-fork" x="112" y="100" font-family="IBM Plex Sans, sans-serif" font-size="12" fill="currentColor"></text>
+        <text id="y-bl" x="48" y="188" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="12" fill="currentColor"></text>
+        <text id="y-br" x="152" y="188" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="12" fill="currentColor"></text>
+        <text id="y-bc" x="100" y="188" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="12" fill="currentColor"></text>
+      </svg>
+      <div class="cap" aria-live="polite">
+        <p class="pair" id="y-ref"></p>
+        <h3 id="y-h"></h3>
+        <p id="y-p"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 ch10 -->
+<section class="slide" data-where="Ch 10 · Light and Darkness · p. 35">
+  <div class="in">
+    <div class="head"><p class="eyebrow">Chapter 10 · p. 35</p><h2>Darkness is a question, light is its answer</h2>
+      <p class="verse">And darkness was upon the face of the deep. And God said, Let there be light. (Genesis 1:2 to 3)</p></div>
+    <div class="three" style="align-items:start">
+      <figure>
+        <svg class="glyph" viewBox="0 0 200 200" role="img" aria-label="The symbol circle with the inner circle labelled Known, the downward arrow labelled Light and the upward arrow labelled Dark">
+          <use href="#symcircle" width="200" height="200"/>
+          <text x="100" y="109" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="12" fill="currentColor">Known</text>
+          <text x="108" y="70" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="var(--earth)">Light</text>
+          <text x="108" y="148" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="var(--heaven)">Dark</text>
+        </svg>
+        <figcaption>'Light' is the purest expression of meaning, created by the first spoken word. 'Darkness' is the obscurity of matter, not the absence of light.</figcaption>
+      </figure>
+      <figure style="grid-column:span 2">
+        <div id="riddle-dark">
+          <svg class="ysvg glyph" viewBox="0 0 200 200" role="img" aria-label="Blade and stairway, two unrelated objects marked with question marks, join at a fork labelled with three question marks under an unknown principle">
+            <use href="#y-sym" width="200" height="200"/>
+            <text x="100" y="16" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="var(--muted)">(unknown principle)</text>
+            <text x="112" y="100" font-family="IBM Plex Mono, monospace" font-size="13" fill="currentColor">???</text>
+            <text x="48" y="165" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-weight="700" font-size="13" fill="var(--heaven)">?</text>
+            <text x="152" y="165" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-weight="700" font-size="13" fill="var(--heaven)">?</text>
+            <text x="48" y="188" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="12" fill="currentColor">Blade</text>
+            <text x="152" y="188" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="12" fill="currentColor">Stairway</text>
+          </svg>
+        </div>
+        <div id="riddle-light" hidden>
+          <svg class="ysvg glyph" viewBox="0 0 200 200" role="img" aria-label="The principle Inclined Plane shines at the top; the branches are labelled Wedge and Ramp, resolving Blade and Stairway">
+            <use href="#sunrays" x="80" y="14" width="40" height="40"/>
+            <use href="#y-sym" width="200" height="200"/>
+            <text x="100" y="12" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="12" fill="var(--accent)">Inclined plane</text>
+            <text x="56" y="118" text-anchor="end" font-family="IBM Plex Sans, sans-serif" font-size="12" fill="currentColor">Wedge</text>
+            <text x="144" y="118" font-family="IBM Plex Sans, sans-serif" font-size="12" fill="currentColor">Ramp</text>
+            <text x="48" y="188" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="12" fill="currentColor">Blade</text>
+            <text x="152" y="188" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="12" fill="currentColor">Stairway</text>
+          </svg>
+        </div>
+        <figcaption style="display:flex;flex-wrap:wrap;gap:.8rem;align-items:center">
+          <button type="button" class="btnw" id="riddle-btn">Let there be light</button>
+          <span id="riddle-txt">A blade and a stairway share no visible relationship. Paired, they form a dark enigma that could host a principle nobody has named yet.</span>
+        </figcaption>
+      </figure>
+    </div>
+    <div class="prose" style="max-width:none">
+      <p style="font-size:.98rem">Matter is 'dark' when cut off from a principle, yet it is also a cause of revelation: some principles are too abstract and simple to grasp without examples. We usually say a thing is too complicated to understand. The flip side, an idea too abstract to grasp, is the one this cosmology keeps in view.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 9 ch11-12 -->
+<section class="slide" data-where="Ch 11 to 12 · The Spiritual and Material Dimensions · pp. 38 to 41">
+  <div class="in">
+    <div class="head"><p class="eyebrow">Chapters 11 and 12 · pp. 38 to 41</p><h2>Vertical space: higher is simpler, brighter, rarer</h2></div>
+    <div class="layers">
+      <figure>
+        <div class="switch" role="group" aria-label="Which ladder to show">
+          <button type="button" id="sw-el" aria-pressed="true">Genesis 1:2 elements</button>
+          <button type="button" id="sw-me" aria-pressed="false">Nebuchadnezzar's statue</button>
+        </div>
+        <svg class="glyph" viewBox="0 0 320 210" role="img" aria-label="Four stacked rows: one light dot at the top, then two, three and four dots that get darker and heavier toward the bottom">
+          <text id="ly-top" x="190" y="18" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="var(--muted)"></text>
+          <g stroke="currentColor" stroke-width="1.5" fill="var(--surface)">
+            <rect x="100" y="28" width="180" height="38"/><rect x="100" y="66" width="180" height="38"/><rect x="100" y="104" width="180" height="38"/><rect x="100" y="142" width="180" height="38"/>
+          </g>
+          <g stroke="currentColor" stroke-width="1.5">
+            <circle cx="190" cy="47" r="7" fill="var(--dot1)"/>
+            <circle cx="176" cy="85" r="7" fill="var(--dot2)"/><circle cx="204" cy="85" r="7" fill="var(--dot2)"/>
+            <circle cx="162" cy="123" r="7" fill="var(--dot3)"/><circle cx="190" cy="123" r="7" fill="var(--dot3)"/><circle cx="218" cy="123" r="7" fill="var(--dot3)"/>
+            <circle cx="148" cy="161" r="7" fill="var(--dot4)"/><circle cx="176" cy="161" r="7" fill="var(--dot4)"/><circle cx="204" cy="161" r="7" fill="var(--dot4)"/><circle cx="232" cy="161" r="7" fill="var(--dot4)"/>
+          </g>
+          <g font-family="IBM Plex Sans, sans-serif" font-size="13" font-weight="600" fill="currentColor" text-anchor="end">
+            <text id="ly-1" x="88" y="52"></text><text id="ly-2" x="88" y="90"></text><text id="ly-3" x="88" y="128"></text><text id="ly-4" x="88" y="166"></text>
+          </g>
+          <text id="ly-bot" x="190" y="200" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="var(--muted)"></text>
+        </svg>
+        <figcaption id="ly-cap"></figcaption>
+      </figure>
+      <div class="prose">
+        <p>Everything has a spiritual and a material dimension, pictured as layers in vertical space. Top layers are light and supple, bottom layers heavy and solid. The dots show density of tangible stuff, nothing atomic.</p>
+        <p><strong>Two scales, inversely linked.</strong> The material dimension runs from heavy to light; the spiritual from bright to dark. Opaque earth blocks light, water and air let it through. Low layers are obscure because complex; high layers are clear because simple.</p>
+        <p><strong>Too high, too low, central.</strong> A thing is "too high" when too simple to understand and "too low" when too complex. True knowledge is central: complex enough to be tangible, simple enough to be meaningful.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 ch13 -->
+<section class="slide" data-where="Ch 13 · Wisdom and Understanding · p. 42">
+  <div class="in">
+    <div class="head"><p class="eyebrow">Chapter 13 · p. 42</p><h2>Wisdom is the seed, understanding stretches it out</h2>
+      <p class="verse">Get wisdom: and with all thy getting get understanding. (Proverbs 4:7)</p></div>
+    <div class="two" style="align-items:start">
+      <figure>
+        <svg class="ysvg glyph" viewBox="0 0 390 200" role="img" aria-label="Wisdom at the top, Knowledge at the fork, Understanding as the pair below; beside it a downward arrow labelled Found the earth and an upward arrow labelled Establish the heavens">
+          <use href="#y-sym" width="200" height="200"/>
+          <text x="100" y="16" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="12" fill="currentColor">Wisdom</text>
+          <text x="112" y="100" font-family="IBM Plex Sans, sans-serif" font-size="12" fill="currentColor">Knowledge</text>
+          <text x="100" y="190" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="12" fill="currentColor">Understanding</text>
+          <line x1="236" y1="52" x2="236" y2="90" stroke="currentColor" stroke-width="3" marker-end="url(#ah)"/>
+          <line x1="236" y1="150" x2="236" y2="112" stroke="currentColor" stroke-width="3" marker-end="url(#ah)"/>
+          <text x="248" y="72" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="currentColor">Found the earth</text>
+          <text x="248" y="134" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="currentColor">Establish the heavens</text>
+        </svg>
+        <figcaption>Understanding supports a principle with specific facts; wisdom covers those facts with a spiritual identity. Knowledge is the process and the result.</figcaption>
+      </figure>
+      <div class="prose">
+        <p><strong>Wisdom</strong> is the first point of creation: a concentrated seed holding the whole universe as pure information. Not a coded program like DNA, but a self-evident principle, like an axiom, that implicitly contains everything in point-like form. Too simple and too full to appreciate on its own.</p>
+        <p><strong>Understanding</strong> "stretches out the heavens": it develops, explains and details the seed's ramifications, the way soil expands a seed into something knowable.</p>
+        <p><strong>The house.</strong> Wisdom is the plan, understanding the building. The plan is lowered into concrete reality; materials are raised into a coherent structure. Roof and base are heaven and earth; pillars support the principle, usually as opposites, like Yakin and Boaz, because opposites give the widest support.</p>
+        <p class="hint">Footnote: this Y structure is the "cosmic tree", the principle of 'space'. Part IV develops it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 carry forward -->
+<section class="slide" id="sources" data-where="Sources">
+  <div class="in">
+    <div class="head"><p class="eyebrow">Sources</p><h2>About these notes</h2></div>
+    <div class="prose">
+      <p>Matthieu Pageau, <em>The Language of Creation: Cosmic Symbolism in Genesis</em> (2018). Part II, “Heaven and Earth in Biblical Cosmology” (chapters 5 to 13).</p>
+      <p>Unofficial study notes written in our own words, not affiliated with the author or publisher. Short quotations are Pageau's and are marked as such; chapter and page numbers refer to the print edition. The diagrams are our own schematics of ideas in the book, not reproductions of its illustrations. The book is worth buying and reading in full.</p>
+      <p class="hint">Notes text © the deck author, CC BY-NC-SA 4.0. Quoted passages remain © their copyright holders.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-where="Carry forward">
+  <div class="in">
+    <div class="head"><p class="eyebrow">Carry forward</p><h2>What Part II hands to Part III</h2></div>
+    <div class="two" style="align-items:start">
+      <div class="legend">
+        <div class="lg"><svg class="glyph" viewBox="0 0 200 200" aria-hidden="true"><use href="#knowledge" width="200" height="200"/></svg><div><b>Inform and express</b><span>The two-way verbs. Part III turns them into lower meaning and raise matter, done by humans.</span></div></div>
+        <div class="lg"><svg class="glyph" viewBox="0 0 200 200" aria-hidden="true"><use href="#y-sym" width="200" height="200"/></svg><div><b>The Y template</b><span>Principle, symbol, pair of examples. The cherub, the inclined plane, wisdom and understanding all fit it.</span></div></div>
+        <div class="lg"><svg class="glyph" viewBox="0 0 200 200" aria-hidden="true"><use href="#symcircle" width="200" height="200"/></svg><div><b>Symbol and microcosm</b><span>A fact that embodies a truth; a part that re-presents the whole. Adam, temple and nation will be microcosms.</span></div></div>
+        <div class="lg"><svg class="glyph" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="60" r="9" fill="var(--dot1)" stroke="currentColor" stroke-width="1.5"/><circle cx="86" cy="100" r="9" fill="var(--dot2)" stroke="currentColor" stroke-width="1.5"/><circle cx="114" cy="100" r="9" fill="var(--dot2)" stroke="currentColor" stroke-width="1.5"/><circle cx="72" cy="140" r="9" fill="var(--dot3)" stroke="currentColor" stroke-width="1.5"/><circle cx="100" cy="140" r="9" fill="var(--dot3)" stroke="currentColor" stroke-width="1.5"/><circle cx="128" cy="140" r="9" fill="var(--dot3)" stroke="currentColor" stroke-width="1.5"/></svg><div><b>The vertical ladder</b><span>Light, air, water, earth; gold, silver, brass, iron. Higher is simpler and brighter.</span></div></div>
+      </div>
+      <div class="prose">
+        <p class="formula">Heaven informs and covers; earth supports and expresses. Their joining is knowledge.</p>
+        <p>Part III runs this at human scale. Adam is breath from heaven in a body from earth, and every human activity, from eating manna to building the Temple, is a way of lowering meaning and raising matter.</p>
+        <p class="hint">Next: Part III, Heaven and Earth on the Human Scale, chapter 14, page 46.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<div class="ctl">
+  <span class="where" id="where"></span>
+  <span class="decknav"><a class="home" href="part1-deck.html" title="Previous: Salvaging Creation">‹ Part 1</a><a class="home" href="index.html" title="This book's decks">index</a><a class="home" href="part3-deck.html" title="Next: The Human Scale">Part 3 ›</a></span>
+  <div class="nav">
+    <button type="button" class="btn" id="prev" aria-label="Previous slide"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 2 L4 8 L10 14" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+    <span class="count" id="count"></span>
+    <button type="button" class="btn" id="next" aria-label="Next slide"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2 L12 8 L6 14" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+  </div>
+</div>
+
+<script>
+(function(){
+  // Y template fillings
+  var ys = {
+    vehicle: { top:"Vehicle", fork:"Symbol", bl:"Boat", br:"Chariot", bc:"", ref:"Chapter 8 · p. 31", h:"An abstraction held up by a pair",
+      p:"Vehicle is too abstract to touch. A boat and a chariot are two instances of the same idea; the pair delineates the abstraction and the abstraction defines the pair. A symbol is a collection of facts expressing one identity, the way letters form a word." },
+    cherub:  { top:"Eagle", fork:"Human", bl:"Bull", br:"Lion", bc:"", ref:"Chapter 9 · p. 34 · Ezekiel 1", h:"The tetramorph is the template drawn as a creature",
+      p:"The eagle is a heavenly principle too abstract to grasp without tangible expression. The lion and bull are the earthly basis that supports it. The human at the centre is the knower who unites them. Ezekiel describes the very process of obtaining divine knowledge. Deciphering it means solving the lion-bull dichotomy, deferred to chapters 28 and 40." },
+    plane:   { top:"Inclined plane", fork:"Wedge · Ramp", bl:"Blade", br:"Stairway", bc:"", ref:"Chapter 10 · p. 37", h:"A riddle answered from above",
+      p:"Blade and stairway look unrelated until the principle descends: both are inclined planes, one a wedge, the other a ramp. The pair was dark; the principle was invisible; brought together, the light becomes explicit. Matter hosts meaning once the question is answered." },
+    wisdom:  { top:"Wisdom", fork:"Knowledge", bl:"", br:"", bc:"Understanding", ref:"Chapter 13 · p. 44 · Proverbs 3:19", h:"Seed, soil and what grows between",
+      p:"Wisdom is the seed principle that founds the earth. Understanding is the power that stretches it out into facts, establishing the heavens. Knowledge is the fork where they meet, the process and its result. Proverbs 24:3 adds the house: wisdom builds it, understanding establishes it, knowledge fills its rooms." }
+  };
+  var ytabs = document.querySelectorAll('.tab[data-y]');
+  function pickY(k){
+    var d = ys[k];
+    ytabs.forEach(function(t){ t.setAttribute('aria-selected', String(t.dataset.y === k)); });
+    ['top','fork','bl','br','bc'].forEach(function(f){ document.getElementById('y-' + f).textContent = d[f]; });
+    document.getElementById('y-ref').textContent = d.ref;
+    document.getElementById('y-h').textContent = d.h;
+    document.getElementById('y-p').textContent = d.p;
+  }
+  ytabs.forEach(function(t){ t.addEventListener('click', function(){ pickY(t.dataset.y); }); });
+  pickY('vehicle');
+
+  // riddle
+  var lit = false, rb = document.getElementById('riddle-btn'), rt = document.getElementById('riddle-txt');
+  var rd = document.getElementById('riddle-dark'), rl = document.getElementById('riddle-light');
+  rb.addEventListener('click', function(){
+    lit = !lit; rd.hidden = lit; rl.hidden = !lit;
+    rb.textContent = lit ? "Back to darkness" : "Let there be light";
+    rt.textContent = lit
+      ? "The principle 'inclined plane' descends: the blade is a wedge, the stairway a ramp. The pair now supports a truth, and the truth is now tangible. Light is the revelation of a principle as it enters the obscurity of matter."
+      : "A blade and a stairway share no visible relationship. Paired, they form a dark enigma that could host a principle nobody has named yet.";
+  });
+
+  // layers toggle
+  var ladders = {
+    el: { top:"Bright and light", bot:"Dark and heavy", rows:["Light","Air","Water","Earth"],
+      cap:"Genesis 1:2 read as a topography: earth meaningless and confounding, darkness on the deep, the wind of God over the waters, then light. Fire, air, water, earth." },
+    me: { top:"Bright and rare", bot:"Dark and common", rows:["Gold","Silver","Brass","Iron"],
+      cap:"Daniel 2:31 to 33. A head of gold, the brightest and rarest metal, down to iron, the hardest and most common. The statue is a microcosm of the same ladder, with a trade-off between quality and quantity." }
+  };
+  var swEl = document.getElementById('sw-el'), swMe = document.getElementById('sw-me');
+  function ladder(k){
+    var d = ladders[k];
+    swEl.setAttribute('aria-pressed', String(k === 'el')); swMe.setAttribute('aria-pressed', String(k === 'me'));
+    document.getElementById('ly-top').textContent = d.top; document.getElementById('ly-bot').textContent = d.bot;
+    d.rows.forEach(function(r, i){ document.getElementById('ly-' + (i + 1)).textContent = r; });
+    document.getElementById('ly-cap').textContent = d.cap;
+  }
+  swEl.addEventListener('click', function(){ ladder('el'); });
+  swMe.addEventListener('click', function(){ ladder('me'); });
+  ladder('el');
+
+  // deck
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var n = slides.length, cur = -1;
+  var bar = document.getElementById('bar'), where = document.getElementById('where'), count = document.getElementById('count');
+  var prev = document.getElementById('prev'), next = document.getElementById('next');
+  function show(i, silent){
+    i = Math.max(0, Math.min(n - 1, i));
+    if (i === cur) return;
+    cur = i;
+    slides.forEach(function(s, k){ s.hidden = (k !== i); if (k === i) s.scrollTop = 0; });
+    bar.style.width = ((i + 1) / n * 100) + '%';
+    where.textContent = slides[i].dataset.where || '';
+    count.textContent = String(i + 1).padStart(2, '0') + ' / ' + String(n).padStart(2, '0');
+    prev.disabled = (i === 0); next.disabled = (i === n - 1);
+    if (!silent) { try { location.hash = 's' + (i + 1); } catch (e) {} }
+  }
+  function fromHash(){
+    var m = /^#s(\d+)$/.exec(location.hash || '');
+    show(m ? Number(m[1]) - 1 : 0, true);
+  }
+  prev.addEventListener('click', function(){ show(cur - 1); });
+  next.addEventListener('click', function(){ show(cur + 1); });
+  document.querySelectorAll('[data-go]').forEach(function(b){ b.addEventListener('click', function(){ show(Number(b.dataset.go)); }); });
+  window.addEventListener('hashchange', fromHash);
+  document.addEventListener('keydown', function(e){
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+    var k = e.key;
+    if (k === 'ArrowRight' || k === 'PageDown' || k === ' ' || k === 'j' || k === 'l' || k === 'n') { e.preventDefault(); show(cur + 1); }
+    else if (k === 'ArrowLeft' || k === 'PageUp' || k === 'Backspace' || k === 'k' || k === 'h' || k === 'p') { e.preventDefault(); show(cur - 1); }
+    else if (k === 'Home') { e.preventDefault(); show(0); }
+    else if (k === 'End') { e.preventDefault(); show(n - 1); }
+  });
+  var tx = null, ty = null;
+  document.addEventListener('touchstart', function(e){ var t = e.changedTouches[0]; tx = t.clientX; ty = t.clientY; }, { passive: true });
+  document.addEventListener('touchend', function(e){
+    if (tx === null) return;
+    var t = e.changedTouches[0], dx = t.clientX - tx, dy = t.clientY - ty;
+    tx = ty = null;
+    if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) show(dx < 0 ? cur + 1 : cur - 1);
+  }, { passive: true });
+  fromHash();
+})();
+</script>
+</body>
+</html>

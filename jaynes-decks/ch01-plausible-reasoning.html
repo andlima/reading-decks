@@ -1,0 +1,729 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plausible Reasoning</title>
+<!-- Built from ch01-plausible-reasoning/ by build.py. Fonts load from Google Fonts when online;
+     offline the deck falls back to Georgia and the system sans-serif. -->
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400..700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&amp;display=swap">
+<style>
+/* ---- deck.css (shared look) ---- */
+body { font-family: 'IBM Plex Sans', Arial, sans-serif; color: #1C2433; }
+section { padding: 128px; background: #F7F4EC; display: flex; flex-direction: column; gap: 32px; }
+section.alt { background: #EDE7D9; }
+section.dark { background: #152238; }
+section.foot { padding: 128px 128px 160px; }
+
+h1 { font-family: 'EB Garamond', Georgia, serif; font-size: 120px; font-weight: 600; line-height: 1.05; color: #152238; }
+h2 { font-family: 'EB Garamond', Georgia, serif; font-size: 64px; font-weight: 600; line-height: 1.1; color: #152238; }
+h3 { font-family: 'EB Garamond', Georgia, serif; font-size: 36px; font-weight: 600; line-height: 1.2; color: #152238; }
+p { font-size: 32px; line-height: 1.4; color: #3D4756; }
+ul, ol { font-size: 28px; line-height: 1.4; color: #3D4756; padding-left: 36px; }
+
+.dark h1, .dark h2, .dark h3 { color: #F7F4EC; }
+.dark p { color: #C9D1DC; }
+
+.head { display: flex; flex-direction: column; gap: 8px; }
+.eyebrow { font-size: 24px; font-weight: 600; letter-spacing: 3px; color: #B8622A; }
+.lead { font-size: 36px; line-height: 1.35; color: #1C2433; }
+.dark .lead { color: #C9D1DC; }
+.small { font-size: 24px; line-height: 1.35; color: #6B7482; }
+.dark .small { color: #8E9AAD; }
+.note { font-size: 28px; line-height: 1.4; color: #3D4756; }
+.statement { font-family: 'EB Garamond', Georgia, serif; font-size: 48px; line-height: 1.25; color: #152238; }
+.dark .statement { color: #F7F4EC; }
+.accent { color: #B8622A; }
+.teal { color: #2B7A78; }
+
+.row { display: flex; gap: 32px; align-items: stretch; }
+.col { display: flex; flex-direction: column; gap: 24px; }
+.grow { flex: 1; }
+.center { align-items: center; }
+
+.card { flex: 1; background: #FFFDF8; border: 2px solid #D9D0BC; border-radius: 16px; padding: 28px 32px; display: flex; flex-direction: column; gap: 14px; }
+.card .t { font-size: 30px; font-weight: 600; line-height: 1.25; color: #152238; }
+.card .b { font-size: 27px; line-height: 1.4; color: #3D4756; }
+.card .sym { font-family: 'EB Garamond', Georgia, serif; font-size: 56px; line-height: 1.1; color: #152238; }
+.card.hi { border-color: #B8622A; background: #FBEFE4; }
+.card.tl { border-color: #2B7A78; background: #E6F2F1; }
+.dark .card { background: #1E3050; border-color: #3A4D70; }
+.dark .card .t { color: #F7F4EC; }
+.dark .card .b { color: #C9D1DC; }
+.dark .card .sym { color: #F7F4EC; }
+
+.syl { flex: 1; background: #FFFDF8; border: 2px solid #D9D0BC; border-radius: 16px; padding: 28px 32px; display: flex; flex-direction: column; gap: 12px; }
+.syl.strong { border-color: #152238; }
+.syl .tag { font-size: 24px; font-weight: 600; letter-spacing: 2px; color: #B8622A; }
+.syl .prem { font-size: 30px; line-height: 1.3; color: #3D4756; }
+.syl hr { border-top: 3px solid #152238; }
+.syl .conc { font-size: 30px; line-height: 1.3; font-weight: 600; color: #152238; }
+.syl .ex { font-size: 24px; line-height: 1.35; color: #2B7A78; }
+
+.arrow { align-self: center; width: 64px; height: 32px; background: #B8622A; }
+.varrow { align-self: center; width: 32px; height: 56px; background: #B8622A; }
+.node { background: #FFFDF8; border: 2px solid #152238; border-radius: 16px; padding: 24px 32px; font-size: 30px; line-height: 1.3; font-weight: 600; color: #152238; text-align: center; }
+.node.hi { background: #152238; color: #F7F4EC; }
+.dark .node { background: #1E3050; border-color: #C9D1DC; color: #F7F4EC; }
+.dark .node.hi { background: #B8622A; border-color: #B8622A; }
+
+.pill { font-size: 24px; font-weight: 600; line-height: 1.2; color: #F7F4EC; background: #2B7A78; padding: 10px 24px; border-radius: 40px; }
+.pill.or { background: #B8622A; }
+
+.plus { font-family: 'EB Garamond', Georgia, serif; font-size: 64px; line-height: 1; color: #B8622A; align-self: center; }
+
+table { font-size: 28px; line-height: 1.3; color: #1C2433; width: 100%; }
+tr.hd { background: #152238; }
+tr.hd th { color: #F7F4EC; font-weight: 600; }
+tr.band { background: #EDE7D9; }
+
+.host { position: relative; width: 1664px; }
+.box { position: absolute; box-sizing: border-box; background: #FFFDF8; border: 2px solid #152238; border-radius: 16px; font-size: 30px; line-height: 1.3; font-weight: 600; color: #152238; text-align: center; display: flex; align-items: center; justify-content: center; padding: 16px 24px; }
+.lbl { position: absolute; font-size: 26px; line-height: 1.3; text-align: center; }
+.c-teal { color: #2B7A78; border-width: 4px; }
+.c-or { color: #B8622A; border-width: 4px; border-style: dashed; }
+
+.footer { position: absolute; left: 128px; bottom: 64px; width: 1664px; font-size: 24px; color: #7A8290; }
+.dark .footer { color: #8E9AAD; }
+
+.dark ul, .dark ol { color: #C9D1DC; }
+
+
+/* ---- base rules the Slides viewer applies ---- */
+* { margin: 0; }
+.stage > section { width: 1920px !important; height: 1080px !important; overflow: hidden !important;
+  box-sizing: border-box !important; position: relative; isolation: isolate; }
+.stage > section > aside, noscript { display: none !important; }
+p, li, h1, h2, h3, td, th { overflow-wrap: break-word; text-wrap: pretty; }
+table { width: 100%; border-collapse: separate; border-spacing: 0; border: solid #0003; border-width: 2px 0 0 2px; }
+th, td { padding: .35em .6em; text-align: left; border: solid #0003; border-width: 0 2px 2px 0; }
+x-shape, x-icon, x-embed { display: block; }
+x-shape[kind="arrow-right"] { clip-path: polygon(0 25%, 60% 25%, 60% 0, 100% 50%, 60% 100%, 60% 75%, 0 75%); }
+x-shape[kind="arrow-down"] { clip-path: polygon(25% 0, 75% 0, 75% 60%, 100% 60%, 50% 100%, 0 60%, 25% 60%); }
+x-shape[kind="arrow-left"] { clip-path: polygon(100% 25%, 40% 25%, 40% 0, 0 50%, 40% 100%, 40% 75%, 100% 75%); }
+x-shape[kind="arrow-up"] { clip-path: polygon(25% 100%, 75% 100%, 75% 40%, 100% 40%, 50% 0, 0 40%, 25% 40%); }
+x-shape[kind="ellipse"] { border-radius: 50%; box-sizing: border-box; }
+x-connector { display: block; position: absolute; left: 0; top: 0; width: 0; height: 0; border-style: solid; border-width: 2px; }
+svg.xc { position: absolute; left: 0; top: 0; width: 1px; height: 1px; overflow: visible; pointer-events: none; }
+
+/* ---- the viewer chrome ---- */
+html, body { height: 100%; }
+body { background: #0E1626; overflow: hidden; }
+.stage { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px;
+  transform-origin: 0 0; box-shadow: 0 8px 48px rgba(0,0,0,.45); }
+.stage > section { display: none; }
+.stage > section.active { display: flex; animation: fadein .35s ease-out both; }
+@keyframes fadein { from { opacity: 0; } }
+.hud { position: fixed; right: 20px; bottom: 14px; font: 14px/1.4 'IBM Plex Sans', system-ui, sans-serif;
+  color: #8E9AAD; display: flex; gap: 16px; align-items: center; user-select: none; }
+.hud button { background: none; border: 1px solid #3A4D70; color: #8E9AAD; border-radius: 6px;
+  padding: 2px 10px; font: inherit; cursor: pointer; }
+.hud button:hover, .hud a:hover { color: #F7F4EC; border-color: #8E9AAD; }
+.hud .decknav { display: flex; gap: 8px; }
+.hud a { color: #8E9AAD; text-decoration: none; border: 1px solid #3A4D70; border-radius: 6px; padding: 2px 10px; }
+.nav { position: fixed; top: 0; bottom: 0; width: 20%; cursor: pointer; }
+.nav.l { left: 0; } .nav.r { right: 0; }
+.panel { position: fixed; left: 0; right: 0; bottom: 0; max-height: 40vh; overflow: auto; display: none;
+  background: #F7F4EC; color: #1C2433; border-top: 4px solid #B8622A; padding: 20px 32px 28px;
+  font: 18px/1.5 'IBM Plex Sans', system-ui, sans-serif; }
+.panel.open { display: block; }
+.panel h4 { font: 600 13px/1 'IBM Plex Sans', system-ui, sans-serif; letter-spacing: 2px; color: #B8622A; margin-bottom: 10px; }
+.list { position: fixed; inset: 0; background: rgba(14,22,38,.94); color: #F7F4EC; overflow: auto; display: none;
+  padding: 48px 64px; font: 18px/1.5 'IBM Plex Sans', system-ui, sans-serif; }
+.list.open { display: block; }
+.list h3 { font: 600 28px/1.2 'EB Garamond', Georgia, serif; margin-bottom: 20px; }
+.list ol { columns: 2; column-gap: 48px; padding-left: 28px; }
+.list li { margin-bottom: 6px; break-inside: avoid; }
+.list a { color: #F7F4EC; text-decoration: none; }
+.list a:hover { color: #B8622A; }
+.list li.cur a { color: #B8622A; font-weight: 600; }
+.list .keys { margin-top: 28px; color: #8E9AAD; font-size: 15px; }
+.list kbd { background: #1E3050; border: 1px solid #3A4D70; border-radius: 4px; padding: 1px 6px; font: inherit; }
+</style>
+</head>
+<body>
+<div class="stage">
+<section id="cover" class="dark" data-transition="fade">
+<p class="eyebrow">E. T. JAYNES · PROBABILITY THEORY: THE LOGIC OF SCIENCE · CHAPTER 1</p>
+<h1>Plausible reasoning</h1>
+<p class="lead" style="width:1300px">How to build a machine that reasons from incomplete information, and why three modest requirements are enough to fix its rules.</p>
+<div class="grow"></div>
+<div class="row" style="gap:16px">
+<p class="pill">1 · The syllogisms</p>
+<p class="pill">2 · The robot</p>
+<p class="pill">3 · Boolean algebra</p>
+<p class="pill or">4 · The desiderata</p>
+</div>
+<aside>Chapter 1 sets up the whole program of the book. Jaynes wants to make plausible reasoning quantitative, and he does it by designing an idealized robot whose rules are derived from a few requirements rather than postulated.</aside>
+</section>
+<section id="policeman" class="foot" data-transition="fade">
+<div class="head">
+<p class="eyebrow">1.1 DEDUCTIVE AND PLAUSIBLE REASONING</p>
+<h2>The policeman does not deduce. He judges plausibility.</h2>
+</div>
+<div class="row center">
+<div class="card">
+<p class="t">What he sees, one dark night</p>
+<ul>
+<li>A burglar alarm goes off on a deserted street</li>
+<li>A jewelry store with a broken window</li>
+<li>A masked man crawling out of it</li>
+<li>A bag that turns out to be full of jewelry</li>
+</ul>
+</div>
+<x-shape kind="arrow-right" class="arrow"></x-shape>
+<div class="col grow">
+<div class="card hi">
+<p class="t">His instant conclusion</p>
+<p class="b">“This man is a burglar.” Confident, correct in practice, and not a logical deduction.</p>
+</div>
+<div class="card tl">
+<p class="t">An innocent story fits the same facts</p>
+<p class="b">The store’s owner, home from a masquerade party without his key, whose window a passing truck just broke with a stone.</p>
+</div>
+</div>
+</div>
+<p class="note">The evidence does not make dishonesty <b>certain</b>. It makes it <b>extremely plausible</b>. We reason this way every waking hour, long before we study any mathematics.</p>
+<p class="footer">Jaynes, §1.1</p>
+<aside>The opening example. The point is that the policeman's reasoning has a definite kind of validity even though an innocent explanation exists. Plausible reasoning is the kind we are all proficient in, and the book will try to make it precise.</aside>
+</section>
+<section id="strong" class="foot" data-transition="fade">
+<div class="head">
+<p class="eyebrow">THE TWO STRONG SYLLOGISMS · ARISTOTLE</p>
+<h2>Deduction: conclusions as certain as the premises</h2>
+</div>
+<div class="row">
+<div class="syl strong">
+<p class="tag">(1.1) THE DIRECT FORM</p>
+<p class="prem">If A is true, then B is true</p>
+<p class="prem">A is true</p>
+<hr>
+<p class="conc">Therefore, B is true</p>
+</div>
+<div class="syl strong">
+<p class="tag">(1.2) ITS INVERSE</p>
+<p class="prem">If A is true, then B is true</p>
+<p class="prem">B is false</p>
+<hr>
+<p class="conc">Therefore, A is false</p>
+</div>
+</div>
+<div class="row">
+<div class="card">
+<p class="t">Why we love them</p>
+<p class="b">Chains of these can be as long as we like. The conclusion inherits all the certainty of the premises.</p>
+</div>
+<div class="card hi">
+<p class="t">Why we rarely get to use them</p>
+<p class="b">In almost every real situation we do not have the premises. We know A implies B, but we only ever observe B.</p>
+</div>
+</div>
+<p class="footer">Jaynes, §1.1 · syllogisms (1.1) and (1.2)</p>
+<aside>Deductive reasoning in Aristotle's Organon reduces to repeated application of these two syllogisms. In formal logic they are modus ponens and modus tollens. Jaynes calls them the strong syllogisms.</aside>
+</section>
+<section id="weak" class="foot" data-transition="fade">
+<div class="head">
+<p class="eyebrow">THE THREE WEAK SYLLOGISMS · EPAGOGE</p>
+<h2>Weak syllogisms: the conclusion moves</h2>
+</div>
+<div class="row">
+<div class="syl">
+<p class="tag">(1.3)</p>
+<p class="prem">If A is true, then B is true</p>
+<p class="prem">B is true</p>
+<hr>
+<p class="conc">Therefore, A becomes more plausible</p>
+<p class="ex">A: rain by 10 AM. B: clouds before 10. Dark clouds at 9:45 send us for the umbrella.</p>
+</div>
+<div class="syl">
+<p class="tag">(1.4)</p>
+<p class="prem">If A is true, then B is true</p>
+<p class="prem">A is false</p>
+<hr>
+<p class="conc">Therefore, B becomes less plausible</p>
+<p class="ex">One possible reason for B has been eliminated. Scientists accept or reject theories almost entirely by (1.3) and (1.4).</p>
+</div>
+<div class="syl">
+<p class="tag">(1.5) · THE POLICEMAN’S</p>
+<p class="prem">If A is true, then B becomes more plausible</p>
+<p class="prem">B is true</p>
+<hr>
+<p class="conc">Therefore, A becomes more plausible</p>
+<p class="ex">Weakest in form, yet in the jewelry store it carried almost the force of a deduction.</p>
+</div>
+</div>
+<p class="note">The brain does not only decide the <b>direction</b> of the change. It weighs <b>how much</b>: rain is far more plausible under very dark clouds. That degree is what the book will compute.</p>
+<p class="footer">Jaynes, §1.1 · syllogisms (1.3) to (1.5) · Pólya made these qualitative rules explicit</p>
+<aside>Pólya wrote three books on plausible reasoning showing there are definite rules, though he kept them qualitative. The weak syllogisms appear in his third volume. Jaynes shows later that even mathematicians use these forms most of the time; only the final publication is dressed up as strong syllogisms.</aside>
+</section>
+<section id="causation" class="foot alt" data-transition="fade">
+<div class="head">
+<p class="eyebrow">A LOGICAL LINK, NOT A PHYSICAL CAUSE</p>
+<h2>“A implies B” says nothing about what causes what</h2>
+</div>
+<!-- A 120,140,560,110  B 984,140,560,110 : A right-edge x=680, B left-edge x=984, centre y=195 -->
+<div class="host" style="height:400px">
+<div class="box" style="left:120px; top:140px; width:560px; height:110px">A: it rains by 10 AM at the latest</div>
+<div class="box" style="left:984px; top:140px; width:560px; height:110px">B: the sky clouds over before 10 AM</div>
+<x-connector x1="680" y1="170" x2="984" y2="170" class="c-teal"></x-connector>
+<x-connector x1="984" y1="220" x2="680" y2="220" class="c-or"></x-connector>
+<p class="lbl teal" style="left:482px; top:36px; width:700px">Logical: A ⇒ B. Rain implies clouds. Certain, and not causal: the rain at 10 does not cause the clouds at 9:45.</p>
+<p class="lbl accent" style="left:482px; top:284px; width:700px">Physical: clouds then rain? Only plausible. This is the direction of weak syllogism (1.3), and the one our common sense acts on.</p>
+</div>
+<p class="note">Attempts to read “implies” as physical causation founder on (1.2): nobody accepts that “not-B is the physical cause of not-A”. The book is about <b>logical</b> connections throughout.</p>
+<p class="footer">Jaynes, §1.1 · the clouds-and-rain example · Simon and Rescher (1966)</p>
+<aside>The major premise "if A then B" expresses B as a logical consequence of A, not a causal one. Many errors in inference come from confusing logical implication with physical causation. Chapter 3 returns to this.</aside>
+</section>
+<section id="prior" class="foot" data-transition="fade">
+<div class="head">
+<p class="eyebrow">PRIOR INFORMATION</p>
+<h2>Plausibility depends on what you already knew</h2>
+</div>
+<div class="row center">
+<div class="card">
+<p class="t">Prior information</p>
+<p class="b">Past experience of clouds and rain, last night’s forecast, what policemen in general have seen before.</p>
+</div>
+<p class="plus">+</p>
+<div class="card">
+<p class="t">New data</p>
+<p class="b">The alarm, the broken window, the masked man, the bag of jewelry.</p>
+</div>
+<x-shape kind="arrow-right" class="arrow"></x-shape>
+<p class="node hi" style="width:380px">A degree of plausibility</p>
+</div>
+<p class="note">Change the prior and the verdict changes: if masked men crawled out of broken windows every night and were always innocent, the policeman would learn to ignore it. This computation runs unconsciously and almost instantly. We hide its complexity under the name <b>common sense</b>.</p>
+<div class="row">
+<div class="card tl">
+<p class="t">Pólya (1945, 1954)</p>
+<p class="b">A pure mathematician showed there are definite rules of plausible reasoning, and that mathematicians use them most of the time. He left them qualitative.</p>
+</div>
+<div class="card hi">
+<p class="t">This book</p>
+<p class="b">Makes those rules quantitative. In many cases the conclusions will approach the certainty of deduction, as the policeman’s did.</p>
+</div>
+</div>
+<p class="footer">Jaynes, §1.1</p>
+<aside>Two inputs, prior information and new data, produce a plausibility. Jaynes stresses that reasoning always depends on prior information, and that the brain uses it unconsciously. Pólya's work is the original source of many ideas in the book.</aside>
+</section>
+<section id="machine" class="foot" data-transition="fade">
+<div class="head">
+<p class="eyebrow">1.2 ANALOGIES WITH PHYSICAL THEORIES · 1.3 THE THINKING COMPUTER</p>
+<h2>Model it like physics. Then build the machine.</h2>
+</div>
+<div class="row">
+<div class="card">
+<p class="sym">Models, not explanations</p>
+<p class="b">Physics does not grasp the world all at once. It dissects, builds idealized models of a few features, and expects them to be replaced by better ones. Common sense gets the same treatment.</p>
+<p class="small">The most familiar things are often the hardest to model: a blade of grass defeats more science than the ultraviolet spectrum of iron.</p>
+</div>
+<div class="card">
+<p class="sym">von Neumann, 1948</p>
+<p class="b">Asked whether a mere machine can really think, he answered that if you state precisely what a machine cannot do, he can build one that does exactly that.</p>
+<p class="small">The only real limit on “machines that think” is our own ignorance of what thinking consists of.</p>
+</div>
+<div class="card hi">
+<p class="sym">Why it matters in practice</p>
+<p class="b">Two hypotheses with very different consequences: intuition copes. One hundred similar hypotheses and 10 000 observations: we need a computer, and a theory that says how to program it.</p>
+<p class="small">The object of the book is that theory, in the greatest generality now possible.</p>
+</div>
+</div>
+<p class="statement">The question is not “how does the human mind work?” but “how could we build a machine that does useful plausible reasoning?”</p>
+<p class="footer">Jaynes, §1.2 and §1.3</p>
+<aside>Section 1.2 argues for the physicist's habit of idealized models. Section 1.3 reframes the problem as engineering: specify the reasoning process precisely enough to program it. This sidesteps psychology and neurophysiology entirely.</aside>
+</section>
+<section id="robot" class="foot alt" data-transition="fade">
+<div class="head">
+<p class="eyebrow">1.4 INTRODUCING THE ROBOT</p>
+<h2>An imaginary being whose brain we design</h2>
+</div>
+<div class="row center">
+<p class="node" style="width:440px">Propositions A, B, C …<br>each definitely true or false</p>
+<x-shape kind="arrow-right" class="arrow"></x-shape>
+<p class="node hi" style="width:520px">The robot’s brain<br>rules deduced from simple desiderata</p>
+<x-shape kind="arrow-right" class="arrow"></x-shape>
+<p class="node" style="width:440px">A real number for each plausibility, written A|B</p>
+</div>
+<div class="row">
+<div class="card tl">
+<p class="t">Allowed: an Aristotelian proposition</p>
+<p class="b">“Beethoven and Berlioz never met.” True or false, even if nobody can settle which today. Inability to check is usually why we need the robot.</p>
+</div>
+<div class="card hi">
+<p class="t">Not yet: a vague proposition</p>
+<p class="b">“Beethoven’s music has better sustained quality than Berlioz’s.” Not two-valued. Chapter 18 asks whether the restriction can be relaxed.</p>
+</div>
+</div>
+<p class="note">The rules are our choice; that is how we <b>define</b> which robot we study. If its reasoning resembles yours and you trust it with your own problems, that is an accomplishment of the theory, not a premise. If not, design another.</p>
+<p class="footer">Jaynes, §1.4</p>
+<aside>The robot is a device for keeping attention on constructive questions and away from controversies about human psychology. Its topic is the normative principles of logic. Propositions must be unambiguous and two-valued for now.</aside>
+</section>
+<section id="boolean" class="foot" data-transition="fade">
+<div class="head">
+<p class="eyebrow">1.5 BOOLEAN ALGEBRA</p>
+<h2>The robot’s vocabulary</h2>
+</div>
+<div class="row">
+<div class="col" style="width:960px">
+<table>
+<tr class="hd"><th style="width:22%; text-align:left">Symbol</th><th style="width:30%; text-align:left">Name</th><th style="text-align:left">Reads as</th></tr>
+<tr><td>AB</td><td>logical product, conjunction</td><td>both A and B are true</td></tr>
+<tr class="band"><td>A + B</td><td>logical sum, disjunction</td><td>at least one of A, B is true</td></tr>
+<tr><td>Ā (here ¬A)</td><td>denial</td><td>A is false</td></tr>
+<tr class="band"><td>A = B</td><td>equal truth value</td><td>same truth, not same number</td></tr>
+<tr><td>A ⇒ B</td><td>implication</td><td>A = AB, i.e. A¬B is false</td></tr>
+</table>
+<p class="small">These symbols stand for propositions, never for numbers. Order in a product does not matter: AB and BA say the same thing. Parentheses as in algebra: AB + C means (AB) + C.</p>
+</div>
+<div class="card" style="flex:1">
+<p class="t">The obvious identities (1.12)</p>
+<ul>
+<li>Idempotence: AA = A, A + A = A</li>
+<li>Commutativity: AB = BA, A + B = B + A</li>
+<li>Associativity: A(BC) = (AB)C</li>
+<li>Distributivity: A(B + C) = AB + AC and A + BC = (A + B)(A + C)</li>
+<li>Duality: ¬(AB) = ¬A + ¬B and ¬(A + B) = ¬A ¬B</li>
+</ul>
+<p class="small">Also useful: if B = AD then A¬B = ¬B and B¬A = ¬A (1.13).</p>
+</div>
+</div>
+<p class="note">Most primitive axiom of plausible reasoning: two propositions with the same truth value are equally plausible. Trivial, yet Boole himself slipped on it in 1854.</p>
+<p class="footer">Jaynes, §1.5 · Boole (1854) · Keynes (1921)</p>
+<aside>Notation chapter. Jaynes writes negation with a bar over the letter; the slide uses the ¬ sign for the same thing. He notes that Boole's own 1854 book mistakenly identified two different propositions and then saw no contradiction in their different plausibilities; Boole corrected this in 1857.</aside>
+</section>
+<section id="implication" class="foot" data-transition="fade">
+<div class="head">
+<p class="eyebrow">A TRICKY POINT</p>
+<h2>“Implies” is not “is deducible from”</h2>
+</div>
+<div class="row">
+<div class="col" style="width:620px">
+<table>
+<tr class="hd"><th style="width:30%; text-align:center">A</th><th style="width:30%; text-align:center">B</th><th style="text-align:center">A ⇒ B</th></tr>
+<tr><td style="text-align:center">true</td><td style="text-align:center">true</td><td style="text-align:center">true</td></tr>
+<tr class="band"><td style="text-align:center">true</td><td style="text-align:center">false</td><td style="text-align:center">false</td></tr>
+<tr><td style="text-align:center">false</td><td style="text-align:center">true</td><td style="text-align:center">true</td></tr>
+<tr class="band"><td style="text-align:center">false</td><td style="text-align:center">false</td><td style="text-align:center">true</td></tr>
+</table>
+<p class="small">A ⇒ B is false in exactly one case: A true and B false. That is all the strong syllogisms (1.1) and (1.2) ever use.</p>
+</div>
+<div class="col grow">
+<div class="card">
+<p class="t">What A ⇒ B asserts</p>
+<p class="b">Only that A = AB. Nothing about whether A or B is true, and nothing about B following from A by any argument.</p>
+</div>
+<div class="card hi">
+<p class="t">Startling consequences</p>
+<p class="b">Every true proposition implies every other true one. A false proposition implies everything. “Beethoven outlived Berlioz” is false, yet hardly self-contradictory.</p>
+</div>
+<div class="card tl">
+<p class="t">Deducibility is a different thing</p>
+<p class="b">Whether B can be deduced from A depends on the whole toolbox of propositions we accept. This distinction matters in the Gödel discussion of Chapter 2.</p>
+</div>
+</div>
+</div>
+<p class="footer">Jaynes, §1.5 · Jaynes calls “implication” an unfortunate choice of word</p>
+<aside>Ordinary language takes "A implies B" to mean B is deducible from A. Formal logic means only that A and AB have the same truth value. Confusing the two is a source of serious error.</aside>
+</section>
+<section id="adequate" class="foot alt" data-transition="fade">
+<div class="head">
+<p class="eyebrow">1.6 ADEQUATE SETS OF OPERATIONS</p>
+<h2>How few operations does the robot need?</h2>
+</div>
+<div class="row center">
+<div class="card">
+<p class="sym">{AND, OR, NOT}</p>
+<p class="t">Adequate, by construction</p>
+<p class="b">Any logic function of n propositions is a logical sum of the basic conjunctions on which it is true: disjunctive normal form. Of the 2³² functions of five propositions, only the contradiction A¬A needs anything else.</p>
+</div>
+<x-shape kind="arrow-right" class="arrow"></x-shape>
+<div class="card">
+<p class="sym">{AND, NOT}</p>
+<p class="t">OR is not needed</p>
+<p class="b">Duality: A + B = ¬(¬A ¬B). Neither of the two survivors can be built from the other, so this is a minimal pair. Chapter 2 only needs rules for these two.</p>
+</div>
+<x-shape kind="arrow-right" class="arrow"></x-shape>
+<div class="card hi">
+<p class="sym">{NAND}</p>
+<p class="t">One operation suffices</p>
+<p class="b">A↑B ≡ ¬(AB). Then ¬A = A↑A, AB = (A↑B)↑(A↑B), A + B = (A↑A)↑(B↑B). NOR alone works just as well.</p>
+</div>
+</div>
+<p class="note">This is why a chip of four NAND gates, and nothing else, can build any logic circuit. For the robot, the lesson is that an adequate set of <b>rules for plausibility</b> only has to cover conjunction and negation.</p>
+<p class="footer">Jaynes, §1.6 · equations (1.17) to (1.27)</p>
+<aside>By enumeration: with n propositions the "space" has 2 to the n points and there are 2 to the 2 to the n logic functions. Each one true somewhere is a sum of basic conjunctions. Duality removes OR. NAND or NOR alone generate everything. Footnote 4 asks whether these are the only two commands any computer program needs.</aside>
+</section>
+<section id="desiderata" class="foot" data-transition="fade">
+<div class="head">
+<p class="eyebrow">1.7 THE BASIC DESIDERATA</p>
+<h2>Three requirements, and nothing else</h2>
+</div>
+<div class="row">
+<div class="card">
+<p class="eyebrow">I · (1.28)</p>
+<p class="t">Degrees of plausibility are represented by real numbers</p>
+<p class="b">Forced by hardware: the brain must store and update them as some physical quantity. Convention: greater plausibility, greater number. Continuity: an infinitesimal change in plausibility is an infinitesimal change in the number.</p>
+</div>
+<div class="card">
+<p class="eyebrow">II · (1.38)</p>
+<p class="t">Qualitative correspondence with common sense</p>
+<p class="b">The robot reasons at least qualitatively like humans try to: in the directions given by the weak syllogisms. This fixes the sense of each change, never its size.</p>
+</div>
+<div class="card hi">
+<p class="eyebrow">III · (1.39)</p>
+<p class="t">Consistency, in three senses</p>
+<ul>
+<li><b>(a)</b> Every way of reasoning to a conclusion gives the same result</li>
+<li><b>(b)</b> All relevant evidence is used; none is ideologically ignored</li>
+<li><b>(c)</b> Equivalent states of knowledge get equivalent plausibilities</li>
+</ul>
+</div>
+</div>
+<p class="statement">Desiderata, not axioms: they state goals, not truths. Most students are surprised that the search ends here. These conditions determine the rules uniquely.</p>
+<p class="footer">Jaynes, §1.7 · I, II and IIIa are structural; IIIb and IIIc are interface conditions to the outer world</p>
+<aside>The heart of the chapter. Three desiderata, the third in three parts. Chapter 2 shows there is exactly one set of mathematical operations for manipulating plausibilities that has all these properties. Jaynes notes that comparative theories based only on orderings turn out no simpler, see Appendix A.</aside>
+</section>
+<section id="desideratum-two" class="foot" data-transition="fade">
+<div class="head">
+<p class="eyebrow">DESIDERATUM II, SPELLED OUT</p>
+<h2>Common sense fixes the direction, not the amount</h2>
+</div>
+<div class="row center">
+<div class="card tl">
+<p class="t">Notation first</p>
+<p class="b"><b>A|B</b> is the plausibility of A given that B is true, a real number (Keynes, Cox). <b>A|BC</b>: A given both B and C. <b>(A|B) &gt; (C|B)</b>: given B, A is more plausible than C.</p>
+<p class="small">Never defined when the premises contradict each other: B and C in A|BC are always compatible.</p>
+</div>
+<div class="col grow">
+<div class="card">
+<p class="t">Suppose the information changes from C to C′ such that</p>
+<p class="b">(A|C′) &gt; (A|C) &nbsp;&nbsp;&nbsp; A gets more plausible (1.34)</p>
+<p class="b">(B|AC′) = (B|AC) &nbsp;&nbsp;&nbsp; B given A is unchanged (1.35)</p>
+</div>
+<x-shape kind="arrow-down" class="varrow"></x-shape>
+<div class="card hi">
+<p class="t">Then the robot must have</p>
+<p class="b">(AB|C′) ≥ (AB|C) &nbsp;&nbsp;&nbsp; the pair never gets less plausible (1.36)</p>
+<p class="b">(¬A|C′) &lt; (¬A|C) &nbsp;&nbsp;&nbsp; the denial must lose (1.37)</p>
+</div>
+</div>
+</div>
+<p class="note">Add continuity: if A|C moves only infinitesimally, so do AB|C and ¬A|C. Where these requirements are actually used, and why, is shown in Chapter 2.</p>
+<p class="footer">Jaynes, §1.7 · equations (1.29) to (1.38)</p>
+<aside>Spells out what "qualitative correspondence with common sense" means in formulas. Only the sense of direction is fixed. These conditions, together with continuity, are what Chapter 2 uses to pin down the functional equations.</aside>
+</section>
+<section id="mind-projection" class="foot alt" data-transition="fade">
+<div class="head">
+<p class="eyebrow">1.8 COMMENTS · COMMON LANGUAGE VS. FORMAL LOGIC</p>
+<h2>The mind projection fallacy</h2>
+</div>
+<div class="row">
+<div class="card tl">
+<p class="sym">“The room is noisy.”</p>
+<p class="t">Epistemological</p>
+<p class="b">Expresses the speaker’s own perception. A statement about a state of mind.</p>
+</div>
+<div class="card hi">
+<p class="sym">“There is noise in the room.”</p>
+<p class="t">Ontological</p>
+<p class="b">Asserts the physical existence of something. A statement about the world.</p>
+</div>
+<div class="card">
+<p class="sym">The verb “is”</p>
+<p class="t">Two meanings, one word</p>
+<p class="b">English disguises epistemological statements as ontological ones. Turkish uses different words, so a visitor who picks the wrong one is not understood.</p>
+</div>
+</div>
+<p class="statement">The fallacy: taking one’s own private thoughts and sensations to be realities existing externally in Nature.</p>
+<p class="note">Jaynes blames it for much of what goes wrong in probability theory, in philosophy, in Gestalt psychology and in physicists’ attempts to explain quantum theory. Also in these comments: a human mental state has many coordinates (plausible, desirable, important, amusing); the robot keeps only one, on purpose.</p>
+<p class="footer">Jaynes, §1.8 and §1.8.1</p>
+<aside>Named here for the first time; it recurs throughout the book. The related point: common language is not less precise than formal logic, only richer in nuance, and translating between them needs care. Section 1.8.2 answers nitpickers about the term Boolean algebra, predicate calculus and multi-valued logics.</aside>
+</section>
+<section id="sources" class="alt foot" data-transition="fade">
+<div class="head">
+<p class="eyebrow">SOURCES</p>
+<h2>About these notes</h2>
+</div>
+<p class="note">E. T. Jaynes, <i>Probability Theory: The Logic of Science</i>, edited by G. Larry Bretthorst (Cambridge University Press, 2003). Chapter 1, “Plausible reasoning”.</p>
+<p class="note">Unofficial study notes written in our own words, not affiliated with the author, the editor or the publisher. Short quotations are Jaynes's and are marked as such; equation and section numbers refer to the book. Diagrams and charts are our own schematics of ideas in the chapter. The book is worth buying and reading in full.</p>
+<p class="small">Notes text © the deck author, CC BY-NC-SA 4.0. Quoted passages remain © their copyright holders.</p>
+<aside>Attribution slide required by the publishing checklist: citation, non-affiliation, licence.</aside>
+</section>
+<section id="next" class="dark foot">
+<div class="head">
+<p class="eyebrow">WHERE THIS LEADS</p>
+<h2>From three desiderata to the rules of probability</h2>
+</div>
+<div class="row center">
+<p class="node" style="width:340px">Desiderata<br>I, II, III</p>
+<x-shape kind="arrow-right" class="arrow"></x-shape>
+<p class="node" style="width:380px">Chapter 2<br>functional equations (Cox)</p>
+<x-shape kind="arrow-right" class="arrow"></x-shape>
+<p class="node" style="width:380px">The product rule<br>and the sum rule</p>
+<x-shape kind="arrow-right" class="arrow"></x-shape>
+<p class="node hi" style="width:380px">Probability theory<br>as extended logic</p>
+</div>
+<div class="row">
+<div class="card">
+<p class="t">Carry forward</p>
+<ul>
+<li>Probability is extended logic, not a theory of chance</li>
+<li>The weak syllogisms are what Chapter 2 makes quantitative</li>
+<li>Deductive logic will fall out as a limiting case</li>
+</ul>
+</div>
+<div class="card">
+<p class="t">Watch for</p>
+<ul>
+<li>“Implies” means A = AB, never deducibility</li>
+<li>Logical links are not causal links</li>
+<li>The mind projection fallacy, everywhere</li>
+</ul>
+</div>
+</div>
+<p class="footer">Jaynes, Probability Theory: The Logic of Science, Chapter 1 · next: Chapter 2, The quantitative rules</p>
+<aside>Closing slide. The desiderata are the entire input; everything else in the book is a theorem. Chapter 2 derives the product and sum rules, and shows the rules include deductive logic as a special case, equations (2.69) and (2.70).</aside>
+</section>
+</div>
+<div class="nav l" title="Previous (←)"></div>
+<div class="nav r" title="Next (→)"></div>
+<div class="hud">
+  <button id="b-prev" title="Previous (←)">‹</button>
+  <span id="counter"></span>
+  <button id="b-next" title="Next (→)">›</button>
+  <button id="b-notes" title="Speaker notes (N)">notes</button>
+  <button id="b-list" title="Slide list (?)">slides</button>
+  <button id="b-full" title="Fullscreen (F)">⛶</button>
+  <span class="decknav"><a class="home" href="index.html" title="This book's decks">index</a><a class="home" href="ch02-quantitative-rules.html" title="Next: The Quantitative Rules">Ch 2 ›</a></span>
+</div>
+<div class="panel" id="notes"></div>
+<div class="list" id="list">
+  <h3>Plausible Reasoning</h3>
+  <ol>
+<li><a href="#1">Plausible reasoning</a></li>
+<li><a href="#2">The policeman does not deduce. He judges plausibility.</a></li>
+<li><a href="#3">Deduction: conclusions as certain as the premises</a></li>
+<li><a href="#4">Weak syllogisms: the conclusion moves</a></li>
+<li><a href="#5">“A implies B” says nothing about what causes what</a></li>
+<li><a href="#6">Plausibility depends on what you already knew</a></li>
+<li><a href="#7">Model it like physics. Then build the machine.</a></li>
+<li><a href="#8">An imaginary being whose brain we design</a></li>
+<li><a href="#9">The robot’s vocabulary</a></li>
+<li><a href="#10">“Implies” is not “is deducible from”</a></li>
+<li><a href="#11">How few operations does the robot need?</a></li>
+<li><a href="#12">Three requirements, and nothing else</a></li>
+<li><a href="#13">Common sense fixes the direction, not the amount</a></li>
+<li><a href="#14">The mind projection fallacy</a></li>
+<li><a href="#15">About these notes</a></li>
+<li><a href="#16">From three desiderata to the rules of probability</a></li>
+  </ol>
+  <p class="keys"><kbd>→</kbd> <kbd>space</kbd> next · <kbd>←</kbd> previous · <kbd>Home</kbd>/<kbd>End</kbd> · <kbd>N</kbd> notes · <kbd>?</kbd> this list · <kbd>F</kbd> fullscreen · <kbd>Esc</kbd> close. Link to a slide with <kbd>#N</kbd> in the URL.</p>
+</div>
+<script>
+
+(function () {
+  const stage = document.querySelector('.stage');
+  const slides = [...stage.querySelectorAll(':scope > section')];
+  const n = slides.length;
+  let cur = -1;
+
+  function fit() {
+    const k = Math.min(innerWidth / 1920, innerHeight / 1080);
+    stage.style.transform = `translate(${-960 * k}px, ${-540 * k}px) scale(${k})`;
+  }
+  addEventListener('resize', fit); fit();
+
+  // <x-connector x1 y1 x2 y2 head route> → an SVG line with a filled head, drawn once the slide is laid out.
+  function drawConnectors(sec) {
+    sec.querySelectorAll('x-connector:not([data-drawn])').forEach(c => {
+      c.dataset.drawn = '1';
+      if (!c.hasAttribute('x1')) return;
+      const cs = getComputedStyle(c);
+      const color = cs.color, sw = parseFloat(cs.borderTopWidth) || 2, dashed = cs.borderTopStyle === 'dashed';
+      let x1 = +c.getAttribute('x1'), y1 = +c.getAttribute('y1'), x2 = +c.getAttribute('x2'), y2 = +c.getAttribute('y2');
+      const head = c.getAttribute('head') || 'end', route = c.getAttribute('route') || 'straight';
+      let pts = [[x1, y1]];
+      if (route === 'hv') pts.push([x2, y1]);
+      else if (route === 'vh') pts.push([x1, y2]);
+      else if (route === 'elbow') {
+        if (Math.abs(x2 - x1) >= Math.abs(y2 - y1)) { const mx = (x1 + x2) / 2; pts.push([mx, y1], [mx, y2]); }
+        else { const my = (y1 + y2) / 2; pts.push([x1, my], [x2, my]); }
+      }
+      pts.push([x2, y2]);
+      const hs = head === 'both' || head === 'end', hst = head === 'both' || head === 'start';
+      const shorten = (a, b, d) => { const L = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return [b[0] - (b[0] - a[0]) * d / L, b[1] - (b[1] - a[1]) * d / L]; };
+      if (hs) pts[pts.length - 1] = shorten(pts[pts.length - 2], pts[pts.length - 1], 2 * sw);
+      if (hst) pts[0] = shorten(pts[1], pts[0], 2 * sw);
+      const id = 'h' + Math.random().toString(36).slice(2, 8);
+      const ns = 'http://www.w3.org/2000/svg';
+      const svg = document.createElementNS(ns, 'svg'); svg.setAttribute('class', 'xc');
+      svg.innerHTML = `<defs><marker id="${id}" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="${color}"/></marker>` +
+        (hst ? `<marker id="${id}s" orient="auto-start-reverse" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="${color}"/></marker>` : '') + `</defs>`;
+      const p = document.createElementNS(ns, 'polyline');
+      p.setAttribute('points', pts.map(q => q.join(',')).join(' '));
+      p.setAttribute('fill', 'none'); p.setAttribute('stroke', color); p.setAttribute('stroke-width', sw);
+      p.setAttribute('stroke-linecap', 'round'); p.setAttribute('stroke-linejoin', 'round');
+      if (dashed) p.setAttribute('stroke-dasharray', `${3 * sw} ${2.5 * sw}`);
+      if (hs) p.setAttribute('marker-end', `url(#${id})`);
+      if (hst) p.setAttribute('marker-start', `url(#${id}s)`);
+      svg.appendChild(p);
+      c.replaceWith(svg);
+    });
+  }
+
+  const counter = document.getElementById('counter');
+  const notes = document.getElementById('notes');
+  const list = document.getElementById('list');
+  function show(i, push = true) {
+    i = Math.max(0, Math.min(n - 1, i));
+    if (i === cur) return;
+    if (cur >= 0) slides[cur].classList.remove('active');
+    cur = i;
+    const s = slides[cur];
+    s.classList.add('active');
+    drawConnectors(s);
+    counter.textContent = `${cur + 1} / ${n}`;
+    const a = s.querySelector(':scope > aside');
+    notes.innerHTML = '<h4>SPEAKER NOTES</h4>' + (a ? html(a.textContent) : '<i>No notes for this slide.</i>');
+    list.querySelectorAll('li').forEach((li, k) => li.classList.toggle('cur', k === cur));
+    if (push) history.replaceState(null, '', '#' + (cur + 1));
+  }
+  const html = t => t.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+  function fromHash() { const m = location.hash.match(/\d+/); show(m ? +m[0] - 1 : 0, false); }
+  addEventListener('hashchange', fromHash);
+
+  const toggle = el => el.classList.toggle('open');
+  addEventListener('keydown', e => {
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    switch (e.key) {
+      case 'ArrowRight': case 'ArrowDown': case 'PageDown': case ' ': case 'j': case 'l': show(cur + 1); break;
+      case 'ArrowLeft': case 'ArrowUp': case 'PageUp': case 'Backspace': case 'k': case 'h': show(cur - 1); break;
+      case 'Home': show(0); break;
+      case 'End': show(n - 1); break;
+      case 'n': case 'N': toggle(notes); break;
+      case '?': case 'o': case 'O': toggle(list); break;
+      case 'f': case 'F': document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); break;
+      case 'Escape': notes.classList.remove('open'); list.classList.remove('open'); break;
+      default: return;
+    }
+    e.preventDefault();
+  });
+  document.querySelector('.nav.l').onclick = () => show(cur - 1);
+  document.querySelector('.nav.r').onclick = () => show(cur + 1);
+  document.getElementById('b-prev').onclick = () => show(cur - 1);
+  document.getElementById('b-next').onclick = () => show(cur + 1);
+  document.getElementById('b-notes').onclick = () => toggle(notes);
+  document.getElementById('b-list').onclick = () => toggle(list);
+  document.getElementById('b-full').onclick = () => document.documentElement.requestFullscreen();
+  list.addEventListener('click', e => { if (e.target.tagName === 'A') { list.classList.remove('open'); } });
+  let tx = null;
+  addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, { passive: true });
+  addEventListener('touchend', e => { if (tx === null) return; const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 50) show(cur + (dx < 0 ? 1 : -1)); tx = null; });
+
+  fromHash();
+})();
+</script>
+</body>
+</html>

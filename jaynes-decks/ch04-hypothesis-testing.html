@@ -1,0 +1,978 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elementary Hypothesis Testing</title>
+<!-- Built from ch04-hypothesis-testing/ by build.py. Fonts load from Google Fonts when online;
+     offline the deck falls back to Georgia and the system sans-serif. -->
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400..700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&amp;display=swap">
+<style>
+/* ---- deck.css (shared look) ---- */
+body { font-family: 'IBM Plex Sans', Arial, sans-serif; color: #1C2433; }
+section { padding: 128px; background: #F7F4EC; display: flex; flex-direction: column; gap: 32px; }
+section.alt { background: #EDE7D9; }
+section.dark { background: #152238; }
+section.foot { padding: 128px 128px 160px; }
+
+h1 { font-family: 'EB Garamond', Georgia, serif; font-size: 120px; font-weight: 600; line-height: 1.05; color: #152238; }
+h2 { font-family: 'EB Garamond', Georgia, serif; font-size: 64px; font-weight: 600; line-height: 1.1; color: #152238; }
+h3 { font-family: 'EB Garamond', Georgia, serif; font-size: 36px; font-weight: 600; line-height: 1.2; color: #152238; }
+p { font-size: 32px; line-height: 1.4; color: #3D4756; }
+ul, ol { font-size: 28px; line-height: 1.4; color: #3D4756; padding-left: 36px; }
+
+.dark h1, .dark h2, .dark h3 { color: #F7F4EC; }
+.dark p { color: #C9D1DC; }
+
+.head { display: flex; flex-direction: column; gap: 8px; }
+.eyebrow { font-size: 24px; font-weight: 600; letter-spacing: 3px; color: #B8622A; }
+.lead { font-size: 36px; line-height: 1.35; color: #1C2433; }
+.dark .lead { color: #C9D1DC; }
+.small { font-size: 24px; line-height: 1.35; color: #6B7482; }
+.dark .small { color: #8E9AAD; }
+.note { font-size: 28px; line-height: 1.4; color: #3D4756; }
+.statement { font-family: 'EB Garamond', Georgia, serif; font-size: 48px; line-height: 1.25; color: #152238; }
+.dark .statement { color: #F7F4EC; }
+.accent { color: #B8622A; }
+.teal { color: #2B7A78; }
+
+.row { display: flex; gap: 32px; align-items: stretch; }
+.col { display: flex; flex-direction: column; gap: 24px; }
+.grow { flex: 1; }
+.center { align-items: center; }
+
+.card { flex: 1; background: #FFFDF8; border: 2px solid #D9D0BC; border-radius: 16px; padding: 28px 32px; display: flex; flex-direction: column; gap: 14px; }
+.card .t { font-size: 30px; font-weight: 600; line-height: 1.25; color: #152238; }
+.card .b { font-size: 27px; line-height: 1.4; color: #3D4756; }
+.card .sym { font-family: 'EB Garamond', Georgia, serif; font-size: 56px; line-height: 1.1; color: #152238; }
+.card.hi { border-color: #B8622A; background: #FBEFE4; }
+.card.tl { border-color: #2B7A78; background: #E6F2F1; }
+.dark .card { background: #1E3050; border-color: #3A4D70; }
+.dark .card .t { color: #F7F4EC; }
+.dark .card .b { color: #C9D1DC; }
+.dark .card .sym { color: #F7F4EC; }
+
+.syl { flex: 1; background: #FFFDF8; border: 2px solid #D9D0BC; border-radius: 16px; padding: 28px 32px; display: flex; flex-direction: column; gap: 12px; }
+.syl.strong { border-color: #152238; }
+.syl .tag { font-size: 24px; font-weight: 600; letter-spacing: 2px; color: #B8622A; }
+.syl .prem { font-size: 30px; line-height: 1.3; color: #3D4756; }
+.syl hr { border-top: 3px solid #152238; }
+.syl .conc { font-size: 30px; line-height: 1.3; font-weight: 600; color: #152238; }
+.syl .ex { font-size: 24px; line-height: 1.35; color: #2B7A78; }
+
+.arrow { align-self: center; width: 64px; height: 32px; background: #B8622A; }
+.varrow { align-self: center; width: 32px; height: 56px; background: #B8622A; }
+.node { background: #FFFDF8; border: 2px solid #152238; border-radius: 16px; padding: 24px 32px; font-size: 30px; line-height: 1.3; font-weight: 600; color: #152238; text-align: center; }
+.node.hi { background: #152238; color: #F7F4EC; }
+.dark .node { background: #1E3050; border-color: #C9D1DC; color: #F7F4EC; }
+.dark .node.hi { background: #B8622A; border-color: #B8622A; }
+
+.pill { font-size: 24px; font-weight: 600; line-height: 1.2; color: #F7F4EC; background: #2B7A78; padding: 10px 24px; border-radius: 40px; }
+.pill.or { background: #B8622A; }
+
+.plus { font-family: 'EB Garamond', Georgia, serif; font-size: 64px; line-height: 1; color: #B8622A; align-self: center; }
+
+table { font-size: 28px; line-height: 1.3; color: #1C2433; width: 100%; }
+tr.hd { background: #152238; }
+tr.hd th { color: #F7F4EC; font-weight: 600; }
+tr.band { background: #EDE7D9; }
+
+.host { position: relative; width: 1664px; }
+.box { position: absolute; box-sizing: border-box; background: #FFFDF8; border: 2px solid #152238; border-radius: 16px; font-size: 30px; line-height: 1.3; font-weight: 600; color: #152238; text-align: center; display: flex; align-items: center; justify-content: center; padding: 16px 24px; }
+.lbl { position: absolute; font-size: 26px; line-height: 1.3; text-align: center; }
+.c-teal { color: #2B7A78; border-width: 4px; }
+.c-or { color: #B8622A; border-width: 4px; border-style: dashed; }
+
+.footer { position: absolute; left: 128px; bottom: 64px; width: 1664px; font-size: 24px; color: #7A8290; }
+.dark .footer { color: #8E9AAD; }
+
+.eq { font-family: 'EB Garamond', Georgia, serif; font-size: 40px; line-height: 1.3; color: #152238; text-align: center; }
+.eq.big { font-size: 52px; }
+.eq.left { text-align: left; }
+.dark .eq { color: #F7F4EC; }
+.eqbox { background: #FFFDF8; border: 2px solid #D9D0BC; border-radius: 16px; padding: 24px 32px; display: flex; flex-direction: column; gap: 10px; }
+.eqbox.hi { border-color: #B8622A; background: #FBEFE4; }
+.eqbox .cap { font-size: 24px; line-height: 1.35; color: #6B7482; text-align: center; }
+.dark .eqbox { background: #1E3050; border-color: #3A4D70; }
+.dark .eqbox .cap { color: #8E9AAD; }
+.ball { width: 64px; height: 64px; background: #FFFDF8; border: 3px solid #152238; }
+.ball.black { background: #152238; }
+
+.dark ul, .dark ol { color: #C9D1DC; }
+
+.chart { display: flex; align-items: flex-end; gap: 12px; height: 300px; border-bottom: 2px solid #D9D0BC; }
+.chart .g { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; gap: 6px; height: 100%; }
+.chart .bar { width: 100%; background: #1A8CA8; border-radius: 4px 4px 0 0; }
+.chart .bar.or { background: #B8622A; }
+.chart .pair { display: flex; gap: 4px; align-items: flex-end; height: 100%; }
+.chart .pair .bar { flex: 1; }
+.chart .v { font-size: 24px; line-height: 1.1; color: #3D4756; text-align: center; }
+.xl { display: flex; gap: 12px; }
+.xl p { flex: 1; font-size: 24px; line-height: 1.2; color: #6B7482; text-align: center; }
+.legend { display: flex; gap: 32px; align-items: center; }
+.legend .sw { width: 28px; height: 28px; border-radius: 6px; background: #1A8CA8; }
+.legend .sw.or { background: #B8622A; }
+.legend p { font-size: 24px; color: #3D4756; }
+.quote { font-family: 'EB Garamond', Georgia, serif; font-size: 40px; line-height: 1.3; color: #152238; border-left: 6px solid #B8622A; padding-left: 32px; }
+.dark .quote { color: #F7F4EC; }
+.steps { display: flex; flex-direction: column; gap: 16px; }
+.step { display: flex; gap: 24px; align-items: flex-start; }
+.step .n { font-family: 'EB Garamond', Georgia, serif; font-size: 44px; line-height: 1; color: #B8622A; width: 56px; }
+.step .b { font-size: 28px; line-height: 1.4; color: #3D4756; flex: 1; }
+.dark .step .b { color: #C9D1DC; }
+.ball.red { background: #B8622A; border-color: #B8622A; }
+
+
+/* ---- base rules the Slides viewer applies ---- */
+* { margin: 0; }
+.stage > section { width: 1920px !important; height: 1080px !important; overflow: hidden !important;
+  box-sizing: border-box !important; position: relative; isolation: isolate; }
+.stage > section > aside, noscript { display: none !important; }
+p, li, h1, h2, h3, td, th { overflow-wrap: break-word; text-wrap: pretty; }
+table { width: 100%; border-collapse: separate; border-spacing: 0; border: solid #0003; border-width: 2px 0 0 2px; }
+th, td { padding: .35em .6em; text-align: left; border: solid #0003; border-width: 0 2px 2px 0; }
+x-shape, x-icon, x-embed { display: block; }
+x-shape[kind="arrow-right"] { clip-path: polygon(0 25%, 60% 25%, 60% 0, 100% 50%, 60% 100%, 60% 75%, 0 75%); }
+x-shape[kind="arrow-down"] { clip-path: polygon(25% 0, 75% 0, 75% 60%, 100% 60%, 50% 100%, 0 60%, 25% 60%); }
+x-shape[kind="arrow-left"] { clip-path: polygon(100% 25%, 40% 25%, 40% 0, 0 50%, 40% 100%, 40% 75%, 100% 75%); }
+x-shape[kind="arrow-up"] { clip-path: polygon(25% 100%, 75% 100%, 75% 40%, 100% 40%, 50% 0, 0 40%, 25% 40%); }
+x-shape[kind="ellipse"] { border-radius: 50%; box-sizing: border-box; }
+x-connector { display: block; position: absolute; left: 0; top: 0; width: 0; height: 0; border-style: solid; border-width: 2px; }
+svg.xc { position: absolute; left: 0; top: 0; width: 1px; height: 1px; overflow: visible; pointer-events: none; }
+
+/* ---- the viewer chrome ---- */
+html, body { height: 100%; }
+body { background: #0E1626; overflow: hidden; }
+.stage { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px;
+  transform-origin: 0 0; box-shadow: 0 8px 48px rgba(0,0,0,.45); }
+.stage > section { display: none; }
+.stage > section.active { display: flex; animation: fadein .35s ease-out both; }
+@keyframes fadein { from { opacity: 0; } }
+.hud { position: fixed; right: 20px; bottom: 14px; font: 14px/1.4 'IBM Plex Sans', system-ui, sans-serif;
+  color: #8E9AAD; display: flex; gap: 16px; align-items: center; user-select: none; }
+.hud button { background: none; border: 1px solid #3A4D70; color: #8E9AAD; border-radius: 6px;
+  padding: 2px 10px; font: inherit; cursor: pointer; }
+.hud button:hover, .hud a:hover { color: #F7F4EC; border-color: #8E9AAD; }
+.hud .decknav { display: flex; gap: 8px; }
+.hud a { color: #8E9AAD; text-decoration: none; border: 1px solid #3A4D70; border-radius: 6px; padding: 2px 10px; }
+.nav { position: fixed; top: 0; bottom: 0; width: 20%; cursor: pointer; }
+.nav.l { left: 0; } .nav.r { right: 0; }
+.panel { position: fixed; left: 0; right: 0; bottom: 0; max-height: 40vh; overflow: auto; display: none;
+  background: #F7F4EC; color: #1C2433; border-top: 4px solid #B8622A; padding: 20px 32px 28px;
+  font: 18px/1.5 'IBM Plex Sans', system-ui, sans-serif; }
+.panel.open { display: block; }
+.panel h4 { font: 600 13px/1 'IBM Plex Sans', system-ui, sans-serif; letter-spacing: 2px; color: #B8622A; margin-bottom: 10px; }
+.list { position: fixed; inset: 0; background: rgba(14,22,38,.94); color: #F7F4EC; overflow: auto; display: none;
+  padding: 48px 64px; font: 18px/1.5 'IBM Plex Sans', system-ui, sans-serif; }
+.list.open { display: block; }
+.list h3 { font: 600 28px/1.2 'EB Garamond', Georgia, serif; margin-bottom: 20px; }
+.list ol { columns: 2; column-gap: 48px; padding-left: 28px; }
+.list li { margin-bottom: 6px; break-inside: avoid; }
+.list a { color: #F7F4EC; text-decoration: none; }
+.list a:hover { color: #B8622A; }
+.list li.cur a { color: #B8622A; font-weight: 600; }
+.list .keys { margin-top: 28px; color: #8E9AAD; font-size: 15px; }
+.list kbd { background: #1E3050; border: 1px solid #3A4D70; border-radius: 4px; padding: 1px 6px; font: inherit; }
+</style>
+</head>
+<body>
+<div class="stage">
+<section id="cover" class="dark" data-transition="fade">
+<p class="eyebrow">E. T. JAYNES · PROBABILITY THEORY: THE LOGIC OF SCIENCE · CHAPTER 4</p>
+<h1>Elementary hypothesis testing</h1>
+<p class="lead" style="width:1300px">How the robot’s mind is driven in one direction or the other by evidence: Bayes’ theorem, evidence in decibels, a quality-control test, and the resurrection of a dead hypothesis.</p>
+<div class="grow"></div>
+<div class="col" style="gap:8px">
+<p class="statement" style="width:1400px">“I conceive the mind as a moving thing, and arguments as the motive forces driving it in one direction or the other.”</p>
+<p class="small">John Craig (1699), the chapter’s epigraph. Change one word, arguments to evidence, and it describes the present attitude.</p>
+</div>
+<aside>Chapter 4 turns from sampling distributions to the inverse problem: given the data, which hypothesis? The whole chapter is the product rule applied with a different choice of propositions, but the consequences, especially for several hypotheses at once, are not found in the orthodox literature.</aside>
+</section>
+<section id="roadmap" class="foot" data-transition="fade">
+<div class="head">
+<p class="eyebrow">THE PLAN OF THE CHAPTER</p>
+<h2>From two hypotheses to infinitely many, with one principle</h2>
+</div>
+<div class="row center">
+<div class="card">
+<p class="eyebrow">4.1 – 4.2</p>
+<p class="t">Priors, Bayes, evidence</p>
+<p class="b">What prior information is, the product rule as Bayes’ theorem, and evidence in decibels for two hypotheses and binary data.</p>
+</div>
+<x-shape kind="arrow-right" class="arrow"></x-shape>
+<div class="card">
+<p class="eyebrow">4.3 – 4.4</p>
+<p class="t">Many hypotheses</p>
+<p class="b">Why the additive form cannot extend beyond two hypotheses, and how a third, nearly dead hypothesis comes back to life.</p>
+</div>
+<x-shape kind="arrow-right" class="arrow"></x-shape>
+<div class="card">
+<p class="eyebrow">4.5 – 4.7</p>
+<p class="t">Continuous parameters</p>
+<p class="b">Probability density functions from finite sets, an infinite number of hypotheses, the uniform prior, and compound hypotheses.</p>
+</div>
+<x-shape kind="arrow-right" class="arrow"></x-shape>
+<div class="card hi">
+<p class="eyebrow">4.8</p>
+<p class="t">Comments</p>
+<p class="b">Where the words come from, and why the orthodox literature cannot reach these results.</p>
+</div>
+</div>
+<p class="note">Everything comes from the product rule (3.1) with a different choice of propositions: X for prior information, H for a hypothesis, D for data. The running example is a box of widgets from one of eleven machines, which carries the chapter from two hypotheses to a continuous parameter.</p>
+<p class="footer">Jaynes, Chapter 4 overview · equations (4.1) to (4.3)</p>
+<aside>The chapter's surprise is that all of it collapses into one equation at the end, the posterior pdf (4.64), of which the discrete tests are special cases with delta-function priors.</aside>
+</section>
+<section id="principle" class="foot alt" data-transition="fade">
+<div class="head">
+<p class="eyebrow">4.1 PRIOR PROBABILITIES</p>
+<h2>Every probability is conditional on everything the robot knows</h2>
+</div>
+<div class="eqbox hi" style="width:1664px">
+<p class="cap">The fundamental principle of all probabilistic inference (4.1)</p>
+<p class="eq">To judge the truth or falsity of A, calculate P(A|E₁E₂⋯), conditional on all the evidence at hand.</p>
+</div>
+<div class="row">
+<div class="card">
+<p class="t">Honesty means all the evidence</p>
+<p class="b">Taking an arbitrarily chosen subset either ignores evidence we have or presumes evidence we do not have. So some information X is always available: at the least, everything since the robot left the factory. Nothing is “absolute”; inferences take the form P(A|DX).</p>
+</div>
+<div class="card tl">
+<p class="t">“Prior” is logical, not temporal</p>
+<p class="b">Prior information is whatever lies beyond the immediate data D. Surprising news that arrives after the data were gathered is still prior information. The split into “data” and “prior” is our bookkeeping choice; every split gives the same final result.</p>
+</div>
+<div class="card">
+<p class="t">Not a hidden premise, not Kant’s a priori</p>
+<p class="b">X is not a universally valid proposition about Nature, and not something knowable independently of experience. Four principles so far convert verbal prior information into numbers: group invariance, maximum entropy, marginalization, coding theory.</p>
+</div>
+</div>
+<p class="footer">Jaynes, §4.1 · equation (4.1)</p>
+<aside>Throwing away yesterday's knowledge in today's reasoning would put us below the level of wild animals; education and civilization would be impossible. In the sampling problems of Chapter 3 the prior information was hidden inside H, which is why the sampling-theory literature never even uses the term. Making X explicit is what turns the same product rule into a theory of inference.</aside>
+</section>
+<section id="bayes" class="foot" data-transition="fade">
+<div class="head">
+<p class="eyebrow">4.1 · THE PRODUCT RULE, RENAMED</p>
+<h2>Sampling probability, prior, posterior, likelihood: one rule</h2>
+</div>
+<div class="row">
+<div class="col grow" style="gap:20px">
+<div class="eqbox">
+<p class="cap">X = prior information, H = a hypothesis to be tested, D = the data; the product rule (4.2)</p>
+<p class="eq">P(DH|X) = P(D|HX) P(H|X) = P(H|DX) P(D|X)</p>
+</div>
+<div class="eqbox hi">
+<p class="cap">Solved for the posterior probability of H (4.3), the same mathematics as (3.50) to (3.51)</p>
+<p class="eq big">P(H|DX) = P(H|X) · P(D|HX) / P(D|X)</p>
+</div>
+<p class="note">Reading P(D|HX) with H fixed and D varying, it is the sampling distribution of Chapter 3. With D fixed and H varying, it is the <b>likelihood</b> L(H): not a probability for H, but a dimensionless function that becomes one after multiplication by a prior and a normalization. Constant factors in it are irrelevant.</p>
+</div>
+<div class="col" style="width:600px; flex:none; gap:20px">
+<div class="card tl">
+<p class="t">The asymmetry was an artifact</p>
+<p class="b">It seemed clear how to assign sampling probabilities but not priors, only because H was stated precisely and X was not. Specify X equally well and the same principles apply: “one man’s sampling probability is another man’s prior probability.”</p>
+</div>
+<div class="card">
+<p class="t">One kind of probability</p>
+<p class="b">Posterior means logically later in the chain, not later in time. One man’s prior is another man’s posterior. The names only refer to a particular way of organizing a calculation.</p>
+</div>
+</div>
+</div>
+<p class="footer">Jaynes, §4.1 · equations (4.2), (4.3)</p>
+<aside>Jaynes lists the scope: a chemical bond from NMR data, a medicine from clinical data, the earth's interior from seismic data, demand elasticity from economic data, a galaxy from telescopic data. If the posterior is near 1 or 0, act; if near 1/2, the robot is warning that the evidence is insufficient.</aside>
+</section>
+<section id="odds-evidence" class="foot alt" data-transition="fade">
+<div class="head">
+<p class="eyebrow">4.2 TESTING BINARY HYPOTHESES WITH BINARY DATA</p>
+<h2>Odds, then the logarithm of odds: evidence in decibels</h2>
+</div>
+<div class="row">
+<div class="col grow" style="gap:20px">
+<div class="eqbox">
+<p class="cap">Divide (4.3) for H by the same for ¬H; P(D|X) drops out. Odds on H (4.6), updated by a likelihood ratio (4.7)</p>
+<p class="eq">O(H|DX) = O(H|X) · P(D|HX) / P(D|¬HX)</p>
+</div>
+<div class="eqbox hi">
+<p class="cap">Evidence for H, in decibels (4.8), (4.9): terms now add</p>
+<p class="eq">e(H|DX) ≡ 10 log₁₀ O(H|DX) = e(H|X) + 10 log₁₀ [P(D|HX)/P(D|¬HX)]</p>
+</div>
+<div class="eqbox">
+<p class="cap">Several logically independent pieces of data, given HX and given ¬HX (4.13)</p>
+<p class="eq">e(H|DX) = e(H|X) + 10 Σᵢ log₁₀ [P(Dᵢ|HX)/P(Dᵢ|¬HX)]</p>
+</div>
+</div>
+<div class="col" style="width:560px; flex:none; gap:16px">
+<table>
+<tr class="hd"><th>e (db)</th><th>odds O</th><th>probability p</th></tr>
+<tr><td>0</td><td>1 : 1</td><td>1/2</td></tr>
+<tr class="band"><td>3</td><td>2 : 1</td><td>2/3</td></tr>
+<tr><td>6</td><td>4 : 1</td><td>4/5</td></tr>
+<tr class="band"><td>10</td><td>10 : 1</td><td>10/11</td></tr>
+<tr><td>20</td><td>100 : 1</td><td>100/101</td></tr>
+<tr class="band"><td>30</td><td>1000 : 1</td><td>0.999</td></tr>
+<tr><td>40</td><td>10⁴ : 1</td><td>0.9999</td></tr>
+<tr class="band"><td>−e</td><td>1/O</td><td>1 − p</td></tr>
+</table>
+<p class="small">Table 4.1. Three scales, all monotonic functions of each other. 3 db is a factor of 2 (nearly); 10 db is a factor of 10 (exactly).</p>
+</div>
+</div>
+<p class="footer">Jaynes, §4.2 · equations (4.4) to (4.13) · Table 4.1</p>
+<aside>Base 10 rather than natural logarithms: Jaynes rewrote the section in natural logs, found that nobody knows what to make of a conclusion in nepers until it is translated back, and reluctantly returned to the old, ugly base 10 convention. Our minds are conditioned to base 10.</aside>
+</section>
+<section id="decibels" class="foot" data-transition="fade">
+<div class="head">
+<p class="eyebrow">4.2 · WHY DECIBELS</p>
+<h2>Our intuition fails near 0 and 1; a log scale is what we comprehend</h2>
+</div>
+<div class="row">
+<div class="card hi">
+<p class="sym">0.999 vs 0.9999</p>
+<p class="t">Does the difference mean a great deal to you?</p>
+<p class="b">It certainly did not to the writer. But +30 db against +40 db has a clear meaning after a short while living with it.</p>
+</div>
+<div class="card">
+<p class="sym">Weber–Fechner</p>
+<p class="t">Sensation is logarithmic in the stimulus</p>
+<p class="b">Almost always it is the relative change, not the absolute, that we perceive. Evidence relates to data in the most natural way: a given increment of evidence is a given increment of data.</p>
+</div>
+<div class="card tl">
+<p class="sym">1 db</p>
+<p class="t">The smallest perceptible step</p>
+<p class="b">In acoustics, a 1 db change is about the smallest our ears notice. With a little introspection, 1 db of evidence is about the smallest increment of plausibility our intuition can perceive.</p>
+</div>
+</div>
+<p class="note">So the factor 10 in the definition of evidence is as appropriate as the base 10. Nobody claims Weber–Fechner is a precise law for all sensations, but its usefulness is clear.</p>
+<p class="footer">Jaynes, §4.2 · Table 4.1 and the discussion around it · Stigler (1986c) on Fechner</p>
+<aside>Jaynes notes the odd grammar of "odds": like mathematics and physics, a singular noun in spite of appearances, though he admits to using it both ways as euphony dictates.</aside>
+</section>
+<section id="independence" class="foot alt" data-transition="fade">
+<div class="head">
+<p class="eyebrow">4.2 · LOGICAL VS. CAUSAL INDEPENDENCE</p>
+<h2>It is the robot’s probabilities that are independent, not the events</h2>
+</div>
+<div class="row">
+<div class="col grow" style="gap:20px">
+<div class="eqbox">
+<p class="cap">Data D = D₁D₂D₃⋯ (4.10); the likelihood ratio expands by the product rule (4.11)</p>
+<p class="eq">e(H|DX) = e(H|X) + 10 log₁₀ [P(D₁|HX)/P(D₁|¬HX)] + 10 log₁₀ [P(D₂|D₁HX)/P(D₂|D₁¬HX)] + ⋯</p>
+</div>
+<div class="eqbox hi">
+<p class="cap">When knowledge of D₁ does not change the probability of D₂ (4.12), one says D₁ and D₂ are “independent”</p>
+<p class="eq">P(D₂|D₁HX) = P(D₂|HX)</p>
+</div>
+<p class="note">A semantic confusion: in common language “independence” of events implies physical, causal independence. What is meant here is <b>logical</b> independence of the probabilities the robot assigns. Neither kind implies the other.</p>
+</div>
+<div class="col" style="width:620px; flex:none; gap:20px">
+<div class="card">
+<p class="t">Causally dependent, logically independent</p>
+<p class="b">Two events may influence each other, but for a scientist who has not yet discovered this, the probabilities representing his state of knowledge may be independent.</p>
+</div>
+<div class="card tl">
+<p class="t">Causally independent, logically dependent</p>
+<p class="b">The apple crop and the peach crop exert no influence on each other, yet we see a logical connection: news of one changes our knowledge of the other, so their probabilities are not independent.</p>
+</div>
+</div>
+</div>
+<p class="footer">Jaynes, §4.2 · equations (4.10) to (4.13) · the point has substantive consequences at (4.29)</p>
+<aside>Attributing dependence or independence to the events themselves would claim for the robot the power of psychokinesis: the mind projection fallacy again. Confusing the two has produced nonsense from psychology to quantum theory.</aside>
+</section>
+<section id="widgets" class="foot" data-transition="fade">
+<div class="head">
+<p class="eyebrow">4.2 · INDUSTRIAL QUALITY CONTROL, AFTER GOOD (1950)</p>
+<h2>Eleven machines, one unlabeled box: is this the bad batch?</h2>
+</div>
+<div class="row">
+<div class="col" style="width:640px; flex:none; gap:20px">
+<div class="card">
+<p class="t">The prior information X</p>
+<p class="b">Ten machines make one widget in six defective; the eleventh makes one in three. Each output sits in an unlabeled box. We pick a box and test a few widgets.</p>
+</div>
+<div class="card tl">
+<p class="t">Two hypotheses, by indifference</p>
+<p class="b">A ≡ bad batch (1/3 defective), B ≡ good batch (1/6). ¬A = B (4.14). P(A|X) = 1/11, so e(A|X) = 10 log₁₀(1/10) = −10 db (4.15), and e(B|X) = +10 db.</p>
+</div>
+</div>
+<div class="col grow" style="gap:20px">
+<div class="eqbox">
+<p class="cap">Sampling probabilities (4.17), (4.18); a bad widget adds (4.19), a good one adds (4.21)</p>
+<p class="eq">10 log₁₀ [(1/3)/(1/6)] = +3 db &nbsp;&nbsp;&nbsp;&nbsp; 10 log₁₀ [(2/3)/(5/6)] = −0.97 ≈ −1 db</p>
+</div>
+<div class="eqbox hi">
+<p class="cap">After n_b bad and n_g good widgets, with N large so the binomial applies (4.22)</p>
+<p class="eq big">e(A|DX) = e(A|X) + 3 n_b − n_g</p>
+</div>
+<div class="eqbox">
+<p class="cap">Threshold: the sample fraction of bad ones at which no evidence accumulates either way (4.24), (4.25)</p>
+<p class="eq">f_b > 1/4 favours A; exactly, f_t = log(5/4) / [log 2 + log(5/4)] = 0.2435</p>
+</div>
+</div>
+</div>
+<p class="footer">Jaynes, §4.2 · equations (4.14) to (4.25)</p>
+<aside>Only the numbers plus or minus 10 db matter; the eleven machines are there only because indifference is, so far, the one principle for turning raw information into numbers. Numbers deliberately unrealistic, following Good, to make points of principle. Twelve widgets with five bad: e = minus 10 plus 15 minus 7 = minus 2 db, raising the probability of a bad batch from 0.09 to about 0.4. The robot's mind is driven in one direction or the other in a very simple, direct way.</aside>
+</section>
+<section id="sequential" class="foot alt" data-transition="fade">
+<div class="head">
+<p class="eyebrow">4.2 · SEQUENTIAL INFERENCE</p>
+<h2>Evidence walks +3 for a bad widget, −1 for a good one</h2>
+</div>
+<div class="row">
+<div class="col" style="width:960px; flex:none; gap:8px">
+<div class="host" style="width:960px; height:320px">
+<svg style="position:absolute; left:0; top:0" width="960" height="320" viewBox="0 0 960 320" aria-label="Evidence for the bad batch after each of twelve tests: it starts at minus 10 db, rises 3 db on each bad widget and falls 1 db on each good one, ending at minus 2 db">
+<line x1="60" y1="60" x2="880" y2="60" stroke="#D9D0BC" stroke-width="2"/>
+<line x1="60" y1="160" x2="880" y2="160" stroke="#D9D0BC" stroke-width="2"/>
+<line x1="60" y1="260" x2="880" y2="260" stroke="#D9D0BC" stroke-width="2"/>
+<polyline points="60,260 128.3,200 196.7,220 265,160 333.3,180 401.7,200 470,140 538.3,160 606.7,100 675,120 743.3,140 811.7,160 880,100" fill="none" stroke="#1A8CA8" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="60" cy="260" r="7" fill="#1A8CA8"/><circle cx="128.3" cy="200" r="7" fill="#1A8CA8"/><circle cx="196.7" cy="220" r="7" fill="#1A8CA8"/><circle cx="265" cy="160" r="7" fill="#1A8CA8"/><circle cx="333.3" cy="180" r="7" fill="#1A8CA8"/><circle cx="401.7" cy="200" r="7" fill="#1A8CA8"/><circle cx="470" cy="140" r="7" fill="#1A8CA8"/><circle cx="538.3" cy="160" r="7" fill="#1A8CA8"/><circle cx="606.7" cy="100" r="7" fill="#1A8CA8"/><circle cx="675" cy="120" r="7" fill="#1A8CA8"/><circle cx="743.3" cy="140" r="7" fill="#1A8CA8"/><circle cx="811.7" cy="160" r="7" fill="#1A8CA8"/><circle cx="880" cy="100" r="7" fill="#1A8CA8"/>
+</svg>
+<p class="lbl" style="left:0; top:44px; width:50px; text-align:right">0</p>
+<p class="lbl" style="left:0; top:144px; width:50px; text-align:right">−5</p>
+<p class="lbl" style="left:0; top:244px; width:50px; text-align:right">−10</p>
+<p class="lbl" style="left:20px; top:280px; width:80px">test 0</p>
+<p class="lbl" style="left:440px; top:280px; width:60px">6</p>
+<p class="lbl" style="left:850px; top:280px; width:60px">12</p>
+</div>
+<p class="small">e(A|DX) in db for the sequence B G B G G B G B G G G B. Twelve widgets, five bad: −10 + 15 − 7 = −2 db (4.23); the probability of a bad batch rises from 0.09 to about 0.4.</p>
+</div>
+<div class="col grow" style="gap:20px">
+<div class="card hi">
+<p class="t">Where to stop is a value judgment</p>
+<p class="b">Nothing in probability theory says where the critical levels go. That depends on the cost of each wrong decision and of further tests: decision theory, Chapters 13 and 14. Accepting a bad batch may be worse than rejecting a good one.</p>
+</div>
+<div class="card tl">
+<p class="t">A sample instruction</p>
+<p class="b">Above +0 db, reject (more likely bad). At −13 db, accept (at least 95% probability good). Otherwise, test again. The number of tests is not fixed in advance: “sequential inference”, not to be confused with sequential analysis with nonoptional stopping.</p>
+</div>
+</div>
+</div>
+<p class="footer">Jaynes, §4.2 · equations (4.22) to (4.25) · optional stopping is treated in Chapters 6 and 17</p>
+<aside>At each step the robot makes one of three choices: stop and accept, stop and reject, or test once more. The staircase shape is the whole content of the binary case: each datum moves the evidence by a fixed amount that depends only on that datum and the hypothesis.</aside>
+</section>
+<section id="nonextensible" class="foot" data-transition="fade">
+<div class="head">
+<p class="eyebrow">4.3 NONEXTENSIBILITY BEYOND THE BINARY CASE</p>
+<h2>With three or more hypotheses, the additive form must fail</h2>
+</div>
+<div class="row">
+<div class="col grow" style="gap:20px">
+<div class="eqbox">
+<p class="cap">n mutually exclusive, exhaustive hypotheses (4.26), m data sets; the numerator usually factors (4.28)</p>
+<p class="eq">O(Hᵢ|D₁⋯Dₘ X) = O(Hᵢ|X) · P(D₁⋯Dₘ|HᵢX) / P(D₁⋯Dₘ|¬HᵢX)</p>
+</div>
+<div class="eqbox hi">
+<p class="cap">Exercise 4.1: if the denominator also factored (4.29) with n > 2, at most one Dⱼ could update Hᵢ at all</p>
+<p class="eq">P(D₁⋯Dₘ|¬HᵢX) = Πⱼ P(Dⱼ|¬HᵢX) &nbsp;&nbsp; only trivially</p>
+</div>
+<p class="note">Given ¬Hᵢ, several alternatives remain, and the data are not logically independent of each other: each datum shifts which alternative is most plausible. Those who confuse logical with causal independence suppose (4.29) always holds when no Dᵢ physically influences another, and this semantic confusion leads to serious numerical errors (Glymour 1985; Johnson 1985).</p>
+</div>
+<div class="col" style="width:620px; flex:none; gap:20px">
+<div class="card tl">
+<p class="t">Pairwise comparison still works</p>
+<p class="b">Pick two hypotheses and compare only them: the binary case returns. With A₁ as a null hypothesis, if A₅ is favoured by 22.3 db and A₇ by 31.9 db, then A₇ beats A₅ by 9.6 db. But the absolute status of any hypothesis against the whole class still needs the full calculation.</p>
+</div>
+<div class="card">
+<p class="t">And it should not hold</p>
+<p class="b">By Cox’s theorems, nonextensibility can be evaded only by demonstrable inconsistency. The next section shows constructively what cogent information the additive form would throw away.</p>
+</div>
+</div>
+</div>
+<p class="footer">Jaynes, §4.3 · equations (4.26) to (4.30) · Exercise 4.1</p>
+<aside>By independent additivity Jaynes means that the increment of evidence from a datum depends only on that datum and the hypothesis, not on what other data were observed. Equation (4.11) is always additive, but independently additive only when the probabilities are independent on both sides.</aside>
+</section>
+<section id="fifty-bad" class="dark foot" data-transition="fade">
+<div class="head">
+<p class="eyebrow">4.4 MULTIPLE HYPOTHESIS TESTING</p>
+<h2>Fifty widgets, all bad: the robot believes anything you tell it</h2>
+</div>
+<p class="quote" style="width:1600px">“We have to recognize that our robot is immature; it reasons like a four-year-old child does.”</p>
+<div class="row">
+<div class="card">
+<p class="t">What the binary test says</p>
+<p class="b">By (4.22), fifty bad widgets give +150 db, so e(A|DX) = +140 db: a bad batch with probability differing from 1 by one part in 10¹⁴. Common sense refuses. Fifty of fifty is not a box where one in three are bad.</p>
+</div>
+<div class="card">
+<p class="t">What should have been in its memory</p>
+<p class="b">Not “either 1/3 or 1/6 bad”, but “some unreliable human <i>said</i> either 1/3 or 1/6”. Start the robot with dogmatic statements that there are only two possibilities and its conclusions cannot make sense in every case.</p>
+</div>
+<div class="card">
+<p class="t">But credulity is what we want</p>
+<p class="b">A robot that became skeptical in ways not under our control would be dangerous when we tell it a true but startling, and therefore important, new fact. The onus is on us to hint, for each problem, how to be skeptical.</p>
+</div>
+</div>
+<div class="eqbox" style="width:1664px">
+<p class="cap">The hint: a third hypothesis, held in abeyance (4.31), (4.32)</p>
+<p class="eq">C ≡ the machine went entirely wrong, 99% defective; &nbsp; P(C|X) = 10⁻⁶, so e(C|X) = −60 db; A at −10 db, B at +10 db</p>
+</div>
+<p class="footer">Jaynes, §4.4 · equations (4.31), (4.32)</p>
+<aside>Jaynes states X here not as a verbal statement but by listing the probabilities, conditional on X, of every proposition used in the problem. That is everything about X relevant to the robot's mathematical problem, and it answers the Chapter 1 question of how the robot is made cognizant of meaning: it need not be.</aside>
+</section>
+<section id="resurrection" class="foot" data-transition="fade">
+<div class="head">
+<p class="eyebrow">4.4 · FIG. 4.1, A DEAD HYPOTHESIS RESURRECTED</p>
+<h2>After seven bad widgets the robot learns to be skeptical</h2>
+</div>
+<div class="row">
+<div class="col" style="width:960px; flex:none; gap:8px">
+<div class="host" style="width:960px; height:420px">
+<svg style="position:absolute; left:0; top:0" width="960" height="420" viewBox="0 0 960 420" aria-label="Evidence in decibels for hypotheses A, B and C against the number of consecutive bad widgets, 0 to 20. A rises from minus 10 to a peak of plus 10 at seven tests, then falls. B falls from plus 10 throughout, faster after eleven tests. C rises from minus 60, crosses zero near eleven tests and keeps rising.">
+<line x1="60" y1="20" x2="880" y2="20" stroke="#D9D0BC" stroke-width="2"/>
+<line x1="60" y1="115" x2="880" y2="115" stroke="#B5AB95" stroke-width="2"/>
+<line x1="60" y1="210" x2="880" y2="210" stroke="#D9D0BC" stroke-width="2"/>
+<line x1="60" y1="305" x2="880" y2="305" stroke="#D9D0BC" stroke-width="2"/>
+<line x1="60" y1="400" x2="880" y2="400" stroke="#D9D0BC" stroke-width="2"/>
+<polyline points="60,67.5 101,81.8 142,96 183,110.2 224,124.5 265,139.2 306,153.5 347,168.2 388,183.4 429,200 470,220 511,245.6 552,276.5 593,311.2 634,346.8 675,383.4 693,400" fill="none" stroke="#7A5AA6" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="60,400 101,364.8 142,331.6 183,299.8 224,270.8 265,243.7 306,219 347,194.8 388,171.5 429,148.7 470,126.4 511,103.6 552,81.3 593,58.5 634,36.1 663,20" fill="none" stroke="#B8622A" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="60,162.5 101,148.2 142,134 183,119.8 224,105.5 265,91.2 306,77.5 347,67.5 388,68.4 429,83.7 470,104.5 511,126.4 552,148.7 593,171.5 634,193.8 675,216.2 716,239 757,261.3 798,283.6 839,305.9 880,328.8" fill="none" stroke="#1A8CA8" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>
+<p class="lbl" style="left:0; top:4px; width:50px; text-align:right">+20</p>
+<p class="lbl" style="left:0; top:99px; width:50px; text-align:right">0</p>
+<p class="lbl" style="left:0; top:194px; width:50px; text-align:right">−20</p>
+<p class="lbl" style="left:0; top:289px; width:50px; text-align:right">−40</p>
+<p class="lbl" style="left:0; top:384px; width:50px; text-align:right">−60</p>
+<p class="lbl" style="left:40px; top:392px; width:40px">0</p>
+<p class="lbl" style="left:450px; top:392px; width:40px">10</p>
+<p class="lbl" style="left:860px; top:392px; width:40px">20</p>
+<p class="lbl" style="left:880px; top:312px; width:60px; text-align:left">A</p>
+<p class="lbl" style="left:700px; top:380px; width:60px; text-align:left">B</p>
+<p class="lbl" style="left:670px; top:14px; width:60px; text-align:left">C</p>
+</div>
+<div class="legend"><div class="sw"></div><p style="white-space:nowrap">A: 1/3 bad</p><div class="sw" style="background:#7A5AA6"></div><p style="white-space:nowrap">B: 1/6 bad</p><div class="sw or"></div><p style="white-space:nowrap">C: 99% bad</p></div>
+<p class="small">Evidence in db against the number of consecutive bad widgets.</p>
+</div>
+<div class="col grow" style="gap:20px">
+<div class="card hi">
+<p class="t">The A curve turns around</p>
+<p class="b">A rises 3 db per bad widget until C catches up with B. At m = 7 it peaks at +10 db and falls: A is now tested against C, not B.</p>
+</div>
+<div class="card">
+<p class="t">C climbs out of the grave</p>
+<p class="b">From −60 db, each bad widget adds 7.73 db, then 4.73 db for m > 5. Eleven in a row put it past 0 db.</p>
+</div>
+<div class="card tl">
+<p class="t">B does not notice at first</p>
+<p class="b">B falls linearly until A and C are equal, then steepens to 7.33 db per widget.</p>
+</div>
+</div>
+</div>
+<p class="footer">Jaynes, §4.4 · equations (4.44) to (4.49) · Fig. 4.1 recomputed from (4.45), (4.48), (4.49)</p>
+<aside>The principle: with a discrete set of hypotheses, the change in plausibility of any one is approximately a test of it against the single most plausible alternative at that time. As the alternatives trade places, the slopes change. That is exactly the cogent information an independently additive form would lose.</aside>
+</section>
+<section id="flow" class="foot alt" data-transition="fade">
+<div class="head">
+<p class="eyebrow">4.4 · FIG. 4.2, PLAUSIBILITY FLOW DIAGRAMS</p>
+<h2>Every binary comparison at once, and a threshold of skepticism</h2>
+</div>
+<div class="row">
+<div class="col" style="width:900px; flex:none; gap:16px">
+<table>
+<tr class="hd"><th>One widget tested</th><th>A vs. B</th><th>B vs. C</th><th>A vs. C</th></tr>
+<tr><td>good</td><td>B gains 1.0 db</td><td>B gains 19.22 db</td><td>A gains 18.24 db</td></tr>
+<tr class="band"><td>bad</td><td>A gains 3.0 db</td><td>C gains 7.73 db</td><td>C gains 4.73 db</td></tr>
+</table>
+<p class="small">The flow diagrams summarize the solutions of all the binary problems. Whenever hypotheses are separated by 10 db or more, multiple testing reduces to testing each against a single alternative, so curves like Fig. 4.1 can be sketched without equations.</p>
+</div>
+<div class="col grow" style="gap:20px">
+<div class="card hi">
+<p class="t">A single good widget costs C 19 db</p>
+<p class="b">Two bad ones cannot recover it. So C never attains appreciable probability, and the robot stays unskeptical about A and B, as long as the observed bad fraction stays below the threshold.</p>
+</div>
+<div class="card tl">
+<p class="t">Threshold of skepticism</p>
+<p class="b">As m → ∞ with f = m_b/m fixed, e(C|DX) → +∞ if f > f_t and → −∞ if f < f_t. The exact threshold is f_t = 0.793951, above 2/3 (Exercise 4.2).</p>
+</div>
+</div>
+</div>
+<p class="note">Exercise 4.3 asks for a robot skeptical of unexpectedly low bad counts too: a fraction tending to 1/4, the binary threshold, should eventually make us doubt both A and B, but intuition says it takes far more than ten tests. Does a hypothesis F with P(bad|FX) ≈ 1/4 reproduce that?</p>
+<p class="footer">Jaynes, §4.4 · Fig. 4.2 · Exercises 4.2, 4.3</p>
+<aside>Exercise 4.2 generalizes: with prior probability x for C and a bad fraction y under C, find the threshold f(x, y) in closed form and compare its behaviour with common sense. Jaynes's standing advice: get an analytic solution first; failing that, write a short program and print tables or graphs.</aside>
+</section>
+<section id="safety" class="foot" data-transition="fade">
+<div class="head">
+<p class="eyebrow">4.4 · BUILT-IN SAFETY DEVICES</p>
+<h2>We can never be sure, but we can know how unsure we are</h2>
+</div>
+<div class="row">
+<div class="card hi">
+<p class="t">A fire extinguisher</p>
+<p class="b">C was held in abeyance until needed. In a normal test it is “dead”, playing no part because its probability stays far below the others. Very unexpected data can resurrect it.</p>
+</div>
+<div class="card">
+<p class="t">Stopping early overshoots</p>
+<p class="b">Had we accepted A at +6 db, we would have stopped at the sixth trial and never seen the curve come down. Inherent in all hypothesis testing: more tests could always change the decision.</p>
+</div>
+<div class="card tl">
+<p class="t">Improbable, not merely possible</p>
+<p class="b">If the critical level demands e(A|DX) ≥ 20 db, then P(A|DX) > 0.99 and all alternatives together have less than 0.01. Few would hesitate.</p>
+</div>
+</div>
+<div class="row">
+<div class="card">
+<p class="t">Separation is not enough</p>
+<p class="b">With 1000 alternatives and A 20 db ahead of the best of them, A beats any one alternative 100 : 1 and is the best choice if we must choose now. But the class of alternatives as a whole is about as probable as A. The value of e(A|DX) warns us; we need not be surprised.</p>
+</div>
+<div class="card">
+<p class="t">No zealot can sample his way to a false conclusion</p>
+<p class="b">Exercise 4.4: if B is true, the sampling probability of ever accumulating 20 db for A is negligible even in millions of trials. Exercise 4.5: Wald’s average sample number and his unproven conjecture that probability-ratio tests minimize it.</p>
+</div>
+</div>
+<p class="footer">Jaynes, §4.4 · “In scientific inference our job is always to do the best we can with whatever information we have.”</p>
+<aside>Many supposed difficulties of inference come from an inexperienced user's failure to use the safety devices that probability theory as logic always provides. The sampling-theory literature offers little help, since it directs attention to assumed sampling frequencies instead.</aside>
+</section>
+<section id="continuous" class="foot alt" data-transition="fade">
+<div class="head">
+<p class="eyebrow">4.5 CONTINUOUS PROBABILITY DISTRIBUTION FUNCTIONS</p>
+<h2>A density function is what the sum rule gives on finite sets</h2>
+</div>
+<div class="row">
+<div class="col grow" style="gap:20px">
+<div class="eqbox">
+<p class="cap">For a real parameter f, the discrete propositions F′ ≡ (f ≤ q) and F″ ≡ (f > q) define a monotonic function (4.50), (4.51)</p>
+<p class="eq">G(q) ≡ P(F′|Y)</p>
+</div>
+<div class="eqbox hi">
+<p class="cap">With A ≡ (f ≤ a), B ≡ (f ≤ b), W ≡ (a < f ≤ b): B = A + W, mutually exclusive, so the sum rule gives (4.53) to (4.55)</p>
+<p class="eq">P(a < f ≤ b|Y) = G(b) − G(a) = ∫ₐᵇ df g(f)</p>
+</div>
+<p class="note">g(f) = G′(f) is the probability distribution function, or probability density function, pdf, for f; G is its cumulative distribution function. The rules were applied only to discrete propositions in finite sets, so Cox’s theorems still protect us. Operate directly on infinite sets and that protection is lost: “we can then derive sense and nonsense with equal ease.”</p>
+</div>
+<div class="col" style="width:600px; flex:none; gap:20px">
+<div class="card hi">
+<p class="t">Distribution for f, never of f</p>
+<p class="b">“Posterior distribution of f” implies that f itself varies. It is an unknown constant; what is distributed is the probability. Confusing the two is “the major occupational disease” of those who use the misleading phrase.</p>
+</div>
+<div class="card tl">
+<p class="t">f is not really continuous anyway</p>
+<p class="b">A machine makes finitely many widgets, say 10⁸, so f is a multiple of 10⁻⁸. The continuous treatment is an approximation to the exact finite theory. Real data are digitized too.</p>
+</div>
+</div>
+</div>
+<p class="footer">Jaynes, §4.5 · equations (4.50) to (4.55)</p>
+<aside>Gauss's warning, as Jaynes puts it: singular mathematics has meaning only as a limiting form of well-behaved mathematics, and is ambiguous until the limiting process is specified. The question is not what it is, but how to define it so that it is useful.</aside>
+</section>
+<section id="infinite" class="foot" data-transition="fade">
+<div class="head">
+<p class="eyebrow">4.6 TESTING AN INFINITE NUMBER OF HYPOTHESES</p>
+<h2>One equation contains everything the chapter has done</h2>
+</div>
+<div class="row">
+<div class="col grow" style="gap:20px">
+<div class="eqbox">
+<p class="cap">A ≡ the bad fraction lies in (f, f + df), with prior g(f|X) df; D ≡ N widgets tested, n bad; given f the trials are independent (4.63)</p>
+<p class="eq">P(D|H_f X) = f ⁿ (1 − f)ᴺ⁻ⁿ</p>
+</div>
+<div class="eqbox hi">
+<p class="cap">The posterior pdf (4.64), the denominator fixed by normalization (4.60)</p>
+<p class="eq big">g(f|DX) = f ⁿ (1 − f)ᴺ⁻ⁿ g(f|X) / ∫₀¹ df f ⁿ (1 − f)ᴺ⁻ⁿ g(f|X)</p>
+</div>
+<div class="eqbox">
+<p class="cap">The three-hypothesis test is the special case with the prior (4.65)</p>
+<p class="eq">g(f|X) = (10/11)(1 − 10⁻⁶) δ(f − 1/6) + (1/11)(1 − 10⁻⁶) δ(f − 1/3) + 10⁻⁶ δ(f − 99/100)</p>
+</div>
+</div>
+<div class="col" style="width:600px; flex:none; gap:20px">
+<div class="card tl">
+<p class="t">The limit df → 0, taken carefully</p>
+<p class="b">Resolve A into finitely many discrete values (4.61); the sum rule makes P(D|AX) a weighted average of the P(D|AᵢX) (4.62), and as df → 0 it becomes P(D|H_f X). Trivial here; with a second parameter the same step breeds the Borel–Kolmogorov paradox.</p>
+</div>
+<div class="card">
+<p class="t">The schoolboy and his sums</p>
+<p class="b">Workers who did “obvious” things without deriving them from the rules got nonsense and blamed probability theory as logic. The greatest mathematicians fell in momentarily; some philosophers spend their lives mired in it.</p>
+</div>
+</div>
+</div>
+<p class="footer">Jaynes, §4.6 · equations (4.56) to (4.65)</p>
+<aside>Readers taught to mistrust delta functions are sent to Appendix B: the issue is notation appropriate to the problem, not rigor. Writing (4.65) in Lebesgue–Stieltjes form would be awkward, and refusing delta functions where they are called for has led mathematicians into elementary errors.</aside>
+</section>
+<section id="uniform" class="foot alt" data-transition="fade">
+<div class="head">
+<p class="eyebrow">4.6 · A ROBOT FRESH FROM THE FACTORY</p>
+<h2>Uniform prior, beta posterior, and the Gaussian that approximates it</h2>
+</div>
+<div class="row">
+<div class="col grow" style="gap:20px">
+<div class="eqbox">
+<p class="cap">Knowing only that good and bad widgets are both possible, as Laplace saw 200 years ago: g(f|X) = 1 (4.66), and (4.64) becomes (4.67)</p>
+<p class="eq">g(f|DX) = (N + 1)! / [n! (N − n)!] · f ⁿ (1 − f)ᴺ⁻ⁿ</p>
+</div>
+<div class="eqbox hi">
+<p class="cap">Peak at the observed fraction (4.68); expanding log g about it (4.69) to (4.72), the de Moivre–Laplace theorem</p>
+<p class="eq">f̂ = n/N &nbsp;&nbsp;&nbsp; g(f|DX) ≈ K exp[−(f − f̂)²/2σ²] &nbsp;&nbsp;&nbsp; σ² = f̂(1 − f̂)/N</p>
+</div>
+<div class="row" style="gap:20px">
+<div class="card" style="padding:20px 28px">
+<p class="t">50% in f̂ ± 0.68 σ</p>
+</div>
+<div class="card" style="padding:20px 28px">
+<p class="t">90% in f̂ ± 1.65 σ</p>
+</div>
+<div class="card" style="padding:20px 28px">
+<p class="t">99% in f̂ ± 2.57 σ</p>
+</div>
+</div>
+</div>
+<div class="col" style="width:600px; flex:none; gap:20px">
+<div class="card tl">
+<p class="t">Historical digression</p>
+<p class="b">Found by the Rev. Thomas Bayes (1763), hence “Bayesian”. But (4.3) is only the product rule, known to Bernoulli and de Moivre (1718); Laplace (1774) saw its generality and used it on real problems.</p>
+</div>
+<div class="card hi">
+<p class="t">σ is not a property of f</p>
+<p class="b">Intervals shrink as 1/√N. But σ belongs to the robot’s distribution, not to f: a better-informed robot uses a smaller σ. Calling it the “variance of f” is the mind projection fallacy again.</p>
+</div>
+</div>
+</div>
+<p class="footer">Jaynes, §4.6 and §4.6.1 · equations (4.66) to (4.72)</p>
+<aside>The Gaussian is an excellent approximation over the whole interval in the sense that the difference of the two sides tends to zero, though their ratio does not tend to one, provided n and N minus n are both large. Chapter 7 treats the Gaussian in depth.</aside>
+</section>
+<section id="compound" class="foot" data-transition="fade">
+<div class="head">
+<p class="eyebrow">4.7 SIMPLE AND COMPOUND (OR COMPOSITE) HYPOTHESES</p>
+<h2>A nuisance parameter is integrated out, nothing more</h2>
+</div>
+<div class="row">
+<div class="card">
+<p class="t">Simple hypothesis</p>
+<p class="b">A, B, C and H_f each fix a sharp value of f: a single point in the parameter space Ω of all values considered possible.</p>
+</div>
+<div class="card hi">
+<p class="t">Compound hypothesis</p>
+<p class="b">We only care whether f lies in a subset Ω₁ ⊂ Ω, say f > 0.1 means stop and readjust the machine. The particular value is uninteresting: f has become a nuisance parameter.</p>
+</div>
+<div class="card tl">
+<p class="t">The question is trivial</p>
+<p class="b">(4.3) applies to any H, simple or not. Different intervals df are mutually exclusive, so the sum rule becomes an integral over Ω₁.</p>
+</div>
+</div>
+<div class="eqbox hi" style="width:1664px">
+<p class="cap">The nuisance parameter removed by integrating it out of (4.64) (4.73); with a uniform prior, the incomplete beta function (4.74)</p>
+<p class="eq">P(Ω₁|DX) = ∫_{Ω₁} df f ⁿ (1 − f)ᴺ⁻ⁿ g(f|X) / ∫_Ω df f ⁿ (1 − f)ᴺ⁻ⁿ g(f|X)</p>
+</div>
+<p class="note">For any composite hypothesis, apply principle (4.1): sum or integrate out, with respect to appropriate priors, whatever nuisance parameters it contains. One principle tests any number of hypotheses, simple or compound, in the light of the data and the prior information.</p>
+<p class="footer">Jaynes, §4.7 · equations (4.73), (4.74)</p>
+<aside>Jaynes notes this form of solution is not found in the orthodox literature, and that it will later generate the conventional significance tests, or superior ones, together with a clear statement of what they test and when they are valid.</aside>
+</section>
+<section id="comments" class="foot alt" data-transition="fade">
+<div class="head">
+<p class="eyebrow">4.8 COMMENTS</p>
+<h2>Names for the log-odds, and what the chapter accomplished</h2>
+</div>
+<div class="row">
+<div class="col" style="width:720px; flex:none; gap:16px">
+<table>
+<tr class="hd"><th>Name</th><th>Who</th><th>Fate</th></tr>
+<tr><td>lods</td><td>Good (1950)</td><td>a leaden ring</td></tr>
+<tr class="band"><td>deciban</td><td>Turing, 1941</td><td>no visible rationale</td></tr>
+<tr><td>evidence</td><td>Jaynes (1956)</td><td>descriptive; not caught on</td></tr>
+<tr class="band"><td>logit</td><td>recent usage</td><td>no conceptual relation</td></tr>
+</table>
+<p class="small">Two terms are needed: the quantity, <b>evidence</b>, and its units, <b>decibels</b>. Craig (1699), read as log-odds, anticipated this chapter.</p>
+</div>
+<div class="col grow" style="gap:20px">
+<div class="card hi">
+<p class="t">Deceptively simple</p>
+<p class="b">An introduction, “in an atmosphere of apparent triviality”, to almost every kind of problem in hypothesis testing. The nontrivial ones are straightforward generalizations.</p>
+</div>
+<div class="card tl">
+<p class="t">Carriers of information</p>
+<p class="b">The orthodox literature has no comprehension of multiple hypothesis testing, nor the compound-hypothesis solution. Thinking of distributions as carriers of information avoids the absurdities of ad hoc devices (Pratt 1961).</p>
+</div>
+<div class="card">
+<p class="t">Exercise 4.6: foundations matter</p>
+<p class="b">Ruelle’s three rules, with causal “independence”, cannot solve most of Chapters 3 and 4: no conditional probability, no priors.</p>
+</div>
+</div>
+</div>
+<p class="footer">Jaynes, §4.8 · next chapter: queer uses for probability theory, clearing up weird errors in the older literature</p>
+<aside>Orthodox statistical theory, thinking of probability as a physical phenomenon, recognizes only sampling probabilities and so denies itself the tools to incorporate prior information, eliminate nuisance parameters, or read the information in a posterior probability.</aside>
+</section>
+<section id="sources" class="alt foot" data-transition="fade">
+<div class="head">
+<p class="eyebrow">SOURCES</p>
+<h2>About these notes</h2>
+</div>
+<p class="note">E. T. Jaynes, <i>Probability Theory: The Logic of Science</i>, edited by G. Larry Bretthorst (Cambridge University Press, 2003). Chapter 4, “Elementary hypothesis testing”.</p>
+<p class="note">Unofficial study notes written in our own words, not affiliated with the author, the editor or the publisher. Short quotations are Jaynes's and are marked as such; equation and section numbers refer to the book. Diagrams and charts are our own schematics of ideas in the chapter. The book is worth buying and reading in full.</p>
+<p class="small">Notes text © the deck author, CC BY-NC-SA 4.0. Quoted passages remain © their copyright holders.</p>
+<aside>Attribution slide required by the publishing checklist: citation, non-affiliation, licence.</aside>
+</section>
+<section id="next" class="dark foot">
+<div class="head">
+<p class="eyebrow">WHERE THIS LEADS</p>
+<h2>Hypothesis testing in hand; next, the queer uses</h2>
+</div>
+<div class="row center">
+<p class="node" style="width:360px">Bayes’ theorem<br>(4.3)</p>
+<x-shape kind="arrow-right" class="arrow"></x-shape>
+<p class="node" style="width:360px">Evidence in db<br>(4.8), (4.13)</p>
+<x-shape kind="arrow-right" class="arrow"></x-shape>
+<p class="node" style="width:360px">Posterior pdf<br>(4.64)</p>
+<x-shape kind="arrow-right" class="arrow"></x-shape>
+<p class="node hi" style="width:380px">Chapter 5<br>Queer uses for probability theory</p>
+</div>
+<div class="row">
+<div class="card">
+<p class="t">Carry forward</p>
+<ul>
+<li>Condition on everything known; prior and posterior are logical, not temporal</li>
+<li>Evidence adds in decibels for two hypotheses, and only for two</li>
+<li>A third hypothesis at −60 db is a fire extinguisher: dead until the data demand it</li>
+</ul>
+</div>
+<div class="card">
+<p class="t">Watch for</p>
+<ul>
+<li>Logical and causal independence are different things</li>
+<li>Distributions are for a parameter, never of it; σ belongs to the distribution</li>
+<li>Derive the limit df → 0 from finite sets, or invite Borel–Kolmogorov</li>
+</ul>
+</div>
+</div>
+<p class="footer">Jaynes, Probability Theory: The Logic of Science, Chapter 4 · next: Chapter 5, extrasensory perception and other weird errors</p>
+<aside>Chapter 5 opens with James Bernoulli's warning that in applying these rules many things can cause one to be badly mistaken without caution, and then asks how strongly you believe in extrasensory perception.</aside>
+</section>
+</div>
+<div class="nav l" title="Previous (←)"></div>
+<div class="nav r" title="Next (→)"></div>
+<div class="hud">
+  <button id="b-prev" title="Previous (←)">‹</button>
+  <span id="counter"></span>
+  <button id="b-next" title="Next (→)">›</button>
+  <button id="b-notes" title="Speaker notes (N)">notes</button>
+  <button id="b-list" title="Slide list (?)">slides</button>
+  <button id="b-full" title="Fullscreen (F)">⛶</button>
+  <span class="decknav"><a class="home" href="ch03-elementary-sampling.html" title="Previous: Elementary Sampling Theory">‹ Ch 3</a><a class="home" href="index.html" title="This book's decks">index</a></span>
+</div>
+<div class="panel" id="notes"></div>
+<div class="list" id="list">
+  <h3>Elementary Hypothesis Testing</h3>
+  <ol>
+<li><a href="#1">Elementary hypothesis testing</a></li>
+<li><a href="#2">From two hypotheses to infinitely many, with one principle</a></li>
+<li><a href="#3">Every probability is conditional on everything the robot knows</a></li>
+<li><a href="#4">Sampling probability, prior, posterior, likelihood: one rule</a></li>
+<li><a href="#5">Odds, then the logarithm of odds: evidence in decibels</a></li>
+<li><a href="#6">Our intuition fails near 0 and 1; a log scale is what we comprehend</a></li>
+<li><a href="#7">It is the robot’s probabilities that are independent, not the events</a></li>
+<li><a href="#8">Eleven machines, one unlabeled box: is this the bad batch?</a></li>
+<li><a href="#9">Evidence walks +3 for a bad widget, −1 for a good one</a></li>
+<li><a href="#10">With three or more hypotheses, the additive form must fail</a></li>
+<li><a href="#11">Fifty widgets, all bad: the robot believes anything you tell it</a></li>
+<li><a href="#12">After seven bad widgets the robot learns to be skeptical</a></li>
+<li><a href="#13">Every binary comparison at once, and a threshold of skepticism</a></li>
+<li><a href="#14">We can never be sure, but we can know how unsure we are</a></li>
+<li><a href="#15">A density function is what the sum rule gives on finite sets</a></li>
+<li><a href="#16">One equation contains everything the chapter has done</a></li>
+<li><a href="#17">Uniform prior, beta posterior, and the Gaussian that approximates it</a></li>
+<li><a href="#18">A nuisance parameter is integrated out, nothing more</a></li>
+<li><a href="#19">Names for the log-odds, and what the chapter accomplished</a></li>
+<li><a href="#20">About these notes</a></li>
+<li><a href="#21">Hypothesis testing in hand; next, the queer uses</a></li>
+  </ol>
+  <p class="keys"><kbd>→</kbd> <kbd>space</kbd> next · <kbd>←</kbd> previous · <kbd>Home</kbd>/<kbd>End</kbd> · <kbd>N</kbd> notes · <kbd>?</kbd> this list · <kbd>F</kbd> fullscreen · <kbd>Esc</kbd> close. Link to a slide with <kbd>#N</kbd> in the URL.</p>
+</div>
+<script>
+
+(function () {
+  const stage = document.querySelector('.stage');
+  const slides = [...stage.querySelectorAll(':scope > section')];
+  const n = slides.length;
+  let cur = -1;
+
+  function fit() {
+    const k = Math.min(innerWidth / 1920, innerHeight / 1080);
+    stage.style.transform = `translate(${-960 * k}px, ${-540 * k}px) scale(${k})`;
+  }
+  addEventListener('resize', fit); fit();
+
+  // <x-connector x1 y1 x2 y2 head route> → an SVG line with a filled head, drawn once the slide is laid out.
+  function drawConnectors(sec) {
+    sec.querySelectorAll('x-connector:not([data-drawn])').forEach(c => {
+      c.dataset.drawn = '1';
+      if (!c.hasAttribute('x1')) return;
+      const cs = getComputedStyle(c);
+      const color = cs.color, sw = parseFloat(cs.borderTopWidth) || 2, dashed = cs.borderTopStyle === 'dashed';
+      let x1 = +c.getAttribute('x1'), y1 = +c.getAttribute('y1'), x2 = +c.getAttribute('x2'), y2 = +c.getAttribute('y2');
+      const head = c.getAttribute('head') || 'end', route = c.getAttribute('route') || 'straight';
+      let pts = [[x1, y1]];
+      if (route === 'hv') pts.push([x2, y1]);
+      else if (route === 'vh') pts.push([x1, y2]);
+      else if (route === 'elbow') {
+        if (Math.abs(x2 - x1) >= Math.abs(y2 - y1)) { const mx = (x1 + x2) / 2; pts.push([mx, y1], [mx, y2]); }
+        else { const my = (y1 + y2) / 2; pts.push([x1, my], [x2, my]); }
+      }
+      pts.push([x2, y2]);
+      const hs = head === 'both' || head === 'end', hst = head === 'both' || head === 'start';
+      const shorten = (a, b, d) => { const L = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return [b[0] - (b[0] - a[0]) * d / L, b[1] - (b[1] - a[1]) * d / L]; };
+      if (hs) pts[pts.length - 1] = shorten(pts[pts.length - 2], pts[pts.length - 1], 2 * sw);
+      if (hst) pts[0] = shorten(pts[1], pts[0], 2 * sw);
+      const id = 'h' + Math.random().toString(36).slice(2, 8);
+      const ns = 'http://www.w3.org/2000/svg';
+      const svg = document.createElementNS(ns, 'svg'); svg.setAttribute('class', 'xc');
+      svg.innerHTML = `<defs><marker id="${id}" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="${color}"/></marker>` +
+        (hst ? `<marker id="${id}s" orient="auto-start-reverse" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="${color}"/></marker>` : '') + `</defs>`;
+      const p = document.createElementNS(ns, 'polyline');
+      p.setAttribute('points', pts.map(q => q.join(',')).join(' '));
+      p.setAttribute('fill', 'none'); p.setAttribute('stroke', color); p.setAttribute('stroke-width', sw);
+      p.setAttribute('stroke-linecap', 'round'); p.setAttribute('stroke-linejoin', 'round');
+      if (dashed) p.setAttribute('stroke-dasharray', `${3 * sw} ${2.5 * sw}`);
+      if (hs) p.setAttribute('marker-end', `url(#${id})`);
+      if (hst) p.setAttribute('marker-start', `url(#${id}s)`);
+      svg.appendChild(p);
+      c.replaceWith(svg);
+    });
+  }
+
+  const counter = document.getElementById('counter');
+  const notes = document.getElementById('notes');
+  const list = document.getElementById('list');
+  function show(i, push = true) {
+    i = Math.max(0, Math.min(n - 1, i));
+    if (i === cur) return;
+    if (cur >= 0) slides[cur].classList.remove('active');
+    cur = i;
+    const s = slides[cur];
+    s.classList.add('active');
+    drawConnectors(s);
+    counter.textContent = `${cur + 1} / ${n}`;
+    const a = s.querySelector(':scope > aside');
+    notes.innerHTML = '<h4>SPEAKER NOTES</h4>' + (a ? html(a.textContent) : '<i>No notes for this slide.</i>');
+    list.querySelectorAll('li').forEach((li, k) => li.classList.toggle('cur', k === cur));
+    if (push) history.replaceState(null, '', '#' + (cur + 1));
+  }
+  const html = t => t.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+  function fromHash() { const m = location.hash.match(/\d+/); show(m ? +m[0] - 1 : 0, false); }
+  addEventListener('hashchange', fromHash);
+
+  const toggle = el => el.classList.toggle('open');
+  addEventListener('keydown', e => {
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    switch (e.key) {
+      case 'ArrowRight': case 'ArrowDown': case 'PageDown': case ' ': case 'j': case 'l': show(cur + 1); break;
+      case 'ArrowLeft': case 'ArrowUp': case 'PageUp': case 'Backspace': case 'k': case 'h': show(cur - 1); break;
+      case 'Home': show(0); break;
+      case 'End': show(n - 1); break;
+      case 'n': case 'N': toggle(notes); break;
+      case '?': case 'o': case 'O': toggle(list); break;
+      case 'f': case 'F': document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); break;
+      case 'Escape': notes.classList.remove('open'); list.classList.remove('open'); break;
+      default: return;
+    }
+    e.preventDefault();
+  });
+  document.querySelector('.nav.l').onclick = () => show(cur - 1);
+  document.querySelector('.nav.r').onclick = () => show(cur + 1);
+  document.getElementById('b-prev').onclick = () => show(cur - 1);
+  document.getElementById('b-next').onclick = () => show(cur + 1);
+  document.getElementById('b-notes').onclick = () => toggle(notes);
+  document.getElementById('b-list').onclick = () => toggle(list);
+  document.getElementById('b-full').onclick = () => document.documentElement.requestFullscreen();
+  list.addEventListener('click', e => { if (e.target.tagName === 'A') { list.classList.remove('open'); } });
+  let tx = null;
+  addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, { passive: true });
+  addEventListener('touchend', e => { if (tx === null) return; const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 50) show(cur + (dx < 0 ? 1 : -1)); tx = null; });
+
+  fromHash();
+})();
+</script>
+</body>
+</html>

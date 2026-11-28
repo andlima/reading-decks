@@ -1,0 +1,1042 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Human Scale</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;1,9..144,300;1,9..144,400&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a deck. One slide fills the viewport at a time; a thin progress bar on top, controls at the bottom.
+   Diagrams keep the book's grayscale language: light heaven, dark earth, gray ring; one gold accent. */
+:root{
+  --bg:#f1f2ef; --surface:#fbfbfa; --ink:#1c1e21; --muted:#5f656c; --line:#d3d7d1;
+  --heaven:#eef1f6; --earth:#37322e; --ring:#a7aba5; --accent:#9c6d0c; --accent-soft:#f3e6c4;
+  --font-display:"Fraunces",Georgia,"Times New Roman",serif;
+  --font-body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
+  --font-mono:"IBM Plex Mono","SFMono-Regular",Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#141618; --surface:#1d2023; --ink:#e7e5e0; --muted:#a0a6ac; --line:#30353a;
+  --heaven:#d6dbe3; --earth:#1b1917; --ring:#666c72; --accent:#dcae43; --accent-soft:#3a3118; color-scheme:dark }}
+:root[data-theme="dark"]{
+  --bg:#141618; --surface:#1d2023; --ink:#e7e5e0; --muted:#a0a6ac; --line:#30353a;
+  --heaven:#d6dbe3; --earth:#1b1917; --ring:#666c72; --accent:#dcae43; --accent-soft:#3a3118; color-scheme:dark }
+
+:root{--dot1:#ffffff;--dot2:#c9cdd3;--dot3:#7a7f85;--dot4:#161616}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+img,svg{max-width:100%}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:17px;line-height:1.5;overflow:hidden}
+h1,h2,h3{font-family:var(--font-display);font-weight:500;line-height:1.1;text-wrap:balance;margin:0}
+p{margin:0}
+.eyebrow{font-family:var(--font-mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+svg{height:auto;display:block;overflow:visible}
+.glyph{color:var(--ink)}
+button{font:inherit;color:inherit}
+button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* deck chrome */
+.bar{position:fixed;left:0;right:0;top:env(safe-area-inset-top,0px);height:3px;background:var(--line);z-index:6}
+.bar i{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.deck{position:absolute;inset:0;overflow:hidden}
+.slide{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-block:calc(env(safe-area-inset-top,0px) + 2rem) calc(env(safe-area-inset-bottom,0px) + 5rem)}
+.slide .in{max-width:1080px;margin-inline:auto;min-height:100%;display:grid;align-content:center;gap:1.4rem;
+  animation:enter .35s ease-out}
+@keyframes enter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){ .slide .in{animation:none} .bar i{transition:none} }
+.ctl{position:fixed;left:0;right:0;bottom:0;z-index:6;display:flex;align-items:center;justify-content:space-between;gap:1rem;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-block:.6rem calc(env(safe-area-inset-bottom,0px) + .6rem);
+  background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(6px);border-top:1px solid var(--line)}
+.ctl .where{font-family:var(--font-mono);font-size:12px;color:var(--muted);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ctl .nav{display:flex;align-items:center;gap:.5rem}
+.ctl .count{font-family:var(--font-mono);font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;min-width:4.5ch;text-align:center}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:999px;width:38px;height:38px;display:grid;place-items:center;cursor:pointer}
+.btn:hover{border-color:var(--accent)}
+.btn:disabled{opacity:.35;cursor:default}
+.btn svg{width:16px;height:16px}
+.hint{font-family:var(--font-mono);font-size:12px;color:var(--muted)}
+.ctl .home{font-family:var(--font-mono);font-size:12px;color:var(--muted);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:.3rem .8rem;white-space:nowrap}
+.ctl .home:hover{border-color:var(--accent)}
+.ctl .decknav{display:flex;gap:.4rem;flex:none}
+kbd{font-family:var(--font-mono);font-size:11px;border:1px solid var(--line);border-radius:4px;padding:0 .3em;background:var(--surface)}
+
+/* slide content */
+.head{display:grid;gap:.5rem}
+.head h2{font-size:clamp(1.8rem,4.2vw,3rem)}
+.verse{font-family:var(--font-display);font-style:italic;font-weight:300;font-size:1.15rem;color:var(--muted);max-width:48ch}
+.prose{max-width:60ch;display:grid;gap:.9rem}
+.prose strong{font-weight:600}
+.big{font-family:var(--font-display);font-weight:300;font-size:clamp(1.35rem,2.6vw,1.9rem);line-height:1.3;max-width:34ch}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2.5rem;align-items:center}
+@media (max-width:820px){ .two{grid-template-columns:1fr;gap:1.5rem} }
+figure{margin:0;display:grid;gap:.6rem}
+figcaption{font-size:.92rem;color:var(--muted);max-width:52ch}
+
+/* title */
+.title h1{font-size:clamp(2.4rem,6.5vw,4.8rem);font-weight:300;letter-spacing:-.01em}
+.title h1 em{font-style:italic;font-weight:400}
+.title .lede{font-size:1.1rem;max-width:44ch;color:var(--muted)}
+.meta{display:flex;flex-wrap:wrap;gap:.5rem 1.4rem;font-family:var(--font-mono);font-size:13px;color:var(--muted)}
+.meta b{color:var(--ink);font-weight:500}
+.title .fig{max-width:380px;width:100%;justify-self:center}
+
+/* contents */
+.toc{display:grid;gap:0;padding:0;list-style:none;max-width:720px}
+.toc li{display:grid;grid-template-columns:3.2rem 1fr auto;gap:.8rem;align-items:baseline;padding:.8rem 0;border-top:1px solid var(--line)}
+.toc li:last-child{border-bottom:1px solid var(--line)}
+.toc button{background:none;border:0;padding:0;text-align:left;font-family:var(--font-display);font-size:1.35rem;cursor:pointer}
+.toc button:hover{color:var(--accent)}
+.toc .n,.toc .pg{font-family:var(--font-mono);font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+
+/* two eyes */
+.eyes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem;max-width:760px}
+@media (max-width:620px){ .eyes{grid-template-columns:1fr} }
+.eye{display:grid;justify-items:center;text-align:center;gap:.5rem;padding:1.4rem 1rem;border:1px solid var(--line);background:var(--surface)}
+.eye svg{width:72px}
+.eye h3{font-size:1.2rem}
+.eye .q{font-family:var(--font-display);font-style:italic;color:var(--muted)}
+.eye.spirit{border-top:3px solid var(--accent)}
+.eye.matter{border-top:3px solid var(--ring)}
+
+/* word explorer */
+.tabs{display:flex;flex-wrap:wrap;gap:.5rem}
+.tab{font-size:.95rem;padding:.45rem .9rem;border:1px solid var(--line);background:var(--surface);border-radius:999px;cursor:pointer}
+.tab[aria-selected="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.lenses{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem}
+@media (max-width:620px){ .lenses{grid-template-columns:1fr} }
+.lens{background:var(--surface);border:1px solid var(--line);padding:1.1rem 1.2rem;display:grid;gap:.6rem;align-content:start}
+.lens h3{font-size:1.1rem;display:flex;align-items:center;gap:.5rem}
+.lens .q{font-family:var(--font-display);font-style:italic;color:var(--muted)}
+.lens .a{font-size:.98rem}
+.lens.spirit{border-top:3px solid var(--accent)}
+.lens.matter{border-top:3px solid var(--ring)}
+
+/* sequence stepper */
+.seq{display:grid;gap:1rem}
+.row{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;gap:.4rem;max-width:760px}
+.lbl{font-family:var(--font-mono);font-size:12px;color:var(--muted);text-align:center;margin-bottom:.2rem}
+.step{background:none;border:1px solid transparent;padding:.4rem;cursor:pointer;border-radius:6px}
+.step[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.step:hover{border-color:var(--line)}
+.arrow{font-family:var(--font-mono);font-size:12px;color:var(--muted);text-align:center;display:grid;justify-items:center}
+.arrow svg{width:34px}
+.cap{background:var(--surface);border:1px solid var(--line);padding:1rem 1.2rem;display:grid;gap:.4rem;align-content:start}
+.cap h3{font-size:1.15rem}
+.cap p{font-size:.98rem}
+.cap .pair{font-family:var(--font-mono);font-size:12px;color:var(--accent)}
+.seqwrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:2rem;align-items:center}
+@media (max-width:900px){ .seqwrap{grid-template-columns:1fr} }
+
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{text-align:left;padding:.55rem .6rem;border-top:1px solid var(--line);vertical-align:top}
+th{font-family:var(--font-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:500}
+tr:last-child td{border-bottom:1px solid var(--line)}
+.tablewrap{overflow-x:auto}
+
+/* four words */
+.words{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+@media (max-width:620px){ .words{grid-template-columns:1fr} }
+.wcard{border:1px solid var(--line);background:var(--surface);padding:1rem 1.1rem;display:grid;grid-template-columns:64px 1fr;gap:1rem;align-items:center}
+.wcard h3{font-size:1.3rem}
+.wcard p{font-size:.95rem;color:var(--muted)}
+.wcard .was{font-family:var(--font-mono);font-size:12px;color:var(--muted);margin-top:.3rem}
+.wcard .was s{opacity:.7}
+.views{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2rem;align-items:start}
+@media (max-width:620px){ .views{grid-template-columns:1fr} }
+.word{font-family:var(--font-display);font-size:1.3rem}
+.word q{quotes:"\2018" "\2019"}
+
+/* closing */
+.legend{display:grid;gap:1rem}
+.lg{display:grid;grid-template-columns:52px 1fr;gap:.9rem;align-items:center;font-size:.95rem}
+.lg b{display:block;font-weight:600}
+.lg span{color:var(--muted)}
+.formula{font-family:var(--font-display);font-size:clamp(1.3rem,3vw,1.9rem);font-weight:300;border-left:3px solid var(--accent);padding-left:1rem;max-width:36ch}
+</style>
+<style>
+/* Part II additions */
+.ladder{display:grid;justify-items:center;gap:.15rem;font-family:var(--font-mono);max-width:520px;margin-inline:auto}
+.rung{display:grid;grid-template-columns:1fr auto;gap:1.2rem;align-items:center;width:100%}
+.rung .t{font-weight:500;letter-spacing:.14em;text-align:center}
+.rung .c{font-size:12px;color:var(--muted);white-space:nowrap}
+.rise{display:grid;grid-template-columns:1fr auto;width:100%;align-items:center}
+.rise span{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:.4rem;justify-self:center}
+.rise svg{width:12px;height:18px}
+.marks{width:100%;max-width:260px}
+.ybox{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2rem;align-items:center}
+@media (max-width:820px){ .ybox{grid-template-columns:1fr} }
+.ysvg{max-width:340px;width:100%;justify-self:center}
+.procs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;max-width:620px}
+.procs figure{justify-items:center;text-align:center}
+.procs figcaption{font-family:var(--font-mono);font-size:12px}
+.switch{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.switch button{border:0;background:var(--surface);padding:.4rem .9rem;cursor:pointer;font-size:.95rem}
+.switch button[aria-pressed="true"]{background:var(--accent-soft);color:var(--ink)}
+.layers{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2rem;align-items:center}
+@media (max-width:820px){ .layers{grid-template-columns:1fr} }
+.btnw{border:1px solid var(--accent);background:var(--accent-soft);border-radius:999px;padding:.5rem 1.1rem;cursor:pointer;font-size:.95rem}
+.btnw:hover{filter:brightness(1.05)}
+.pill{display:inline-block;font-family:var(--font-mono);font-size:12px;border:1px solid var(--line);border-radius:999px;padding:.1rem .6rem;color:var(--muted)}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+@media (max-width:820px){ .three{grid-template-columns:1fr} }
+.card{border:1px solid var(--line);background:var(--surface);padding:1rem 1.1rem;display:grid;gap:.4rem;align-content:start}
+.card h3{font-size:1.1rem}
+.card p{font-size:.95rem;color:var(--muted)}
+</style>
+<style>
+/* Part III additions */
+.story{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:2rem;align-items:center}
+@media (max-width:900px){ .story{grid-template-columns:1fr} }
+.story svg{max-width:460px;width:100%;justify-self:center}
+.seq3{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:.4rem;align-items:center;max-width:720px}
+.seq3 .lbl{margin-top:.2rem}
+.plan{max-width:420px;width:100%}
+.quad{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.2rem;align-items:start}
+@media (max-width:820px){ .quad{grid-template-columns:1fr} }
+.chain{max-width:760px;width:100%}
+.wide{max-width:none}
+.note{font-size:.95rem;color:var(--muted);max-width:60ch}
+.toc{max-width:820px}
+.toc li{padding:.45rem 0}
+.toc button{font-size:1.1rem}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker>
+    <marker id="ah-ring" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--ring)"/></marker>
+    <marker id="ah-acc" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--accent)"/></marker>
+    <marker id="ah-ink" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--earth)"/></marker>
+    <marker id="ah-hv" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--heaven)"/></marker>
+    <symbol id="ring" viewBox="0 0 200 200"><circle cx="100" cy="105" r="80" fill="none" stroke="var(--ring)" stroke-width="9"/></symbol>
+    <symbol id="halves" viewBox="0 0 200 200">
+      <circle cx="100" cy="105" r="63" fill="var(--heaven)" stroke="currentColor" stroke-width="1.5"/>
+      <path d="M37,105 A63,63 0 0 0 163,105 Z" fill="var(--earth)" stroke="currentColor" stroke-width="1.5"/>
+      <line x1="37" y1="105" x2="163" y2="105" stroke="currentColor" stroke-width="1.5"/>
+    </symbol>
+    <!-- universe: heaven / earth labelled -->
+    <symbol id="universe" viewBox="0 0 200 200">
+      <use href="#ring" width="200" height="200"/><use href="#halves" width="200" height="200"/>
+      <text x="100" y="82" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="13" fill="var(--earth)">Heaven</text>
+      <text x="100" y="137" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="13" fill="var(--heaven)">Earth</text>
+    </symbol>
+    <!-- knowledge: inform/cover down, support/express up -->
+    <symbol id="knowledge" viewBox="0 0 200 200">
+      <use href="#ring" width="200" height="200"/><use href="#halves" width="200" height="200"/>
+      <line x1="100" y1="66" x2="100" y2="97" stroke="var(--earth)" stroke-width="4" marker-end="url(#ah-ink)"/>
+      <line x1="100" y1="144" x2="100" y2="113" stroke="var(--heaven)" stroke-width="4" marker-end="url(#ah-hv)"/>
+      <text x="100" y="60" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="12" fill="var(--earth)">Inform</text>
+      <text x="108" y="88" font-family="IBM Plex Sans, sans-serif" font-size="12" fill="var(--earth)">Cover</text>
+      <text x="108" y="128" font-family="IBM Plex Sans, sans-serif" font-size="12" fill="var(--heaven)">Support</text>
+      <text x="100" y="158" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="12" fill="var(--heaven)">Express</text>
+    </symbol>
+    <!-- symbol: inner circle on the horizon -->
+    <symbol id="symcircle" viewBox="0 0 200 200">
+      <use href="#ring" width="200" height="200"/><use href="#halves" width="200" height="200"/>
+      <line x1="100" y1="58" x2="100" y2="74" stroke="var(--earth)" stroke-width="4" marker-end="url(#ah-ink)"/>
+      <line x1="100" y1="152" x2="100" y2="136" stroke="var(--heaven)" stroke-width="4" marker-end="url(#ah-hv)"/>
+      <circle cx="100" cy="105" r="27" fill="var(--bg)" stroke="currentColor" stroke-width="1.5"/>
+      <text x="100" y="54" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="12" fill="var(--earth)">Heaven</text>
+      <text x="100" y="164" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="12" fill="var(--heaven)">Earth</text>
+    </symbol>
+    <!-- Y template body (no labels): top principle, fork, two concrete examples -->
+    <symbol id="ybody" viewBox="0 0 200 200">
+      <circle cx="100" cy="34" r="11" fill="var(--surface)" stroke="currentColor" stroke-width="1.5"/>
+      <circle cx="48" cy="160" r="12" fill="var(--earth)" stroke="currentColor" stroke-width="1.5"/>
+      <circle cx="152" cy="160" r="12" fill="var(--earth)" stroke="currentColor" stroke-width="1.5"/>
+    </symbol>
+    <symbol id="y-sym" viewBox="0 0 200 200">
+      <use href="#ybody" width="200" height="200"/>
+      <g stroke="var(--ring)" stroke-width="5" stroke-linecap="round">
+        <line x1="100" y1="46" x2="100" y2="88" marker-end="url(#ah-ring)"/>
+        <line x1="57" y1="150" x2="93" y2="103" marker-end="url(#ah-ring)"/>
+        <line x1="143" y1="150" x2="107" y2="103" marker-end="url(#ah-ring)"/>
+      </g>
+    </symbol>
+    <symbol id="y-spec" viewBox="0 0 200 200">
+      <g stroke="var(--ring)" stroke-width="5" stroke-linecap="round">
+        <line x1="100" y1="30" x2="100" y2="90" marker-end="url(#ah-ring)"/>
+        <line x1="100" y1="100" x2="60" y2="152" marker-end="url(#ah-ring)"/>
+        <line x1="100" y1="100" x2="140" y2="152" marker-end="url(#ah-ring)"/>
+      </g>
+    </symbol>
+    <symbol id="y-mid" viewBox="0 0 200 200">
+      <g stroke="var(--ring)" stroke-width="5" stroke-linecap="round">
+        <line x1="100" y1="30" x2="100" y2="90" marker-end="url(#ah-ring)"/>
+        <line x1="60" y1="152" x2="96" y2="104" marker-end="url(#ah-ring)"/>
+        <line x1="140" y1="152" x2="104" y2="104" marker-end="url(#ah-ring)"/>
+      </g>
+    </symbol>
+    <symbol id="y-gen" viewBox="0 0 200 200">
+      <g stroke="var(--ring)" stroke-width="5" stroke-linecap="round">
+        <line x1="100" y1="92" x2="100" y2="32" marker-end="url(#ah-ring)"/>
+        <line x1="96" y1="104" x2="60" y2="152" marker-end="url(#ah-ring)"/>
+        <line x1="104" y1="104" x2="140" y2="152" marker-end="url(#ah-ring)"/>
+      </g>
+    </symbol>
+    <symbol id="sunrays" viewBox="0 0 40 40">
+      <g stroke="var(--accent)" stroke-width="2" stroke-linecap="round">
+        <line x1="20" y1="1" x2="20" y2="6"/><line x1="20" y1="34" x2="20" y2="39"/>
+        <line x1="1" y1="20" x2="6" y2="20"/><line x1="34" y1="20" x2="39" y2="20"/>
+        <line x1="6.5" y1="6.5" x2="10" y2="10"/><line x1="30" y1="30" x2="33.5" y2="33.5"/>
+        <line x1="6.5" y1="33.5" x2="10" y2="30"/><line x1="30" y1="10" x2="33.5" y2="6.5"/>
+      </g>
+    </symbol>
+    <!-- scrambled marks -->
+    <symbol id="marks" viewBox="0 0 260 24">
+      <g stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none">
+        <path d="M4,6 l6,12"/><path d="M14,18 l5,-12 l4,8"/><path d="M28,5 v14"/><path d="M34,12 h8"/><path d="M48,6 l-5,10 l9,2"/>
+        <path d="M58,18 l6,-12"/><path d="M66,8 l8,8"/><path d="M78,5 v12 h5"/><path d="M90,15 l6,-10 l3,13"/><path d="M104,6 h7 v10"/>
+        <path d="M116,18 l4,-12 l4,12"/><path d="M128,7 l9,0 l-9,10"/><path d="M142,5 v13"/><path d="M148,9 l8,8"/><path d="M156,9 l-8,8"/>
+        <path d="M164,17 h9 l-4,-11"/><path d="M178,6 l5,12"/><path d="M186,6 v12"/><path d="M194,12 h9"/><path d="M208,5 l-4,13 l8,-3"/>
+        <path d="M218,8 l9,9"/><path d="M232,5 v6 h6 v6"/><path d="M244,18 l5,-13"/><path d="M252,7 l5,11"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="dn" viewBox="0 0 20 60"><path d="M6,2 H14 V38 H19 L10,58 L1,38 H6 Z" fill="var(--heaven)" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+    <symbol id="up" viewBox="0 0 20 60"><path d="M6,58 H14 V22 H19 L10,2 L1,22 H6 Z" fill="var(--earth)" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+    <symbol id="q" viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="var(--dot4)" stroke="currentColor" stroke-width="1"/><text x="10" y="14" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-weight="700" font-size="12" fill="var(--dot1)">?</text></symbol>
+    <!-- nested microcosm: outer halves + inner circle (plain) -->
+    <symbol id="micro" viewBox="0 0 200 200">
+      <use href="#ring" width="200" height="200"/><use href="#halves" width="200" height="200"/>
+      <circle cx="100" cy="105" r="30" fill="var(--bg)" stroke="currentColor" stroke-width="1.5"/>
+    </symbol>
+    <!-- nested microcosm with the inner circle itself split -->
+    <symbol id="micro2" viewBox="0 0 200 200">
+      <use href="#ring" width="200" height="200"/><use href="#halves" width="200" height="200"/>
+      <circle cx="100" cy="105" r="30" fill="var(--surface)" stroke="currentColor" stroke-width="1.5"/>
+      <path d="M70,105 A30,30 0 0 0 130,105 Z" fill="var(--dot3)" stroke="currentColor" stroke-width="1.5"/>
+    </symbol>
+    <!-- two-level tree: head, two mids, four leaves -->
+    <symbol id="tree2" viewBox="0 0 200 200">
+      <g stroke="var(--ring)" stroke-width="5" stroke-linecap="round">
+        <line x1="100" y1="42" x2="68" y2="88" marker-end="url(#ah-ring)"/><line x1="100" y1="42" x2="132" y2="88" marker-end="url(#ah-ring)"/>
+        <line x1="60" y1="112" x2="40" y2="150" marker-end="url(#ah-ring)"/><line x1="60" y1="112" x2="80" y2="150" marker-end="url(#ah-ring)"/>
+        <line x1="140" y1="112" x2="120" y2="150" marker-end="url(#ah-ring)"/><line x1="140" y1="112" x2="160" y2="150" marker-end="url(#ah-ring)"/>
+      </g>
+      <circle cx="100" cy="30" r="11" fill="var(--surface)" stroke="currentColor" stroke-width="1.5"/>
+      <circle cx="60" cy="100" r="11" fill="var(--dot3)" stroke="currentColor" stroke-width="1.5"/><circle cx="140" cy="100" r="11" fill="var(--dot3)" stroke="currentColor" stroke-width="1.5"/>
+      <circle cx="36" cy="162" r="10" fill="var(--earth)" stroke="currentColor" stroke-width="1.5"/><circle cx="84" cy="162" r="10" fill="var(--earth)" stroke="currentColor" stroke-width="1.5"/>
+      <circle cx="116" cy="162" r="10" fill="var(--earth)" stroke="currentColor" stroke-width="1.5"/><circle cx="164" cy="162" r="10" fill="var(--earth)" stroke="currentColor" stroke-width="1.5"/>
+    </symbol>
+    <!-- a Y inside a circle, for the zoom chains -->
+    <symbol id="ycircle" viewBox="0 0 120 120">
+      <circle cx="60" cy="60" r="56" fill="var(--surface)" stroke="currentColor" stroke-width="1.5"/>
+      <g stroke="var(--ring)" stroke-width="4" stroke-linecap="round">
+        <line x1="60" y1="36" x2="60" y2="54" marker-end="url(#ah-ring)"/>
+        <line x1="60" y1="64" x2="42" y2="84" marker-end="url(#ah-ring)"/>
+        <line x1="60" y1="64" x2="78" y2="84" marker-end="url(#ah-ring)"/>
+      </g>
+      <circle cx="60" cy="60" r="5" fill="var(--surface)" stroke="currentColor" stroke-width="1.5"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="bar" aria-hidden="true"><i id="bar"></i></div>
+
+<main class="deck" id="deck">
+
+<!-- 0 title -->
+<section class="slide" data-where="Part III">
+  <div class="in two title">
+    <div style="display:grid;gap:1.2rem">
+      <p class="eyebrow">The Language of Creation · Matthieu Pageau · Part III</p>
+      <h1>Heaven and Earth on the <em>Human Scale</em></h1>
+      <p class="lede">Seventeen chapters that put Adam in the middle of the circle. Humanity is the mediator, and every human act is a way of lowering meaning and raising matter.</p>
+      <div class="meta"><span>Chapters <b>14 to 30</b></span><span>Print pages <b>46 to 97</b></span></div>
+      <p class="hint">Use <kbd>→</kbd> <kbd>←</kbd>, <kbd>Space</kbd>, or swipe. <kbd>Home</kbd> returns here.</p>
+    </div>
+    <figure class="fig">
+      <svg class="glyph" viewBox="0 0 200 200" role="img" aria-label="Adam as a small circle at the centre of the heaven and earth circle, with a downward arrow from heaven labelled breath and an upward arrow from earth labelled body">
+        <use href="#micro2" width="200" height="200"/>
+        <use href="#dn" x="95" y="56" width="10" height="30"/><use href="#up" x="95" y="124" width="10" height="30"/>
+        <text x="100" y="52" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="12" fill="var(--earth)">Heaven</text>
+        <text x="100" y="99" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="currentColor">Breath</text>
+        <text x="100" y="121" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="var(--dot1)">Body</text>
+        <text x="100" y="166" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="12" fill="var(--heaven)">Earth</text>
+      </svg>
+      <figcaption>The human microcosm, chapter 15. Breath from heaven, body from earth, and the same pattern repeated in everything Adam does.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- 1 contents -->
+<section class="slide" data-where="Contents">
+  <div class="in">
+    <div class="head"><p class="eyebrow">Part III · seventeen chapters</p><h2>The route</h2></div>
+    <ol class="toc">
+      <li><span class="n">Ch 14</span><button type="button" data-go="2">Humanity and the Image of God</button><span class="pg">p. 46</span></li>
+      <li><span class="n">Ch 15</span><button type="button" data-go="3">Adam As Microcosm: The Breath and the Body</button><span class="pg">p. 48</span></li>
+      <li><span class="n">Ch 16</span><button type="button" data-go="4">Example: Manna and Flesh</button><span class="pg">p. 51</span></li>
+      <li><span class="n">Ch 17</span><button type="button" data-go="5">Adam As Mediator: Naming Animals and Hosting Angels</button><span class="pg">p. 54</span></li>
+      <li><span class="n">Ch 18</span><button type="button" data-go="4">Example: Abraham As Mediator I</button><span class="pg">p. 57</span></li>
+      <li><span class="n">Ch 19</span><button type="button" data-go="6">Sexuality As Microcosm: Adam's Reproduction</button><span class="pg">p. 60</span></li>
+      <li><span class="n">Ch 20</span><button type="button" data-go="6">Sexuality As Microcosm: Adam's Multiplication</button><span class="pg">p. 63</span></li>
+      <li><span class="n">Ch 21</span><button type="button" data-go="7">Example: Nebuchadnezzar's Dreams II</button><span class="pg">p. 66</span></li>
+      <li><span class="n">Ch 22</span><button type="button" data-go="8">Example: Raising a Nation from the Earth</button><span class="pg">p. 68</span></li>
+      <li><span class="n">Ch 23</span><button type="button" data-go="8">Example: Materializing Laws from Heaven</button><span class="pg">p. 72</span></li>
+      <li><span class="n">Ch 24</span><button type="button" data-go="9">Example: Authority and Power</button><span class="pg">p. 75</span></li>
+      <li><span class="n">Ch 25</span><button type="button" data-go="10">Adam's Descendants As Microcosm</button><span class="pg">p. 78</span></li>
+      <li><span class="n">Ch 26</span><button type="button" data-go="11">Example: Building the Temple I</button><span class="pg">p. 82</span></li>
+      <li><span class="n">Ch 27</span><button type="button" data-go="11">Example: Building the Temple II</button><span class="pg">p. 85</span></li>
+      <li><span class="n">Ch 28</span><button type="button" data-go="12">Example: The Cherubim of Ezekiel II</button><span class="pg">p. 88</span></li>
+      <li><span class="n">Ch 29</span><button type="button" data-go="13">Noah's Descendants As Microcosm</button><span class="pg">p. 91</span></li>
+      <li><span class="n">Ch 30</span><button type="button" data-go="14">Example: Jacob's Ladder</button><span class="pg">p. 94</span></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 2 ch14 -->
+<section class="slide" data-where="Ch 14 · Humanity and the Image of God · p. 46">
+  <div class="in">
+    <div class="head"><p class="eyebrow">Chapter 14 · p. 46</p><h2>Adam is the symbol of the Creator inside creation</h2>
+      <p class="verse">God created the human in his image; in the image of God, he created him. (Genesis 1:27)</p></div>
+    <div class="two" style="align-items:start">
+      <figure>
+        <svg class="glyph" viewBox="0 0 520 200" role="img" aria-label="Three steps: a plain circle labelled Creator, then a circle split into heaven and earth, then the same circle with Adam as a small circle at its centre">
+          <circle cx="90" cy="105" r="72" fill="var(--dot2)" stroke="currentColor" stroke-width="1.5"/>
+          <text x="90" y="110" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="13" fill="var(--dot4)">Creator</text>
+          <line x1="172" y1="105" x2="206" y2="105" stroke="currentColor" stroke-width="2" marker-end="url(#ah)"/><text x="189" y="96" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="var(--muted)">1</text>
+          <use href="#ring" x="160" y="5" width="200" height="200"/><use href="#halves" x="160" y="5" width="200" height="200"/>
+          <text x="260" y="88" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="12" fill="var(--earth)">Heaven</text>
+          <text x="260" y="140" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="12" fill="var(--heaven)">Earth</text>
+          <line x1="332" y1="105" x2="366" y2="105" stroke="currentColor" stroke-width="2" marker-end="url(#ah)"/><text x="349" y="96" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="var(--muted)">2</text>
+          <use href="#micro" x="320" y="5" width="200" height="200"/>
+          <text x="420" y="62" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="12" fill="var(--earth)">Heaven</text>
+          <text x="420" y="114" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="12" fill="currentColor">Adam</text>
+          <text x="420" y="158" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="12" fill="var(--heaven)">Earth</text>
+        </svg>
+        <figcaption>The Creator makes heaven and earth, then places a symbol of himself at their junction. Adam is the embodiment of divine knowledge in the world.</figcaption>
+      </figure>
+      <div class="two" style="align-items:start;gap:1.5rem">
+        <figure>
+          <svg class="glyph" viewBox="0 0 200 200" role="img" aria-label="Meta-knowledge: God at the top, Adam at the fork, Earth and Heaven as the two halves at the bottom">
+            <use href="#y-sym" width="200" height="200"/>
+            <text x="100" y="16" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="12" fill="currentColor">God</text>
+            <text x="112" y="100" font-family="IBM Plex Sans, sans-serif" font-size="12" fill="currentColor">Adam</text>
+            <text x="48" y="190" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="currentColor">Earth</text>
+            <text x="152" y="190" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="currentColor">Heaven</text>
+          </svg>
+          <figcaption>Meta-knowledge. The ultimate pattern of interpretation: Adam is the knower, heaven and earth are the pair, God is the principle.</figcaption>
+        </figure>
+        <div class="prose">
+          <p>Ordinary knowledge joins spirit and matter for created things. Adam's knowledge is of a higher order: it is the knowledge of God within creation, which transcends its own symbolic structure. The whole of Part III unpacks this one role of mediator.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 ch15 -->
+<section class="slide" data-where="Ch 15 · Adam As Microcosm: Breath and Body · p. 48">
+  <div class="in">
+    <div class="head"><p class="eyebrow">Chapter 15 · p. 48</p><h2>Breath from heaven, body from earth</h2>
+      <p class="verse">God formed the human from the dust of the ground and breathed into his nostrils the breath of life. (Genesis 2:7)</p></div>
+    <div class="three" style="align-items:start">
+      <figure>
+        <svg class="glyph" viewBox="0 0 200 200" role="img" aria-label="Breathing lowers heaven into Adam, nutrition raises earth into Adam">
+          <text x="100" y="22" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="12" fill="currentColor">Heaven's air</text>
+          <use href="#dn" x="90" y="30" width="20" height="60"/><text x="118" y="64" font-family="IBM Plex Sans, sans-serif" font-size="12" fill="currentColor">Breathing</text>
+          <text x="100" y="108" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-weight="700" font-size="14" fill="currentColor">ADAM</text>
+          <use href="#up" x="90" y="118" width="20" height="60"/><text x="118" y="152" font-family="IBM Plex Sans, sans-serif" font-size="12" fill="currentColor">Nutrition</text>
+          <use href="#marks" x="40" y="182" width="120" height="12"/>
+        </svg>
+        <figcaption>Staying alive already does the job: air becomes breath, soil becomes flesh. Adam's death removes a purpose from matter and an expression from spirit.</figcaption>
+      </figure>
+      <figure>
+        <svg class="glyph" viewBox="0 0 380 200" role="img" aria-label="Head at the top, heart at the fork, body as the pair; beside it inform authority, symbolize knowledge, express power">
+          <use href="#y-sym" width="200" height="200"/>
+          <text x="100" y="16" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="12" fill="currentColor">Head</text>
+          <line x1="40" y1="78" x2="90" y2="92" stroke="currentColor" stroke-width="1" stroke-dasharray="2 2"/><text x="12" y="74" font-family="IBM Plex Sans, sans-serif" font-size="12" fill="currentColor">Heart</text>
+          <text x="100" y="190" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="12" fill="currentColor">Body</text>
+          <use href="#dn" x="214" y="50" width="16" height="48"/><use href="#up" x="214" y="104" width="16" height="48"/>
+          <g font-family="IBM Plex Sans, sans-serif" font-size="11" fill="currentColor"><text x="236" y="72">Inform · Authority</text><text x="236" y="104">Symbolize · Knowledge</text><text x="236" y="136">Express · Power</text></g>
+        </svg>
+        <figcaption>The head is the first principle, the source of meaning and speech. The body expresses and supports it with arms and legs. The heart is the junction.</figcaption>
+      </figure>
+      <div class="prose">
+        <p class="formula" style="font-size:1.35rem">Inform matter with meaning, and express meaning with matter.</p>
+        <p>That formula covers all human activity: reproduction, technology, government, science. The rest of Part III is a list of biblical cases of it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 stories explorer -->
+<section class="slide" data-where="Ch 16, 18, 19, 22, 26, 27 · one diagram, many stories">
+  <div class="in">
+    <div class="head"><p class="eyebrow">Chapters 16 to 27 · try it</p><h2>One circle, seven stories</h2></div>
+    <div class="tabs" role="tablist" aria-label="Stories">
+      <button type="button" class="tab" role="tab" aria-selected="true" data-s="manna">Manna and quails</button>
+      <button type="button" class="tab" role="tab" aria-selected="false" data-s="bread">Bread and meat</button>
+      <button type="button" class="tab" role="tab" aria-selected="false" data-s="abraham">Abraham's guests</button>
+      <button type="button" class="tab" role="tab" aria-selected="false" data-s="parents">Father and mother</button>
+      <button type="button" class="tab" role="tab" aria-selected="false" data-s="moses">Moses on the mountain</button>
+      <button type="button" class="tab" role="tab" aria-selected="false" data-s="temple">Plans and materials</button>
+      <button type="button" class="tab" role="tab" aria-selected="false" data-s="altar">Tent and altar</button>
+    </div>
+    <div class="story">
+      <svg class="glyph" viewBox="0 0 320 200" role="img" aria-label="The nested microcosm with the labels of the selected story">
+        <use href="#ring" x="60" width="200" height="200"/><use href="#halves" x="60" width="200" height="200"/>
+        <g id="st-inner1"><circle cx="160" cy="105" r="30" fill="var(--bg)" stroke="currentColor" stroke-width="1.5"/></g>
+        <g id="st-inner2" hidden><circle cx="160" cy="105" r="30" fill="var(--surface)" stroke="currentColor" stroke-width="1.5"/><path d="M130,105 A30,30 0 0 0 190,105 Z" fill="var(--dot3)" stroke="currentColor" stroke-width="1.5"/></g>
+        <use href="#dn" x="155" y="56" width="10" height="30"/><use href="#up" x="155" y="124" width="10" height="30"/>
+        <text id="st-top" x="160" y="52" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="12" fill="var(--earth)"></text>
+        <text id="st-bot" x="160" y="166" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="12" fill="var(--heaven)"></text>
+        <text id="st-mid" x="160" y="110" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="12" fill="currentColor"></text>
+        <text id="st-mt" x="160" y="99" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="currentColor"></text>
+        <text id="st-mb" x="160" y="121" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="var(--dot1)"></text>
+        <g id="st-sides" hidden>
+          <use href="#dn" x="112" y="88" width="9" height="28"/><use href="#up" x="199" y="88" width="9" height="28"/>
+          <text id="st-left" x="100" y="106" text-anchor="end" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="currentColor"></text>
+          <text id="st-right" x="220" y="106" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="currentColor"></text>
+        </g>
+      </svg>
+      <div class="cap" aria-live="polite">
+        <p class="pair" id="st-ref"></p>
+        <h3 id="st-h"></h3>
+        <p id="st-p"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 ch17 -->
+<section class="slide" data-where="Ch 17 · Naming Animals and Hosting Angels · p. 54">
+  <div class="in">
+    <div class="head"><p class="eyebrow">Chapter 17 · p. 54</p><h2>Name the animals, host the angels</h2>
+      <p class="verse">No herb of the field had sprung up, for God had not made it rain upon the earth, and there was no human to work the ground. (Genesis 2:5)</p></div>
+    <div class="three" style="align-items:start">
+      <figure>
+        <svg class="glyph" viewBox="0 0 200 200" role="img" aria-label="Adam at the centre with paired arrows both ways toward angels above and animals below; the inner circle reads host and feed above, name and eat below">
+          <use href="#micro2" width="200" height="200"/>
+          <use href="#dn" x="90" y="58" width="9" height="26"/><use href="#up" x="101" y="58" width="9" height="26"/>
+          <use href="#dn" x="90" y="126" width="9" height="26"/><use href="#up" x="101" y="126" width="9" height="26"/>
+          <text x="100" y="54" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="12" fill="var(--earth)">Angels</text>
+          <text x="100" y="99" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10.5" fill="currentColor">Host · Feed</text>
+          <text x="100" y="120" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10.5" fill="var(--dot1)">Name · Eat</text>
+          <text x="100" y="166" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="12" fill="var(--heaven)">Animals</text>
+        </svg>
+        <figcaption>Adam is both offspring and bridge of heaven and earth. Toward angels he hosts and feeds; toward animals he names and eats.</figcaption>
+      </figure>
+      <figure>
+        <svg class="glyph" viewBox="0 0 380 200" role="img" aria-label="The rider at the top informs the mount, the pair at the bottom; inform lowers meaning, express raises matter">
+          <use href="#y-sym" width="200" height="200"/>
+          <text x="100" y="16" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="12" fill="currentColor">The Rider</text>
+          <text x="100" y="190" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="12" fill="currentColor">The Mount</text>
+          <use href="#dn" x="214" y="56" width="16" height="44"/><use href="#up" x="214" y="104" width="16" height="44"/>
+          <g font-family="IBM Plex Sans, sans-serif" font-size="11" fill="currentColor"><text x="236" y="82">Inform · Lower meaning</text><text x="236" y="130">Express · Raise matter</text></g>
+        </svg>
+        <figcaption>The rider gives direction and purpose, the mount gives power and support. Mind and body in Adam work the same way.</figcaption>
+      </figure>
+      <div class="prose">
+        <p><strong>Naming is authority.</strong> Language separates humans from animals here. Adam is the one earthly creature who can unite principle and fact in speech, so naming the animals makes him the source of their identity.</p>
+        <p><strong>Naming and eating are kin.</strong> Both put matter under spiritual authority, so naming, eating and taming belong together, as do hosting, feeding and following the angels. Adam raises the animal and lowers the spiritual, in himself and in the world.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 ch19-20 -->
+<section class="slide" data-where="Ch 19 to 20 · Sexuality As Microcosm · pp. 60 to 65">
+  <div class="in">
+    <div class="head"><p class="eyebrow">Chapters 19 and 20 · pp. 60 to 65</p><h2>Reproduction completes the image; multiplication repeats it</h2>
+      <p class="verse">Male [heaven] and female [earth] he created them. Be fruitful, multiply, and fill the earth.</p></div>
+    <div class="three" style="align-items:start">
+      <figure>
+        <svg class="glyph" viewBox="0 0 200 200" role="img" aria-label="Father above and mother below the inner circle, which reads seed over food">
+          <use href="#micro2" width="200" height="200"/>
+          <use href="#dn" x="95" y="56" width="10" height="30"/><use href="#up" x="95" y="124" width="10" height="30"/>
+          <text x="100" y="52" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="12" fill="var(--earth)">Father</text>
+          <text x="100" y="99" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="currentColor">Seed</text>
+          <text x="100" y="121" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="var(--dot1)">Food</text>
+          <text x="100" y="166" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="12" fill="var(--heaven)">Mother</text>
+        </svg>
+        <figcaption><strong>Chapter 19.</strong> The male materializes meaning into seed; the female refines matter into food. Seed informs food, food fleshes out seed, and the child is Adam's image. Only then does the image contain its own image.</figcaption>
+      </figure>
+      <figure>
+        <svg class="glyph" viewBox="0 0 420 200" role="img" aria-label="An individual Y tree becomes a two-level community tree by multiplication">
+          <use href="#y-sym" x="0" y="20" width="160" height="160"/>
+          <text x="80" y="14" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="12" fill="currentColor">Individual</text>
+          <line x1="175" y1="100" x2="235" y2="100" stroke="currentColor" stroke-width="2" marker-end="url(#ah)"/>
+          <text x="205" y="90" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="var(--muted)">Multiplication</text>
+          <use href="#tree2" x="240" y="20" width="180" height="180"/>
+          <text x="330" y="14" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="12" fill="currentColor">Community</text>
+          <text x="330" y="196" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="var(--muted)">Extended body</text>
+        </svg>
+        <figcaption><strong>Chapter 20.</strong> "Adam" is both a person and humanity. A society has a head (the leader) and a body (the population): a macro-Adam with the same patterns as its members.</figcaption>
+      </figure>
+      <div class="card">
+        <h3>Four scales at once</h3>
+        <p><span class="pill">A</span> Cosmic: Adam between heaven and earth, hosting angels and naming animals.</p>
+        <p><span class="pill">B</span> Individual: head, heart, arms, legs; intentions expressed by actions.</p>
+        <p><span class="pill">C</span> Communal: a common identity as leader, its laws expressed by members.</p>
+        <p><span class="pill">D</span> Intercommunal: classes within a society, nations within an empire.</p>
+        <p>Every word of the language points at all four scales at once. That is not metaphor; it is the structure of a nested universe.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 ch21 -->
+<section class="slide" data-where="Ch 21 · Nebuchadnezzar's Dreams II · p. 66">
+  <div class="in">
+    <div class="head"><p class="eyebrow">Chapter 21 · p. 66</p><h2>The same statue, read at three scales</h2>
+      <p class="verse">You, O king, are the head of gold. After you shall rise an inferior kingdom, and a third of brass, and a fourth strong as iron. (Daniel 2:38 to 40)</p></div>
+    <div class="two" style="align-items:start">
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>Layer</th><th>Individual (the statue)</th><th>Intercommunal (Daniel's reading)</th><th>Communal (also possible)</th></tr></thead>
+          <tbody>
+            <tr><td>Gold</td><td>Head: source of breath and language</td><td>Nebuchadnezzar's kingdom: high meaning, low corporeality</td><td>Priests</td></tr>
+            <tr><td>Silver</td><td>Chest and arms: power</td><td>An inferior kingdom</td><td>Nobles</td></tr>
+            <tr><td>Brass</td><td>Belly and thighs</td><td>A third kingdom ruling all the earth</td><td>Merchants</td></tr>
+            <tr><td>Iron and clay</td><td>Legs and feet: support</td><td>A fourth kingdom, strong but divided</td><td>Labourers</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="prose">
+        <p>The statue is a human figure, so it reads at the individual scale: the brightest and rarest metal for the head, harder and commoner metals for arms and legs.</p>
+        <p>Daniel moves the whole picture to the intercommunal scale. The empires gain power and size while losing spiritual coherence, the same trade-off between quality and quantity as the layers of chapter 12.</p>
+        <p class="note">Such interconnected analogies between scales are commonplace in ancient cosmology. The dream returns in chapters 39, 52 and 74.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 ch22-23 -->
+<section class="slide" data-where="Ch 22 to 23 · Raising a Nation, Materializing Laws · pp. 68 to 74">
+  <div class="in">
+    <div class="head"><p class="eyebrow">Chapters 22 and 23 · pp. 68 to 74</p><h2>A name comes down, a nation comes up, a law branches</h2>
+      <p class="verse">I am what I am. You shall say to the children of Israel that BEING has sent you. (Exodus 3:14)</p></div>
+    <div class="two" style="align-items:start">
+      <figure>
+        <svg class="glyph" viewBox="0 0 560 220" role="img" aria-label="Three stages: a point with a downward arrow of answers and an upward arrow of questions above eight question marks; then a Y with five question marks; then a two-level tree with one question mark left">
+          <circle cx="70" cy="30" r="9" fill="var(--surface)" stroke="currentColor" stroke-width="1.5"/>
+          <use href="#dn" x="52" y="48" width="14" height="110"/><use href="#up" x="74" y="48" width="14" height="110"/>
+          <text x="46" y="108" text-anchor="end" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="currentColor">Breath</text>
+          <text x="94" y="108" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="currentColor">Dust</text>
+          <g><use href="#q" x="4" y="170" width="16" height="16"/><use href="#q" x="22" y="170" width="16" height="16"/><use href="#q" x="40" y="170" width="16" height="16"/><use href="#q" x="58" y="170" width="16" height="16"/><use href="#q" x="76" y="170" width="16" height="16"/><use href="#q" x="94" y="170" width="16" height="16"/><use href="#q" x="112" y="170" width="16" height="16"/><use href="#q" x="130" y="170" width="16" height="16"/></g>
+          <line x1="160" y1="100" x2="196" y2="100" stroke="currentColor" stroke-width="2" marker-end="url(#ah)"/><text x="178" y="90" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="var(--muted)">1</text>
+          <use href="#y-sym" x="200" y="10" width="150" height="150"/>
+          <use href="#dn" x="258" y="118" width="12" height="44"/><use href="#up" x="282" y="118" width="12" height="44"/>
+          <g><use href="#q" x="212" y="170" width="16" height="16"/><use href="#q" x="240" y="170" width="16" height="16"/><use href="#q" x="268" y="170" width="16" height="16"/><use href="#q" x="296" y="170" width="16" height="16"/><use href="#q" x="324" y="170" width="16" height="16"/></g>
+          <line x1="360" y1="100" x2="396" y2="100" stroke="currentColor" stroke-width="2" marker-end="url(#ah)"/><text x="378" y="90" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="var(--muted)">2</text>
+          <use href="#tree2" x="400" y="0" width="160" height="160"/>
+          <text x="480" y="14" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="currentColor">Head</text>
+          <text x="480" y="90" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="currentColor">Body</text>
+          <use href="#q" x="472" y="170" width="16" height="16"/>
+          <g font-family="IBM Plex Sans, sans-serif" font-size="11" fill="var(--muted)" text-anchor="middle"><text x="70" y="210">Answers and questions</text><text x="275" y="210">Law meets cases</text><text x="480" y="210">Fleshed-out identity</text></g>
+        </svg>
+        <figcaption>A spiritual identity descends as answers, the dust rises as questions, and a body grows that hosts the identity. Fewer enigmas remain at each stage. This is what "blowing breath into Adam's nostrils" means at communal scale.</figcaption>
+      </figure>
+      <div class="prose">
+        <p><strong>Chapter 22, Exodus 3 and 19.</strong> The population of Israel is the raised dust; the Angel of the Lord on the mountain is the lowered breath; Moses goes up and down. God's name, "I am what I am", is the clearest seed in the Bible: an identity that says nothing specific and contains all of creation. At Sinai the covenant exchanges laws from heaven for deeds from earth: "All that the Lord has spoken, we will do."</p>
+        <p><strong>Chapter 23, Exodus 21.</strong> Each law is a ramification of that name. "Thou shalt not kill" meets human complexity (my enemy, my dog, an accident, a fight that ends a pregnancy) and branches into casuistry. Earth stores enigmatic darkness that the light of a principle answers. Without that obscurity the highest principles would be too simple to know.</p>
+        <p class="note">Footnote: the Law is a tree, the deeds its fruits with their seed in them. "I shall be what I shall be" is the seed not yet planted.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 9 ch24 -->
+<section class="slide" data-where="Ch 24 · Authority and Power · p. 75">
+  <div class="in">
+    <div class="head"><p class="eyebrow">Chapter 24 · p. 75</p><h2>Too heavy alone: authority down, power up</h2>
+      <p class="verse">Why do you sit alone with all the people standing over you from morning until evening? (Exodus 18:14)</p></div>
+    <div class="two" style="align-items:start">
+      <figure>
+        <svg class="glyph" viewBox="0 0 520 220" role="img" aria-label="Moses alone above a row of question marks, then a two-level tree with heavenly light entering at the top as anointing and earthly matter rising from the bottom as tithing">
+          <text x="80" y="18" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="12" fill="currentColor">Moses</text>
+          <circle cx="80" cy="34" r="9" fill="var(--surface)" stroke="currentColor" stroke-width="1.5"/>
+          <use href="#dn" x="62" y="50" width="14" height="100"/><use href="#up" x="84" y="50" width="14" height="100"/>
+          <text x="56" y="105" text-anchor="end" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="currentColor">Answers</text>
+          <text x="104" y="105" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="currentColor">Questions</text>
+          <g><use href="#q" x="10" y="160" width="16" height="16"/><use href="#q" x="30" y="160" width="16" height="16"/><use href="#q" x="50" y="160" width="16" height="16"/><use href="#q" x="70" y="160" width="16" height="16"/><use href="#q" x="90" y="160" width="16" height="16"/><use href="#q" x="110" y="160" width="16" height="16"/><use href="#q" x="130" y="160" width="16" height="16"/></g>
+          <text x="80" y="200" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="var(--muted)">Population</text>
+          <line x1="170" y1="105" x2="206" y2="105" stroke="currentColor" stroke-width="2" marker-end="url(#ah)"/>
+          <text x="330" y="18" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="var(--accent)">Heavenly light</text>
+          <use href="#dn" x="324" y="22" width="12" height="20"/>
+          <use href="#tree2" x="240" y="26" width="180" height="150"/>
+          <use href="#dn" x="218" y="50" width="14" height="100"/><use href="#up" x="434" y="50" width="14" height="100"/>
+          <text x="212" y="95" text-anchor="end" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="currentColor">Anointing</text>
+          <text x="212" y="110" text-anchor="end" font-family="IBM Plex Sans, sans-serif" font-size="10" fill="var(--muted)">(appointing)</text>
+          <text x="454" y="95" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="currentColor">Tithing</text>
+          <text x="454" y="110" font-family="IBM Plex Sans, sans-serif" font-size="10" fill="var(--muted)">(taxation)</text>
+          <use href="#up" x="324" y="176" width="12" height="20"/>
+          <text x="330" y="212" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="currentColor">Earthly matter</text>
+        </svg>
+        <figcaption>Jethro's advice. Moses distributes authority into rulers of thousands, hundreds, fifties and tens. Each level gets less insight into the highest principles and more power to express the Law.</figcaption>
+      </figure>
+      <div class="prose">
+        <p>Each judicial case is an obscure enigma answered by heavenly law. Moses as sole teacher is a seed with no body: "too heavy for you alone", which echoes "it is not good that the human is alone."</p>
+        <p><strong>Anointing</strong> transmits meaning and authority downward. Oil is golden like light, makes whatever it covers reflect light, and fuelled the ancient lamps, so like breath it is a vehicle of light. <strong>Tithing</strong> offers matter and power upward to support the head.</p>
+        <p>"Choosing capable men" raises matter; "every small matter they judged themselves" vulgarizes the Law. Modern states still run on the same two transmissions, read as practical necessity rather than cosmic pattern.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 ch25 -->
+<section class="slide" data-where="Ch 25 · Adam's Descendants As Microcosm · p. 78">
+  <div class="in">
+    <div class="head"><p class="eyebrow">Chapter 25 · p. 78</p><h2>Abel is heaven's Adam, Cain is earth's, Seth restores the image</h2>
+      <p class="verse">Abel was a herder of flocks and Cain was a worker of the ground. (Genesis 4:2)</p></div>
+    <div class="three" style="align-items:start">
+      <figure>
+        <svg class="glyph" viewBox="0 0 200 200" role="img" aria-label="The nutrition ladder inside the circle: spiritual, animal, vegetable, mineral, with arrows down and up between each">
+          <use href="#ring" width="200" height="200"/>
+          <clipPath id="clipc"><circle cx="100" cy="105" r="63"/></clipPath>
+          <g clip-path="url(#clipc)">
+            <rect x="37" y="42" width="126" height="31" fill="var(--dot1)"/><rect x="37" y="73" width="126" height="32" fill="var(--dot2)"/>
+            <rect x="37" y="105" width="126" height="32" fill="var(--dot3)"/><rect x="37" y="137" width="126" height="32" fill="var(--dot4)"/>
+          </g>
+          <circle cx="100" cy="105" r="63" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <line x1="37" y1="105" x2="163" y2="105" stroke="currentColor" stroke-width="1.5"/>
+          <g font-family="IBM Plex Sans, sans-serif" font-size="11" text-anchor="middle"><text x="100" y="62" fill="var(--dot4)">Spiritual</text><text x="100" y="93" fill="var(--dot4)">Animal</text><text x="100" y="125" fill="var(--dot1)">Vegetable</text><text x="100" y="157" fill="var(--dot1)">Mineral</text></g>
+          <use href="#dn" x="62" y="60" width="8" height="30"/><use href="#up" x="130" y="60" width="8" height="30"/>
+          <use href="#dn" x="62" y="118" width="8" height="30"/><use href="#up" x="130" y="118" width="8" height="30"/>
+        </svg>
+        <figcaption>Why Abel's offering ranks higher: it sits higher on the ladder of nutrition. Minerals feed plants, plants feed animals, animal flesh feeds spirit. Abel works the upper exchange, Cain the lower.</figcaption>
+      </figure>
+      <figure>
+        <svg class="glyph" viewBox="0 0 200 200" role="img" aria-label="Adam's inner circle split into Abel above and Cain below, with Seth as a smaller circle at their junction">
+          <use href="#ring" width="200" height="200"/><use href="#halves" width="200" height="200"/>
+          <circle cx="100" cy="105" r="36" fill="var(--dot2)" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M64,105 A36,36 0 0 0 136,105 Z" fill="var(--dot3)" stroke="currentColor" stroke-width="1.5"/>
+          <circle cx="100" cy="105" r="14" fill="var(--dot2)" stroke="currentColor" stroke-width="1.5"/>
+          <g font-family="IBM Plex Sans, sans-serif" font-size="11" text-anchor="middle"><text x="100" y="55" fill="var(--earth)">Heaven</text><text x="100" y="84" fill="var(--dot4)">Abel</text><text x="100" y="109" font-size="9" fill="var(--dot4)">Seth</text><text x="100" y="132" fill="var(--dot1)">Cain</text><text x="100" y="162" fill="var(--heaven)">Earth</text></g>
+        </svg>
+        <figcaption>Abel: contemplative, authority, priest, "breath" and vanity. Cain: possessing the land, power, king, builder and smith, "nest". Their agreement failed, so Seth is set "under Abel" as a return to the image.</figcaption>
+      </figure>
+      <figure>
+        <svg class="chain glyph" viewBox="0 0 400 130" role="img" aria-label="Zoom chain: God over earth and heaven, then Adam over Cain and Abel, then Seth over Noah and Enoch">
+          <use href="#ycircle" x="4" y="5" width="120" height="120"/><use href="#ycircle" x="150" y="15" width="100" height="100"/><use href="#ycircle" x="290" y="25" width="80" height="80"/>
+          <g stroke="var(--line)" stroke-width="1"><line x1="64" y1="65" x2="200" y2="17"/><line x1="64" y1="65" x2="200" y2="113"/><line x1="200" y1="65" x2="330" y2="27"/><line x1="200" y1="65" x2="330" y2="103"/></g>
+          <g font-family="IBM Plex Sans, sans-serif" font-size="10" fill="currentColor" text-anchor="middle">
+            <text x="64" y="32">God</text><text x="34" y="104">Earth</text><text x="96" y="104">Heaven</text>
+            <text x="200" y="40">Adam</text><text x="176" y="98">Cain</text><text x="226" y="98">Abel</text>
+            <text x="330" y="45">Seth</text><text x="312" y="90">Noah</text><text x="350" y="90">Enoch</text>
+          </g>
+        </svg>
+        <figcaption>The genealogy is a series of embedded microcosms. In Seth's line the twin pattern returns: Enoch deals with the spiritual heights, Noah with animals and the ground.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- 11 ch26-27 -->
+<section class="slide" data-where="Ch 26 to 27 · Building the Temple · pp. 82 to 87">
+  <div class="in">
+    <div class="head"><p class="eyebrow">Chapters 26 and 27 · pp. 82 to 87</p><h2>A body built to host a breath</h2>
+      <p class="verse">Let them make me a sanctuary that I may dwell among them. (Exodus 25:8)</p></div>
+    <div class="three" style="align-items:start">
+      <figure>
+        <svg class="glyph" viewBox="-6 0 318 200" role="img" aria-label="Voice descends into HOLY TEMPLE, which rests on the scrambled letters E E H L L M O P T Y, which rest on scrambled marks; lower plan on the left, raise temple on the right">
+          <text x="150" y="20" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="12" fill="currentColor">Voice</text>
+          <use href="#dn" x="144" y="26" width="12" height="26"/>
+          <text x="150" y="76" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-weight="500" font-size="15" fill="currentColor">HOLY TEMPLE</text>
+          <text x="150" y="110" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="14" fill="currentColor" letter-spacing="4">EEHLLMOPTY</text>
+          <use href="#marks" x="60" y="130" width="180" height="16"/>
+          <use href="#up" x="144" y="152" width="12" height="26"/>
+          <text x="150" y="194" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="12" fill="currentColor">Materials</text>
+          <use href="#dn" x="38" y="56" width="14" height="90"/><text x="30" y="96" text-anchor="end" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="currentColor">Lower</text><text x="30" y="110" text-anchor="end" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="currentColor">plan</text>
+          <use href="#up" x="248" y="56" width="14" height="90"/><text x="270" y="96" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="currentColor">Raise</text><text x="270" y="110" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="currentColor">temple</text>
+        </svg>
+        <figcaption><strong>Chapter 26.</strong> Plans descend from the mountain; gold, silver and brass are raised from the dust (by the women, Exodus 3:22). Like a written word, the temple hosts a breath by arcane rules. Misplace a mark and you host EMPTY HELLO instead.</figcaption>
+      </figure>
+      <figure>
+        <svg class="glyph" viewBox="-68 0 336 200" role="img" aria-label="On the horizon of the heaven and earth circle sit the tent on the left, the priest in the middle and the altar on the right; breath descends through the tent, flesh rises through the altar">
+          <use href="#ring" width="200" height="200"/><use href="#halves" width="200" height="200"/>
+          <path d="M44,96 L78,96 L84,114 L38,114 Z" fill="var(--dot2)" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M122,96 L156,96 L162,114 L116,114 Z" fill="var(--dot2)" stroke="currentColor" stroke-width="1.5"/>
+          <circle cx="100" cy="105" r="17" fill="var(--dot2)" stroke="currentColor" stroke-width="1.5"/>
+          <use href="#dn" x="57" y="70" width="8" height="60"/><use href="#up" x="135" y="70" width="8" height="60"/>
+          <g font-family="IBM Plex Sans, sans-serif" font-size="10" text-anchor="middle" fill="var(--dot4)"><text x="68" y="108">Tent</text><text x="100" y="108">Priest</text><text x="132" y="108">Altar</text></g>
+          <text x="100" y="60" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="var(--earth)">Heaven</text>
+          <text x="100" y="156" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="var(--heaven)">Earth</text>
+          <text x="6" y="109" text-anchor="end" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="currentColor">Lower breath</text>
+          <text x="194" y="109" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="currentColor">Raise flesh</text>
+        </svg>
+        <figcaption><strong>Chapter 27.</strong> Altar to the east, tent to the west, priest between. The altar consumes flesh and raises it as smoke, a cosmic taxation. The tent materializes breath.</figcaption>
+      </figure>
+      <figure>
+        <svg class="plan glyph" viewBox="0 0 300 160" role="img" aria-label="Plan of the tabernacle: the Ark in the western room, the table of bread to the north and the lamp to the south in the eastern room; breath enters the bread from above, light leaves the lamp below">
+          <rect x="10" y="20" width="280" height="120" fill="var(--surface)" stroke="currentColor" stroke-width="2"/>
+          <line x1="130" y1="20" x2="130" y2="140" stroke="currentColor" stroke-width="2"/>
+          <rect x="45" y="55" width="50" height="50" fill="var(--dot2)" stroke="currentColor" stroke-width="1.5"/><text x="70" y="84" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="var(--dot4)">Ark</text>
+          <rect x="180" y="38" width="60" height="26" fill="var(--dot2)" stroke="currentColor" stroke-width="1.5"/><text x="210" y="55" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="var(--dot4)">Bread</text>
+          <rect x="180" y="96" width="60" height="26" fill="var(--dot2)" stroke="currentColor" stroke-width="1.5"/><text x="210" y="113" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="var(--dot4)">Lamp</text>
+          <use href="#dn" x="205" y="6" width="10" height="34"/><use href="#dn" x="205" y="120" width="10" height="34"/>
+          <g font-family="IBM Plex Sans, sans-serif" font-size="10" fill="currentColor"><text x="140" y="34">N</text><text x="140" y="134">S</text><text x="250" y="48">Host</text><text x="250" y="60">breath</text><text x="250" y="106">Shine</text><text x="250" y="118">light</text></g>
+          <text x="20" y="34" font-family="IBM Plex Sans, sans-serif" font-size="10" fill="var(--muted)">W</text><text x="275" y="34" font-family="IBM Plex Sans, sans-serif" font-size="10" fill="var(--muted)">E</text>
+        </svg>
+        <figcaption>Inside the tent: showbread to the north hosts the invisible breath, the menorah to the south shines light outward. The Ark in the west does not receive a commandment; it reproduces God's presence, as seed to a wife rather than a name to an animal.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- 12 ch28 -->
+<section class="slide" data-where="Ch 28 · The Cherubim of Ezekiel II · p. 88">
+  <div class="in">
+    <div class="head"><p class="eyebrow">Chapter 28 · p. 88</p><h2>Cherubim are the mounts of God</h2>
+      <p class="verse">Each cherub had four faces: a human, a lion on the right, a bull on the left, and an eagle. (Ezekiel 1:10)</p></div>
+    <div class="three" style="align-items:start">
+      <figure>
+        <svg class="glyph" viewBox="0 0 340 200" role="img" aria-label="The rider above, two mounts marked with question marks below, labelled Ark of the Covenant; beside it breath of God lowers the spiritual, knowledge of God, two cherubim raise the animal">
+          <use href="#y-sym" width="200" height="200"/>
+          <use href="#q" x="40" y="152" width="16" height="16"/><use href="#q" x="144" y="152" width="16" height="16"/>
+          <text x="100" y="16" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="12" fill="currentColor">The Rider</text>
+          <text x="100" y="186" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="currentColor">The Mounts</text>
+          <text x="100" y="198" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10" fill="var(--muted)">Ark of the Covenant</text>
+          <use href="#dn" x="210" y="50" width="14" height="44"/><use href="#up" x="210" y="106" width="14" height="44"/>
+          <g font-family="IBM Plex Sans, sans-serif" font-size="10.5" fill="currentColor"><text x="230" y="70">Breath of God</text><text x="230" y="82" fill="var(--muted)">lower the spiritual</text><text x="230" y="104">Knowledge of God</text><text x="230" y="128">Two cherubim</text><text x="230" y="140" fill="var(--muted)">raise the animal</text></g>
+        </svg>
+        <figcaption>Psalm 18:10 and the Ark cover: God speaks from between the two cherubim. The beasts are the enigmas that support meta-knowledge, like the sphinx that swallows whoever cannot answer. They guard Eden after the fall.</figcaption>
+      </figure>
+      <figure>
+        <svg class="chain glyph" viewBox="0 0 300 130" role="img" aria-label="Zoom chain: God over earth and heaven in the macrocosm, eagle over bull and lion in the microcosm">
+          <use href="#ycircle" x="4" y="5" width="120" height="120"/><use href="#ycircle" x="180" y="15" width="100" height="100"/>
+          <g stroke="var(--line)" stroke-width="1"><line x1="64" y1="65" x2="230" y2="17"/><line x1="64" y1="65" x2="230" y2="113"/></g>
+          <g font-family="IBM Plex Sans, sans-serif" font-size="10" fill="currentColor" text-anchor="middle">
+            <text x="64" y="32">God</text><text x="34" y="104">Earth</text><text x="96" y="104">Heaven</text>
+            <text x="230" y="40">Eagle</text><text x="206" y="98">Bull</text><text x="256" y="98">Lion</text>
+          </g>
+          <g font-family="IBM Plex Mono, monospace" font-size="9" fill="var(--muted)" text-anchor="middle"><text x="64" y="128">Macrocosm</text><text x="230" y="128">Microcosm</text></g>
+        </svg>
+        <figcaption>The lion eats the bull's flesh, and the bull becomes the body that hosts the lion's spirit. Two faces of one entity, a miniature of heaven and earth.</figcaption>
+      </figure>
+      <div class="prose">
+        <p><strong>Lion and bull map onto altar and tent.</strong> In the east the altar of fire consumes flesh, and its Hebrew name is "ariel", lion of God. In the west the tent hosts a heavenly breath, as the bull hosts the lion. Sun and moon, lion and ox in many traditions.</p>
+        <p>"Chebar", the river of the vision, permutes "cherub" and "rachab", to ride. The heavens being opened is the same as "stretching out the heavens by understanding".</p>
+        <p class="note">The tetramorph is the basic cognitive structure under all phenomena, repeated at every scale. Chapter 40 finishes the reading.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 13 ch29 -->
+<section class="slide" data-where="Ch 29 · Noah's Descendants As Microcosm · p. 91">
+  <div class="in">
+    <div class="head"><p class="eyebrow">Chapter 29 · p. 91</p><h2>North is heaven, south is earth</h2>
+      <p class="verse">I will ascend into heaven, I will sit upon the mount of meeting, in the uttermost parts of the north. (Isaiah 14:13)</p></div>
+    <div class="three" style="align-items:start">
+      <figure>
+        <svg class="glyph" viewBox="0 0 200 200" role="img" aria-label="North above and south below; inside, Japheth above Shem above Ham as nested bands">
+          <use href="#ring" width="200" height="200"/><use href="#halves" width="200" height="200"/>
+          <circle cx="100" cy="105" r="40" fill="var(--dot2)" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M60,105 A40,40 0 0 0 140,105 Z" fill="var(--dot3)" stroke="currentColor" stroke-width="1.5"/>
+          <circle cx="100" cy="105" r="16" fill="var(--dot2)" stroke="currentColor" stroke-width="1.5"/>
+          <g font-family="IBM Plex Sans, sans-serif" font-size="11" text-anchor="middle"><text x="100" y="54" fill="var(--earth)">North</text><text x="100" y="82" fill="var(--dot4)">Japheth</text><text x="100" y="109" font-size="9" fill="var(--dot4)">Shem</text><text x="100" y="134" fill="var(--dot1)">Ham</text><text x="100" y="160" fill="var(--heaven)">South</text></g>
+        </svg>
+        <figcaption>Japheth's Eurasia in the heights, Ham's Africa in the depths, Shem's Middle East between. The Jordan runs from the mountains of Lebanon down to the Dead Sea at Edom.</figcaption>
+      </figure>
+      <figure>
+        <svg class="chain glyph" viewBox="0 0 400 130" role="img" aria-label="Zoom chain: Noah over Ham and Japheth, then Shem over Egypt and Anatolia, then Israel over Edom and Aram">
+          <use href="#ycircle" x="4" y="5" width="120" height="120"/><use href="#ycircle" x="150" y="15" width="100" height="100"/><use href="#ycircle" x="290" y="25" width="80" height="80"/>
+          <g stroke="var(--line)" stroke-width="1"><line x1="64" y1="65" x2="200" y2="17"/><line x1="64" y1="65" x2="200" y2="113"/><line x1="200" y1="65" x2="330" y2="27"/><line x1="200" y1="65" x2="330" y2="103"/></g>
+          <g font-family="IBM Plex Sans, sans-serif" font-size="10" fill="currentColor" text-anchor="middle">
+            <text x="64" y="32">Noah</text><text x="32" y="102">Ham</text><text x="32" y="113" fill="var(--muted)">Africa</text><text x="98" y="102">Japheth</text><text x="98" y="113" fill="var(--muted)">Eurasia</text>
+            <text x="200" y="40">Shem</text><text x="174" y="100">Egypt</text><text x="228" y="100">Anatolia</text>
+            <text x="330" y="45">Israel</text><text x="312" y="90">Edom</text><text x="350" y="90">Aram</text>
+          </g>
+        </svg>
+        <figcaption>Shem's territory is a microcosm of the world: Egypt the bridge to Africa, Anatolia the bridge to Eurasia. Israel repeats it between Edom and Aram.</figcaption>
+      </figure>
+      <div class="prose">
+        <p><strong>Going down to Egypt</strong> is always a descent, to acquire material sustenance from strangers: food, population, materials. <strong>Going up to Aram</strong> is a return to kin, the source of identity. The patriarchs shuttle between the two.</p>
+        <p><strong>Ham's line builds cities.</strong> Nimrod the hunter, kingdoms at Babel and Erech: power versus authority, Cain versus Abel again. Edom is a nation of kings, Israel a nation of priests.</p>
+        <p class="note">Once the pattern is seen, the stories stop looking like random events.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 14 ch30 -->
+<section class="slide" data-where="Ch 30 · Jacob's Ladder · p. 94">
+  <div class="in">
+    <div class="head"><p class="eyebrow">Chapter 30 · p. 94</p><h2>Jacob's ladder ties the section together</h2>
+      <p class="verse">A ladder stood on the earth with its top in heaven, and God's messengers were ascending and descending. (Genesis 28:12)</p></div>
+    <div class="three" style="align-items:start">
+      <figure>
+        <svg class="glyph" viewBox="0 0 420 200" role="img" aria-label="Macrocosm, the world: Eurasia, Anatolia, Israel, Egypt, Africa as nested bands; microcosm, Israel: Laban, Joseph, Benjamin, Judah, Edom">
+          <g>
+            <circle cx="100" cy="105" r="80" fill="var(--heaven)" stroke="currentColor" stroke-width="1.5"/><path d="M20,105 A80,80 0 0 0 180,105 Z" fill="var(--earth)" stroke="currentColor" stroke-width="1.5"/>
+            <circle cx="100" cy="105" r="54" fill="var(--dot2)" stroke="currentColor" stroke-width="1.5"/><path d="M46,105 A54,54 0 0 0 154,105 Z" fill="var(--dot3)" stroke="currentColor" stroke-width="1.5"/>
+            <circle cx="100" cy="105" r="22" fill="var(--dot2)" stroke="currentColor" stroke-width="1.5"/>
+            <g font-family="IBM Plex Sans, sans-serif" font-size="10" text-anchor="middle"><text x="100" y="40" fill="var(--earth)">Eurasia</text><text x="100" y="70" fill="var(--dot4)">Anatolia</text><text x="100" y="109" fill="var(--dot4)">Israel</text><text x="100" y="146" fill="var(--dot1)">Egypt</text><text x="100" y="176" fill="var(--heaven)">Africa</text></g>
+            <text x="100" y="14" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="var(--muted)">Macrocosm · World</text>
+          </g>
+          <g>
+            <circle cx="320" cy="105" r="80" fill="var(--heaven)" stroke="currentColor" stroke-width="1.5"/><path d="M240,105 A80,80 0 0 0 400,105 Z" fill="var(--earth)" stroke="currentColor" stroke-width="1.5"/>
+            <circle cx="320" cy="105" r="54" fill="var(--dot2)" stroke="currentColor" stroke-width="1.5"/><path d="M266,105 A54,54 0 0 0 374,105 Z" fill="var(--dot3)" stroke="currentColor" stroke-width="1.5"/>
+            <circle cx="320" cy="105" r="22" fill="var(--dot2)" stroke="currentColor" stroke-width="1.5"/>
+            <g font-family="IBM Plex Sans, sans-serif" font-size="10" text-anchor="middle"><text x="320" y="40" fill="var(--earth)">Laban</text><text x="320" y="70" fill="var(--dot4)">Joseph</text><text x="320" y="109" fill="var(--dot4)">Benjamin</text><text x="320" y="146" fill="var(--dot1)">Judah</text><text x="320" y="176" fill="var(--heaven)">Edom</text></g>
+            <text x="320" y="14" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="var(--muted)">Microcosm · Israel</text>
+          </g>
+          <g stroke="var(--line)" stroke-width="1"><line x1="122" y1="105" x2="240" y2="30"/><line x1="122" y1="105" x2="240" y2="180"/></g>
+        </svg>
+        <figcaption>Esau is earthly power, Jacob heavenly authority: twin re-presentations of Adam, like Cain and Abel. Jacob flees red Edom in the south for white Laban in the north.</figcaption>
+      </figure>
+      <figure>
+        <svg class="glyph" viewBox="-40 0 360 228" role="img" aria-label="God in heaven above a two-level tree labelled ladder, authority and anointing descending on the left, power and tithing rising on the right, the dust of earth as question marks below">
+          <text x="150" y="14" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="currentColor">God in heaven</text>
+          <use href="#dn" x="138" y="18" width="9" height="24"/><use href="#up" x="153" y="18" width="9" height="24"/>
+          <use href="#tree2" x="70" y="30" width="160" height="150"/>
+          <text x="150" y="110" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="currentColor">Ladder</text>
+          <use href="#dn" x="40" y="60" width="14" height="90"/><use href="#up" x="246" y="60" width="14" height="90"/>
+          <g font-family="IBM Plex Sans, sans-serif" font-size="10.5" fill="currentColor"><text x="34" y="100" text-anchor="end">Authority</text><text x="34" y="113" text-anchor="end" fill="var(--muted)">(anointing)</text><text x="266" y="100">Power</text><text x="266" y="113" fill="var(--muted)">(tithing)</text></g>
+          <use href="#dn" x="138" y="174" width="9" height="20"/><use href="#up" x="153" y="174" width="9" height="20"/>
+          <g><use href="#q" x="78" y="198" width="14" height="14"/><use href="#q" x="96" y="198" width="14" height="14"/><use href="#q" x="114" y="198" width="14" height="14"/><use href="#q" x="132" y="198" width="14" height="14"/><use href="#q" x="150" y="198" width="14" height="14"/><use href="#q" x="168" y="198" width="14" height="14"/><use href="#q" x="186" y="198" width="14" height="14"/><use href="#q" x="204" y="198" width="14" height="14"/></g>
+          <text x="150" y="219" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="9" fill="var(--muted)">The dust of earth</text>
+        </svg>
+        <figcaption>The ladder is the vertical bridge where meaning and authority are exchanged for matter and power. It is the axis of 'space', which is why the seed spreads west, east, north and south.</figcaption>
+      </figure>
+      <div class="prose">
+        <p><strong>Jacob returns to the image.</strong> Through Rebecca's trick he inherits Esau's earthly attributes, so he holds power as well as authority, like Seth and Shem before him. Shem likewise inherited Canaan, the central land that had been Ham's.</p>
+        <p><strong>Two gestures close the story.</strong> Jacob anoints the stone pillar that will host God's presence: lowering heaven. Then he vows tithes: raising earth. The two movements of the whole section in one night.</p>
+        <p class="note">Esau means "fact" or "doing", the powers of 'earth'. Lebanon is white, Edom is red, the soil's colour.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 15 carry forward -->
+<section class="slide" id="sources" data-where="Sources">
+  <div class="in">
+    <div class="head"><p class="eyebrow">Sources</p><h2>About these notes</h2></div>
+    <div class="prose">
+      <p>Matthieu Pageau, <em>The Language of Creation: Cosmic Symbolism in Genesis</em> (2018). Part III, “Heaven and Earth on the Human Scale” (chapters 14 to 30).</p>
+      <p>Unofficial study notes written in our own words, not affiliated with the author or publisher. Short quotations are Pageau's and are marked as such; chapter and page numbers refer to the print edition. The diagrams are our own schematics of ideas in the book, not reproductions of its illustrations. The book is worth buying and reading in full.</p>
+      <p class="hint">Notes text © the deck author, CC BY-NC-SA 4.0. Quoted passages remain © their copyright holders.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-where="Carry forward">
+  <div class="in">
+    <div class="head"><p class="eyebrow">Carry forward</p><h2>What Part III hands to Part IV</h2></div>
+    <div class="two" style="align-items:start">
+      <div class="legend">
+        <div class="lg"><svg class="glyph" viewBox="0 0 200 200" aria-hidden="true"><use href="#micro2" width="200" height="200"/></svg><div><b>Nested microcosm</b><span>Adam inside the circle; children, nations and temples inside Adam. Every story reads at four scales.</span></div></div>
+        <div class="lg"><svg class="glyph" viewBox="0 0 40 60" aria-hidden="true"><use href="#dn" x="4" y="0" width="14" height="60"/><use href="#up" x="22" y="0" width="14" height="60"/></svg><div><b>Lower meaning, raise matter</b><span>Breathing and eating, bread and meat, laws and deeds, anointing and tithing, tent and altar.</span></div></div>
+        <div class="lg"><svg class="glyph" viewBox="0 0 200 200" aria-hidden="true"><use href="#tree2" width="200" height="200"/></svg><div><b>Head and body</b><span>Authority distributed into a hierarchy. The tree of the Law and its fruits. Part IV names this tree 'space'.</span></div></div>
+        <div class="lg"><svg class="glyph" viewBox="0 0 200 200" aria-hidden="true"><use href="#ring" width="200" height="200"/><use href="#halves" width="200" height="200"/><circle cx="100" cy="105" r="36" fill="var(--dot2)" stroke="currentColor" stroke-width="1.5"/><path d="M64,105 A36,36 0 0 0 136,105 Z" fill="var(--dot3)" stroke="currentColor" stroke-width="1.5"/><circle cx="100" cy="105" r="14" fill="var(--dot2)" stroke="currentColor" stroke-width="1.5"/></svg><div><b>Twins and a restorer</b><span>Abel and Cain, then Seth. Japheth and Ham, then Shem. Esau and Jacob. Priest versus king, north versus south.</span></div></div>
+      </div>
+      <div class="prose">
+        <p class="formula">Humanity is the mediator: the image of God, hosting angels and naming animals.</p>
+        <p>Part IV introduces the second duality. Space and time are not another pair of halves but two ways heaven and earth get joined: the dry land of certainty where meaning and fact agree, and the flooded land of confusion where they mix.</p>
+        <p class="hint">Next: Part IV, Time and Space in Biblical Cosmology, chapter 31, page 99.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<div class="ctl">
+  <span class="where" id="where"></span>
+  <span class="decknav"><a class="home" href="part2-deck.html" title="Previous: Heaven and Earth">‹ Part 2</a><a class="home" href="index.html" title="This book's decks">index</a><a class="home" href="part4-deck.html" title="Next: Time and Space">Part 4 ›</a></span>
+  <div class="nav">
+    <button type="button" class="btn" id="prev" aria-label="Previous slide"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 2 L4 8 L10 14" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+    <span class="count" id="count"></span>
+    <button type="button" class="btn" id="next" aria-label="Next slide"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2 L12 8 L6 14" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+  </div>
+</div>
+
+<script>
+(function(){
+  // story explorer
+  var stories = {
+    manna:   { top:"Heaven", bot:"Earth", mt:"Manna", mb:"Quails", ref:"Chapter 16 · p. 52 · Exodus 16", h:"Seed from above, flesh from below",
+      p:"Manna descends with the morning dew: bright, seed-like, named 'what?' because it embodies the simple essence of things. It informs the soul rather than feeding the body. Quails ascend in the evening: flesh, material obscurity, the counterpart that fleshes out the seed. Israel stands between and receives the knowledge of God." },
+    bread:   { top:"Manna", bot:"Quails", mt:"Bread", mb:"Meat", ref:"Chapter 16 · p. 53", h:"Materialize meaning, refine matter",
+      p:"At human scale the same transaction becomes cooking. Manna is like hoarfrost, which is solidified dew, which is condensed air; making dough and baking bread continue that materialization. Preparing meat is refinement: cleaning, tenderizing, cooking. Bread-making and meat preparation will keep returning as symbols of lowering meaning and raising matter." },
+    abraham: { top:"Angels", bot:"Animals", mid:"Abraham", left:"Sarah · make bread", right:"Youth · offer flesh", ref:"Chapter 18 · p. 58 · Genesis 18", h:"A promise exchanged for a meal",
+      p:"Three messengers bring a seed, the promise of a son, which has great implications and almost no material basis. Abraham trades flesh for it: a chosen calf, cream and milk, refined and cooked. Sarah's bread is the descending side and is never eaten; the flesh is the ascending side and must be consumed. One side hosts, the other feeds. Jack's cow for magic beans." },
+    parents: { top:"Father", bot:"Mother", mt:"Seed", mb:"Food", ref:"Chapter 19 · p. 62 · Genesis 2:21", h:"Union of male and female",
+      p:"The father produces the seed that implicitly contains the essence of humanity, so the male side is tied to heaven and language. The mother provides sustenance from her own body, in the womb and at the breast. At their union the seed's meaning informs the food and the food's matter fleshes out the seed. Eating is a human version of informing matter; hosting seed is a human version of expressing meaning." },
+    moses:   { top:"Angel of God", bot:"Population of Israel", mid:"Moses", left:"Lower name", right:"Raise nation", ref:"Chapter 22 · p. 69 · Exodus 3", h:"Genesis 2:7 at the communal scale",
+      p:"The raised dust is the population stranded in Egypt; the lowered breath is the Angel speaking God's name on the mountain. Moses climbs to receive the name and descends to transmit it. God can lower his identity through language, but the invisible breath must be met from below by a body that physically expresses it." },
+    temple:  { top:"Patterns", bot:"Materials", mid:"Temple", ref:"Chapter 26 · p. 83 · Exodus 25", h:"Lower a plan, raise materials",
+      p:"On the mountain the legislation came in two forms: laws for the people and plans for the temple. Both build a body to host God's breath. The patterns descend even farther into matter than the social laws, down to fifty loops and golden clasps, while gold, silver and brass are raised from the dust with the population. Precious metals are refined from soil and polished to reflect light." },
+    altar:   { top:"Heaven", bot:"Earth", mid:"Priest", left:"Tent · lower breath", right:"Altar · raise flesh", ref:"Chapter 27 · p. 86 · Exodus 29", h:"Two technologies, one mediator",
+      p:"The altar in the east consumes flesh and raises it as smoke, a cosmic taxation in which parts go to the priestly hierarchy and parts further up, in exchange for leadership and light from heaven. The tent in the west materializes breath to inform matter below. The priest stands between them. Feed the spiritual to make it visible, explicit and tangible." }
+  };
+  var stabs = document.querySelectorAll('.tab[data-s]');
+  var in1 = document.getElementById('st-inner1'), in2 = document.getElementById('st-inner2'), sides = document.getElementById('st-sides');
+  function pickS(k){
+    var d = stories[k];
+    stabs.forEach(function(t){ t.setAttribute('aria-selected', String(t.dataset.s === k)); });
+    document.getElementById('st-top').textContent = d.top; document.getElementById('st-bot').textContent = d.bot;
+    var split = !!d.mt;
+    in1.hidden = split; in2.hidden = !split;
+    document.getElementById('st-mid').textContent = split ? '' : d.mid;
+    document.getElementById('st-mt').textContent = split ? d.mt : '';
+    document.getElementById('st-mb').textContent = split ? d.mb : '';
+    sides.hidden = !d.left;
+    document.getElementById('st-left').textContent = d.left || ''; document.getElementById('st-right').textContent = d.right || '';
+    document.getElementById('st-ref').textContent = d.ref; document.getElementById('st-h').textContent = d.h; document.getElementById('st-p').textContent = d.p;
+  }
+  stabs.forEach(function(t){ t.addEventListener('click', function(){ pickS(t.dataset.s); }); });
+  pickS('manna');
+
+  // deck
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var n = slides.length, cur = -1;
+  var bar = document.getElementById('bar'), where = document.getElementById('where'), count = document.getElementById('count');
+  var prev = document.getElementById('prev'), next = document.getElementById('next');
+  function show(i, silent){
+    i = Math.max(0, Math.min(n - 1, i));
+    if (i === cur) return;
+    cur = i;
+    slides.forEach(function(s, k){ s.hidden = (k !== i); if (k === i) s.scrollTop = 0; });
+    bar.style.width = ((i + 1) / n * 100) + '%';
+    where.textContent = slides[i].dataset.where || '';
+    count.textContent = String(i + 1).padStart(2, '0') + ' / ' + String(n).padStart(2, '0');
+    prev.disabled = (i === 0); next.disabled = (i === n - 1);
+    if (!silent) { try { location.hash = 's' + (i + 1); } catch (e) {} }
+  }
+  function fromHash(){
+    var m = /^#s(\d+)$/.exec(location.hash || '');
+    show(m ? Number(m[1]) - 1 : 0, true);
+  }
+  prev.addEventListener('click', function(){ show(cur - 1); });
+  next.addEventListener('click', function(){ show(cur + 1); });
+  document.querySelectorAll('[data-go]').forEach(function(b){ b.addEventListener('click', function(){ show(Number(b.dataset.go)); }); });
+  window.addEventListener('hashchange', fromHash);
+  document.addEventListener('keydown', function(e){
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+    var k = e.key;
+    if (k === 'ArrowRight' || k === 'PageDown' || k === ' ' || k === 'j' || k === 'l' || k === 'n') { e.preventDefault(); show(cur + 1); }
+    else if (k === 'ArrowLeft' || k === 'PageUp' || k === 'Backspace' || k === 'k' || k === 'h' || k === 'p') { e.preventDefault(); show(cur - 1); }
+    else if (k === 'Home') { e.preventDefault(); show(0); }
+    else if (k === 'End') { e.preventDefault(); show(n - 1); }
+  });
+  var tx = null, ty = null;
+  document.addEventListener('touchstart', function(e){ var t = e.changedTouches[0]; tx = t.clientX; ty = t.clientY; }, { passive: true });
+  document.addEventListener('touchend', function(e){
+    if (tx === null) return;
+    var t = e.changedTouches[0], dx = t.clientX - tx, dy = t.clientY - ty;
+    tx = ty = null;
+    if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) show(dx < 0 ? cur + 1 : cur - 1);
+  }, { passive: true });
+  fromHash();
+})();
+</script>
+</body>
+</html>

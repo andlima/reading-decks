@@ -1,0 +1,625 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Salvaging Creation</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;1,9..144,300;1,9..144,400&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a deck. One slide fills the viewport at a time; a thin progress bar on top, controls at the bottom.
+   Diagrams keep the book's grayscale language: light heaven, dark earth, gray ring; one gold accent. */
+:root{
+  --bg:#f1f2ef; --surface:#fbfbfa; --ink:#1c1e21; --muted:#5f656c; --line:#d3d7d1;
+  --heaven:#eef1f6; --earth:#37322e; --ring:#a7aba5; --accent:#9c6d0c; --accent-soft:#f3e6c4;
+  --font-display:"Fraunces",Georgia,"Times New Roman",serif;
+  --font-body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
+  --font-mono:"IBM Plex Mono","SFMono-Regular",Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#141618; --surface:#1d2023; --ink:#e7e5e0; --muted:#a0a6ac; --line:#30353a;
+  --heaven:#d6dbe3; --earth:#1b1917; --ring:#666c72; --accent:#dcae43; --accent-soft:#3a3118; color-scheme:dark }}
+:root[data-theme="dark"]{
+  --bg:#141618; --surface:#1d2023; --ink:#e7e5e0; --muted:#a0a6ac; --line:#30353a;
+  --heaven:#d6dbe3; --earth:#1b1917; --ring:#666c72; --accent:#dcae43; --accent-soft:#3a3118; color-scheme:dark }
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+img,svg{max-width:100%}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:17px;line-height:1.5;overflow:hidden}
+h1,h2,h3{font-family:var(--font-display);font-weight:500;line-height:1.1;text-wrap:balance;margin:0}
+p{margin:0}
+.eyebrow{font-family:var(--font-mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+svg{height:auto;display:block;overflow:visible}
+.glyph{color:var(--ink)}
+button{font:inherit;color:inherit}
+button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* deck chrome */
+.bar{position:fixed;left:0;right:0;top:env(safe-area-inset-top,0px);height:3px;background:var(--line);z-index:6}
+.bar i{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.deck{position:absolute;inset:0;overflow:hidden}
+.slide{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-block:calc(env(safe-area-inset-top,0px) + 2rem) calc(env(safe-area-inset-bottom,0px) + 5rem)}
+.slide .in{max-width:1080px;margin-inline:auto;min-height:100%;display:grid;align-content:center;gap:1.4rem;
+  animation:enter .35s ease-out}
+@keyframes enter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){ .slide .in{animation:none} .bar i{transition:none} }
+.ctl{position:fixed;left:0;right:0;bottom:0;z-index:6;display:flex;align-items:center;justify-content:space-between;gap:1rem;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-block:.6rem calc(env(safe-area-inset-bottom,0px) + .6rem);
+  background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(6px);border-top:1px solid var(--line)}
+.ctl .where{font-family:var(--font-mono);font-size:12px;color:var(--muted);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ctl .nav{display:flex;align-items:center;gap:.5rem}
+.ctl .count{font-family:var(--font-mono);font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;min-width:4.5ch;text-align:center}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:999px;width:38px;height:38px;display:grid;place-items:center;cursor:pointer}
+.btn:hover{border-color:var(--accent)}
+.btn:disabled{opacity:.35;cursor:default}
+.btn svg{width:16px;height:16px}
+.hint{font-family:var(--font-mono);font-size:12px;color:var(--muted)}
+.ctl .home{font-family:var(--font-mono);font-size:12px;color:var(--muted);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:.3rem .8rem;white-space:nowrap}
+.ctl .home:hover{border-color:var(--accent)}
+.ctl .decknav{display:flex;gap:.4rem;flex:none}
+kbd{font-family:var(--font-mono);font-size:11px;border:1px solid var(--line);border-radius:4px;padding:0 .3em;background:var(--surface)}
+
+/* slide content */
+.head{display:grid;gap:.5rem}
+.head h2{font-size:clamp(1.8rem,4.2vw,3rem)}
+.verse{font-family:var(--font-display);font-style:italic;font-weight:300;font-size:1.15rem;color:var(--muted);max-width:48ch}
+.prose{max-width:60ch;display:grid;gap:.9rem}
+.prose strong{font-weight:600}
+.big{font-family:var(--font-display);font-weight:300;font-size:clamp(1.35rem,2.6vw,1.9rem);line-height:1.3;max-width:34ch}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2.5rem;align-items:center}
+@media (max-width:820px){ .two{grid-template-columns:1fr;gap:1.5rem} }
+figure{margin:0;display:grid;gap:.6rem}
+figcaption{font-size:.92rem;color:var(--muted);max-width:52ch}
+
+/* title */
+.title h1{font-size:clamp(2.4rem,6.5vw,4.8rem);font-weight:300;letter-spacing:-.01em}
+.title h1 em{font-style:italic;font-weight:400}
+.title .lede{font-size:1.1rem;max-width:44ch;color:var(--muted)}
+.meta{display:flex;flex-wrap:wrap;gap:.5rem 1.4rem;font-family:var(--font-mono);font-size:13px;color:var(--muted)}
+.meta b{color:var(--ink);font-weight:500}
+.title .fig{max-width:380px;width:100%;justify-self:center}
+
+/* contents */
+.toc{display:grid;gap:0;padding:0;list-style:none;max-width:720px}
+.toc li{display:grid;grid-template-columns:3.2rem 1fr auto;gap:.8rem;align-items:baseline;padding:.8rem 0;border-top:1px solid var(--line)}
+.toc li:last-child{border-bottom:1px solid var(--line)}
+.toc button{background:none;border:0;padding:0;text-align:left;font-family:var(--font-display);font-size:1.35rem;cursor:pointer}
+.toc button:hover{color:var(--accent)}
+.toc .n,.toc .pg{font-family:var(--font-mono);font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+
+/* two eyes */
+.eyes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem;max-width:760px}
+@media (max-width:620px){ .eyes{grid-template-columns:1fr} }
+.eye{display:grid;justify-items:center;text-align:center;gap:.5rem;padding:1.4rem 1rem;border:1px solid var(--line);background:var(--surface)}
+.eye svg{width:72px}
+.eye h3{font-size:1.2rem}
+.eye .q{font-family:var(--font-display);font-style:italic;color:var(--muted)}
+.eye.spirit{border-top:3px solid var(--accent)}
+.eye.matter{border-top:3px solid var(--ring)}
+
+/* word explorer */
+.tabs{display:flex;flex-wrap:wrap;gap:.5rem}
+.tab{font-size:.95rem;padding:.45rem .9rem;border:1px solid var(--line);background:var(--surface);border-radius:999px;cursor:pointer}
+.tab[aria-selected="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.lenses{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem}
+@media (max-width:620px){ .lenses{grid-template-columns:1fr} }
+.lens{background:var(--surface);border:1px solid var(--line);padding:1.1rem 1.2rem;display:grid;gap:.6rem;align-content:start}
+.lens h3{font-size:1.1rem;display:flex;align-items:center;gap:.5rem}
+.lens .q{font-family:var(--font-display);font-style:italic;color:var(--muted)}
+.lens .a{font-size:.98rem}
+.lens.spirit{border-top:3px solid var(--accent)}
+.lens.matter{border-top:3px solid var(--ring)}
+
+/* sequence stepper */
+.seq{display:grid;gap:1rem}
+.row{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;gap:.4rem;max-width:760px}
+.lbl{font-family:var(--font-mono);font-size:12px;color:var(--muted);text-align:center;margin-bottom:.2rem}
+.step{background:none;border:1px solid transparent;padding:.4rem;cursor:pointer;border-radius:6px}
+.step[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.step:hover{border-color:var(--line)}
+.arrow{font-family:var(--font-mono);font-size:12px;color:var(--muted);text-align:center;display:grid;justify-items:center}
+.arrow svg{width:34px}
+.cap{background:var(--surface);border:1px solid var(--line);padding:1rem 1.2rem;display:grid;gap:.4rem;align-content:start}
+.cap h3{font-size:1.15rem}
+.cap p{font-size:.98rem}
+.cap .pair{font-family:var(--font-mono);font-size:12px;color:var(--accent)}
+.seqwrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:2rem;align-items:center}
+@media (max-width:900px){ .seqwrap{grid-template-columns:1fr} }
+
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{text-align:left;padding:.55rem .6rem;border-top:1px solid var(--line);vertical-align:top}
+th{font-family:var(--font-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:500}
+tr:last-child td{border-bottom:1px solid var(--line)}
+.tablewrap{overflow-x:auto}
+
+/* four words */
+.words{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+@media (max-width:620px){ .words{grid-template-columns:1fr} }
+.wcard{border:1px solid var(--line);background:var(--surface);padding:1rem 1.1rem;display:grid;grid-template-columns:64px 1fr;gap:1rem;align-items:center}
+.wcard h3{font-size:1.3rem}
+.wcard p{font-size:.95rem;color:var(--muted)}
+.wcard .was{font-family:var(--font-mono);font-size:12px;color:var(--muted);margin-top:.3rem}
+.wcard .was s{opacity:.7}
+.views{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2rem;align-items:start}
+@media (max-width:620px){ .views{grid-template-columns:1fr} }
+.word{font-family:var(--font-display);font-size:1.3rem}
+.word q{quotes:"\2018" "\2019"}
+
+/* closing */
+.legend{display:grid;gap:1rem}
+.lg{display:grid;grid-template-columns:52px 1fr;gap:.9rem;align-items:center;font-size:.95rem}
+.lg b{display:block;font-weight:600}
+.lg span{color:var(--muted)}
+.formula{font-family:var(--font-display);font-size:clamp(1.3rem,3vw,1.9rem);font-weight:300;border-left:3px solid var(--accent);padding-left:1rem;max-width:36ch}
+</style>
+</head>
+<body>
+
+<!-- shared glyphs, drawn once; every diagram below instantiates them with <use> -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+    </marker>
+    <marker id="ah-acc" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="var(--accent)"/>
+    </marker>
+    <symbol id="ring" viewBox="0 0 200 200">
+      <circle cx="100" cy="105" r="80" fill="none" stroke="var(--ring)" stroke-width="9"/>
+      <path d="M118,16 L96,25 L118,34" fill="none" stroke="var(--ring)" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="halves" viewBox="0 0 200 200">
+      <circle cx="100" cy="105" r="63" fill="var(--heaven)" stroke="currentColor" stroke-width="1.5"/>
+      <path d="M37,105 A63,63 0 0 0 163,105 Z" fill="var(--earth)" stroke="currentColor" stroke-width="1.5"/>
+      <line x1="37" y1="105" x2="163" y2="105" stroke="currentColor" stroke-width="1.5"/>
+    </symbol>
+    <symbol id="axis" viewBox="0 0 200 200">
+      <g stroke="var(--accent)" stroke-width="4" fill="none" stroke-linecap="round">
+        <line x1="100" y1="148" x2="100" y2="62" marker-start="url(#ah-acc)" marker-end="url(#ah-acc)"/>
+        <line x1="100" y1="90" x2="78" y2="68" marker-end="url(#ah-acc)"/>
+        <line x1="100" y1="90" x2="122" y2="68" marker-end="url(#ah-acc)"/>
+        <line x1="100" y1="120" x2="78" y2="142" marker-end="url(#ah-acc)"/>
+        <line x1="100" y1="120" x2="122" y2="142" marker-end="url(#ah-acc)"/>
+      </g>
+    </symbol>
+    <symbol id="sun" viewBox="0 0 40 40">
+      <g stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+        <line x1="20" y1="2" x2="20" y2="7"/><line x1="20" y1="33" x2="20" y2="38"/>
+        <line x1="2" y1="20" x2="7" y2="20"/><line x1="33" y1="20" x2="38" y2="20"/>
+        <line x1="7.3" y1="7.3" x2="10.8" y2="10.8"/><line x1="29.2" y1="29.2" x2="32.7" y2="32.7"/>
+        <line x1="7.3" y1="32.7" x2="10.8" y2="29.2"/><line x1="29.2" y1="10.8" x2="32.7" y2="7.3"/>
+      </g>
+      <circle cx="20" cy="20" r="9" fill="var(--surface)" stroke="currentColor" stroke-width="1.5"/>
+      <text x="20" y="24" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="currentColor">S</text>
+    </symbol>
+    <symbol id="earthball" viewBox="0 0 40 40">
+      <circle cx="20" cy="20" r="13" fill="var(--earth)" stroke="currentColor" stroke-width="1.5"/>
+      <text x="20" y="24" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="var(--heaven)">E</text>
+    </symbol>
+    <symbol id="eye" viewBox="0 0 40 40">
+      <path d="M4,20 Q20,6 36,20 Q20,34 4,20 Z" fill="var(--surface)" stroke="currentColor" stroke-width="1.6"/>
+      <circle cx="20" cy="20" r="4.5" fill="currentColor"/>
+    </symbol>
+    <symbol id="eyeq" viewBox="0 0 40 40">
+      <path d="M4,20 Q20,6 36,20 Q20,34 4,20 Z" fill="var(--surface)" stroke="currentColor" stroke-width="1.6"/>
+      <circle cx="20" cy="20" r="7" fill="currentColor"/>
+      <text x="20" y="23.5" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-weight="700" font-size="10" fill="var(--surface)">?</text>
+    </symbol>
+    <symbol id="genesis" viewBox="0 0 200 200">
+      <use href="#ring" width="200" height="200"/><use href="#halves" width="200" height="200"/><use href="#axis" width="200" height="200"/>
+      <use href="#sun" x="23" y="28" width="40" height="40"/>
+      <text x="152" y="99" font-family="IBM Plex Mono, monospace" font-size="12" fill="var(--earth)">H</text>
+      <text x="152" y="121" font-family="IBM Plex Mono, monospace" font-size="12" fill="var(--heaven)">E</text>
+    </symbol>
+    <symbol id="geocentric" viewBox="0 0 200 200">
+      <use href="#ring" width="200" height="200"/><use href="#sun" x="23" y="28" width="40" height="40"/>
+      <use href="#earthball" x="80" y="85" width="40" height="40"/>
+    </symbol>
+    <symbol id="heliocentric" viewBox="0 0 200 200">
+      <use href="#ring" width="200" height="200"/><use href="#earthball" x="23" y="28" width="40" height="40"/>
+      <use href="#sun" x="78" y="83" width="44" height="44"/>
+    </symbol>
+    <symbol id="garden" viewBox="0 0 200 200">
+      <use href="#ring" width="200" height="200"/><use href="#halves" width="200" height="200"/><use href="#axis" width="200" height="200"/>
+      <use href="#eye" x="80" y="85" width="40" height="40"/>
+    </symbol>
+    <symbol id="opened" viewBox="0 0 200 200">
+      <use href="#ring" width="200" height="200"/><use href="#eye" x="80" y="85" width="40" height="40"/>
+    </symbol>
+    <symbol id="exile" viewBox="0 0 200 200">
+      <use href="#ring" width="200" height="200"/><use href="#eye" x="23" y="28" width="40" height="40"/>
+    </symbol>
+    <symbol id="topview" viewBox="0 0 200 200">
+      <use href="#ring" width="200" height="200"/>
+      <rect x="48" y="53" width="104" height="104" fill="var(--heaven)" stroke="currentColor" stroke-width="1.5"/>
+      <g stroke="var(--accent)" stroke-width="4" fill="none" stroke-linecap="round">
+        <line x1="100" y1="105" x2="100" y2="62" marker-end="url(#ah-acc)"/>
+        <line x1="100" y1="105" x2="100" y2="148" marker-end="url(#ah-acc)"/>
+        <line x1="100" y1="105" x2="57" y2="105" marker-end="url(#ah-acc)"/>
+        <line x1="100" y1="105" x2="143" y2="105" marker-end="url(#ah-acc)"/>
+      </g>
+      <circle cx="100" cy="105" r="6" fill="var(--surface)" stroke="currentColor" stroke-width="1.5"/>
+    </symbol>
+    <symbol id="arr-r" viewBox="0 0 40 12"><line x1="2" y1="6" x2="34" y2="6" stroke="currentColor" stroke-width="2" marker-end="url(#ah)"/></symbol>
+    <symbol id="arr-l" viewBox="0 0 40 12"><line x1="38" y1="6" x2="6" y2="6" stroke="currentColor" stroke-width="2" marker-end="url(#ah)"/></symbol>
+  </defs>
+</svg>
+
+<div class="bar" aria-hidden="true"><i id="bar"></i></div>
+
+<main class="deck" id="deck">
+
+<!-- 1 title -->
+<section class="slide" data-where="Part I">
+  <div class="in two title">
+    <div style="display:grid;gap:1.2rem">
+      <p class="eyebrow">The Language of Creation · Matthieu Pageau · Part I</p>
+      <h1>Salvaging Creation from the <em>Scientific Worldview</em></h1>
+      <p class="lede">Four short chapters with one job: move the reader out of the materialist viewpoint, back into the cosmology the Bible was written in, and hand over four words to relearn.</p>
+      <div class="meta"><span>Chapters <b>1 to 4</b></span><span>Print pages <b>9 to 19</b></span></div>
+      <p class="hint">Use <kbd>→</kbd> <kbd>←</kbd>, <kbd>Space</kbd>, or swipe. <kbd>Home</kbd> returns here.</p>
+    </div>
+    <figure class="fig">
+      <svg class="glyph" viewBox="0 0 200 200" role="img" aria-label="The book's master diagram: a gray ring of time around a circle split into a light heaven above and a dark earth below, with a tree of arrows for the spatial axis and the sun riding the ring">
+        <use href="#genesis" width="200" height="200"/>
+      </svg>
+      <figcaption>The master diagram of the whole book, introduced in chapter 4. Everything that follows is a variation on it.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- 2 contents -->
+<section class="slide" data-where="Contents">
+  <div class="in">
+    <div class="head"><p class="eyebrow">Part I · four chapters</p><h2>The route</h2></div>
+    <ol class="toc">
+      <li><span class="n">Ch 1</span><button type="button" data-go="2">Spiritual and Material Perspectives</button><span class="pg">p. 9</span></li>
+      <li><span class="n">Ch 2</span><button type="button" data-go="4">Coming Full Circle: The Copernican Revolution</button><span class="pg">p. 11</span></li>
+      <li><span class="n">Ch 3</span><button type="button" data-go="6">Returning to the Garden of Eden</button><span class="pg">p. 14</span></li>
+      <li><span class="n">Ch 4</span><button type="button" data-go="7">Reconstructing the Language of Creation</button><span class="pg">p. 16</span></li>
+    </ol>
+    <p class="prose" style="color:var(--muted)">Two chapters diagnose the problem, one prescribes the cure, one starts the course. Click a chapter to jump.</p>
+  </div>
+</section>
+
+<!-- 3 ch1 two eyes -->
+<section class="slide" data-where="Ch 1 · Spiritual and Material Perspectives · p. 9">
+  <div class="in">
+    <div class="head"><p class="eyebrow">Chapter 1 · p. 9</p><h2>Two eyes, two sets of questions</h2>
+      <p class="verse">In the beginning God created the heaven and the earth. (Genesis 1:1)</p></div>
+    <div class="eyes">
+      <div class="eye matter">
+        <svg viewBox="0 0 40 40" class="glyph" aria-hidden="true"><use href="#eyeq" width="40" height="40"/></svg>
+        <h3>Material perspective</h3>
+        <p class="q">How does it work? What material is it made of?</p>
+        <p style="font-size:.95rem;color:var(--muted)">The specialty of modern science: meaningless matter and mindless causality.</p>
+      </div>
+      <div class="eye spirit">
+        <svg viewBox="0 0 40 40" class="glyph" aria-hidden="true"><use href="#eyeq" width="40" height="40"/></svg>
+        <h3>Spiritual perspective</h3>
+        <p class="q">What does it mean? What truth does it embody?</p>
+        <p style="font-size:.95rem;color:var(--muted)">The specialty of religion: every phenomenon as the manifestation of a spiritual truth.</p>
+      </div>
+    </div>
+    <p class="big">The book does not bridge the two. It recovers the second on its own terms and reads the Bible with it.</p>
+  </div>
+</section>
+
+<!-- 4 ch1 word explorer -->
+<section class="slide" data-where="Ch 1 · Spiritual and Material Perspectives · p. 10">
+  <div class="in">
+    <div class="head"><p class="eyebrow">Chapter 1 · try it</p><h2>Same word, different cosmology</h2></div>
+    <div class="tabs" role="tablist" aria-label="Words to look at">
+      <button type="button" class="tab" role="tab" aria-selected="true" data-w="plant">a plant</button>
+      <button type="button" class="tab" role="tab" aria-selected="false" data-w="water">‘water’</button>
+      <button type="button" class="tab" role="tab" aria-selected="false" data-w="light">‘light’</button>
+      <button type="button" class="tab" role="tab" aria-selected="false" data-w="fish">‘fish’</button>
+    </div>
+    <div class="lenses">
+      <div class="lens matter">
+        <h3><svg width="28" height="28" viewBox="0 0 40 40" class="glyph" aria-hidden="true"><use href="#eyeq" width="40" height="40"/></svg>Material perspective</h3>
+        <p class="q">What is it made of? How does it work?</p>
+        <p class="a" id="matter-a"></p>
+      </div>
+      <div class="lens spirit">
+        <h3><svg width="28" height="28" viewBox="0 0 40 40" class="glyph" aria-hidden="true"><use href="#eyeq" width="40" height="40"/></svg>Spiritual perspective</h3>
+        <p class="q">What does it mean? What truth does it embody?</p>
+        <p class="a" id="spirit-a"></p>
+      </div>
+    </div>
+    <p class="hint">Neither definition is wrong. They come from different cosmologies. The water, light and fish examples are from chapter 4.</p>
+  </div>
+</section>
+
+<!-- 5 ch2 stepper -->
+<section class="slide" data-where="Ch 2 · Coming Full Circle · p. 11">
+  <div class="in">
+    <div class="head"><p class="eyebrow">Chapter 2 · p. 11</p><h2>The Copernican Revolution replays the Fall</h2>
+      <p class="verse">The human is sent out of the garden to work the ground he was taken from. (after Genesis 3:23)</p></div>
+    <div class="seqwrap" id="stepper">
+      <div class="seq">
+        <div class="row">
+          <button type="button" class="step" aria-pressed="true" data-i="0"><div class="lbl">Genesis</div><svg class="glyph" viewBox="0 0 200 200" aria-hidden="true"><use href="#genesis" width="200" height="200"/></svg></button>
+          <div class="arrow"><span>1</span><svg viewBox="0 0 40 12" aria-hidden="true"><use href="#arr-r" width="40" height="12"/></svg></div>
+          <button type="button" class="step" aria-pressed="false" data-i="1"><div class="lbl">Geocentric</div><svg class="glyph" viewBox="0 0 200 200" aria-hidden="true"><use href="#geocentric" width="200" height="200"/></svg></button>
+          <div class="arrow"><span>2</span><svg viewBox="0 0 40 12" aria-hidden="true"><use href="#arr-r" width="40" height="12"/></svg></div>
+          <button type="button" class="step" aria-pressed="false" data-i="2"><div class="lbl">Heliocentric</div><svg class="glyph" viewBox="0 0 200 200" aria-hidden="true"><use href="#heliocentric" width="200" height="200"/></svg></button>
+        </div>
+        <div class="row">
+          <button type="button" class="step" aria-pressed="true" data-i="0"><div class="lbl">In the Garden</div><svg class="glyph" viewBox="0 0 200 200" aria-hidden="true"><use href="#garden" width="200" height="200"/></svg></button>
+          <div class="arrow"><span>1</span><svg viewBox="0 0 40 12" aria-hidden="true"><use href="#arr-r" width="40" height="12"/></svg></div>
+          <button type="button" class="step" aria-pressed="false" data-i="1"><div class="lbl">Eyes Opened</div><svg class="glyph" viewBox="0 0 200 200" aria-hidden="true"><use href="#opened" width="200" height="200"/></svg></button>
+          <div class="arrow"><span>2</span><svg viewBox="0 0 40 12" aria-hidden="true"><use href="#arr-r" width="40" height="12"/></svg></div>
+          <button type="button" class="step" aria-pressed="false" data-i="2"><div class="lbl">Wandering in Exile</div><svg class="glyph" viewBox="0 0 200 200" aria-hidden="true"><use href="#exile" width="200" height="200"/></svg></button>
+        </div>
+      </div>
+      <div class="cap" aria-live="polite">
+        <p class="pair" id="cap-pair"></p>
+        <h3 id="cap-h"></h3>
+        <p id="cap-p"></p>
+        <p class="hint" style="margin-top:.4rem">Click a column to step both rows together.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 ch2 why -->
+<section class="slide" data-where="Ch 2 · Coming Full Circle · p. 12">
+  <div class="in">
+    <div class="head"><p class="eyebrow">Chapter 2 · p. 12</p><h2>Why the Fall is the right story</h2></div>
+    <div class="two" style="align-items:start">
+      <div class="prose">
+        <p><strong>The Fall is about knowledge.</strong> A tree of knowing good and bad, eyes that open, a nakedness that cannot be covered back up, exile to the ground. Pageau reads this as a description of reality at the meta-cognitive level, and that is exactly the level on which the scientific revolution operates.</p>
+        <p><strong>The irony.</strong> Telescopes and microscopes debunked the old picture of the cosmos, yet in doing so they acted out its central story. The discoveries that killed traditional cosmology proved its significance one level up. That is why the biblical narratives can survive any future discovery, as long as the reader works at that level.</p>
+      </div>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>Step</th><th>Cosmos</th><th>Knowledge</th></tr></thead>
+          <tbody>
+            <tr><td>Start</td><td>Heaven over earth, a tree at the centre, the sun on the ring of time.</td><td>A sheltered garden. Humans at the centre, with a full sense of their role.</td></tr>
+            <tr><td>1</td><td>Geocentric. The halves vanish; only a ball of earth remains, circled by the sun.</td><td>Eyes opened. A universe with no meaning. The old view looks illusory; covering up fails.</td></tr>
+            <tr><td>2</td><td>Heliocentric. The earth is pushed onto the ring. The sun takes the centre.</td><td>Exile. Humans wander a meaningless universe until they return to the ground.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 ch3 -->
+<section class="slide" data-where="Ch 3 · Returning to the Garden of Eden · p. 14">
+  <div class="in">
+    <div class="head"><p class="eyebrow">Chapter 3 · p. 14</p><h2>Walk the sequence backwards</h2>
+      <p class="verse">God plants a garden in Eden, to the east, and puts there the human he formed. (after Genesis 2:8)</p></div>
+    <div class="two" style="align-items:start">
+      <figure>
+        <div class="row">
+          <div><div class="lbl">Dentrocentric</div><svg class="glyph" viewBox="0 0 200 200" aria-hidden="true"><use href="#genesis" width="200" height="200"/></svg></div>
+          <div class="arrow"><span>2</span><svg viewBox="0 0 40 12" aria-hidden="true"><use href="#arr-l" width="40" height="12"/></svg></div>
+          <div><div class="lbl">Geocentric</div><svg class="glyph" viewBox="0 0 200 200" aria-hidden="true"><use href="#geocentric" width="200" height="200"/></svg></div>
+          <div class="arrow"><span>1</span><svg viewBox="0 0 40 12" aria-hidden="true"><use href="#arr-l" width="40" height="12"/></svg></div>
+          <div><div class="lbl">Heliocentric</div><svg class="glyph" viewBox="0 0 200 200" aria-hidden="true"><use href="#heliocentric" width="200" height="200"/></svg></div>
+        </div>
+        <figcaption>Chapter 2's sequence reversed: step back from the heliocentric view, through the geocentric one, to a world centred on a tree.</figcaption>
+      </figure>
+      <div class="prose">
+        <p>Science debunked traditional cosmology at the material level, but the highest level of interpretation is untouched, and it is the only one that carries the meaning of humanity within creation. Reading the Bible with a scientific model of the universe is the wrong tool, however odd the archaic model looks.</p>
+        <p>Our present picture was reached by warping natural perception with instruments. We have opened our eyes so far that our sense of space and time is that of an alien robot staring at the solar system from far away.</p>
+        <p><strong>The method.</strong> Pretend the eyes carry no telescopes or microscopes, care little for quasars and quarks, and reposition yourself inside space and time. Pageau calls the result <em>dentrocentric</em>, tree-centred, and adopts it temporarily, as a method.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 ch4 four words -->
+<section class="slide" data-where="Ch 4 · Reconstructing the Language of Creation · p. 16">
+  <div class="in">
+    <div class="head"><p class="eyebrow">Chapter 4 · p. 16</p><h2>Four words to relearn</h2>
+      <p class="verse">In the beginning God created the heaven and the earth. (Genesis 1:1)</p></div>
+    <div class="words">
+      <div class="wcard">
+        <svg class="glyph" viewBox="0 0 200 200" aria-hidden="true"><use href="#ring" width="200" height="200"/><path d="M37,105 A63,63 0 0 1 163,105 Z" fill="var(--heaven)" stroke="currentColor" stroke-width="1.5"/></svg>
+        <div><h3>Heaven</h3><p>The upper, spiritual half of the whole universe. Meaning.</p><p class="was">was: <s>the sky, the atmosphere</s></p></div>
+      </div>
+      <div class="wcard">
+        <svg class="glyph" viewBox="0 0 200 200" aria-hidden="true"><use href="#ring" width="200" height="200"/><path d="M37,105 A63,63 0 0 0 163,105 Z" fill="var(--earth)" stroke="currentColor" stroke-width="1.5"/></svg>
+        <div><h3>Earth</h3><p>The lower, material half of the whole universe. Matter.</p><p class="was">was: <s>the third planet from the sun</s></p></div>
+      </div>
+      <div class="wcard">
+        <svg class="glyph" viewBox="0 0 200 200" aria-hidden="true"><use href="#ring" width="200" height="200"/></svg>
+        <div><h3>Time</h3><p>The ring. A cycle that runs around the world and carries the sun with it.</p><p class="was">was: <s>a coordinate, seconds on a clock</s></p></div>
+      </div>
+      <div class="wcard">
+        <svg class="glyph" viewBox="0 0 200 200" aria-hidden="true"><use href="#axis" width="200" height="200"/></svg>
+        <div><h3>Space</h3><p>The axis. A tree of directions with a centre, an up and a down.</p><p class="was">was: <s>empty extension, light-years</s></p></div>
+      </div>
+    </div>
+    <p class="prose" style="color:var(--muted)">Every concept has to be redefined from inside the spiritual worldview. These four come first; their consequences trickle down to every scale of human experience.</p>
+  </div>
+</section>
+
+<!-- 9 ch4 views -->
+<section class="slide" data-where="Ch 4 · Reconstructing the Language of Creation · p. 17">
+  <div class="in">
+    <div class="head"><p class="eyebrow">Chapter 4 · p. 17</p><h2>One world, two views</h2></div>
+    <div class="views">
+      <figure>
+        <svg class="glyph" viewBox="0 0 320 210" role="img" aria-label="Side view of the cosmogram with callouts: heaven, earth, the spatial axis and the time cycle">
+          <use href="#genesis" x="60" y="5" width="200" height="200"/>
+          <g font-family="IBM Plex Mono, monospace" font-size="11" fill="currentColor" stroke="currentColor" stroke-width="1">
+            <line x1="48" y1="80" x2="110" y2="92" stroke-dasharray="2 2"/><text x="4" y="78" stroke="none">Heaven</text>
+            <line x1="48" y1="140" x2="110" y2="132" stroke-dasharray="2 2"/><text x="4" y="152" stroke="none">Earth</text>
+            <line x1="256" y1="60" x2="178" y2="78" stroke-dasharray="2 2"/><text x="236" y="52" stroke="none">Spatial axis</text>
+            <line x1="256" y1="150" x2="238" y2="130" stroke-dasharray="2 2"/><text x="236" y="166" stroke="none">Time cycle</text>
+          </g>
+        </svg>
+        <figcaption><strong>Side view.</strong> Heaven above, earth below, the axis joining them, the ring of time running around the outside.</figcaption>
+      </figure>
+      <figure>
+        <svg class="glyph" viewBox="0 0 320 210" role="img" aria-label="Top view of the cosmogram: a square of space with a cross of four arrows inside the ring of time">
+          <use href="#topview" x="60" y="5" width="200" height="200"/>
+          <g font-family="IBM Plex Mono, monospace" font-size="11" fill="currentColor" stroke="currentColor" stroke-width="1">
+            <line x1="256" y1="60" x2="208" y2="70" stroke-dasharray="2 2"/><text x="258" y="52" stroke="none">Space</text>
+            <line x1="256" y1="150" x2="238" y2="130" stroke-dasharray="2 2"/><text x="258" y="166" stroke="none">Time</text>
+          </g>
+        </svg>
+        <figcaption><strong>Top view.</strong> From above, the same world is a square of space with its four directions, inside the circle of time.</figcaption>
+      </figure>
+    </div>
+    <p class="prose" style="color:var(--muted)">The diagrams are meant to simulate the pre-conscious shaping that time and space impose on the mind. They accompany the whole commentary.</p>
+  </div>
+</section>
+
+<!-- 10 ch4 aids and test -->
+<section class="slide" data-where="Ch 4 · Reconstructing the Language of Creation · p. 18">
+  <div class="in">
+    <div class="head"><p class="eyebrow">Chapter 4 · pp. 17 to 19</p><h2>Reading aids, and the test</h2></div>
+    <div class="two" style="align-items:start">
+      <div class="prose">
+        <p><strong>Single quotes.</strong> An archaic concept is marked <span class="word"><q>like this</q></span>. The <span class="word"><q>fish</q></span> that swallows Jonah is whatever embodies the truth of a fish, so a whale qualifies. Old bestiaries asked what truth an animal embodies, not where it sits in a taxonomy.</p>
+        <p><strong>Water and light.</strong> <span class="word"><q>Water</q></span> was probably any fluid: blood, wine, milk, mercury. <span class="word"><q>Light</q></span> was framed by meaning, so there were many kinds, and not all of them were made of photons.</p>
+      </div>
+      <div class="prose">
+        <p><strong>You may doubt it.</strong> A reconstructed language invites suspicion. Two checks are promised.</p>
+        <p>First, every word will be derived from the four categories of the creation narrative: heaven, earth, time, space.</p>
+        <p>Second, the Bible itself is the proving ground. If the language is right, cryptic stories, rituals and laws should start to read as self-evident.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 carry forward -->
+<section class="slide" id="sources" data-where="Sources">
+  <div class="in">
+    <div class="head"><p class="eyebrow">Sources</p><h2>About these notes</h2></div>
+    <div class="prose">
+      <p>Matthieu Pageau, <em>The Language of Creation: Cosmic Symbolism in Genesis</em> (2018). Part I, “Salvaging Creation from the Scientific Worldview” (chapters 1 to 4).</p>
+      <p>Unofficial study notes written in our own words, not affiliated with the author or publisher. Short quotations are Pageau's and are marked as such; chapter and page numbers refer to the print edition. The diagrams are our own schematics of ideas in the book, not reproductions of its illustrations. The book is worth buying and reading in full.</p>
+      <p class="hint">Notes text © the deck author, CC BY-NC-SA 4.0. Quoted passages remain © their copyright holders.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-where="Carry forward">
+  <div class="in">
+    <div class="head"><p class="eyebrow">Carry forward</p><h2>What Part I hands to Part II</h2></div>
+    <div class="two" style="align-items:start">
+      <div class="legend">
+        <div class="lg"><svg class="glyph" viewBox="0 0 200 200" aria-hidden="true"><use href="#halves" width="200" height="200"/></svg><div><b>Heaven / earth</b><span>Meaning over matter. Part II makes this the primary polarity and names their joining knowledge.</span></div></div>
+        <div class="lg"><svg class="glyph" viewBox="0 0 200 200" aria-hidden="true"><use href="#ring" width="200" height="200"/></svg><div><b>Ring of time</b><span>Cycle, change, the sun's course. Part IV turns it into flood, wheel and axle.</span></div></div>
+        <div class="lg"><svg class="glyph" viewBox="0 0 200 200" aria-hidden="true"><use href="#axis" width="200" height="200"/></svg><div><b>Axis of space</b><span>Tree, pillar, mountain. The Y-shaped template of Part II grows from this.</span></div></div>
+        <div class="lg"><svg class="glyph" viewBox="0 0 40 40" aria-hidden="true"><use href="#eye" width="40" height="40"/></svg><div><b>The eye</b><span>Where the observer stands decides what the world means: at the centre, or out on the ring.</span></div></div>
+      </div>
+      <div class="prose">
+        <p class="formula">Not what a thing is made of, but what it means and which truth it embodies.</p>
+        <p>Every later chapter applies this one question, first to the cosmos, then to Adam, then to nations, temples and laws. The dentrocentric stance is the method, the four words are the vocabulary, and the Bible is the test.</p>
+        <p class="hint">Next: Part II, Heaven and Earth in Biblical Cosmology, chapter 5, page 21.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<div class="ctl">
+  <span class="where" id="where"></span>
+  <span class="decknav"><a class="home" href="index.html" title="This book's decks">index</a><a class="home" href="part2-deck.html" title="Next: Heaven and Earth">Part 2 ›</a></span>
+  <div class="nav">
+    <button type="button" class="btn" id="prev" aria-label="Previous slide"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 2 L4 8 L10 14" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+    <span class="count" id="count"></span>
+    <button type="button" class="btn" id="next" aria-label="Next slide"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2 L12 8 L6 14" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+  </div>
+</div>
+
+<script>
+(function(){
+  // word explorer
+  var words = {
+    plant: { m: "A textbook answers with cells, chlorophyll and photosynthesis: the parts and the mechanism.",
+             s: "The book asks what the plant means and which higher truth it embodies. The two sets of questions have nothing in common." },
+    water: { m: "H₂O. A chemical composition, which answers only what it is made of and how it behaves.",
+             s: "Likely any liquid or fluid: blood, wine, milk, mercury. Many varieties of ‘water’, defined by what they do in the story." },
+    light: { m: "Electromagnetic radiation with a wavelength between 4,000 and 7,700 ångströms. A definition framed by physics.",
+             s: "Framed by meaning rather than mechanism, so there are many kinds of ‘light’, and not all of them are made of photons." },
+    fish:  { m: "A gill-bearing aquatic craniate animal without limbs with digits. Taxonomy grounded in evolutionary science.",
+             s: "Whatever embodies the truth of a ‘fish’, the question the old bestiaries asked. Dolphins and whales count, which is how Jonah's ‘fish’ reads." }
+  };
+  var tabs = document.querySelectorAll('.tab');
+  var ma = document.getElementById('matter-a'), sa = document.getElementById('spirit-a');
+  function pick(w){
+    tabs.forEach(function(t){ t.setAttribute('aria-selected', String(t.dataset.w === w)); });
+    ma.textContent = words[w].m; sa.textContent = words[w].s;
+  }
+  tabs.forEach(function(t){ t.addEventListener('click', function(){ pick(t.dataset.w); }); });
+  pick('plant');
+
+  // stepper
+  var caps = [
+    { pair: "Genesis · In the Garden", h: "A world with a centre and a meaning",
+      p: "Heaven sits over earth, a tree of directions holds the middle, and the sun travels the ring of time. Humans occupy that centre and understand their role in the whole. It is also a sheltered bubble, a small part of a much larger world." },
+    { pair: "Geocentric · Eyes Opened", h: "The halves disappear, the eye stays put",
+      p: "Looking beyond the garden, the eye sees a universe stripped of spiritual meaning. The earth is still at the centre but is now only a ball of matter. Humans know they are naked: the old worldview looks illusory and every attempt to cover it up fails." },
+    { pair: "Heliocentric · Wandering in Exile", h: "The observer is pushed onto the ring",
+      p: "Earth itself leaves the centre and orbits a sun that has taken its place. At the level of knowledge, humanity wanders a meaningless cosmos until it returns to the ground. The Copernican revolution is the Fall replayed, one level up." }
+  ];
+  var steps = document.querySelectorAll('#stepper .step');
+  var ph = document.getElementById('cap-pair'), ch = document.getElementById('cap-h'), cp = document.getElementById('cap-p');
+  function go(i){
+    steps.forEach(function(b){ b.setAttribute('aria-pressed', String(Number(b.dataset.i) === i)); });
+    ph.textContent = caps[i].pair; ch.textContent = caps[i].h; cp.textContent = caps[i].p;
+  }
+  steps.forEach(function(b){ b.addEventListener('click', function(){ go(Number(b.dataset.i)); }); });
+  go(0);
+
+  // deck
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var n = slides.length, cur = -1;
+  var bar = document.getElementById('bar'), where = document.getElementById('where'), count = document.getElementById('count');
+  var prev = document.getElementById('prev'), next = document.getElementById('next');
+  function show(i, silent){
+    i = Math.max(0, Math.min(n - 1, i));
+    if (i === cur) return;
+    cur = i;
+    slides.forEach(function(s, k){ s.hidden = (k !== i); if (k === i) s.scrollTop = 0; });
+    bar.style.width = ((i + 1) / n * 100) + '%';
+    where.textContent = slides[i].dataset.where || '';
+    count.textContent = String(i + 1).padStart(2, '0') + ' / ' + String(n).padStart(2, '0');
+    prev.disabled = (i === 0); next.disabled = (i === n - 1);
+    if (!silent) { try { location.hash = 's' + (i + 1); } catch (e) {} }
+  }
+  function fromHash(){
+    var m = /^#s(\d+)$/.exec(location.hash || '');
+    show(m ? Number(m[1]) - 1 : 0, true);
+  }
+  prev.addEventListener('click', function(){ show(cur - 1); });
+  next.addEventListener('click', function(){ show(cur + 1); });
+  document.querySelectorAll('[data-go]').forEach(function(b){ b.addEventListener('click', function(){ show(Number(b.dataset.go)); }); });
+  window.addEventListener('hashchange', fromHash);
+  document.addEventListener('keydown', function(e){
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+    var k = e.key;
+    if (k === 'ArrowRight' || k === 'PageDown' || k === ' ' || k === 'j' || k === 'l' || k === 'n') { e.preventDefault(); show(cur + 1); }
+    else if (k === 'ArrowLeft' || k === 'PageUp' || k === 'Backspace' || k === 'k' || k === 'h' || k === 'p') { e.preventDefault(); show(cur - 1); }
+    else if (k === 'Home') { e.preventDefault(); show(0); }
+    else if (k === 'End') { e.preventDefault(); show(n - 1); }
+  });
+  var tx = null, ty = null;
+  document.addEventListener('touchstart', function(e){ var t = e.changedTouches[0]; tx = t.clientX; ty = t.clientY; }, { passive: true });
+  document.addEventListener('touchend', function(e){
+    if (tx === null) return;
+    var t = e.changedTouches[0], dx = t.clientX - tx, dy = t.clientY - ty;
+    tx = ty = null;
+    if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) show(dx < 0 ? cur + 1 : cur - 1);
+  }, { passive: true });
+  fromHash();
+})();
+</script>
+</body>
+</html>

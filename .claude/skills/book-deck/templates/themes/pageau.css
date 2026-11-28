@@ -1,0 +1,12 @@
+/* fonts: https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500&display=swap | https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&display=swap */
+/* Pageau, The Language of Creation: grayscale like the book's diagrams (light heaven, dark earth), one gold accent. */
+:root {
+  --display: 'Fraunces', Georgia, serif;
+  --body: 'IBM Plex Sans', Arial, sans-serif;
+  --paper: #F1F2EF; --paper-alt: #E6E8E3; --card: #FBFBFA; --line: #D3D7D1;
+  --navy: #1C1E21; --ink: #1C1E21; --ink-soft: #3A3E43; --muted: #5F656C;
+  --accent: #9C6D0C; --accent-soft: #F3E6C4; --accent-2: #5F656C; --accent-2-soft: #E6E8E3;
+  --ink-on-dark: #D8DBD6; --muted-on-dark: #A0A6AC; --card-on-dark: #2A2D31; --line-on-dark: #45494E;
+  --chart-1: #9C6D0C; --chart-2: #5F656C;
+  --chrome-bg: #141618; --chrome-fg: #A0A6AC; --chrome-line: #30353A; --chrome-kbd: #1D2023; --chrome-overlay: rgba(20,22,24,.94);
+}

@@ -1,0 +1,14 @@
+# retired Slides-artifact sources, kept locally for reference only
+jaynes-decks/archive/
+# any future archive or scratch folder inside a book
+*/archive/
+*/tools/
+*/shots/
+# screenshots and page captures never enter the repo (see the book-deck skill)
+*.png
+*.jpg
+*.jpeg
+*.webp
+# local Claude Code state
+.claude/settings.local.json
+.claude/*.local.*

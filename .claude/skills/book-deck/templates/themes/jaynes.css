@@ -1,0 +1,12 @@
+/* fonts: https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400..700&display=swap | https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&display=swap */
+/* Jaynes, Probability Theory: parchment paper, navy ink, burnt-orange accent, teal second accent. */
+:root {
+  --display: 'EB Garamond', Georgia, serif;
+  --body: 'IBM Plex Sans', Arial, sans-serif;
+  --paper: #F7F4EC; --paper-alt: #EDE7D9; --card: #FFFDF8; --line: #D9D0BC;
+  --navy: #152238; --ink: #1C2433; --ink-soft: #3D4756; --muted: #6B7482;
+  --accent: #B8622A; --accent-soft: #FBEFE4; --accent-2: #2B7A78; --accent-2-soft: #E6F2F1;
+  --ink-on-dark: #C9D1DC; --muted-on-dark: #8E9AAD; --card-on-dark: #1E3050; --line-on-dark: #3A4D70;
+  --chart-1: #1A8CA8; --chart-2: #B8622A;
+  --chrome-bg: #0E1626; --chrome-fg: #8E9AAD; --chrome-line: #3A4D70; --chrome-kbd: #1E3050; --chrome-overlay: rgba(14,22,38,.94);
+}

@@ -1,0 +1,24 @@
+# Jaynes, *Probability Theory: The Logic of Science* — chapter study decks
+
+Citation: E. T. Jaynes, *Probability Theory: The Logic of Science*, ed. G. Larry
+Bretthorst (Cambridge University Press, 2003). Theme: `jaynes` (see
+`.claude/skills/book-deck/templates/themes/jaynes.css`).
+
+One self-contained HTML deck per chapter. Open in any browser. Keys: arrows,
+space, PageUp/PageDown, Home/End, N speaker notes, ? slide list, F fullscreen,
+Esc close; `#N` in the URL opens slide N. Fonts load from Google Fonts when
+online and fall back to Georgia and the system sans-serif offline.
+
+| Chapter | Deck |
+|---|---|
+| 1 Plausible reasoning (15 slides) | `ch01-plausible-reasoning.html` |
+| 2 The quantitative rules (18 slides) | `ch02-quantitative-rules.html` |
+| 3 Elementary sampling theory (20 slides) | `ch03-elementary-sampling.html` |
+| 4 Elementary hypothesis testing (20 slides) | `ch04-hypothesis-testing.html` |
+
+Earlier Slides-type artifacts were built from the folder sources now in
+`archive/` (not published, not updated); their URLs live in the project memory.
+The HTML files here are the sources of truth: edit them in place, lint with
+`check_deck.py`, screenshot with `shoot.sh`, and publish following the
+`book-deck` skill. Chapters 1 to 4 predate the skill template but carry a
+sources slide and pass the lint.
