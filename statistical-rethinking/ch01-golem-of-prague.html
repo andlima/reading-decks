@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Golem of Prague</title>
+<!-- Statistical Rethinking · study deck. Self-contained: one file, no build step. Fonts load from
+     Google Fonts when online and fall back to system fonts offline. -->
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400..700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&amp;display=swap">
+<!-- KaTeX renders the TeX between \( \) (inline) and \[ \] (display); pinned version with SRI. -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css" integrity="sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js" integrity="sha384-a1WQdjRj162i159OYq041X6I4K8NenkrI09LlPmiHg0YOb7CR+wJOraXwK9abpnE" crossorigin="anonymous"></script>
+<script>
+// Called once auto-render has loaded: typeset, then keep punctuation that follows inline math on the same line.
+function renderMath() {
+  renderMathInElement(document.body, {
+    delimiters: [{left: '\\[', right: '\\]', display: true}, {left: '\\(', right: '\\)', display: false}],
+    ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code', 'option', 'aside'], throwOnError: false});
+  document.querySelectorAll('.katex').forEach(k => {
+    const m = k.parentElement.matches('span:not([class])') && k.parentElement.childNodes.length === 1 ? k.parentElement : k;
+    const t = m.nextSibling;
+    if (!t || t.nodeType !== 3 || !/^[,.;:)\]?!]/.test(t.data)) return;
+    const w = document.createElement('span'); w.style.whiteSpace = 'nowrap';
+    m.replaceWith(w); w.append(m, t.data[0]); t.data = t.data.slice(1);
+  });
+}
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/contrib/auto-render.min.js" integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous" onload="renderMath()"></script>
+<style>
+/* ===== THEME (per book; see templates/themes/) ===== */
+/* fonts: https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400..700&display=swap | https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&display=swap */
+/* Jaynes, Probability Theory: parchment paper, navy ink, burnt-orange accent, teal second accent. */
+:root {
+  --display: 'EB Garamond', Georgia, serif;
+  --body: 'IBM Plex Sans', Arial, sans-serif;
+  --paper: #F7F4EC; --paper-alt: #EDE7D9; --card: #FFFDF8; --line: #D9D0BC;
+  --navy: #152238; --ink: #1C2433; --ink-soft: #3D4756; --muted: #6B7482;
+  --accent: #B8622A; --accent-soft: #FBEFE4; --accent-2: #2B7A78; --accent-2-soft: #E6F2F1;
+  --ink-on-dark: #C9D1DC; --muted-on-dark: #8E9AAD; --card-on-dark: #1E3050; --line-on-dark: #3A4D70;
+  --chart-1: #1A8CA8; --chart-2: #B8622A;
+  --chrome-bg: #0E1626; --chrome-fg: #8E9AAD; --chrome-line: #3A4D70; --chrome-kbd: #1E3050; --chrome-overlay: rgba(14,22,38,.94);
+}
+
+/* ===== SLIDE CONTENT (1920x1080 stage, px units are stage pixels) ===== */
+* { margin: 0; box-sizing: border-box; }
+body { font-family: var(--body); color: var(--ink); background: var(--chrome-bg); }
+.stage > section { width: 1920px; height: 1080px; overflow: hidden; position: relative; isolation: isolate;
+  padding: 128px 128px 160px; background: var(--paper); display: none; flex-direction: column; gap: 32px; }
+.stage > section.active { display: flex; animation: fadein .35s ease-out both; }
+@keyframes fadein { from { opacity: 0; } }
+.stage > section > aside { display: none; }
+.stage > section.alt { background: var(--paper-alt); }
+.stage > section.dark { background: var(--navy); }
+p, li, h1, h2, h3, td, th { overflow-wrap: break-word; text-wrap: pretty; }
+
+h1 { font-family: var(--display); font-size: 120px; font-weight: 600; line-height: 1.05; color: var(--navy); }
+h2 { font-family: var(--display); font-size: 64px; font-weight: 600; line-height: 1.1; color: var(--navy); }
+h3 { font-family: var(--display); font-size: 36px; font-weight: 600; line-height: 1.2; color: var(--navy); }
+p { font-size: 32px; line-height: 1.4; color: var(--ink-soft); }
+ul, ol { font-size: 28px; line-height: 1.4; color: var(--ink-soft); padding-left: 36px; }
+.dark h1, .dark h2, .dark h3, .dark .statement, .dark .quote, .dark .eq { color: var(--paper); }
+.dark p, .dark ul, .dark ol, .dark .lead { color: var(--ink-on-dark); }
+
+.head { display: flex; flex-direction: column; gap: 8px; }
+.eyebrow { font-size: 24px; font-weight: 600; letter-spacing: 3px; color: var(--accent); text-transform: uppercase; }
+.lead { font-size: 36px; line-height: 1.35; color: var(--ink); }
+.small { font-size: 24px; line-height: 1.35; color: var(--muted); }
+.dark .small { color: var(--muted-on-dark); }
+.note { font-size: 28px; line-height: 1.4; color: var(--ink-soft); }
+.statement { font-family: var(--display); font-size: 48px; line-height: 1.25; color: var(--navy); }
+.quote { font-family: var(--display); font-size: 40px; line-height: 1.3; color: var(--navy); border-left: 6px solid var(--accent); padding-left: 32px; }
+.accent { color: var(--accent); }
+.teal { color: var(--accent-2); }
+.grow { flex: 1; }
+
+.row { display: flex; gap: 32px; align-items: stretch; }
+.col { display: flex; flex-direction: column; gap: 24px; }
+.center { align-items: center; }
+
+.card { flex: 1; background: var(--card); border: 2px solid var(--line); border-radius: 16px; padding: 28px 32px; display: flex; flex-direction: column; gap: 14px; }
+.card .t { font-size: 30px; font-weight: 600; line-height: 1.25; color: var(--navy); }
+.card .b { font-size: 27px; line-height: 1.4; color: var(--ink-soft); }
+.card .sym { font-family: var(--display); font-size: 56px; line-height: 1.1; color: var(--navy); }
+.card.hi { border-color: var(--accent); background: var(--accent-soft); }
+.card.tl { border-color: var(--accent-2); background: var(--accent-2-soft); }
+.dark .card { background: var(--card-on-dark); border-color: var(--line-on-dark); }
+.dark .card .t, .dark .card .sym { color: var(--paper); }
+.dark .card .b { color: var(--ink-on-dark); }
+
+.node { background: var(--card); border: 2px solid var(--navy); border-radius: 16px; padding: 24px 32px; font-size: 30px; line-height: 1.3; font-weight: 600; color: var(--navy); text-align: center; }
+.node.hi { background: var(--navy); color: var(--paper); }
+.dark .node { background: var(--card-on-dark); border-color: var(--ink-on-dark); color: var(--paper); }
+.dark .node.hi { background: var(--accent); border-color: var(--accent); }
+.pill { font-size: 24px; font-weight: 600; line-height: 1.2; color: var(--paper); background: var(--accent-2); padding: 10px 24px; border-radius: 40px; }
+.pill.or { background: var(--accent); }
+.arrow { align-self: center; flex: none; width: 64px; height: 32px; background: var(--accent);
+  clip-path: polygon(0 25%, 60% 25%, 60% 0, 100% 50%, 60% 100%, 60% 75%, 0 75%); }
+.varrow { align-self: center; flex: none; width: 32px; height: 56px; background: var(--accent);
+  clip-path: polygon(25% 0, 75% 0, 75% 60%, 100% 60%, 50% 100%, 0 60%, 25% 60%); }
+.plus { font-family: var(--display); font-size: 64px; line-height: 1; color: var(--accent); align-self: center; }
+
+.eq { font-family: var(--display); font-size: 40px; line-height: 1.3; color: var(--navy); text-align: center; }
+.eq.big { font-size: 52px; }
+.eq.left { text-align: left; }
+.eqbox { background: var(--card); border: 2px solid var(--line); border-radius: 16px; padding: 24px 32px; display: flex; flex-direction: column; gap: 10px; }
+.eqbox.hi { border-color: var(--accent); background: var(--accent-soft); }
+.eqbox .cap { font-size: 24px; line-height: 1.35; color: var(--muted); text-align: center; }
+.dark .eqbox { background: var(--card-on-dark); border-color: var(--line-on-dark); }
+.dark .eqbox .cap { color: var(--muted-on-dark); }
+
+table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 28px; line-height: 1.3; color: var(--ink); }
+th, td { padding: .35em .6em; text-align: left; border-bottom: 2px solid var(--line); }
+tr.hd { background: var(--navy); }
+tr.hd th { color: var(--paper); font-weight: 600; }
+tr.band { background: var(--paper-alt); }
+
+.steps { display: flex; flex-direction: column; gap: 16px; }
+.step { display: flex; gap: 24px; align-items: flex-start; }
+.step .n { font-family: var(--display); font-size: 44px; line-height: 1; color: var(--accent); width: 56px; flex: none; }
+.step .b { font-size: 28px; line-height: 1.4; color: var(--ink-soft); flex: 1; }
+.dark .step .b { color: var(--ink-on-dark); }
+
+/* glyphs: book diagrams redrawn as our own schematic <symbol>s, used with <use> */
+.glyph { display: block; width: 320px; height: 320px; color: var(--navy); flex: none; }
+.glyph.sm { width: 200px; height: 200px; }
+.dark .glyph { color: var(--paper); }
+figure { display: flex; flex-direction: column; gap: 12px; align-items: center; }
+figcaption { font-size: 24px; line-height: 1.35; color: var(--muted); text-align: center; max-width: 520px; }
+
+/* bar chart as painted divs (series colours must pass the dataviz validator: use --chart-1/--chart-2) */
+.chart { display: flex; align-items: flex-end; gap: 12px; height: 300px; border-bottom: 2px solid var(--line); }
+.chart .g { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; gap: 6px; height: 100%; }
+.chart .bar { width: 100%; background: var(--chart-1); border-radius: 4px 4px 0 0; }
+.chart .bar.or { background: var(--chart-2); }
+.chart .v { font-size: 24px; line-height: 1.1; color: var(--ink-soft); text-align: center; }
+.xl { display: flex; gap: 12px; }
+.xl p { flex: 1; font-size: 24px; line-height: 1.2; color: var(--muted); text-align: center; }
+.legend { display: flex; gap: 32px; align-items: center; }
+.legend .sw { width: 28px; height: 28px; border-radius: 6px; background: var(--chart-1); }
+.legend .sw.or { background: var(--chart-2); }
+.legend p { font-size: 24px; color: var(--ink-soft); }
+
+.footer { position: absolute; left: 128px; bottom: 64px; width: 1664px; font-size: 24px; color: var(--muted); }
+.dark .footer { color: var(--muted-on-dark); }
+
+/* ===== VIEWER CHROME ===== */
+html, body { height: 100%; }
+body { overflow: hidden; }
+.stage { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px;
+  transform-origin: 0 0; box-shadow: 0 8px 48px rgba(0,0,0,.45); }
+.hud { position: fixed; right: 20px; bottom: 14px; font: 14px/1.4 var(--body); color: var(--chrome-fg);
+  display: flex; gap: 16px; align-items: center; user-select: none; }
+.hud button { background: none; border: 1px solid var(--chrome-line); color: var(--chrome-fg); border-radius: 6px;
+  padding: 2px 10px; font: inherit; cursor: pointer; }
+.hud button:hover, .hud a:hover { color: var(--paper); border-color: var(--chrome-fg); }
+.hud .decknav { display: flex; gap: 8px; }
+.hud a { color: var(--chrome-fg); text-decoration: none; border: 1px solid var(--chrome-line); border-radius: 6px; padding: 2px 10px; }
+.nav { position: fixed; top: 0; bottom: 0; width: 20%; cursor: pointer; }
+.nav.l { left: 0; } .nav.r { right: 0; }
+.panel { position: fixed; left: 0; right: 0; bottom: 0; max-height: 40vh; overflow: auto; display: none;
+  background: var(--paper); color: var(--ink); border-top: 4px solid var(--accent); padding: 20px 32px 28px;
+  font: 18px/1.5 var(--body); }
+.panel.open { display: block; }
+.panel h4 { font: 600 13px/1 var(--body); letter-spacing: 2px; color: var(--accent); margin-bottom: 10px; }
+.list { position: fixed; inset: 0; background: var(--chrome-overlay); color: var(--paper); overflow: auto; display: none;
+  padding: 48px 64px; font: 18px/1.5 var(--body); }
+.list.open { display: block; }
+.list h3 { font: 600 28px/1.2 var(--display); color: var(--paper); margin-bottom: 20px; }
+.list ol { columns: 2; column-gap: 48px; padding-left: 28px; color: var(--paper); font-size: 18px; }
+.list li { margin-bottom: 6px; break-inside: avoid; }
+.list a { color: var(--paper); text-decoration: none; }
+.list a:hover, .list li.cur a { color: var(--accent); }
+.list li.cur a { font-weight: 600; }
+.list .keys { margin-top: 28px; color: var(--chrome-fg); font-size: 15px; }
+.list kbd { background: var(--chrome-kbd); border: 1px solid var(--chrome-line); border-radius: 4px; padding: 1px 6px; font: inherit; }
+.katex { font-size: 1.08em; }
+.eq .katex-display { margin: 0; text-align: inherit; }
+.eq .katex { font-size: 0.9em; }
+.eq .katex-display > .katex { text-align: inherit; }
+</style>
+</head>
+<body>
+<div class="stage">
+
+<section id="cover" class="dark">
+<div class="head"><p class="eyebrow">Richard McElreath · Statistical Rethinking · Chapter 1</p><h1>The Golem of Prague</h1></div>
+<p class="lead" style="max-width:1300px">A neutral population and a population under selection can produce the same pattern of variant frequencies. What observation would tell them apart?</p><div class="grow"></div><p class="statement">Study the model that connects a mechanism to a measurement.</p>
+<p class="footer">McElreath · Kindle second edition · pp. 1–18</p>
+<aside>McElreath starts with a story about an obedient clay figure and ends with a research design problem. Keep one question in mind throughout: what information about the process survives in the data we chose to record?</aside>
+</section>
+
+<section id="roadmap">
+<div class="head"><p class="eyebrow">§§1.1–1.4 · Chapter map</p><h2>Three questions to bring to a model</h2></div>
+<div class="row">
+<div class="card "><p class="t">What did we tell it?</p><p class="b">Trace a familiar test back to its assumptions. The Prague legend explains why a surprising answer can be worth investigating.</p></div>
+<div class="card hi"><p class="t">What else predicts this?</p><p class="b">Follow the debate about neutral evolution. Then work through a two-visit survey in which the choice of observation changes the evidence.</p></div>
+<div class="card "><p class="t">What do we want to do?</p><p class="b">Updating a belief, forecasting a new observation, and choosing an intervention each ask something different of the model.</p></div>
+</div><p class="note">The recurring example about frogs is an original study exercise. The historical and scientific cases come from the chapter.</p>
+<p class="footer">McElreath · pp. 1–18</p>
+<aside>The first half asks how hypotheses reach the data and what it would take to challenge them. The second half introduces tools for estimating, comparing, sharing information and reasoning about interventions. Use N for worked answers and additional assumptions.</aside>
+</section>
+
+<section id="statistical-golems">
+<div class="head"><p class="eyebrow">§1.1 · Statistical golems</p><h2>What does a test know about fifty rows?</h2></div>
+<p class="lead">In the legend, the golem follows an order even when circumstances give its maker reason to reconsider. A statistical procedure can do the same.</p><div class="row">
+<div class="card "><p class="t">Study A</p><p class="b">Fifty people contribute one measurement each. Variation among rows includes differences among people.</p></div>
+<div class="card tl"><p class="t">Study B</p><p class="b">Five people contribute ten measurements each. Measurements on the same person can resemble one another.</p></div>
+</div><p class="note">Run the same independent-observations routine on both tables and it will return an answer both times. Who generated each row determines what that answer means.</p>
+<p class="footer">McElreath · pp. 1–4 · original repeated-measures illustration</p>
+<aside>Figure 1.1 guides a reader from data types to familiar procedures. It is useful for remembering names. It leaves open how a study produced its rows. McElreath calls the tools inflexible when their assumptions are hard to adapt, and fragile when a violation has unpredictable consequences. Repeated observations illustrate both problems.</aside>
+</section>
+
+<section id="levels" class="alt">
+<div class="head"><p class="eyebrow">§1.2.1 · Molecular evolution</p><h2>Which version of neutrality are we testing?</h2></div>
+<p class="lead">Suppose the scientific question is whether selection matters for differences in the frequencies of genetic variants. Before computing a test, specify a possible history.</p><table><thead><tr class="hd"><th scope="col">Scientific claim</th><th scope="col">Process to specify</th><th scope="col">Observable implication</th></tr></thead><tbody>
+<tr><td>Neutral evolution</td><td>Mutation and drift in a population at equilibrium</td><td>A power-law pattern in variant frequencies</td></tr>
+<tr class="band"><td>Neutral evolution</td><td>Mutation and drift with population size changing through time</td><td>A frequency pattern that can differ from the equilibrium result</td></tr>
+<tr><td>Selection matters</td><td>Selection sometimes favors one variant and sometimes another</td><td>Some such processes also produce a power law</td></tr>
+</tbody></table><p class="note">The histogram counts how common variants are in a sample. Its shape retains only part of their history.</p>
+<p class="footer">McElreath · pp. 5–7 · selected mechanisms in Fig. 1.2</p>
+<aside>A process model also has to specify population structure and the way variants are transmitted. McElreath includes a constant-selection model as another possibility. The three rows here are enough to show both directions of ambiguity: a single verbal hypothesis has multiple implementations, and one observable feature can follow from rival hypotheses.</aside>
+</section>
+
+<section id="neutrality">
+<div class="head"><p class="eyebrow">§1.2.1 · Interpreting a test</p><h2>What follows from a power law?</h2></div>
+<div class="row">
+<div class="card tl"><p class="t">The pattern matches</p><p class="b">Neutrality at equilibrium survives this check. Fluctuating selection could also have produced the observed feature.</p></div>
+<div class="card "><p class="t">The pattern fails</p><p class="b">The equilibrium model has trouble. A change in population size offers a neutral explanation for a different histogram.</p></div>
+</div><div class="eqbox hi"><p class="t">A better observation</p><p class="note">Sample the same variants again later. Models that agree on the distribution of frequencies today can predict different changes in those frequencies over time.</p></div>
+<p class="footer">McElreath · pp. 6–7</p>
+<aside>Rejecting a distribution challenges the chain of assumptions that generated it. Failure to reject it leaves every mechanism consistent with that feature in play. Running competing processes forward helps identify a measurement for which they disagree before committing to a larger sample.</aside>
+</section>
+
+<section id="measurement">
+<div class="head"><p class="eyebrow">§1.2.2 · Measurement</p><h2>What would count as a counterexample?</h2></div>
+<table><thead><tr class="hd"><th scope="col">Claim</th><th scope="col">Apparently decisive evidence</th><th scope="col">Question to resolve</th></tr></thead><tbody>
+<tr><td>The ivory-billed woodpecker is extinct</td><td>A report of a living bird</td><td>How securely does the record identify the species?</td></tr>
+<tr class="band"><td>Neutrinos obey the light-speed limit</td><td>An arrival earlier than the timing model predicts</td><td>Could a timing offset account for the discrepancy?</td></tr>
+<tr><td>Black swans are rare</td><td>One reliably identified black swan</td><td>How often would this sample contain one under each proposed frequency?</td></tr>
+</tbody></table><p class="note">The first two cases turn on how the record was made. In the third, even a perfect observation leaves a quantitative question.</p>
+<p class="footer">McElreath · pp. 7–10</p>
+<aside>The neutrino measurement prompted checks of timing and replication. A poorly attached cable was implicated. A single verified living individual would contradict extinction, but that makes the identification of the individual crucial. Similarly, one black swan contradicts universal whiteness. Estimating rarity calls for a sampling model and a denominator.</aside>
+</section>
+
+<section id="consensus" class="alt">
+<div class="head"><p class="eyebrow">§§1.2.2–1.2.3 · Falsification</p><h2>A failed prediction leaves a diagnostic question</h2></div>
+<p class="lead">A research team observes a discrepancy. Colleagues agree about the recorded number. They can still disagree about what went wrong.</p><div class="row">
+<div class="card "><p class="t">Mechanism</p><p class="b">Would a rival process predict the discrepancy? Compare its other consequences with independent evidence.</p></div>
+<div class="card hi"><p class="t">Observation</p><p class="b">Would the same event produce a different record under a better-calibrated instrument? Repeat the measurement by another route.</p></div>
+</div><p class="note">McElreath calls falsification consensual. Settling which assumption failed takes scientific argument, including the work of establishing what was observed.</p>
+<p class="footer">McElreath · pp. 8–10</p>
+<aside>The norm of seeking evidence that could embarrass an idea remains useful. A formal contradiction becomes available only after agreeing on what the hypothesis entails and how the observation bears on it. A low p-value for a convenient null rarely settles that chain of reasoning by itself.</aside>
+</section>
+
+<section id="survey">
+<div class="head"><p class="eyebrow">Study example · Survey design</p><h2>How many ponds have frogs?</h2></div>
+<p class="lead">You visit each of 100 randomly selected ponds once and hear frogs at 20. Consider two explanations. Assume an empty pond never produces a frog detection.</p><table><thead><tr class="hd"><th scope="col">Candidate model</th><th scope="col">Pond is occupied</th><th scope="col">Hear frogs if occupied</th><th scope="col">Hear frogs on one visit</th></tr></thead><tbody>
+<tr><td>A · uncommon, vocal frogs</td><td>25%</td><td>80%</td><td>20%</td></tr>
+<tr class="band"><td>B · widespread, quiet frogs</td><td>80%</td><td>25%</td><td>20%</td></tr>
+</tbody></table><div class="eqbox hi"><p class="eq">\[P(\mathrm{heard})=\psi d\]</p><p class="cap">Occupancy probability times detection probability at an occupied pond.</p></div>
+<p class="footer">Original study calculation · applies McElreath’s design argument on pp. 5–7</p>
+<aside>The numbers are invented. Each model specifies both occupancy and detection. Assume independent ponds, with identical probabilities within each model. Then the full distribution of the count is binomial with a detection probability of one fifth under either model. A larger one-visit survey can estimate that product more precisely while leaving the likelihood ratio exactly one.</aside>
+</section>
+
+<section id="revisits" class="alt">
+<div class="head"><p class="eyebrow">Study example · Repeated measurement</p><h2>Which pond gets the second visit?</h2></div>
+<table><thead><tr class="hd"><th scope="col">Record</th><th scope="col">Model A</th><th scope="col">Model B</th></tr></thead><tbody>
+<tr><td>Hear frogs at two independently chosen ponds</td><td>\((0.25\times0.80)^2=0.04\)</td><td>\((0.80\times0.25)^2=0.04\)</td></tr>
+<tr class="band"><td>Hear frogs twice at the same pond</td><td>\(0.25\times0.80^2=0.16\)</td><td>\(0.80\times0.25^2=0.05\)</td></tr>
+</tbody></table><p class="lead">Two visits to one pond share its occupancy. After the first detection establishes that frogs are present, the second visit tells us about detectability.</p><p class="note">Assumptions for the revisit: occupancy stays fixed, and detections are independent given occupancy and the candidate model.</p>
+<p class="footer">Original study calculation · companion to McElreath §1.2.1</p>
+<aside>For different ponds, occupancy must be drawn twice. At one pond it is drawn once. If rain or observer skill causes both detections to succeed or fail together, the multiplication rule used in the second row needs a different conditional model. Repetition earns its evidential value from the design.</aside>
+</section>
+
+<section id="jaynes-connection">
+<div class="head"><p class="eyebrow">§1.3.1 · Connection to Jaynes</p><h2>How much did two detections teach us?</h2></div>
+<p class="lead">Start with equal prior odds for the two pond models. The data are two detections at the same pond.</p><div class="eqbox hi"><p class="eq">\[\frac{P(A\mid D)}{P(B\mid D)}=\frac{P(A)}{P(B)}\,\frac{P(D\mid A)}{P(D\mid B)}=1\times\frac{0.16}{0.05}=3.2\]</p><p class="cap">Posterior odds for A over B</p></div><p class="note">Among these two models, \(P(A\mid D)=16/21\), about 76%. Two detections at different ponds would have left the odds even.</p><p class="small">McElreath explicitly places his approach in the Cox–Jaynes tradition on p. 13. Here the survey design supplies part of the conditioning information.</p>
+<p class="footer">McElreath · pp. 10–13 · Jaynes Chs. 2, 4 · original numerical example</p>
+<aside>D stands for the records and which visits went together. Both the odds update and its interpretation are conditional on the candidate models, the prior odds, and the observation assumptions. The result is a relative comparison of two specified mechanisms. An unlimited collection of occupancy and detection rates would require a distribution over those rates.</aside>
+</section>
+
+<section id="bayesian">
+<div class="head"><p class="eyebrow">§1.3.1 · Galileo’s telescope</p><h2>Why does Saturn stay uncertain?</h2></div>
+<div class="row">
+<div class="card "><p class="t">Repeat the observation</p><p class="b">At the same viewing geometry, the telescope produces much the same blur. The astronomer still has a question about Saturn’s shape.</p></div>
+<div class="card tl"><p class="t">Run the optics forward</p><p class="b">For each candidate shape, predict what the lens would show. Shapes that yield similar images remain difficult to distinguish.</p></div>
+</div><p class="lead">A sampling distribution describes what a repeated measurement would yield. A posterior describes the possible shapes given this image, the lens model and prior information.</p>
+<p class="footer">McElreath · pp. 10–13 · Fig. 1.3</p>
+<aside>In the idealized example the blur is systematic. Looking again through the same optics adds little. Changing the optics or viewing geometry may make the candidate shapes easier to distinguish. This is the observational-design lesson from the allele example in another setting. Probability can represent incomplete information about a fixed object.</aside>
+</section>
+
+<section id="prediction">
+<div class="head"><p class="eyebrow">§1.3.2 · Model comparison</p><h2>What would a successful prediction look like?</h2></div>
+<p class="lead">Suppose two models predict frog calls. One learns a separate rate for every pond. Its fit to ponds already surveyed may look excellent.</p><table><thead><tr class="hd"><th scope="col">Prediction you need</th><th scope="col">Validation design</th><th scope="col">What the score measures</th></tr></thead><tbody>
+<tr><td>Another visit to a known pond</td><td>Hold out visits while retaining earlier visits to that pond.</td><td>Prediction with evidence about this pond.</td></tr>
+<tr class="band"><td>A visit to a new pond</td><td>Hold out every visit to each test pond.</td><td>Prediction before seeing any record from the test pond.</td></tr>
+</tbody></table><p class="note">Cross-validation uses actual held-out predictions. Information criteria estimate predictive accuracy from a fit. Both require a target for prediction.</p>
+<p class="footer">McElreath · pp. 13–14 · original validation illustration</p>
+<aside>The two scores can differ even on one data set. A pond-specific model may learn local quirks that do not travel. McElreath also uses predictive comparison to diagnose excessive flexibility and to spot influential observations. A successful prediction can exploit a genuine association while leaving its causal direction unresolved.</aside>
+</section>
+
+<section id="pooling" class="alt">
+<div class="head"><p class="eyebrow">§1.3.3 · Multilevel models</p><h2>One observer heard frogs once in one visit</h2></div>
+<p class="lead">To calibrate observers, arrange visits to ponds known to be occupied under comparable conditions. One observer hears calls on 1 of 1 visits. Another hears them on 18 of 20. How should the first observer’s next visit be forecast?</p><div class="row">
+<div class="card "><p class="t">One shared rate</p><p class="b">Treat all 21 trials as evidence about a single detection rate. Observer differences disappear.</p></div>
+<div class="card "><p class="t">A rate per observer</p><p class="b">Estimate the rates separately. One success carries little information about the first observer’s rate.</p></div>
+<div class="card hi"><p class="t">Partial pooling</p><p class="b">Let observer rates vary around a shared distribution. Other observers inform the first estimate while its uncertainty stays visible.</p></div>
+</div>
+<p class="footer">McElreath · pp. 14–16 · original calibration example</p>
+<aside>The value of the one-visit record depends on how much observers vary. A multilevel model learns that variation from the full calibration study, subject to its assumptions. Keep the original counts: replacing each observer with a percentage would put one success on the same footing as many trials and discard the denominators.</aside>
+</section>
+
+<section id="intervention">
+<div class="head"><p class="eyebrow">§1.3.4 · Graphical causal models</p><h2>Can shaking branches make wind?</h2></div>
+<p class="lead">From indoors, a moving branch can help you predict windy weather. Now ask someone outside to shake it. What wind speed should you expect?</p><div class="row center"><div class="node">Wind</div><div class="arrow" aria-hidden="true"></div><div class="node hi">Branch motion</div></div><p class="note">The arrow records an assumption about how motion arises. Looking at a moving branch lets us reason back toward a cause. Moving it by hand supplies another cause.</p>
+<p class="footer">McElreath · pp. 16–17</p>
+<aside>The graph is deliberately spare. Inferring an effect from its cause and using the effect to infer its cause are both legitimate probabilistic calculations. An intervention changes the mechanism generating the effect. A regression trained to forecast weather from moving branches could fail immediately under this change.</aside>
+</section>
+
+<section id="causal-graphs">
+<div class="head"><p class="eyebrow">Study example · Directed acyclic graph</p><h2>Which wetlands should we compare?</h2></div>
+<p class="lead">A restoration program favors ponds that already hold water longer. Longer water retention also helps frogs occupy a pond. We want the effect of restoration on occupancy.</p><figure><div class="col" role="img" aria-label="Baseline water retention causes restoration assignment and later occupancy. Restoration may also affect later occupancy."><div class="node">Water retention before restoration</div><div class="row center" aria-hidden="true" style="justify-content:space-between;padding-inline:110px"><div class="varrow" style="transform:rotate(32deg)"></div><div class="varrow" style="transform:rotate(-32deg)"></div></div><div class="row center"><div class="node">Restoration</div><div class="arrow"></div><div class="node hi">Later occupancy</div></div></div></figure><p class="note">Under this graph, compare restored and unrestored ponds with comparable baseline retention. Use repeated visits to measure occupancy.</p>
+<p class="footer">McElreath · §1.3.4, pp. 16–17 · original causal diagram</p>
+<aside>Water retention must be measured before restoration. If restoration itself changes retention, adjusting for the later value could remove part of the total effect. The graph assumes the only common cause is baseline retention. Estimation also requires comparable treated and untreated ponds at the retention levels of interest. An occupancy model handles imperfect detection as a separate measurement problem.</aside>
+</section>
+
+<section id="practice" class="alt">
+<div class="head"><p class="eyebrow">Retrieval practice · Answer in speaker notes</p><h2>A call on Monday. Silence on Thursday.</h2></div>
+<p class="lead">Use the same two candidate models and equal prior odds. A pond yielded a detection on the first visit and none on the second.</p><table><thead><tr class="hd"><th scope="col">At an occupied pond</th><th scope="col">Model A</th><th scope="col">Model B</th></tr></thead><tbody>
+<tr><td>Chance of hearing frogs on any visit</td><td>80%</td><td>25%</td></tr>
+<tr class="band"><td>Chance of silence on any visit</td><td>20%</td><td>75%</td></tr>
+</tbody></table><p class="note">Which model gains support? Calculate its posterior probability. Then name one feature of the fieldwork that would make your calculation unreliable.</p>
+<p class="footer">Original exercise · uses McElreath §§1.2.1, 1.3.1</p>
+<aside>The first detection is equally likely under A and B, and establishes occupancy under both. Conditional on that detection, silence is 0.20 under A and 0.75 under B. Odds favor B by 0.75/0.20 = 3.75, so B has probability 15/19, about 79%. Equivalently, the ordered-pair likelihoods are 0.04 and 0.15. A drying pond could lose its frogs between visits, or one observer could hear both visits unusually well. Either would change the assumptions.</aside>
+</section>
+
+<section id="takeaways">
+<div class="head"><p class="eyebrow">§1.4 · Chapter synthesis</p><h2>What to write down before fitting a model</h2></div>
+<table><thead><tr class="hd"><th scope="col">For the study record</th><th scope="col">Question to answer</th></tr></thead><tbody>
+<tr><td>Rival mechanisms</td><td>Which histories could each have produced the same observations?</td></tr>
+<tr class="band"><td>Measurement and design</td><td>Which new record would those histories predict differently, and how would we recognize a measurement error?</td></tr>
+<tr><td>Estimation and prediction</td><td>Which unknowns share information? What future observation should the fitted model predict?</td></tr>
+<tr class="band"><td>Intervention</td><td>Which arrows justify interpreting an estimated difference as the effect of a change we could make?</td></tr>
+</tbody></table><p class="note">For the pond study, the decision to identify and revisit the same pond does more to separate A and B than increasing the number of one-visit ponds.</p>
+<p class="footer">McElreath · §§1.1–1.4, pp. 1–18 · study synthesis</p>
+<aside>The observations are informative relative to a question, an alternative and a measurement process. We can see this before collecting data by comparing the predictions of rival models. The rest of the book develops calculations for situations in which counting and comparing those predictions is much harder.</aside>
+</section>
+
+<section id="sources" class="alt">
+<div class="head"><p class="eyebrow">Sources and study notes</p><h2>Reading alongside the deck</h2></div>
+<p class="note">Richard McElreath, <em>Statistical Rethinking: A Bayesian Course with Examples in R and Stan</em>, 2nd ed. (Chapman &amp; Hall/CRC, 2020). Chapter 1, pp. 1–18, Kindle print replica.</p><p class="note">E. T. Jaynes, <em>Probability Theory: The Logic of Science</em> (Cambridge University Press, 2003), Chapters 2 and 4. The pond survey, calculations and wetland diagram are original worked examples.</p><p class="small">Read the full chapter for the historical cases and sidebars. These unofficial study notes are independent of the authors and publishers. Study text is licensed CC BY-NC-SA 4.0.</p><div class="row center" style="justify-content:center;gap:40px"><a class="note" href="notes.md">Chapter notes and calculations</a><a class="note" href="README.md">Book and publisher details</a></div>
+<p class="footer">McElreath · Kindle second edition · Chapter 1</p>
+<aside>The notes give the assumptions and the arithmetic for the pond example. Page references follow the printed numbering visible in the Kindle edition. The series README also links to the publisher and the author’s course materials.</aside>
+</section>
+
+<section id="next" class="dark">
+<div class="head"><p class="eyebrow">Chapter 2 · Small Worlds and Large Worlds</p><h2>What makes one explanation more plausible?</h2></div>
+<p class="lead">Chapter 2 starts by specifying a small world in enough detail to count the ways an observation can arise.</p><div class="grow"></div><p class="statement">Carry the pond example forward. Which possibilities did our count include? Which did we leave outside the model?</p>
+<p class="footer">McElreath · Chapter 2 begins on p. 19</p>
+<aside>In our small world, a detection rules out an empty pond. If false detections are possible, even that simple implication changes. Chapter 2 turns the relation between assumptions, possible data, and posterior plausibility into an explicit calculation.</aside>
+</section>
+
+</div>
+
+<div class="nav l" title="Previous (←)"></div>
+<div class="nav r" title="Next (→)"></div>
+<div class="hud">
+  <button id="b-prev" title="Previous (←)">‹</button>
+  <span id="counter"></span>
+  <button id="b-next" title="Next (→)">›</button>
+  <button id="b-notes" title="Speaker notes (N)">notes</button>
+  <button id="b-list" title="Slide list (?)">slides</button>
+  <button id="b-full" title="Fullscreen (F)">⛶</button>
+  <span class="decknav"><a class="home" href="index.html" title="This book's decks">index</a></span>
+</div>
+<div class="panel" id="notes"></div>
+<div class="list" id="list">
+  <h3>The Golem of Prague</h3>
+  <ol id="outline"></ol>
+  <p class="keys"><kbd>→</kbd> <kbd>space</kbd> next · <kbd>←</kbd> previous · <kbd>Home</kbd>/<kbd>End</kbd> · <kbd>N</kbd> notes · <kbd>?</kbd> this list · <kbd>F</kbd> fullscreen · <kbd>Esc</kbd> close. Link to a slide with <kbd>#N</kbd> in the URL.</p>
+</div>
+
+<script>
+(function () {
+  const stage = document.querySelector('.stage');
+  const slides = [...stage.querySelectorAll(':scope > section')];
+  const n = slides.length;
+  let cur = -1;
+  const esc = t => t.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+
+  function fit() {
+    const k = Math.min(innerWidth / 1920, innerHeight / 1080);
+    stage.style.transform = `translate(${-960 * k}px, ${-540 * k}px) scale(${k})`;
+  }
+  addEventListener('resize', fit); fit();
+
+  // outline from each slide's h1/h2 (or .statement)
+  const outline = document.getElementById('outline');
+  outline.innerHTML = slides.map((s, i) => {
+    const h = s.querySelector('h1, h2') || s.querySelector('.statement');
+    return `<li><a href="#${i + 1}">${esc((h ? h.textContent : '(untitled)').replace(/\s+/g, ' ').trim())}</a></li>`;
+  }).join('');
+
+  const counter = document.getElementById('counter');
+  const notes = document.getElementById('notes');
+  const list = document.getElementById('list');
+  function show(i, push = true) {
+    i = Math.max(0, Math.min(n - 1, i));
+    if (i === cur) return;
+    if (cur >= 0) slides[cur].classList.remove('active');
+    cur = i;
+    slides[cur].classList.add('active');
+    counter.textContent = `${cur + 1} / ${n}`;
+    const a = slides[cur].querySelector(':scope > aside');
+    notes.innerHTML = '<h4>SPEAKER NOTES</h4>' + (a ? esc(a.textContent) : '<i>No notes for this slide.</i>');
+    list.querySelectorAll('li').forEach((li, k) => li.classList.toggle('cur', k === cur));
+    if (push) history.replaceState(null, '', '#' + (cur + 1));
+  }
+  function fromHash() { const m = location.hash.match(/\d+/); show(m ? +m[0] - 1 : 0, false); }
+  addEventListener('hashchange', fromHash);
+
+  const toggle = el => el.classList.toggle('open');
+  addEventListener('keydown', e => {
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    switch (e.key) {
+      case 'ArrowRight': case 'ArrowDown': case 'PageDown': case ' ': case 'j': case 'l': show(cur + 1); break;
+      case 'ArrowLeft': case 'ArrowUp': case 'PageUp': case 'Backspace': case 'k': case 'h': show(cur - 1); break;
+      case 'Home': show(0); break;
+      case 'End': show(n - 1); break;
+      case 'n': case 'N': toggle(notes); break;
+      case '?': case 'o': case 'O': toggle(list); break;
+      case 'f': case 'F': document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); break;
+      case 'Escape': notes.classList.remove('open'); list.classList.remove('open'); break;
+      default: return;
+    }
+    e.preventDefault();
+  });
+  document.querySelector('.nav.l').onclick = () => show(cur - 1);
+  document.querySelector('.nav.r').onclick = () => show(cur + 1);
+  document.getElementById('b-prev').onclick = () => show(cur - 1);
+  document.getElementById('b-next').onclick = () => show(cur + 1);
+  document.getElementById('b-notes').onclick = () => toggle(notes);
+  document.getElementById('b-list').onclick = () => toggle(list);
+  document.getElementById('b-full').onclick = () => document.documentElement.requestFullscreen();
+  list.addEventListener('click', e => { if (e.target.tagName === 'A') list.classList.remove('open'); });
+  let tx = null;
+  addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, { passive: true });
+  addEventListener('touchend', e => { if (tx === null) return; const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 50) show(cur + (dx < 0 ? 1 : -1)); tx = null; });
+
+  fromHash();
+})();
+</script>
+</body>
+</html>
