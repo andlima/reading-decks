@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Two Ways</title>
+<!-- The Didache · study deck. Self-contained: one file, no build step. Fonts load from
+     Google Fonts when online and fall back to system fonts offline. -->
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600&amp;family=IBM+Plex+Sans:wght@400;600&amp;display=swap">
+<style>
+/* ===== THEME (per book; see templates/themes/) ===== */
+/* fonts: https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600&family=IBM+Plex+Sans:wght@400;600&display=swap */
+/* Didache · olive ink, terracotta and gold */
+:root {
+  --display: 'EB Garamond', Georgia, 'Liberation Serif', serif;
+  --body: 'IBM Plex Sans', Arial, sans-serif;
+  --paper: #F8F3E7; --paper-alt: #EFEADB; --card: #FFFDF6; --line: #D2CAB6;
+  --navy: #153C37; --ink: #193631; --ink-soft: #354944; --muted: #576862;
+  --accent: #9A4126; --accent-soft: #F8E5D3; --accent-2: #3E675D; --accent-2-soft: #DFE9DC;
+  --ink-on-dark: #F0ECDC; --muted-on-dark: #BBD1C3; --card-on-dark: #204A42; --line-on-dark: #547369;
+  --chart-1: #9A4126; --chart-2: #3E675D;
+  --chrome-bg: #0C2421; --chrome-fg: #D6E0DA; --chrome-line: #526B62; --chrome-kbd: #193631; --chrome-overlay: rgba(12,36,33,.98);
+  --gold: #ECC076;
+}
+.dark { --accent: var(--gold); }
+.stage .head { padding-bottom: 30px; border-bottom: 2px solid var(--line); gap: 18px; }
+.stage .dark .head { border-color: var(--line-on-dark); }
+.stage .dark .eyebrow { color: var(--gold); }
+.stage .spread { display: flex; flex: 1; align-items: center; gap: 90px; }
+.stage .spread > .col { flex: 1; gap: 36px; }
+.stage .seal { width: 510px; height: 510px; color: var(--accent); flex: none; }
+.stage .spread h1 { font-size: 108px; line-height: 1.02; }
+.stage .spread .lead { max-width: 1000px; }
+.stage .content { display: flex; flex-direction: column; justify-content: center; flex: 1; gap: 48px; }
+.stage .card { border-width: 0 0 0 5px; border-radius: 0; padding: 38px 36px; gap: 22px; }
+.stage .card .b, .stage .step .b { font-size: 32px; }
+.stage .card .t { font: 600 44px/1.1 var(--display); }
+.stage .steps { gap: 26px; }
+.stage .step .n { width: 155px; font-size: 38px; white-space: nowrap; }
+.stage .step .b strong { color: var(--navy); }
+.stage .dark .step .b strong { color: var(--paper); }
+.stage th, .stage td { font-size: 31px; padding: 20px 24px; }
+.stage td:first-child { font-weight: 600; width: 23%; }
+.stage .question { border-left: 5px solid var(--accent); padding-left: 34px; max-width: 1540px; font: 500 45px/1.2 var(--display); color: var(--navy); }
+.stage .dark .question { color: var(--paper); }
+.stage .footer { padding-top: 16px; border-top: 1px solid var(--line); }
+.stage .dark .footer { border-color: var(--line-on-dark); }
+.stage .footer span { float: right; letter-spacing: 3px; font-size: 21px; }
+.stage .folio { color: var(--accent); font: 600 36px/1 var(--display); }
+body .hud { background: var(--chrome-bg); padding: 5px 8px; border-radius: 8px; bottom: 7px; gap: 10px; }
+body .panel.open { bottom: 50px; }
+@media (max-width: 640px) {
+  body .hud { right: 0; left: 0; justify-content: center; flex-wrap: wrap; gap: 5px; font-size: 12px; }
+  body .hud a, body .hud button { padding: 3px 6px; }
+  body .list { padding: 24px; }
+  body .list ol { columns: 1; }
+  body .panel.open { bottom: 78px; }
+}
+@media (prefers-reduced-motion: reduce) { body .stage > section.active { animation: none; } }
+
+/* ===== SLIDE CONTENT (1920x1080 stage, px units are stage pixels) ===== */
+* { margin: 0; box-sizing: border-box; }
+body { font-family: var(--body); color: var(--ink); background: var(--chrome-bg); }
+.stage > section { width: 1920px; height: 1080px; overflow: hidden; position: relative; isolation: isolate;
+  padding: 128px 128px 160px; background: var(--paper); display: none; flex-direction: column; gap: 32px; }
+.stage > section.active { display: flex; animation: fadein .35s ease-out both; }
+@keyframes fadein { from { opacity: 0; } }
+.stage > section > aside { display: none; }
+section.alt { background: var(--paper-alt); }
+section.dark { background: var(--navy); }
+p, li, h1, h2, h3, td, th { overflow-wrap: break-word; text-wrap: pretty; }
+
+h1 { font-family: var(--display); font-size: 120px; font-weight: 600; line-height: 1.05; color: var(--navy); }
+h2 { font-family: var(--display); font-size: 64px; font-weight: 600; line-height: 1.1; color: var(--navy); }
+h3 { font-family: var(--display); font-size: 36px; font-weight: 600; line-height: 1.2; color: var(--navy); }
+p { font-size: 32px; line-height: 1.4; color: var(--ink-soft); }
+ul, ol { font-size: 28px; line-height: 1.4; color: var(--ink-soft); padding-left: 36px; }
+.dark h1, .dark h2, .dark h3, .dark .statement, .dark .quote, .dark .eq { color: var(--paper); }
+.dark p, .dark ul, .dark ol, .dark .lead { color: var(--ink-on-dark); }
+
+.head { display: flex; flex-direction: column; gap: 8px; }
+.eyebrow { font-size: 24px; font-weight: 600; letter-spacing: 3px; color: var(--accent); text-transform: uppercase; }
+.lead { font-size: 36px; line-height: 1.35; color: var(--ink); }
+.small { font-size: 24px; line-height: 1.35; color: var(--muted); }
+.dark .small { color: var(--muted-on-dark); }
+.note { font-size: 28px; line-height: 1.4; color: var(--ink-soft); }
+.statement { font-family: var(--display); font-size: 48px; line-height: 1.25; color: var(--navy); }
+.quote { font-family: var(--display); font-size: 40px; line-height: 1.3; color: var(--navy); border-left: 6px solid var(--accent); padding-left: 32px; }
+.accent { color: var(--accent); }
+.teal { color: var(--accent-2); }
+.grow { flex: 1; }
+
+.row { display: flex; gap: 32px; align-items: stretch; }
+.col { display: flex; flex-direction: column; gap: 24px; }
+.center { align-items: center; }
+
+.card { flex: 1; background: var(--card); border: 2px solid var(--line); border-radius: 16px; padding: 28px 32px; display: flex; flex-direction: column; gap: 14px; }
+.card .t { font-size: 30px; font-weight: 600; line-height: 1.25; color: var(--navy); }
+.card .b { font-size: 27px; line-height: 1.4; color: var(--ink-soft); }
+.card .sym { font-family: var(--display); font-size: 56px; line-height: 1.1; color: var(--navy); }
+.card.hi { border-color: var(--accent); background: var(--accent-soft); }
+.card.tl { border-color: var(--accent-2); background: var(--accent-2-soft); }
+.dark .card { background: var(--card-on-dark); border-color: var(--line-on-dark); }
+.dark .card .t, .dark .card .sym { color: var(--paper); }
+.dark .card .b { color: var(--ink-on-dark); }
+
+.node { background: var(--card); border: 2px solid var(--navy); border-radius: 16px; padding: 24px 32px; font-size: 30px; line-height: 1.3; font-weight: 600; color: var(--navy); text-align: center; }
+.node.hi { background: var(--navy); color: var(--paper); }
+.dark .node { background: var(--card-on-dark); border-color: var(--ink-on-dark); color: var(--paper); }
+.dark .node.hi { background: var(--accent); border-color: var(--accent); }
+.pill { font-size: 24px; font-weight: 600; line-height: 1.2; color: var(--paper); background: var(--accent-2); padding: 10px 24px; border-radius: 40px; }
+.pill.or { background: var(--accent); }
+.arrow { align-self: center; flex: none; width: 64px; height: 32px; background: var(--accent);
+  clip-path: polygon(0 25%, 60% 25%, 60% 0, 100% 50%, 60% 100%, 60% 75%, 0 75%); }
+.varrow { align-self: center; flex: none; width: 32px; height: 56px; background: var(--accent);
+  clip-path: polygon(25% 0, 75% 0, 75% 60%, 100% 60%, 50% 100%, 0 60%, 25% 60%); }
+.plus { font-family: var(--display); font-size: 64px; line-height: 1; color: var(--accent); align-self: center; }
+
+.eq { font-family: var(--display); font-size: 40px; line-height: 1.3; color: var(--navy); text-align: center; }
+.eq.big { font-size: 52px; }
+.eq.left { text-align: left; }
+.eqbox { background: var(--card); border: 2px solid var(--line); border-radius: 16px; padding: 24px 32px; display: flex; flex-direction: column; gap: 10px; }
+.eqbox.hi { border-color: var(--accent); background: var(--accent-soft); }
+.eqbox .cap { font-size: 24px; line-height: 1.35; color: var(--muted); text-align: center; }
+.dark .eqbox { background: var(--card-on-dark); border-color: var(--line-on-dark); }
+.dark .eqbox .cap { color: var(--muted-on-dark); }
+
+table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 28px; line-height: 1.3; color: var(--ink); }
+th, td { padding: .35em .6em; text-align: left; border-bottom: 2px solid var(--line); }
+tr.hd { background: var(--navy); }
+tr.hd th { color: var(--paper); font-weight: 600; }
+tr.band { background: var(--paper-alt); }
+
+.steps { display: flex; flex-direction: column; gap: 16px; }
+.step { display: flex; gap: 24px; align-items: flex-start; }
+.step .n { font-family: var(--display); font-size: 44px; line-height: 1; color: var(--accent); width: 56px; flex: none; }
+.step .b { font-size: 28px; line-height: 1.4; color: var(--ink-soft); flex: 1; }
+.dark .step .b { color: var(--ink-on-dark); }
+
+/* glyphs: book diagrams redrawn as our own schematic <symbol>s, used with <use> */
+.glyph { display: block; width: 320px; height: 320px; color: var(--navy); flex: none; }
+.glyph.sm { width: 200px; height: 200px; }
+.dark .glyph { color: var(--paper); }
+figure { display: flex; flex-direction: column; gap: 12px; align-items: center; }
+figcaption { font-size: 24px; line-height: 1.35; color: var(--muted); text-align: center; max-width: 520px; }
+
+/* bar chart as painted divs (series colours must pass the dataviz validator: use --chart-1/--chart-2) */
+.chart { display: flex; align-items: flex-end; gap: 12px; height: 300px; border-bottom: 2px solid var(--line); }
+.chart .g { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; gap: 6px; height: 100%; }
+.chart .bar { width: 100%; background: var(--chart-1); border-radius: 4px 4px 0 0; }
+.chart .bar.or { background: var(--chart-2); }
+.chart .v { font-size: 24px; line-height: 1.1; color: var(--ink-soft); text-align: center; }
+.xl { display: flex; gap: 12px; }
+.xl p { flex: 1; font-size: 24px; line-height: 1.2; color: var(--muted); text-align: center; }
+.legend { display: flex; gap: 32px; align-items: center; }
+.legend .sw { width: 28px; height: 28px; border-radius: 6px; background: var(--chart-1); }
+.legend .sw.or { background: var(--chart-2); }
+.legend p { font-size: 24px; color: var(--ink-soft); }
+
+.footer { position: absolute; left: 128px; bottom: 64px; width: 1664px; font-size: 24px; color: var(--muted); }
+.dark .footer { color: var(--muted-on-dark); }
+
+/* ===== VIEWER CHROME ===== */
+html, body { height: 100%; }
+body { overflow: hidden; }
+.stage { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px;
+  transform-origin: 0 0; box-shadow: 0 8px 48px rgba(0,0,0,.45); }
+.hud { position: fixed; right: 20px; bottom: 14px; font: 14px/1.4 var(--body); color: var(--chrome-fg);
+  display: flex; gap: 16px; align-items: center; user-select: none; }
+.hud button { background: none; border: 1px solid var(--chrome-line); color: var(--chrome-fg); border-radius: 6px;
+  padding: 2px 10px; font: inherit; cursor: pointer; }
+.hud button:hover, .hud a:hover { color: var(--paper); border-color: var(--chrome-fg); }
+.hud .decknav { display: flex; gap: 8px; }
+.hud a { color: var(--chrome-fg); text-decoration: none; border: 1px solid var(--chrome-line); border-radius: 6px; padding: 2px 10px; }
+.nav { position: fixed; top: 0; bottom: 0; width: 20%; cursor: pointer; }
+.nav.l { left: 0; } .nav.r { right: 0; }
+.panel { position: fixed; left: 0; right: 0; bottom: 0; max-height: 40vh; overflow: auto; display: none;
+  background: var(--paper); color: var(--ink); border-top: 4px solid var(--accent); padding: 20px 32px 28px;
+  font: 18px/1.5 var(--body); }
+.panel.open { display: block; }
+.panel h4 { font: 600 13px/1 var(--body); letter-spacing: 2px; color: var(--accent); margin-bottom: 10px; }
+.list { position: fixed; inset: 0; background: var(--chrome-overlay); color: var(--paper); overflow: auto; display: none;
+  padding: 48px 64px; font: 18px/1.5 var(--body); }
+.list.open { display: block; }
+.list h3 { font: 600 28px/1.2 var(--display); color: var(--paper); margin-bottom: 20px; }
+.list ol { columns: 2; column-gap: 48px; padding-left: 28px; color: var(--paper); font-size: 18px; }
+.list li { margin-bottom: 6px; break-inside: avoid; }
+.list a { color: var(--paper); text-decoration: none; }
+.list a:hover, .list li.cur a { color: var(--accent); }
+.list li.cur a { font-weight: 600; }
+.list .keys { margin-top: 28px; color: var(--chrome-fg); font-size: 15px; }
+.list kbd { background: var(--chrome-kbd); border: 1px solid var(--chrome-line); border-radius: 4px; padding: 1px 6px; font: inherit; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="seal" viewBox="0 0 400 400">
+<g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="200" cy="200" r="190"/><circle cx="200" cy="200" r="176" stroke-width="5" stroke-dasharray="1 12.01"/>
+<circle cx="200" cy="200" r="162" stroke-width="1.5"/>
+<path d="M142 331Q189 282 176 236T88 142M258 331Q211 282 224 236T312 142M121 112Q189 155 200 194Q211 155 279 112" stroke-width="6"/>
+<path d="M200 323V223M148 155L112 125M252 155L288 125" stroke-dasharray="10 11"/>
+<circle cx="200" cy="100" r="22" fill="currentColor"/>
+<path d="M200 60V48M200 140V152M160 100H148M240 100H252M172 72L164 64M228 72L236 64M172 128L164 136M228 128L236 136"/>
+<path d="M78 239Q99 200 145 209Q100 223 107 272M322 239Q301 200 255 209Q300 223 293 272"/>
+</g></symbol></svg>
+
+<div class="stage">
+
+<section id="cover" class="dark">
+<p class="eyebrow">The Didache · Part I · Chapters 1–6</p>
+<div class="spread">
+<div class="col"><h1>The Two Ways</h1>
+<p class="lead">A neighbour asks for help. One saying tells the giver to open a hand. Another tells the giver to wait. How can both belong to the way of life?</p></div>
+<svg class="seal" role="img" aria-label="One road divides into two under the sun"><use href="#seal"/></svg>
+</div>
+<p class="statement" style="width:1400px">“Thy word shall not be false or empty, but fulfilled by action.”</p>
+<p class="footer">Didache 2.4 · Lightfoot translation, 1891<span>THE TEACHING OF THE TWELVE APOSTLES</span></p>
+<aside>The Greek title Didache means teaching. This early Christian manual opens with conduct. Ask listeners to picture a particular request for help and keep it in mind until the visitor rules in chapter 11.</aside>
+</section>
+
+<section id="roadmap">
+<div class="head">
+<p class="eyebrow">Reading map · Chapters 1–6</p>
+<h2>Why does one road take so much longer to describe?</h2>
+</div>
+<div class="content">
+<div class="row">
+<div class="card hi"><p class="eyebrow">1–2</p><p class="t">A way of life</p><p class="b">Love of God and neighbour takes shape in what a learner gives, says and refuses to do.</p></div>
+<div class="card tl"><p class="eyebrow">3–4</p><p class="t">A daily education</p><p class="b">The teacher follows anger back to its beginnings and follows generosity into the household.</p></div>
+<div class="card "><p class="eyebrow">5–6</p><p class="t">A warning and a limit</p><p class="b">A brief portrait of the other road gives way to a question about how much the learner can carry.</p></div>
+</div>
+<p class="question">Four chapters teach the first way. A single chapter describes its opposite.</p>
+</div>
+<p class="footer">Didache 1–6 · Lightfoot, 1891<span>PART I　·　02</span></p>
+<aside>The teacher marks the end of the way of life at 4.20. Chapter 6 then addresses the learner directly again. The change in length suggests where the teaching effort goes.</aside>
+</section>
+
+<section id="enemy">
+<div class="head">
+<p class="eyebrow">Chapter 1 · Love of neighbour</p>
+<h2>What can an enemy ask of me?</h2>
+</div>
+<div class="content">
+<div class="steps">
+<div class="step"><div class="n">1.5</div><div class="b"><strong>Start with restraint.</strong> Imagine how an action would feel if someone did it to you. Let that judgment limit what you do to another.</div></div>
+<div class="step"><div class="n">1.7</div><div class="b"><strong>Take up a practice.</strong> Someone curses you. You bless them. Someone persecutes you. You set aside food and fast for them.</div></div>
+<div class="step"><div class="n">1.11</div><div class="b"><strong>Walk another mile.</strong> A person who compels you to walk a mile gets a second mile from you.</div></div>
+</div>
+<p class="question">Which of these responses could the other person never know about?</p>
+</div>
+<p class="footer">Didache 1.1–13 · Lightfoot, 1891<span>PART I　·　03</span></p>
+<aside>Fasting is especially striking. The learner can do it without the persecutor seeing it or returning the favour. That makes the question about reciprocal love in 1.8 concrete.</aside>
+</section>
+
+<section id="hands" class="alt">
+<div class="head">
+<p class="eyebrow">Chapter 1 · Almsgiving</p>
+<h2>How long should the gift stay in your hand?</h2>
+</div>
+<div class="content">
+<div class="row">
+<div class="card hi"><p class="eyebrow">1.14–17</p><p class="t">The giver</p><p class="b">Give when asked. The Father supplies the goods, and the giver has no claim to repayment.</p></div>
+<div class="card tl"><p class="eyebrow">1.18–21</p><p class="t">The recipient</p><p class="b">Need clears the recipient of blame. Someone who takes without need must give an account.</p></div>
+<div class="card "><p class="eyebrow">1.22–23</p><p class="t">The giver again</p><p class="b">The closing image lets a gift sit in a sweaty hand while the giver learns who should receive it.</p></div>
+</div>
+<p class="question">What might a giver need to learn before letting go?</p>
+</div>
+<p class="footer">Didache 1.14–23 · Lightfoot, 1891<span>PART I　·　04</span></p>
+<aside>The last saying complicates the first. It offers no procedure for checking a claim. Later the community has to decide what to do when an honoured visitor asks for money.</aside>
+</section>
+
+<section id="word">
+<div class="head">
+<p class="eyebrow">Chapter 2 · The second commandment</p>
+<h2>Can an honest promise still be empty?</h2>
+</div>
+<div class="content">
+<p class="lead">Imagine promising a neighbour bread for the evening. You intend to bring it. Evening comes, and the neighbour is still waiting.</p>
+<div class="row">
+<div class="card hi"><p class="eyebrow">2.2–3</p><p class="t">A divided tongue</p><p class="b">False testimony and speech that changes with the audience stand alongside theft and violence.</p></div>
+<div class="card tl"><p class="eyebrow">2.4</p><p class="t">A missing deed</p><p class="b">The command reaches beyond telling the truth. What the listener was promised should actually happen.</p></div>
+</div>
+<p class="question">What would fulfil the promise in this case?</p>
+</div>
+<p class="footer">Didache 2.1–7 · Lightfoot, 1891<span>PART I　·　05</span></p>
+<aside>The bread is a made-up example. Read the cover quotation again. Then notice 2.7, where refusing to hate someone can involve correcting them. Kind-sounding words alone do little work here.</aside>
+</section>
+
+<section id="habits">
+<div class="head">
+<p class="eyebrow">Chapter 3 · Moral formation</p>
+<h2>The teacher intervenes before the injury</h2>
+</div>
+<div class="content">
+<table>
+<tr class="hd"><th>Early habit</th><th>Harm in view</th><th>A question for the learner</th></tr>
+<tr class=""><td>Anger and rivalry</td><td>Murder</td><td>When did the quarrel become a contest?</td></tr>
+<tr class="band"><td>Reading omens</td><td>Idolatry</td><td>What am I learning to trust?</td></tr>
+<tr class=""><td>Lying and greed</td><td>Theft</td><td>Whose money could a false account conceal?</td></tr>
+</table>
+<p class="question">The closing counsel gets practical. Whose company will you seek tomorrow?</p>
+</div>
+<p class="footer">Didache 3.1–16 · Lightfoot, 1891<span>PART I　·　06</span></p>
+<aside>These are three of five warnings. The questions are ours. The text also connects lust with sexual wrongdoing and grumbling with blasphemy. It describes dangers along a path, leaving the learner room to turn.</aside>
+</section>
+
+<section id="sharing">
+<div class="head">
+<p class="eyebrow">Chapter 4 · Shared possessions</p>
+<h2>The hand that opens only to receive</h2>
+</div>
+<div class="content">
+<div class="steps">
+<div class="step"><div class="n">4.3</div><div class="b"><strong>Seek out companions daily.</strong> The words of other believers give the learner rest.</div></div>
+<div class="step"><div class="n">4.7</div><div class="b"><strong>Watch the hand.</strong> It reaches out readily enough to take something. What happens when another person needs help?</div></div>
+<div class="step"><div class="n">4.11–12</div><div class="b"><strong>Reason from the greater gift.</strong> People who share what lasts for ever have all the more reason to share what can wear out.</div></div>
+</div>
+<p class="question">How does that argument change the meaning of calling something mine?</p>
+</div>
+<p class="footer">Didache 4.1–12 · Lightfoot, 1891<span>PART I　·　07</span></p>
+<aside>Compare the hand in chapter 1. There the pause might express care. Here it can hide reluctance to give. The direction of the hand is the same, but the reasons matter.</aside>
+</section>
+
+<section id="household" class="alt">
+<div class="head">
+<p class="eyebrow">Chapter 4 · The household</p>
+<h2>A shared God in an unequal household</h2>
+</div>
+<div class="content">
+<div class="row">
+<div class="card hi"><p class="eyebrow">4.12</p><p class="t">Children</p><p class="b">Parents must begin teaching both daughters and sons while they are young.</p></div>
+<div class="card tl"><p class="eyebrow">4.13–14</p><p class="t">Masters</p><p class="b">A master who issues bitter orders risks damaging an enslaved person’s trust in the God they both worship.</p></div>
+<div class="card "><p class="eyebrow">4.15</p><p class="t">Enslaved people</p><p class="b">The teacher still demands submission to masters and gives that authority religious weight.</p></div>
+</div>
+<p class="question">The appeal to a shared God restrains a master’s conduct. It leaves slavery in place.</p>
+</div>
+<p class="footer">Didache 4.12–20 · Lightfoot, 1891<span>PART I　·　08</span></p>
+<aside>Read both instructions together. The appeal to divine impartiality and the insistence on human subordination sit side by side. The chapter closes with confession before prayer.</aside>
+</section>
+
+<section id="judges">
+<div class="head">
+<p class="eyebrow">Chapter 5 · The way of death</p>
+<h2>Who gets a fair hearing?</h2>
+</div>
+<div class="content">
+<table>
+<tr class="hd"><th>Setting</th><th>The way of life</th><th>The way of death</th></tr>
+<tr class=""><td>A dispute</td><td>Help the parties make peace.</td><td>Use judgment to protect the wealthy.</td></tr>
+<tr class="band"><td>A neighbour in need</td><td>Share what you have.</td><td>Turn away from the person asking.</td></tr>
+<tr class=""><td>A burden</td><td>Treat a neighbour as a partner.</td><td>Leave an overworked person unaided.</td></tr>
+</table>
+<p class="question">The catalogue ends with people who can influence what happens to the poor.</p>
+</div>
+<p class="footer">Didache 4.4–5, 4.11 and 5.1–6 · Lightfoot, 1891<span>PART I　·　09</span></p>
+<aside>These pairings are a reading exercise. The author moves from a list of vices to a portrait of people. The final prayer turns towards the children listening to the lesson.</aside>
+</section>
+
+<section id="yoke">
+<div class="head">
+<p class="eyebrow">Chapter 6 · Bearing the yoke</p>
+<h2>How much can the learner carry?</h2>
+</div>
+<div class="content">
+<div class="row">
+<div class="card hi"><p class="eyebrow">6.2–3</p><p class="t">The whole yoke</p><p class="b">The teacher praises the person who can carry the full demand. A struggling learner should begin with what is possible.</p></div>
+<div class="card tl"><p class="eyebrow">6.4–6</p><p class="t">The meal</p><p class="b">The same allowance appears in matters of diet. Meat offered to idols is excluded because the teacher sees eating it as worship.</p></div>
+</div>
+<p class="question">Which words give the learner discretion, and where does the teacher take it back?</p>
+</div>
+<p class="footer">Didache 6.1–6 · Lightfoot, 1891<span>PART I　·　10</span></p>
+<aside>The image of the yoke supplies a way to talk about capacity. The text does not identify every practice included in the full load. Keep that uncertainty in view when discussing food.</aside>
+</section>
+
+<section id="case" class="alt">
+<div class="head">
+<p class="eyebrow">Reading exercise · A second request</p>
+<h2>A neighbour comes back for more bread</h2>
+</div>
+<div class="content">
+<p class="lead">You gave away a loaf yesterday. The same person stands at your door today. You still have bread, but you had planned to share it with someone else.</p>
+<div class="steps">
+<div class="step"><div class="n">1</div><div class="b"><strong>Read chapter 1 again.</strong> Which warning is addressed to the person on the doorstep? Which one is for you?</div></div>
+<div class="step"><div class="n">4</div><div class="b"><strong>Look at your hand.</strong> What would distinguish care for both neighbours from an excuse to keep the bread?</div></div>
+<div class="step"><div class="n">6</div><div class="b"><strong>Name the limit.</strong> What can you actually give today?</div></div>
+</div>
+<p class="question">Which facts would you ask for before you answered?</p>
+</div>
+<p class="footer">Didache 1.14–23, 4.7–12 and 6.2–4 · Lightfoot, 1891<span>PART I　·　11</span></p>
+<aside>This scenario is invented. Resist supplying a universal allocation rule. The teaching gives motives and cautions to weigh. Chapter 11 will supply a much more specific case.</aside>
+</section>
+
+<section id="sources" class="alt">
+<div class="head">
+<p class="eyebrow">Sources · Reading alongside the text</p>
+<h2>The English edition</h2>
+</div>
+<div class="content">
+<p class="lead"><em>The Teaching of the Twelve Apostles</em>, in J. B. Lightfoot and J. R. Harmer, <em>The Apostolic Fathers</em> (London, Macmillan, 1891), pp. 229–235.</p>
+<p>Read the public-domain translation in full via the Wikisource link on the book index. The number after the dot follows that transcription’s superscripts. Other editions divide the same chapters differently.</p>
+<p class="small">Independent study notes, unaffiliated with the editors or publisher. Original commentary and drawings licensed under CC BY-NC-SA 4.0. The English quotation on the cover is in the public domain.</p>
+
+</div>
+<p class="footer">Didache 1–6 · Lightfoot, 1891<span>PART I　·　12</span></p>
+<aside>Use the chapter map in toc.md to jump to the passage and the corresponding slide. The headings and the division into three parts belong to this guide.</aside>
+</section>
+
+<section id="next" class="dark">
+<div class="head">
+<p class="eyebrow">Reading question · Part I</p>
+<h2>What happens when the water runs short?</h2>
+</div>
+<div class="content">
+<p class="lead">The teacher has just asked what a learner can carry. Now a community is ready to baptize someone, and it cannot find running water.</p>
+
+<p class="question">In chapter 7, mark each instruction that changes with the circumstances. Which words recur?</p>
+</div>
+<p class="footer">Didache 1–6 · Lightfoot, 1891<span>PART I　·　13</span></p>
+<aside>Look for the name spoken at baptism and the different ways of using water. The preceding teaching will be recalled before the rite begins.</aside>
+</section>
+
+</div>
+
+<div class="nav l" title="Previous (←)"></div>
+<div class="nav r" title="Next (→)"></div>
+<div class="hud">
+  <button id="b-prev" title="Previous (←)">‹</button>
+  <span id="counter"></span>
+  <button id="b-next" title="Next (→)">›</button>
+  <button id="b-notes" title="Speaker notes (N)">notes</button>
+  <button id="b-list" title="Slide list (?)">slides</button>
+  <button id="b-full" title="Fullscreen (F)">⛶</button>
+  <span class="decknav"><a class="home" href="index.html" title="This book's decks">index</a><a class="home" href="part2-water-prayer-bread.html" title="Next: Water, Prayer and Bread">Part 2 ›</a></span>
+</div>
+<div class="panel" id="notes"></div>
+<div class="list" id="list">
+  <h3>The Two Ways</h3>
+  <ol id="outline"></ol>
+  <p class="keys"><kbd>→</kbd> <kbd>space</kbd> next · <kbd>←</kbd> previous · <kbd>Home</kbd>/<kbd>End</kbd> · <kbd>N</kbd> notes · <kbd>?</kbd> this list · <kbd>F</kbd> fullscreen · <kbd>Esc</kbd> close. Link to a slide with <kbd>#N</kbd> in the URL.</p>
+</div>
+
+<script>
+(function () {
+  const stage = document.querySelector('.stage');
+  const slides = [...stage.querySelectorAll(':scope > section')];
+  const n = slides.length;
+  let cur = -1;
+  const esc = t => t.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+
+  function fit() {
+    const k = Math.min(innerWidth / 1920, innerHeight / 1080);
+    stage.style.transform = `translate(${-960 * k}px, ${-540 * k}px) scale(${k})`;
+  }
+  addEventListener('resize', fit); fit();
+
+  // outline from each slide's h1/h2 (or .statement)
+  const outline = document.getElementById('outline');
+  outline.innerHTML = slides.map((s, i) => {
+    const h = s.querySelector('h1, h2') || s.querySelector('.statement');
+    return `<li><a href="#${i + 1}">${esc((h ? h.textContent : '(untitled)').replace(/\s+/g, ' ').trim())}</a></li>`;
+  }).join('');
+
+  const counter = document.getElementById('counter');
+  const notes = document.getElementById('notes');
+  const list = document.getElementById('list');
+  function show(i, push = true) {
+    i = Math.max(0, Math.min(n - 1, i));
+    if (i === cur) return;
+    if (cur >= 0) slides[cur].classList.remove('active');
+    cur = i;
+    slides[cur].classList.add('active');
+    counter.textContent = `${cur + 1} / ${n}`;
+    const a = slides[cur].querySelector(':scope > aside');
+    notes.innerHTML = '<h4>SPEAKER NOTES</h4>' + (a ? esc(a.textContent) : '<i>No notes for this slide.</i>');
+    list.querySelectorAll('li').forEach((li, k) => li.classList.toggle('cur', k === cur));
+    if (push) history.replaceState(null, '', '#' + (cur + 1));
+  }
+  function fromHash() { const m = location.hash.match(/\d+/); show(m ? +m[0] - 1 : 0, false); }
+  addEventListener('hashchange', fromHash);
+
+  const toggle = el => el.classList.toggle('open');
+  addEventListener('keydown', e => {
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    switch (e.key) {
+      case 'ArrowRight': case 'ArrowDown': case 'PageDown': case ' ': case 'j': case 'l': show(cur + 1); break;
+      case 'ArrowLeft': case 'ArrowUp': case 'PageUp': case 'Backspace': case 'k': case 'h': show(cur - 1); break;
+      case 'Home': show(0); break;
+      case 'End': show(n - 1); break;
+      case 'n': case 'N': toggle(notes); break;
+      case '?': case 'o': case 'O': toggle(list); break;
+      case 'f': case 'F': document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); break;
+      case 'Escape': notes.classList.remove('open'); list.classList.remove('open'); break;
+      default: return;
+    }
+    e.preventDefault();
+  });
+  document.querySelector('.nav.l').onclick = () => show(cur - 1);
+  document.querySelector('.nav.r').onclick = () => show(cur + 1);
+  document.getElementById('b-prev').onclick = () => show(cur - 1);
+  document.getElementById('b-next').onclick = () => show(cur + 1);
+  document.getElementById('b-notes').onclick = () => toggle(notes);
+  document.getElementById('b-list').onclick = () => toggle(list);
+  document.getElementById('b-full').onclick = () => document.documentElement.requestFullscreen();
+  list.addEventListener('click', e => { if (e.target.tagName === 'A') list.classList.remove('open'); });
+  let tx = null;
+  addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, { passive: true });
+  addEventListener('touchend', e => { if (tx === null) return; const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 50) show(cur + (dx < 0 ? 1 : -1)); tx = null; });
+
+  fromHash();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Water, Prayer and Bread</title>
+<!-- The Didache · study deck. Self-contained: one file, no build step. Fonts load from
+     Google Fonts when online and fall back to system fonts offline. -->
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600&amp;family=IBM+Plex+Sans:wght@400;600&amp;display=swap">
+<style>
+/* ===== THEME (per book; see templates/themes/) ===== */
+/* fonts: https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600&family=IBM+Plex+Sans:wght@400;600&display=swap */
+/* Didache · olive ink, terracotta and gold */
+:root {
+  --display: 'EB Garamond', Georgia, 'Liberation Serif', serif;
+  --body: 'IBM Plex Sans', Arial, sans-serif;
+  --paper: #F8F3E7; --paper-alt: #EFEADB; --card: #FFFDF6; --line: #D2CAB6;
+  --navy: #153C37; --ink: #193631; --ink-soft: #354944; --muted: #576862;
+  --accent: #9A4126; --accent-soft: #F8E5D3; --accent-2: #3E675D; --accent-2-soft: #DFE9DC;
+  --ink-on-dark: #F0ECDC; --muted-on-dark: #BBD1C3; --card-on-dark: #204A42; --line-on-dark: #547369;
+  --chart-1: #9A4126; --chart-2: #3E675D;
+  --chrome-bg: #0C2421; --chrome-fg: #D6E0DA; --chrome-line: #526B62; --chrome-kbd: #193631; --chrome-overlay: rgba(12,36,33,.98);
+  --gold: #ECC076;
+}
+.dark { --accent: var(--gold); }
+.stage .head { padding-bottom: 30px; border-bottom: 2px solid var(--line); gap: 18px; }
+.stage .dark .head { border-color: var(--line-on-dark); }
+.stage .dark .eyebrow { color: var(--gold); }
+.stage .spread { display: flex; flex: 1; align-items: center; gap: 90px; }
+.stage .spread > .col { flex: 1; gap: 36px; }
+.stage .seal { width: 510px; height: 510px; color: var(--accent); flex: none; }
+.stage .spread h1 { font-size: 108px; line-height: 1.02; }
+.stage .spread .lead { max-width: 1000px; }
+.stage .content { display: flex; flex-direction: column; justify-content: center; flex: 1; gap: 48px; }
+.stage .card { border-width: 0 0 0 5px; border-radius: 0; padding: 38px 36px; gap: 22px; }
+.stage .card .b, .stage .step .b { font-size: 32px; }
+.stage .card .t { font: 600 44px/1.1 var(--display); }
+.stage .steps { gap: 26px; }
+.stage .step .n { width: 155px; font-size: 38px; white-space: nowrap; }
+.stage .step .b strong { color: var(--navy); }
+.stage .dark .step .b strong { color: var(--paper); }
+.stage th, .stage td { font-size: 31px; padding: 20px 24px; }
+.stage td:first-child { font-weight: 600; width: 23%; }
+.stage .question { border-left: 5px solid var(--accent); padding-left: 34px; max-width: 1540px; font: 500 45px/1.2 var(--display); color: var(--navy); }
+.stage .dark .question { color: var(--paper); }
+.stage .footer { padding-top: 16px; border-top: 1px solid var(--line); }
+.stage .dark .footer { border-color: var(--line-on-dark); }
+.stage .footer span { float: right; letter-spacing: 3px; font-size: 21px; }
+.stage .folio { color: var(--accent); font: 600 36px/1 var(--display); }
+body .hud { background: var(--chrome-bg); padding: 5px 8px; border-radius: 8px; bottom: 7px; gap: 10px; }
+body .panel.open { bottom: 50px; }
+@media (max-width: 640px) {
+  body .hud { right: 0; left: 0; justify-content: center; flex-wrap: wrap; gap: 5px; font-size: 12px; }
+  body .hud a, body .hud button { padding: 3px 6px; }
+  body .list { padding: 24px; }
+  body .list ol { columns: 1; }
+  body .panel.open { bottom: 78px; }
+}
+@media (prefers-reduced-motion: reduce) { body .stage > section.active { animation: none; } }
+
+/* ===== SLIDE CONTENT (1920x1080 stage, px units are stage pixels) ===== */
+* { margin: 0; box-sizing: border-box; }
+body { font-family: var(--body); color: var(--ink); background: var(--chrome-bg); }
+.stage > section { width: 1920px; height: 1080px; overflow: hidden; position: relative; isolation: isolate;
+  padding: 128px 128px 160px; background: var(--paper); display: none; flex-direction: column; gap: 32px; }
+.stage > section.active { display: flex; animation: fadein .35s ease-out both; }
+@keyframes fadein { from { opacity: 0; } }
+.stage > section > aside { display: none; }
+section.alt { background: var(--paper-alt); }
+section.dark { background: var(--navy); }
+p, li, h1, h2, h3, td, th { overflow-wrap: break-word; text-wrap: pretty; }
+
+h1 { font-family: var(--display); font-size: 120px; font-weight: 600; line-height: 1.05; color: var(--navy); }
+h2 { font-family: var(--display); font-size: 64px; font-weight: 600; line-height: 1.1; color: var(--navy); }
+h3 { font-family: var(--display); font-size: 36px; font-weight: 600; line-height: 1.2; color: var(--navy); }
+p { font-size: 32px; line-height: 1.4; color: var(--ink-soft); }
+ul, ol { font-size: 28px; line-height: 1.4; color: var(--ink-soft); padding-left: 36px; }
+.dark h1, .dark h2, .dark h3, .dark .statement, .dark .quote, .dark .eq { color: var(--paper); }
+.dark p, .dark ul, .dark ol, .dark .lead { color: var(--ink-on-dark); }
+
+.head { display: flex; flex-direction: column; gap: 8px; }
+.eyebrow { font-size: 24px; font-weight: 600; letter-spacing: 3px; color: var(--accent); text-transform: uppercase; }
+.lead { font-size: 36px; line-height: 1.35; color: var(--ink); }
+.small { font-size: 24px; line-height: 1.35; color: var(--muted); }
+.dark .small { color: var(--muted-on-dark); }
+.note { font-size: 28px; line-height: 1.4; color: var(--ink-soft); }
+.statement { font-family: var(--display); font-size: 48px; line-height: 1.25; color: var(--navy); }
+.quote { font-family: var(--display); font-size: 40px; line-height: 1.3; color: var(--navy); border-left: 6px solid var(--accent); padding-left: 32px; }
+.accent { color: var(--accent); }
+.teal { color: var(--accent-2); }
+.grow { flex: 1; }
+
+.row { display: flex; gap: 32px; align-items: stretch; }
+.col { display: flex; flex-direction: column; gap: 24px; }
+.center { align-items: center; }
+
+.card { flex: 1; background: var(--card); border: 2px solid var(--line); border-radius: 16px; padding: 28px 32px; display: flex; flex-direction: column; gap: 14px; }
+.card .t { font-size: 30px; font-weight: 600; line-height: 1.25; color: var(--navy); }
+.card .b { font-size: 27px; line-height: 1.4; color: var(--ink-soft); }
+.card .sym { font-family: var(--display); font-size: 56px; line-height: 1.1; color: var(--navy); }
+.card.hi { border-color: var(--accent); background: var(--accent-soft); }
+.card.tl { border-color: var(--accent-2); background: var(--accent-2-soft); }
+.dark .card { background: var(--card-on-dark); border-color: var(--line-on-dark); }
+.dark .card .t, .dark .card .sym { color: var(--paper); }
+.dark .card .b { color: var(--ink-on-dark); }
+
+.node { background: var(--card); border: 2px solid var(--navy); border-radius: 16px; padding: 24px 32px; font-size: 30px; line-height: 1.3; font-weight: 600; color: var(--navy); text-align: center; }
+.node.hi { background: var(--navy); color: var(--paper); }
+.dark .node { background: var(--card-on-dark); border-color: var(--ink-on-dark); color: var(--paper); }
+.dark .node.hi { background: var(--accent); border-color: var(--accent); }
+.pill { font-size: 24px; font-weight: 600; line-height: 1.2; color: var(--paper); background: var(--accent-2); padding: 10px 24px; border-radius: 40px; }
+.pill.or { background: var(--accent); }
+.arrow { align-self: center; flex: none; width: 64px; height: 32px; background: var(--accent);
+  clip-path: polygon(0 25%, 60% 25%, 60% 0, 100% 50%, 60% 100%, 60% 75%, 0 75%); }
+.varrow { align-self: center; flex: none; width: 32px; height: 56px; background: var(--accent);
+  clip-path: polygon(25% 0, 75% 0, 75% 60%, 100% 60%, 50% 100%, 0 60%, 25% 60%); }
+.plus { font-family: var(--display); font-size: 64px; line-height: 1; color: var(--accent); align-self: center; }
+
+.eq { font-family: var(--display); font-size: 40px; line-height: 1.3; color: var(--navy); text-align: center; }
+.eq.big { font-size: 52px; }
+.eq.left { text-align: left; }
+.eqbox { background: var(--card); border: 2px solid var(--line); border-radius: 16px; padding: 24px 32px; display: flex; flex-direction: column; gap: 10px; }
+.eqbox.hi { border-color: var(--accent); background: var(--accent-soft); }
+.eqbox .cap { font-size: 24px; line-height: 1.35; color: var(--muted); text-align: center; }
+.dark .eqbox { background: var(--card-on-dark); border-color: var(--line-on-dark); }
+.dark .eqbox .cap { color: var(--muted-on-dark); }
+
+table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 28px; line-height: 1.3; color: var(--ink); }
+th, td { padding: .35em .6em; text-align: left; border-bottom: 2px solid var(--line); }
+tr.hd { background: var(--navy); }
+tr.hd th { color: var(--paper); font-weight: 600; }
+tr.band { background: var(--paper-alt); }
+
+.steps { display: flex; flex-direction: column; gap: 16px; }
+.step { display: flex; gap: 24px; align-items: flex-start; }
+.step .n { font-family: var(--display); font-size: 44px; line-height: 1; color: var(--accent); width: 56px; flex: none; }
+.step .b { font-size: 28px; line-height: 1.4; color: var(--ink-soft); flex: 1; }
+.dark .step .b { color: var(--ink-on-dark); }
+
+/* glyphs: book diagrams redrawn as our own schematic <symbol>s, used with <use> */
+.glyph { display: block; width: 320px; height: 320px; color: var(--navy); flex: none; }
+.glyph.sm { width: 200px; height: 200px; }
+.dark .glyph { color: var(--paper); }
+figure { display: flex; flex-direction: column; gap: 12px; align-items: center; }
+figcaption { font-size: 24px; line-height: 1.35; color: var(--muted); text-align: center; max-width: 520px; }
+
+/* bar chart as painted divs (series colours must pass the dataviz validator: use --chart-1/--chart-2) */
+.chart { display: flex; align-items: flex-end; gap: 12px; height: 300px; border-bottom: 2px solid var(--line); }
+.chart .g { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; gap: 6px; height: 100%; }
+.chart .bar { width: 100%; background: var(--chart-1); border-radius: 4px 4px 0 0; }
+.chart .bar.or { background: var(--chart-2); }
+.chart .v { font-size: 24px; line-height: 1.1; color: var(--ink-soft); text-align: center; }
+.xl { display: flex; gap: 12px; }
+.xl p { flex: 1; font-size: 24px; line-height: 1.2; color: var(--muted); text-align: center; }
+.legend { display: flex; gap: 32px; align-items: center; }
+.legend .sw { width: 28px; height: 28px; border-radius: 6px; background: var(--chart-1); }
+.legend .sw.or { background: var(--chart-2); }
+.legend p { font-size: 24px; color: var(--ink-soft); }
+
+.footer { position: absolute; left: 128px; bottom: 64px; width: 1664px; font-size: 24px; color: var(--muted); }
+.dark .footer { color: var(--muted-on-dark); }
+
+/* ===== VIEWER CHROME ===== */
+html, body { height: 100%; }
+body { overflow: hidden; }
+.stage { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px;
+  transform-origin: 0 0; box-shadow: 0 8px 48px rgba(0,0,0,.45); }
+.hud { position: fixed; right: 20px; bottom: 14px; font: 14px/1.4 var(--body); color: var(--chrome-fg);
+  display: flex; gap: 16px; align-items: center; user-select: none; }
+.hud button { background: none; border: 1px solid var(--chrome-line); color: var(--chrome-fg); border-radius: 6px;
+  padding: 2px 10px; font: inherit; cursor: pointer; }
+.hud button:hover, .hud a:hover { color: var(--paper); border-color: var(--chrome-fg); }
+.hud .decknav { display: flex; gap: 8px; }
+.hud a { color: var(--chrome-fg); text-decoration: none; border: 1px solid var(--chrome-line); border-radius: 6px; padding: 2px 10px; }
+.nav { position: fixed; top: 0; bottom: 0; width: 20%; cursor: pointer; }
+.nav.l { left: 0; } .nav.r { right: 0; }
+.panel { position: fixed; left: 0; right: 0; bottom: 0; max-height: 40vh; overflow: auto; display: none;
+  background: var(--paper); color: var(--ink); border-top: 4px solid var(--accent); padding: 20px 32px 28px;
+  font: 18px/1.5 var(--body); }
+.panel.open { display: block; }
+.panel h4 { font: 600 13px/1 var(--body); letter-spacing: 2px; color: var(--accent); margin-bottom: 10px; }
+.list { position: fixed; inset: 0; background: var(--chrome-overlay); color: var(--paper); overflow: auto; display: none;
+  padding: 48px 64px; font: 18px/1.5 var(--body); }
+.list.open { display: block; }
+.list h3 { font: 600 28px/1.2 var(--display); color: var(--paper); margin-bottom: 20px; }
+.list ol { columns: 2; column-gap: 48px; padding-left: 28px; color: var(--paper); font-size: 18px; }
+.list li { margin-bottom: 6px; break-inside: avoid; }
+.list a { color: var(--paper); text-decoration: none; }
+.list a:hover, .list li.cur a { color: var(--accent); }
+.list li.cur a { font-weight: 600; }
+.list .keys { margin-top: 28px; color: var(--chrome-fg); font-size: 15px; }
+.list kbd { background: var(--chrome-kbd); border: 1px solid var(--chrome-line); border-radius: 4px; padding: 1px 6px; font: inherit; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="seal" viewBox="0 0 400 400">
+<g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="200" cy="200" r="190"/><circle cx="200" cy="200" r="176" stroke-width="5" stroke-dasharray="1 12.01"/>
+<circle cx="200" cy="200" r="162" stroke-width="1.5"/>
+<path d="M106 153H294Q282 254 200 254T106 153ZM200 254V295M148 313Q200 275 252 313Z" stroke-width="6"/>
+<path d="M119 184Q146 164 173 184T227 184T281 184M124 201Q149 181 174 201T224 201T274 201"/>
+<path d="M200 58C179 93 167 99 179 119Q200 144 221 119C233 99 221 93 200 58Z"/>
+<path d="M145 85Q113 123 145 128Q177 123 145 85ZM255 85Q223 123 255 128Q287 123 255 85Z"/>
+</g></symbol></svg>
+
+<div class="stage">
+
+<section id="cover" class="dark">
+<p class="eyebrow">The Didache · Part II · Chapters 7–10</p>
+<div class="spread">
+<div class="col"><h1>Water, Prayer and Bread</h1>
+<p class="lead">A community finds water for baptism, keeps time together and prays over a loaf. What does the bread on the table have to do with people far away?</p></div>
+<svg class="seal" role="img" aria-label="Three drops above a footed cup"><use href="#seal"/></svg>
+</div>
+<p class="statement" style="width:1400px">“Three times in the day pray ye so.”</p>
+<p class="footer">Didache 8.11 · Lightfoot translation, 1891<span>THE TEACHING OF THE TWELVE APOSTLES</span></p>
+<aside>Start by listing what the group needs for these practices. Some things are ordinary goods. Others require an agreement about time, words or who can take part.</aside>
+</section>
+
+<section id="roadmap">
+<div class="head">
+<p class="eyebrow">Reading map · Chapters 7–10</p>
+<h2>How does a community learn to pray together?</h2>
+</div>
+<div class="content">
+<div class="row">
+<div class="card hi"><p class="eyebrow">7</p><p class="t">At the water</p><p class="b">A candidate, a baptizer and others prepare for one event. The water depends on what they can find.</p></div>
+<div class="card tl"><p class="eyebrow">8</p><p class="t">During the week</p><p class="b">The group keeps two fast days. A shared prayer returns three times each day.</p></div>
+<div class="card "><p class="eyebrow">9–10</p><p class="t">At the table</p><p class="b">Thanksgiving begins with a cup. After everyone has eaten, the prayer looks towards the whole Church.</p></div>
+</div>
+<p class="question">Follow the shift from instructions about people to words spoken by them.</p>
+</div>
+<p class="footer">Didache 7–10 · Lightfoot, 1891<span>PART II　·　02</span></p>
+<aside>The change of voice is audible. The teacher gives directions, then the group speaks to the Father in the first person plural. Try reading the two voices aloud.</aside>
+</section>
+
+<section id="baptism">
+<div class="head">
+<p class="eyebrow">Chapter 7 · Baptism</p>
+<h2>What if there is no running water?</h2>
+</div>
+<div class="content">
+<div class="steps">
+<div class="step"><div class="n">7.2</div><div class="b"><strong>Begin with the teaching.</strong> Rehearse the preceding instructions. Baptize in running water in the name of the Father, Son and Holy Spirit.</div></div>
+<div class="step"><div class="n">7.3–4</div><div class="b"><strong>Consider the available water.</strong> Other water will do. If cold water cannot be used, warm water is possible.</div></div>
+<div class="step"><div class="n">7.5</div><div class="b"><strong>Pour three times.</strong> As a further provision, the baptizer pours water over the head. The same threefold name appears again.</div></div>
+</div>
+<p class="question">The water can change. The name spoken over the candidate stays the same.</p>
+</div>
+<p class="footer">Didache 6.4–7.5 · Lightfoot, 1891<span>PART II　·　03</span></p>
+<aside>The sequence gives running water priority. The precise difficulty behind the final alternative is left implicit. The passage does not describe the depth of the water or the bodily movement in the first case.</aside>
+</section>
+
+<section id="fast" class="alt">
+<div class="head">
+<p class="eyebrow">Chapter 7 · Preparation</p>
+<h2>Who goes hungry before a baptism?</h2>
+</div>
+<div class="content">
+<div class="row">
+<div class="card hi"><p class="eyebrow">Candidate</p><p class="t">One or two days</p><p class="b">The person about to receive baptism gets a specific period of fasting.</p></div>
+<div class="card tl"><p class="eyebrow">Baptizer</p><p class="t">A shared fast</p><p class="b">The person performing the baptism also fasts. The text gives no separate duration here.</p></div>
+<div class="card "><p class="eyebrow">Others</p><p class="t">As they are able</p><p class="b">Other people may join the fast according to their capacity.</p></div>
+</div>
+<p class="question">One person receives baptism. How many people might change their meals because of it?</p>
+</div>
+<p class="footer">Didache 7.6–7 · Lightfoot, 1891<span>PART II　·　04</span></p>
+<aside>Compare chapter 6. The language of capacity has moved from a learner carrying a yoke to the circle of people around a candidate.</aside>
+</section>
+
+<section id="week">
+<div class="head">
+<p class="eyebrow">Chapter 8 · Fasting</p>
+<h2>The same number of fasts, on different days</h2>
+</div>
+<div class="content">
+<p class="lead">The teacher distinguishes two weekly schedules. Both groups already understand fasting.</p>
+<table aria-label="Weekly fasts in chapter eight">
+<tr class="hd"><th>Group</th><th>Sun</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Sat</th></tr>
+<tr><td>Other group</td><td>·</td><td>Fast</td><td>·</td><td>·</td><td>Fast</td><td>·</td><td>·</td></tr>
+<tr class="band"><td>Learners</td><td>·</td><td>·</td><td>·</td><td>Fast</td><td>·</td><td>Fast</td><td>·</td></tr>
+</table>
+<p class="question">The prayer has a different rhythm. It recurs three times every day.</p>
+</div>
+<p class="footer">Didache 8.1–3, 8.11 · Lightfoot, 1891<span>PART II　·　05</span></p>
+<aside>The text calls the other group hypocrites. That polemical label gives us the teacher’s judgment, but it cannot identify everyone who followed that schedule. The weekday names here translate the numbered days.</aside>
+</section>
+
+<section id="prayer">
+<div class="head">
+<p class="eyebrow">Chapter 8 · The Lord’s Prayer</p>
+<h2>Whose debt enters the prayer?</h2>
+</div>
+<div class="content">
+<div class="steps">
+<div class="step"><div class="n">8.4–6</div><div class="b"><strong>Begin with the Father.</strong> The opening petitions concern God’s name, kingdom and will. The speaker asks for the earth to reflect heaven.</div></div>
+<div class="step"><div class="n">8.7–8</div><div class="b"><strong>Ask for bread and forgiveness.</strong> The people praying bring their own daily need and the debt that someone else owes them into the same prayer.</div></div>
+<div class="step"><div class="n">8.9–11</div><div class="b"><strong>Ask for protection.</strong> The closing appeal for deliverance leads into praise of God’s power and glory. Then comes the instruction to repeat the prayer.</div></div>
+</div>
+<p class="question">What happens to a morning quarrel when the same people pray again later that day?</p>
+</div>
+<p class="footer">Didache 8.3–11 · Lightfoot, 1891<span>PART II　·　06</span></p>
+<aside>That quarrel is an imagined example. In Lightfoot’s wording the group asks forgiveness for a debt in the singular and speaks of its debtors in the plural. Compare 14.2 on reconciliation.</aside>
+</section>
+
+<section id="cup" class="alt">
+<div class="head">
+<p class="eyebrow">Chapter 9 · Eucharistic thanksgiving</p>
+<h2>First the cup, then the broken bread</h2>
+</div>
+<div class="content">
+<div class="row">
+<div class="card hi"><p class="eyebrow">9.2–4</p><p class="t">Over the cup</p><p class="b">The community thanks the Father for David’s holy vine. Through Jesus the worshippers have come to know it.</p></div>
+<div class="card tl"><p class="eyebrow">9.5–7</p><p class="t">Over the bread</p><p class="b">Now the gifts named are life and knowledge. The prayer again credits Jesus with making them known.</p></div>
+</div>
+<p class="question">Listen for the repeated act of praise at the end of each thanksgiving.</p>
+</div>
+<p class="footer">Didache 9.1–7 · Lightfoot, 1891<span>PART II　·　07</span></p>
+<aside>Read the two prayers in their printed order. Keep the distinctive reference to David in view. The text gives the cup its own thanksgiving before turning to bread.</aside>
+</section>
+
+<section id="loaf">
+<div class="head">
+<p class="eyebrow">Chapter 9 · A prayer in the form of a comparison</p>
+<h2>How can one loaf stand for a scattered Church?</h2>
+</div>
+<div class="content">
+<div class="row center" style="gap:80px">
+<figure><svg width="600" height="330" viewBox="0 0 600 330" role="img" aria-label="Scattered grains on hills converge into one scored loaf">
+<g fill="none" stroke="var(--accent-2)" stroke-width="5" stroke-linecap="round"><path d="M15 191Q89 49 170 188T302 186M96 194Q169 11 277 172"/><path d="M300 156H365M344 135L365 156L344 177"/></g>
+<g fill="var(--accent)"><ellipse cx="52" cy="106" rx="8" ry="15" transform="rotate(-35 52 106)"/><ellipse cx="108" cy="78" rx="8" ry="15" transform="rotate(40 108 78)"/><ellipse cx="177" cy="50" rx="8" ry="15"/><ellipse cx="229" cy="71" rx="8" ry="15" transform="rotate(45 229 71)"/><ellipse cx="276" cy="111" rx="8" ry="15" transform="rotate(-30 276 111)"/></g>
+<g stroke="var(--accent)" fill="var(--accent-soft)" stroke-width="6" stroke-linecap="round"><path d="M394 177C394 69 580 69 580 177Q580 224 487 224T394 177Z"/><path d="M436 157L466 124M479 157L509 124M522 157L545 132"/></g>
+<g fill="var(--navy)" font-family="var(--display)" font-size="36" text-anchor="middle"><text x="151" y="286">Scattered</text><text x="488" y="286">Gathered</text></g></svg>
+<figcaption>Grain makes the image visible. The prayer itself speaks of scattered bread.</figcaption></figure>
+<div class="col grow"><h3>The comparison</h3><p>The loaf already holds together what once lay scattered across hillsides.</p><h3>The petition</h3><p>The speakers ask God to gather the Church from the ends of the earth into the kingdom. That gathering still lies ahead.</p></div></div>
+<p class="question">The prayer looks to the ends of the earth. The next line limits the meal to the baptized.</p>
+</div>
+<p class="footer">Didache 9.8–12 · Lightfoot, 1891<span>PART II　·　08</span></p>
+<aside>The sketch supplies grain as an interpretation. The striking wording puts the bread itself on the mountains. Notice the change in tense from a loaf already gathered to a Church still praying for unity.</aside>
+</section>
+
+<section id="after">
+<div class="head">
+<p class="eyebrow">Chapter 10 · After the meal</p>
+<h2>What does a full stomach teach?</h2>
+</div>
+<div class="content">
+<p class="lead">The next prayer begins once the diners have eaten their fill. It thanks the Father for dwelling among them and for the gifts made known through Jesus.</p>
+<div class="row">
+<div class="card hi"><p class="eyebrow">10.4</p><p class="t">Food for enjoyment</p><p class="b">The prayer looks out at creation. Food and drink give human beings pleasure and an occasion to thank their maker.</p></div>
+<div class="card tl"><p class="eyebrow">10.5</p><p class="t">Food for eternal life</p><p class="b">The speakers then describe the spiritual nourishment they have received through the Son.</p></div>
+</div>
+<p class="question">Why begin the second thanksgiving after hunger has been satisfied?</p>
+</div>
+<p class="footer">Didache 10.1–7 · Lightfoot, 1891<span>PART II　·　09</span></p>
+<aside>Listen to the pronouns. The first gift concerns humanity broadly. The next is voiced by the particular group at the table. Both belong within the same act of thanksgiving.</aside>
+</section>
+
+<section id="winds" class="alt">
+<div class="head">
+<p class="eyebrow">Chapter 10 · The four winds</p>
+<h2>The prayer for gathering returns</h2>
+</div>
+<div class="content">
+<table>
+<tr class="hd"><th>Passage</th><th>Starting point</th><th>Request</th></tr>
+<tr class=""><td>9.8</td><td>Bread that has become one</td><td>Gather the Church into the kingdom.</td></tr>
+<tr class="band"><td>10.8–9</td><td>A Church exposed to evil</td><td>Protect it, perfect it in love and gather it from every direction.</td></tr>
+<tr class=""><td>10.11–14</td><td>People at the table</td><td>Let grace come. Let those who need to change repent.</td></tr>
+</table>
+<p class="question">The prayer moves from the whole world back to the people saying it.</p>
+</div>
+<p class="footer">Didache 9.8 and 10.8–15 · Lightfoot, 1891<span>PART II　·　10</span></p>
+<aside>The four winds give a second way to picture distance. Near the end the text preserves the acclamation Maran Atha. Read the invitations just before it alongside the baptismal boundary of 9.10.</aside>
+</section>
+
+<section id="prophets">
+<div class="head">
+<p class="eyebrow">Reading exercise · The last line</p>
+<h2>Who decides when thanksgiving ends?</h2>
+</div>
+<div class="content">
+<div class="row">
+<div class="card hi"><p class="eyebrow">8–9</p><p class="t">A shared form</p><p class="b">The teacher supplies a prayer to repeat daily and words for giving thanks over the cup and bread.</p></div>
+<div class="card tl"><p class="eyebrow">10.15</p><p class="t">A prophet’s freedom</p><p class="b">The community must allow prophets to give thanks as much as they wish. The final instruction addresses the listeners.</p></div>
+</div>
+<p class="question">Which parts of the meal can you reconstruct from these instructions? Which remain open?</p>
+</div>
+<p class="footer">Didache 8.11, 9.1 and 10.15 · Lightfoot, 1891<span>PART II　·　11</span></p>
+<aside>The last line grants latitude. It does not tell us precisely how long a prayer lasted or what words a particular prophet used. That difference matters when reconstructing an actual gathering.</aside>
+</section>
+
+<section id="sources" class="alt">
+<div class="head">
+<p class="eyebrow">Sources · Reading alongside the text</p>
+<h2>The English edition</h2>
+</div>
+<div class="content">
+<p class="lead"><em>The Teaching of the Twelve Apostles</em>, in J. B. Lightfoot and J. R. Harmer, <em>The Apostolic Fathers</em> (London, Macmillan, 1891), pp. 229–235.</p>
+<p>Read the public-domain translation in full via the Wikisource link on the book index. The number after the dot follows that transcription’s superscripts. Other editions divide the same chapters differently.</p>
+<p class="small">Independent study notes, unaffiliated with the editors or publisher. Original commentary and drawings licensed under CC BY-NC-SA 4.0. The English quotation on the cover is in the public domain.</p>
+
+</div>
+<p class="footer">Didache 7–10 · Lightfoot, 1891<span>PART II　·　12</span></p>
+<aside>Use the chapter map in toc.md to jump to the passage and the corresponding slide. The headings and the division into three parts belong to this guide.</aside>
+</section>
+
+<section id="next" class="dark">
+<div class="head">
+<p class="eyebrow">Reading question · Part II</p>
+<h2>A prophet asks for a meal</h2>
+</div>
+<div class="content">
+<p class="lead">The people who have just given a prophet room to pray now face a harder decision. The prophet asks them to set a table.</p>
+
+<p class="question">In chapter 11, look for the detail that changes the community’s judgment. Who eats?</p>
+</div>
+<p class="footer">Didache 7–10 · Lightfoot, 1891<span>PART II　·　13</span></p>
+<aside>Chapter 11 introduces a specific case of someone ordering a meal in the Spirit. Compare it with the instruction about gifts for other people in need.</aside>
+</section>
+
+</div>
+
+<div class="nav l" title="Previous (←)"></div>
+<div class="nav r" title="Next (→)"></div>
+<div class="hud">
+  <button id="b-prev" title="Previous (←)">‹</button>
+  <span id="counter"></span>
+  <button id="b-next" title="Next (→)">›</button>
+  <button id="b-notes" title="Speaker notes (N)">notes</button>
+  <button id="b-list" title="Slide list (?)">slides</button>
+  <button id="b-full" title="Fullscreen (F)">⛶</button>
+  <span class="decknav"><a class="home" href="part1-two-ways.html" title="Previous: The Two Ways">‹ Part 1</a><a class="home" href="index.html" title="This book's decks">index</a><a class="home" href="part3-guest-and-prophet.html" title="Next: The Guest and the Prophet">Part 3 ›</a></span>
+</div>
+<div class="panel" id="notes"></div>
+<div class="list" id="list">
+  <h3>Water, Prayer and Bread</h3>
+  <ol id="outline"></ol>
+  <p class="keys"><kbd>→</kbd> <kbd>space</kbd> next · <kbd>←</kbd> previous · <kbd>Home</kbd>/<kbd>End</kbd> · <kbd>N</kbd> notes · <kbd>?</kbd> this list · <kbd>F</kbd> fullscreen · <kbd>Esc</kbd> close. Link to a slide with <kbd>#N</kbd> in the URL.</p>
+</div>
+
+<script>
+(function () {
+  const stage = document.querySelector('.stage');
+  const slides = [...stage.querySelectorAll(':scope > section')];
+  const n = slides.length;
+  let cur = -1;
+  const esc = t => t.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+
+  function fit() {
+    const k = Math.min(innerWidth / 1920, innerHeight / 1080);
+    stage.style.transform = `translate(${-960 * k}px, ${-540 * k}px) scale(${k})`;
+  }
+  addEventListener('resize', fit); fit();
+
+  // outline from each slide's h1/h2 (or .statement)
+  const outline = document.getElementById('outline');
+  outline.innerHTML = slides.map((s, i) => {
+    const h = s.querySelector('h1, h2') || s.querySelector('.statement');
+    return `<li><a href="#${i + 1}">${esc((h ? h.textContent : '(untitled)').replace(/\s+/g, ' ').trim())}</a></li>`;
+  }).join('');
+
+  const counter = document.getElementById('counter');
+  const notes = document.getElementById('notes');
+  const list = document.getElementById('list');
+  function show(i, push = true) {
+    i = Math.max(0, Math.min(n - 1, i));
+    if (i === cur) return;
+    if (cur >= 0) slides[cur].classList.remove('active');
+    cur = i;
+    slides[cur].classList.add('active');
+    counter.textContent = `${cur + 1} / ${n}`;
+    const a = slides[cur].querySelector(':scope > aside');
+    notes.innerHTML = '<h4>SPEAKER NOTES</h4>' + (a ? esc(a.textContent) : '<i>No notes for this slide.</i>');
+    list.querySelectorAll('li').forEach((li, k) => li.classList.toggle('cur', k === cur));
+    if (push) history.replaceState(null, '', '#' + (cur + 1));
+  }
+  function fromHash() { const m = location.hash.match(/\d+/); show(m ? +m[0] - 1 : 0, false); }
+  addEventListener('hashchange', fromHash);
+
+  const toggle = el => el.classList.toggle('open');
+  addEventListener('keydown', e => {
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    switch (e.key) {
+      case 'ArrowRight': case 'ArrowDown': case 'PageDown': case ' ': case 'j': case 'l': show(cur + 1); break;
+      case 'ArrowLeft': case 'ArrowUp': case 'PageUp': case 'Backspace': case 'k': case 'h': show(cur - 1); break;
+      case 'Home': show(0); break;
+      case 'End': show(n - 1); break;
+      case 'n': case 'N': toggle(notes); break;
+      case '?': case 'o': case 'O': toggle(list); break;
+      case 'f': case 'F': document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); break;
+      case 'Escape': notes.classList.remove('open'); list.classList.remove('open'); break;
+      default: return;
+    }
+    e.preventDefault();
+  });
+  document.querySelector('.nav.l').onclick = () => show(cur - 1);
+  document.querySelector('.nav.r').onclick = () => show(cur + 1);
+  document.getElementById('b-prev').onclick = () => show(cur - 1);
+  document.getElementById('b-next').onclick = () => show(cur + 1);
+  document.getElementById('b-notes').onclick = () => toggle(notes);
+  document.getElementById('b-list').onclick = () => toggle(list);
+  document.getElementById('b-full').onclick = () => document.documentElement.requestFullscreen();
+  list.addEventListener('click', e => { if (e.target.tagName === 'A') list.classList.remove('open'); });
+  let tx = null;
+  addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, { passive: true });
+  addEventListener('touchend', e => { if (tx === null) return; const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 50) show(cur + (dx < 0 ? 1 : -1)); tx = null; });
+
+  fromHash();
+})();
+</script>
+</body>
+</html>

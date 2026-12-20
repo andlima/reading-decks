@@ -59,7 +59,7 @@ HEAD = """<!doctype html>
 <body>
 <main>
 """
-FOOT = """<footer>Unofficial study notes in our own words, CC BY-NC-SA 4.0. Short quotations remain the property of their authors. Not affiliated with any author or publisher.</footer>
+FOOT = """<footer>Unofficial study notes in our own words, CC BY-NC-SA 4.0. Quotations retain their original rights status. Not affiliated with any author or publisher.</footer>
 </main>
 </body>
 </html>
@@ -129,6 +129,16 @@ def book_page(folder: Path, decks: list[Path], name: str, cite: str) -> None:
         items.append(f'<li><a href="{html.escape(d.name)}"><span class="n">{label(d.stem)}</span>'
                      f'<span class="t">{html.escape(title)}</span><span class="c">{n} slides</span></a></li>')
     extras = " · ".join(f'<a href="{n}">{n}</a>' for n in ("README.md", "toc.md", "notes.md") if (folder / n).exists())
+    # Optional link to a public-domain edition in the book's README.
+    readme = folder / "README.md"
+    reading = re.search(
+        r"^Reading: \[([^\n]+)\]\((https://\S+)\)$",
+        readme.read_text(encoding="utf-8") if readme.is_file() else "",
+        re.M,
+    )
+    if reading:
+        label_text, url = reading.groups()
+        extras += f' · <a href="{html.escape(url)}">{html.escape(label_text)}</a>'
     page = HEAD.format(title=html.escape(name), css=CSS)
     page += f'<a class="up" href="../index.html">← All books</a>\n<h1>{html.escape(name)}</h1>\n'
     page += f'<p class="lede">{md_inline(cite) if cite else ""}</p>\n'

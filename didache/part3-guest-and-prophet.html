@@ -1,0 +1,549 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Guest and the Prophet</title>
+<!-- The Didache · study deck. Self-contained: one file, no build step. Fonts load from
+     Google Fonts when online and fall back to system fonts offline. -->
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600&amp;family=IBM+Plex+Sans:wght@400;600&amp;display=swap">
+<style>
+/* ===== THEME (per book; see templates/themes/) ===== */
+/* fonts: https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600&family=IBM+Plex+Sans:wght@400;600&display=swap */
+/* Didache · olive ink, terracotta and gold */
+:root {
+  --display: 'EB Garamond', Georgia, 'Liberation Serif', serif;
+  --body: 'IBM Plex Sans', Arial, sans-serif;
+  --paper: #F8F3E7; --paper-alt: #EFEADB; --card: #FFFDF6; --line: #D2CAB6;
+  --navy: #153C37; --ink: #193631; --ink-soft: #354944; --muted: #576862;
+  --accent: #9A4126; --accent-soft: #F8E5D3; --accent-2: #3E675D; --accent-2-soft: #DFE9DC;
+  --ink-on-dark: #F0ECDC; --muted-on-dark: #BBD1C3; --card-on-dark: #204A42; --line-on-dark: #547369;
+  --chart-1: #9A4126; --chart-2: #3E675D;
+  --chrome-bg: #0C2421; --chrome-fg: #D6E0DA; --chrome-line: #526B62; --chrome-kbd: #193631; --chrome-overlay: rgba(12,36,33,.98);
+  --gold: #ECC076;
+}
+.dark { --accent: var(--gold); }
+.stage .head { padding-bottom: 30px; border-bottom: 2px solid var(--line); gap: 18px; }
+.stage .dark .head { border-color: var(--line-on-dark); }
+.stage .dark .eyebrow { color: var(--gold); }
+.stage .spread { display: flex; flex: 1; align-items: center; gap: 90px; }
+.stage .spread > .col { flex: 1; gap: 36px; }
+.stage .seal { width: 510px; height: 510px; color: var(--accent); flex: none; }
+.stage .spread h1 { font-size: 108px; line-height: 1.02; }
+.stage .spread .lead { max-width: 1000px; }
+.stage .content { display: flex; flex-direction: column; justify-content: center; flex: 1; gap: 48px; }
+.stage .card { border-width: 0 0 0 5px; border-radius: 0; padding: 38px 36px; gap: 22px; }
+.stage .card .b, .stage .step .b { font-size: 32px; }
+.stage .card .t { font: 600 44px/1.1 var(--display); }
+.stage .steps { gap: 26px; }
+.stage .step .n { width: 155px; font-size: 38px; white-space: nowrap; }
+.stage .step .b strong { color: var(--navy); }
+.stage .dark .step .b strong { color: var(--paper); }
+.stage th, .stage td { font-size: 31px; padding: 20px 24px; }
+.stage td:first-child { font-weight: 600; width: 23%; }
+.stage .question { border-left: 5px solid var(--accent); padding-left: 34px; max-width: 1540px; font: 500 45px/1.2 var(--display); color: var(--navy); }
+.stage .dark .question { color: var(--paper); }
+.stage .footer { padding-top: 16px; border-top: 1px solid var(--line); }
+.stage .dark .footer { border-color: var(--line-on-dark); }
+.stage .footer span { float: right; letter-spacing: 3px; font-size: 21px; }
+.stage .folio { color: var(--accent); font: 600 36px/1 var(--display); }
+body .hud { background: var(--chrome-bg); padding: 5px 8px; border-radius: 8px; bottom: 7px; gap: 10px; }
+body .panel.open { bottom: 50px; }
+@media (max-width: 640px) {
+  body .hud { right: 0; left: 0; justify-content: center; flex-wrap: wrap; gap: 5px; font-size: 12px; }
+  body .hud a, body .hud button { padding: 3px 6px; }
+  body .list { padding: 24px; }
+  body .list ol { columns: 1; }
+  body .panel.open { bottom: 78px; }
+}
+@media (prefers-reduced-motion: reduce) { body .stage > section.active { animation: none; } }
+
+/* ===== SLIDE CONTENT (1920x1080 stage, px units are stage pixels) ===== */
+* { margin: 0; box-sizing: border-box; }
+body { font-family: var(--body); color: var(--ink); background: var(--chrome-bg); }
+.stage > section { width: 1920px; height: 1080px; overflow: hidden; position: relative; isolation: isolate;
+  padding: 128px 128px 160px; background: var(--paper); display: none; flex-direction: column; gap: 32px; }
+.stage > section.active { display: flex; animation: fadein .35s ease-out both; }
+@keyframes fadein { from { opacity: 0; } }
+.stage > section > aside { display: none; }
+section.alt { background: var(--paper-alt); }
+section.dark { background: var(--navy); }
+p, li, h1, h2, h3, td, th { overflow-wrap: break-word; text-wrap: pretty; }
+
+h1 { font-family: var(--display); font-size: 120px; font-weight: 600; line-height: 1.05; color: var(--navy); }
+h2 { font-family: var(--display); font-size: 64px; font-weight: 600; line-height: 1.1; color: var(--navy); }
+h3 { font-family: var(--display); font-size: 36px; font-weight: 600; line-height: 1.2; color: var(--navy); }
+p { font-size: 32px; line-height: 1.4; color: var(--ink-soft); }
+ul, ol { font-size: 28px; line-height: 1.4; color: var(--ink-soft); padding-left: 36px; }
+.dark h1, .dark h2, .dark h3, .dark .statement, .dark .quote, .dark .eq { color: var(--paper); }
+.dark p, .dark ul, .dark ol, .dark .lead { color: var(--ink-on-dark); }
+
+.head { display: flex; flex-direction: column; gap: 8px; }
+.eyebrow { font-size: 24px; font-weight: 600; letter-spacing: 3px; color: var(--accent); text-transform: uppercase; }
+.lead { font-size: 36px; line-height: 1.35; color: var(--ink); }
+.small { font-size: 24px; line-height: 1.35; color: var(--muted); }
+.dark .small { color: var(--muted-on-dark); }
+.note { font-size: 28px; line-height: 1.4; color: var(--ink-soft); }
+.statement { font-family: var(--display); font-size: 48px; line-height: 1.25; color: var(--navy); }
+.quote { font-family: var(--display); font-size: 40px; line-height: 1.3; color: var(--navy); border-left: 6px solid var(--accent); padding-left: 32px; }
+.accent { color: var(--accent); }
+.teal { color: var(--accent-2); }
+.grow { flex: 1; }
+
+.row { display: flex; gap: 32px; align-items: stretch; }
+.col { display: flex; flex-direction: column; gap: 24px; }
+.center { align-items: center; }
+
+.card { flex: 1; background: var(--card); border: 2px solid var(--line); border-radius: 16px; padding: 28px 32px; display: flex; flex-direction: column; gap: 14px; }
+.card .t { font-size: 30px; font-weight: 600; line-height: 1.25; color: var(--navy); }
+.card .b { font-size: 27px; line-height: 1.4; color: var(--ink-soft); }
+.card .sym { font-family: var(--display); font-size: 56px; line-height: 1.1; color: var(--navy); }
+.card.hi { border-color: var(--accent); background: var(--accent-soft); }
+.card.tl { border-color: var(--accent-2); background: var(--accent-2-soft); }
+.dark .card { background: var(--card-on-dark); border-color: var(--line-on-dark); }
+.dark .card .t, .dark .card .sym { color: var(--paper); }
+.dark .card .b { color: var(--ink-on-dark); }
+
+.node { background: var(--card); border: 2px solid var(--navy); border-radius: 16px; padding: 24px 32px; font-size: 30px; line-height: 1.3; font-weight: 600; color: var(--navy); text-align: center; }
+.node.hi { background: var(--navy); color: var(--paper); }
+.dark .node { background: var(--card-on-dark); border-color: var(--ink-on-dark); color: var(--paper); }
+.dark .node.hi { background: var(--accent); border-color: var(--accent); }
+.pill { font-size: 24px; font-weight: 600; line-height: 1.2; color: var(--paper); background: var(--accent-2); padding: 10px 24px; border-radius: 40px; }
+.pill.or { background: var(--accent); }
+.arrow { align-self: center; flex: none; width: 64px; height: 32px; background: var(--accent);
+  clip-path: polygon(0 25%, 60% 25%, 60% 0, 100% 50%, 60% 100%, 60% 75%, 0 75%); }
+.varrow { align-self: center; flex: none; width: 32px; height: 56px; background: var(--accent);
+  clip-path: polygon(25% 0, 75% 0, 75% 60%, 100% 60%, 50% 100%, 0 60%, 25% 60%); }
+.plus { font-family: var(--display); font-size: 64px; line-height: 1; color: var(--accent); align-self: center; }
+
+.eq { font-family: var(--display); font-size: 40px; line-height: 1.3; color: var(--navy); text-align: center; }
+.eq.big { font-size: 52px; }
+.eq.left { text-align: left; }
+.eqbox { background: var(--card); border: 2px solid var(--line); border-radius: 16px; padding: 24px 32px; display: flex; flex-direction: column; gap: 10px; }
+.eqbox.hi { border-color: var(--accent); background: var(--accent-soft); }
+.eqbox .cap { font-size: 24px; line-height: 1.35; color: var(--muted); text-align: center; }
+.dark .eqbox { background: var(--card-on-dark); border-color: var(--line-on-dark); }
+.dark .eqbox .cap { color: var(--muted-on-dark); }
+
+table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 28px; line-height: 1.3; color: var(--ink); }
+th, td { padding: .35em .6em; text-align: left; border-bottom: 2px solid var(--line); }
+tr.hd { background: var(--navy); }
+tr.hd th { color: var(--paper); font-weight: 600; }
+tr.band { background: var(--paper-alt); }
+
+.steps { display: flex; flex-direction: column; gap: 16px; }
+.step { display: flex; gap: 24px; align-items: flex-start; }
+.step .n { font-family: var(--display); font-size: 44px; line-height: 1; color: var(--accent); width: 56px; flex: none; }
+.step .b { font-size: 28px; line-height: 1.4; color: var(--ink-soft); flex: 1; }
+.dark .step .b { color: var(--ink-on-dark); }
+
+/* glyphs: book diagrams redrawn as our own schematic <symbol>s, used with <use> */
+.glyph { display: block; width: 320px; height: 320px; color: var(--navy); flex: none; }
+.glyph.sm { width: 200px; height: 200px; }
+.dark .glyph { color: var(--paper); }
+figure { display: flex; flex-direction: column; gap: 12px; align-items: center; }
+figcaption { font-size: 24px; line-height: 1.35; color: var(--muted); text-align: center; max-width: 520px; }
+
+/* bar chart as painted divs (series colours must pass the dataviz validator: use --chart-1/--chart-2) */
+.chart { display: flex; align-items: flex-end; gap: 12px; height: 300px; border-bottom: 2px solid var(--line); }
+.chart .g { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; gap: 6px; height: 100%; }
+.chart .bar { width: 100%; background: var(--chart-1); border-radius: 4px 4px 0 0; }
+.chart .bar.or { background: var(--chart-2); }
+.chart .v { font-size: 24px; line-height: 1.1; color: var(--ink-soft); text-align: center; }
+.xl { display: flex; gap: 12px; }
+.xl p { flex: 1; font-size: 24px; line-height: 1.2; color: var(--muted); text-align: center; }
+.legend { display: flex; gap: 32px; align-items: center; }
+.legend .sw { width: 28px; height: 28px; border-radius: 6px; background: var(--chart-1); }
+.legend .sw.or { background: var(--chart-2); }
+.legend p { font-size: 24px; color: var(--ink-soft); }
+
+.footer { position: absolute; left: 128px; bottom: 64px; width: 1664px; font-size: 24px; color: var(--muted); }
+.dark .footer { color: var(--muted-on-dark); }
+
+/* ===== VIEWER CHROME ===== */
+html, body { height: 100%; }
+body { overflow: hidden; }
+.stage { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px;
+  transform-origin: 0 0; box-shadow: 0 8px 48px rgba(0,0,0,.45); }
+.hud { position: fixed; right: 20px; bottom: 14px; font: 14px/1.4 var(--body); color: var(--chrome-fg);
+  display: flex; gap: 16px; align-items: center; user-select: none; }
+.hud button { background: none; border: 1px solid var(--chrome-line); color: var(--chrome-fg); border-radius: 6px;
+  padding: 2px 10px; font: inherit; cursor: pointer; }
+.hud button:hover, .hud a:hover { color: var(--paper); border-color: var(--chrome-fg); }
+.hud .decknav { display: flex; gap: 8px; }
+.hud a { color: var(--chrome-fg); text-decoration: none; border: 1px solid var(--chrome-line); border-radius: 6px; padding: 2px 10px; }
+.nav { position: fixed; top: 0; bottom: 0; width: 20%; cursor: pointer; }
+.nav.l { left: 0; } .nav.r { right: 0; }
+.panel { position: fixed; left: 0; right: 0; bottom: 0; max-height: 40vh; overflow: auto; display: none;
+  background: var(--paper); color: var(--ink); border-top: 4px solid var(--accent); padding: 20px 32px 28px;
+  font: 18px/1.5 var(--body); }
+.panel.open { display: block; }
+.panel h4 { font: 600 13px/1 var(--body); letter-spacing: 2px; color: var(--accent); margin-bottom: 10px; }
+.list { position: fixed; inset: 0; background: var(--chrome-overlay); color: var(--paper); overflow: auto; display: none;
+  padding: 48px 64px; font: 18px/1.5 var(--body); }
+.list.open { display: block; }
+.list h3 { font: 600 28px/1.2 var(--display); color: var(--paper); margin-bottom: 20px; }
+.list ol { columns: 2; column-gap: 48px; padding-left: 28px; color: var(--paper); font-size: 18px; }
+.list li { margin-bottom: 6px; break-inside: avoid; }
+.list a { color: var(--paper); text-decoration: none; }
+.list a:hover, .list li.cur a { color: var(--accent); }
+.list li.cur a { font-weight: 600; }
+.list .keys { margin-top: 28px; color: var(--chrome-fg); font-size: 15px; }
+.list kbd { background: var(--chrome-kbd); border: 1px solid var(--chrome-line); border-radius: 4px; padding: 1px 6px; font: inherit; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="seal" viewBox="0 0 400 400">
+<g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="200" cy="200" r="190"/><circle cx="200" cy="200" r="176" stroke-width="5" stroke-dasharray="1 12.01"/>
+<circle cx="200" cy="200" r="162" stroke-width="1.5"/>
+<path stroke-width="6" d="M80 218Q139 233 175 209T311 190Q310 270 234 280H166Q126 278 80 218ZM281 184C332 135 358 223 297 236M146 298H254"/>
+<path d="M98 208C46 177 116 128 103 97C144 138 152 172 98 208ZM98 208Q87 180 116 158Q119 189 98 208Z" fill="currentColor"/>
+<ellipse cx="230" cy="201" rx="29" ry="8"/><path d="M137 238Q187 274 275 233M207 84V158M170 121H244M181 95L233 147M233 95L181 147"/>
+<circle cx="278" cy="137" r="5"/><circle cx="161" cy="173" r="4"/>
+</g></symbol></svg>
+
+<div class="stage">
+
+<section id="cover" class="dark">
+<p class="eyebrow">The Didache · Part III · Chapters 11–16</p>
+<div class="spread">
+<div class="col"><h1>The Guest and the Prophet</h1>
+<p class="lead">A stranger arrives in the Lord’s name. The host owes a welcome. How can the household decide what else it owes?</p></div>
+<svg class="seal" role="img" aria-label="A burning oil lamp beneath a star"><use href="#seal"/></svg>
+</div>
+<p class="statement" style="width:1400px">“Be watchful for your life”</p>
+<p class="footer">Didache 16.1 · Lightfoot translation, 1891<span>THE TEACHING OF THE TWELVE APOSTLES</span></p>
+<aside>This phrase opens the final chapter. Keep the lamp in view as the manual asks how people can recognize a false claim, first at the door and ultimately on a much larger scale.</aside>
+</section>
+
+<section id="roadmap">
+<div class="head">
+<p class="eyebrow">Reading map · Chapters 11–16</p>
+<h2>Who can speak for the community?</h2>
+</div>
+<div class="content">
+<div class="row">
+<div class="card hi"><p class="eyebrow">11–13</p><p class="t">At the door</p><p class="b">Visitors bring teaching, requests and sometimes a trade. The hosts must decide how to receive each one.</p></div>
+<div class="card tl"><p class="eyebrow">14–15</p><p class="t">In the assembly</p><p class="b">Neighbours settle disputes and appoint local leaders. The test of character comes home.</p></div>
+<div class="card "><p class="eyebrow">16</p><p class="t">At the end</p><p class="b">A deceiver performs wonders. The community has already had practice judging claims to authority.</p></div>
+</div>
+<p class="question">What kind of evidence can a host gather in the course of a meal?</p>
+</div>
+<p class="footer">Didache 11–16 · Lightfoot, 1891<span>PART III　·　02</span></p>
+<aside>This is one way to connect the closing chapters. The final vision expands the problem of deception beyond any single guest. It begins with an instruction to keep meeting.</aside>
+</section>
+
+<section id="apostle">
+<div class="head">
+<p class="eyebrow">Chapter 11 · Visiting teachers and apostles</p>
+<h2>The cost of welcoming an apostle</h2>
+</div>
+<div class="content">
+<div class="steps">
+<div class="step"><div class="n">11.1–3</div><div class="b"><strong>Listen to the teaching.</strong> Does it undo what the group has learned, or help the group grow in righteousness and knowledge of the Lord?</div></div>
+<div class="step"><div class="n">11.5–7</div><div class="b"><strong>Count the days.</strong> Welcome an apostle as the Lord. Allow a day, and a second if necessary. Staying for a third exposes a false prophet.</div></div>
+<div class="step"><div class="n">11.8–9</div><div class="b"><strong>Pack bread for the road.</strong> Give enough to reach the next lodging. A request for money discredits the departing apostle.</div></div>
+</div>
+<p class="question">How does a limit on the visit protect the ability to welcome the next guest?</p>
+</div>
+<p class="footer">Didache 11.1–9 · Lightfoot, 1891<span>PART III　·　03</span></p>
+<aside>The section moves from a teacher’s message to an apostle’s conduct. Keep the word apostle attached to the time limit. The next chapter gives ordinary travellers a different allowance.</aside>
+</section>
+
+<section id="prophet" class="alt">
+<div class="head">
+<p class="eyebrow">Chapter 11 · Inspired speech</p>
+<h2>How do you recognize a prophet?</h2>
+</div>
+<div class="content">
+<div class="row">
+<div class="card hi"><p class="eyebrow">11.10–11</p><p class="t">The warning</p><p class="b">The listeners face a grave warning against putting a prophet on trial while the prophet speaks in the Spirit.</p></div>
+<div class="card tl"><p class="eyebrow">11.12–16</p><p class="t">The test</p><p class="b">The speaker’s habits are open to scrutiny. Someone who teaches truth and lives against it fails the test.</p></div>
+</div>
+<p class="question">A prophet orders a meal in the Spirit. When the food arrives, the prophet eats it. What verdict follows?</p>
+</div>
+<p class="footer">Didache 11.10–19 · Lightfoot, 1891<span>PART III　·　04</span></p>
+<aside>Verses 14–15 call that person a false prophet. The prohibition is specific to a table ordered in the Spirit. Verses 17–19 also reserve judgment to God in a difficult case involving an approved prophet’s symbolic conduct.</aside>
+</section>
+
+<section id="money">
+<div class="head">
+<p class="eyebrow">Chapter 11 · A test case</p>
+<h2>Follow the gift to its recipient</h2>
+</div>
+<div class="content">
+<table>
+<tr class="hd"><th>Request</th><th>Who benefits?</th><th>Instruction to the listeners</th></tr>
+<tr class=""><td>A meal ordered in the Spirit</td><td>The prophet eats it.</td><td>Recognize a false prophet.</td></tr>
+<tr class="band"><td>Silver for the speaker</td><td>The speaker keeps it.</td><td>Refuse the demand.</td></tr>
+<tr class=""><td>A gift for someone in need</td><td>Another person receives help.</td><td>Withhold judgment against the speaker.</td></tr>
+</table>
+<p class="question">What has the host learned that the giver in chapter 1 still needed to discover?</p>
+</div>
+<p class="footer">Didache 1.14–23 and 11.14–21 · Lightfoot, 1891<span>PART III　·　05</span></p>
+<aside>The comparison isolates the beneficiary. The third case forbids condemning the appeal. It does not set an amount or say that every request must be met in full.</aside>
+</section>
+
+<section id="traveller">
+<div class="head">
+<p class="eyebrow">Chapter 12 · Travellers and settlers</p>
+<h2>Three days can mean two different things</h2>
+</div>
+<div class="content">
+<p class="lead">An apostle’s third day discredits the visitor. An ordinary traveller may need two or three days of help. First find out what sort of visit this is.</p>
+<div class="row">
+<div class="card hi"><p class="eyebrow">12.5</p><p class="t">A settler with a trade</p><p class="b">A craft worker can earn bread by practising that craft among the hosts.</p></div>
+<div class="card tl"><p class="eyebrow">12.6–8</p><p class="t">A settler without a trade</p><p class="b">The community must help find a way to live and work. Refusing that arrangement raises the alarm.</p></div>
+</div>
+<p class="question">Who has work to do when the newcomer has no trade?</p>
+</div>
+<p class="footer">Didache 11.5–9 and 12.1–8 · Lightfoot, 1891<span>PART III　·　06</span></p>
+<aside>The order of the verbs in 12.1–2 matters. The initial welcome comes before testing. A lack of skills creates a task for the hosts. The text reserves its sharpest language for refusal.</aside>
+</section>
+
+<section id="firstfruits" class="alt">
+<div class="head">
+<p class="eyebrow">Chapter 13 · Firstfruits</p>
+<h2>When support becomes a duty</h2>
+</div>
+<div class="content">
+<div class="steps">
+<div class="step"><div class="n">13.1–2</div><div class="b"><strong>A genuine prophet settles.</strong> Both the prophet and a true teacher deserve food. The comparison is with a worker who earns a living.</div></div>
+<div class="step"><div class="n">13.3–5</div><div class="b"><strong>The harvest comes in.</strong> Set aside the first share for the prophets, whom the text likens to chief priests. If there is no prophet, give it to the poor.</div></div>
+<div class="step"><div class="n">13.6–8</div><div class="b"><strong>A household opens a jar.</strong> Wine, oil, loaves, clothing and money extend the practice beyond the harvest. The giver has discretion over the share.</div></div>
+</div>
+<p class="question">How does this provision differ from a visiting apostle asking for cash?</p>
+</div>
+<p class="footer">Didache 13.1–8 · Lightfoot, 1891<span>PART III　·　07</span></p>
+<aside>The person’s role, the length of the relationship and the initiative behind the transfer all differ. Do not turn the examples into a fixed percentage.</aside>
+</section>
+
+<section id="assembly">
+<div class="head">
+<p class="eyebrow">Chapter 14 · The Lord’s Day</p>
+<h2>Two neighbours cannot share the table yet</h2>
+</div>
+<div class="content">
+<div class="row">
+<div class="card hi"><p class="eyebrow">14.1</p><p class="t">The whole gathering</p><p class="b">The community comes together to break bread and give thanks. Those present first confess their wrongs.</p></div>
+<div class="card tl"><p class="eyebrow">14.2</p><p class="t">The quarrelling pair</p><p class="b">The people in dispute have a further task. They must make peace before they join the assembly.</p></div>
+<div class="card "><p class="eyebrow">14.3–5</p><p class="t">The reason</p><p class="b">The teacher draws on the language of sacrifice. A quarrel can compromise the offering of everyone present.</p></div>
+</div>
+<p class="question">Chapter 9 asks God to gather a scattered Church. What would it take to gather these two people?</p>
+</div>
+<p class="footer">Didache 4.19, 9.8–10 and 14.1–5 · Lightfoot, 1891<span>PART III　·　08</span></p>
+<aside>The earlier meal instructions mention baptism. Here the focus is a damaged relationship. Read the two passages together without assuming either gives a complete list of conditions.</aside>
+</section>
+
+<section id="leaders">
+<div class="head">
+<p class="eyebrow">Chapter 15 · Appointments</p>
+<h2>Who deserves a local office?</h2>
+</div>
+<div class="content">
+<p class="lead">The community now chooses its own bishops and deacons.</p>
+<table>
+<tr class="hd"><th>Quality</th><th>Earlier encounter</th><th>Local appointment</th></tr>
+<tr class=""><td>Money</td><td>A visitor asks for silver.</td><td>Look for freedom from greed.</td></tr>
+<tr class="band"><td>Character</td><td>Watch a prophet’s habits.</td><td>Choose truthful, gentle people.</td></tr>
+<tr class=""><td>Service</td><td>Prophets and teachers deserve support.</td><td>Honour local leaders who share that work.</td></tr>
+</table>
+<p class="question">Which roles does the text still name side by side?</p>
+</div>
+<p class="footer">Didache 11.12–21, 13.1–2 and 15.1–4 · Lightfoot, 1891<span>PART III　·　09</span></p>
+<aside>The passage presents bishops and deacons alongside teachers and prophets. It gives evidence of overlapping service. A chronology in which one set of offices replaced another would require further evidence.</aside>
+</section>
+
+<section id="correction" class="alt">
+<div class="head">
+<p class="eyebrow">Chapter 15 · Mutual correction</p>
+<h2>What does peaceful correction sound like?</h2>
+</div>
+<div class="content">
+<div class="row">
+<div class="card hi"><p class="eyebrow">15.5</p><p class="t">The manner</p><p class="b">A neighbour who corrects someone must keep anger out of the exchange. The rule applies to the person doing the correcting.</p></div>
+<div class="card tl"><p class="eyebrow">15.6</p><p class="t">The sanction</p><p class="b">The community is told to stop speaking to someone who has wronged a neighbour until that person repents.</p></div>
+</div>
+<p class="question">How might the person being corrected experience that silence?</p>
+</div>
+<p class="footer">Didache 2.7, 3.2–3 and 15.5–7 · Lightfoot, 1891<span>PART III　·　10</span></p>
+<aside>The instruction is severe. Distinguish the text’s stated aim of peaceful correction from a modern assessment of what this practice might do. Compare the warnings about anger in chapter 3.</aside>
+</section>
+
+<section id="lamp">
+<div class="head">
+<p class="eyebrow">Chapter 16 · Watchfulness</p>
+<h2>What do people do while they wait?</h2>
+</div>
+<div class="content">
+<div class="steps">
+<div class="step"><div class="n">16.1–3</div><div class="b"><strong>Keep a lamp alight.</strong> Stay dressed for action. No one knows the hour when the Lord will come.</div></div>
+<div class="step"><div class="n">16.4–5</div><div class="b"><strong>Meet often.</strong> The instruction turns immediately to gathering with others. A long history of faith gives no guarantee about the final trial.</div></div>
+<div class="step"><div class="n">16.6–7</div><div class="b"><strong>Watch familiar faces.</strong> Sheep turn into wolves. Love turns to hatred. The danger includes people betraying one another.</div></div>
+</div>
+<p class="question">Why might a command to stay alert lead directly to a command to meet?</p>
+</div>
+<p class="footer">Didache 16.1–7 · Lightfoot, 1891<span>PART III　·　11</span></p>
+<aside>Keep the two opening images connected with the social instruction that follows. In the last days the danger comes from within relationships on which the learners have relied.</aside>
+</section>
+
+<section id="signs">
+<div class="head">
+<p class="eyebrow">Chapter 16 · The final vision</p>
+<h2>The deceiver can perform wonders too</h2>
+</div>
+<div class="content">
+<p class="lead">The figure who deceives the world claims divine standing and performs astonishing acts. A trial by fire follows. Only then does the text name three signs of truth.</p>
+<div class="row">
+<div class="card hi"><p class="eyebrow">First</p><p class="t">The sky</p><p class="b">An opening appears in heaven.</p></div>
+<div class="card tl"><p class="eyebrow">Second</p><p class="t">The trumpet</p><p class="b">A sound interrupts the sequence of visible events.</p></div>
+<div class="card "><p class="eyebrow">Third</p><p class="t">The dead rise</p><p class="b">The passage says that only some of the dead rise.</p></div>
+</div>
+<p class="question">The last scene in this translation shows the world seeing the Lord on the clouds.</p>
+</div>
+<p class="footer">Didache 16.8–17 · Lightfoot, 1891<span>PART III　·　12</span></p>
+<aside>The author distinguishes the deceiver’s wonders from the later signs. The resurrection is expressly limited here. The text does not supply a complete timetable or settle every question about who rises.</aside>
+</section>
+
+<section id="return" class="alt">
+<div class="head">
+<p class="eyebrow">Synthesis · Reading backwards</p>
+<h2>When love turns to hatred</h2>
+</div>
+<div class="content">
+<table>
+<tr class="hd"><th>At the end</th><th>Read again</th><th>Question to carry back</th></tr>
+<tr class=""><td>Love collapses.</td><td>1 · Love of enemies</td><td>Whom will I pray for when affection fails?</td></tr>
+<tr class="band"><td>People must meet often.</td><td>9 · The scattered bread</td><td>What kind of unity are the diners asking for?</td></tr>
+<tr class=""><td>False prophets multiply.</td><td>11 · The visitor’s conduct</td><td>What can a person’s actions reveal that a wonder cannot?</td></tr>
+</table>
+<p class="question">Which earlier practice seems most urgent after reading the last chapter?</p>
+</div>
+<p class="footer">Didache 1.7–8, 9.8, 11.12–16 and 16.4–7 · Lightfoot, 1891<span>PART III　·　13</span></p>
+<aside>These connections are proposals for rereading. The text gives no explicit list of links between the final vision and the earlier instructions. Try adding another pair from chapter 4 or 15.</aside>
+</section>
+
+<section id="sources" class="alt">
+<div class="head">
+<p class="eyebrow">Sources · Reading alongside the text</p>
+<h2>The English edition</h2>
+</div>
+<div class="content">
+<p class="lead"><em>The Teaching of the Twelve Apostles</em>, in J. B. Lightfoot and J. R. Harmer, <em>The Apostolic Fathers</em> (London, Macmillan, 1891), pp. 229–235.</p>
+<p>Read the public-domain translation in full via the Wikisource link on the book index. The number after the dot follows that transcription’s superscripts. Other editions divide the same chapters differently.</p>
+<p class="small">Independent study notes, unaffiliated with the editors or publisher. Original commentary and drawings licensed under CC BY-NC-SA 4.0. The English quotation on the cover is in the public domain.</p>
+
+</div>
+<p class="footer">Didache 11–16 · Lightfoot, 1891<span>PART III　·　14</span></p>
+<aside>Use the chapter map in toc.md to jump to the passage and the corresponding slide. The headings and the division into three parts belong to this guide.</aside>
+</section>
+
+<section id="next" class="dark">
+<div class="head">
+<p class="eyebrow">Reading question · Part III</p>
+<h2>Return to the doorstep</h2>
+</div>
+<div class="content">
+<p class="lead">A visitor needs bread for the road. A second asks for money in the name of the Spirit. A third has come to stay and has no trade.</p>
+
+<p class="question">For each guest, what can you offer immediately? What must you learn before deciding what to do next?</p>
+</div>
+<p class="footer">Didache 11–16 · Lightfoot, 1891<span>PART III　·　15</span></p>
+<aside>Use 11.8–9 for the departing apostle, 11.20–21 for the appeal and 12.5–8 for the settler. The first case needs a further question about the visitor’s role. In the second, ask who will receive the money.</aside>
+</section>
+
+</div>
+
+<div class="nav l" title="Previous (←)"></div>
+<div class="nav r" title="Next (→)"></div>
+<div class="hud">
+  <button id="b-prev" title="Previous (←)">‹</button>
+  <span id="counter"></span>
+  <button id="b-next" title="Next (→)">›</button>
+  <button id="b-notes" title="Speaker notes (N)">notes</button>
+  <button id="b-list" title="Slide list (?)">slides</button>
+  <button id="b-full" title="Fullscreen (F)">⛶</button>
+  <span class="decknav"><a class="home" href="part2-water-prayer-bread.html" title="Previous: Water, Prayer and Bread">‹ Part 2</a><a class="home" href="index.html" title="This book's decks">index</a></span>
+</div>
+<div class="panel" id="notes"></div>
+<div class="list" id="list">
+  <h3>The Guest and the Prophet</h3>
+  <ol id="outline"></ol>
+  <p class="keys"><kbd>→</kbd> <kbd>space</kbd> next · <kbd>←</kbd> previous · <kbd>Home</kbd>/<kbd>End</kbd> · <kbd>N</kbd> notes · <kbd>?</kbd> this list · <kbd>F</kbd> fullscreen · <kbd>Esc</kbd> close. Link to a slide with <kbd>#N</kbd> in the URL.</p>
+</div>
+
+<script>
+(function () {
+  const stage = document.querySelector('.stage');
+  const slides = [...stage.querySelectorAll(':scope > section')];
+  const n = slides.length;
+  let cur = -1;
+  const esc = t => t.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+
+  function fit() {
+    const k = Math.min(innerWidth / 1920, innerHeight / 1080);
+    stage.style.transform = `translate(${-960 * k}px, ${-540 * k}px) scale(${k})`;
+  }
+  addEventListener('resize', fit); fit();
+
+  // outline from each slide's h1/h2 (or .statement)
+  const outline = document.getElementById('outline');
+  outline.innerHTML = slides.map((s, i) => {
+    const h = s.querySelector('h1, h2') || s.querySelector('.statement');
+    return `<li><a href="#${i + 1}">${esc((h ? h.textContent : '(untitled)').replace(/\s+/g, ' ').trim())}</a></li>`;
+  }).join('');
+
+  const counter = document.getElementById('counter');
+  const notes = document.getElementById('notes');
+  const list = document.getElementById('list');
+  function show(i, push = true) {
+    i = Math.max(0, Math.min(n - 1, i));
+    if (i === cur) return;
+    if (cur >= 0) slides[cur].classList.remove('active');
+    cur = i;
+    slides[cur].classList.add('active');
+    counter.textContent = `${cur + 1} / ${n}`;
+    const a = slides[cur].querySelector(':scope > aside');
+    notes.innerHTML = '<h4>SPEAKER NOTES</h4>' + (a ? esc(a.textContent) : '<i>No notes for this slide.</i>');
+    list.querySelectorAll('li').forEach((li, k) => li.classList.toggle('cur', k === cur));
+    if (push) history.replaceState(null, '', '#' + (cur + 1));
+  }
+  function fromHash() { const m = location.hash.match(/\d+/); show(m ? +m[0] - 1 : 0, false); }
+  addEventListener('hashchange', fromHash);
+
+  const toggle = el => el.classList.toggle('open');
+  addEventListener('keydown', e => {
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    switch (e.key) {
+      case 'ArrowRight': case 'ArrowDown': case 'PageDown': case ' ': case 'j': case 'l': show(cur + 1); break;
+      case 'ArrowLeft': case 'ArrowUp': case 'PageUp': case 'Backspace': case 'k': case 'h': show(cur - 1); break;
+      case 'Home': show(0); break;
+      case 'End': show(n - 1); break;
+      case 'n': case 'N': toggle(notes); break;
+      case '?': case 'o': case 'O': toggle(list); break;
+      case 'f': case 'F': document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); break;
+      case 'Escape': notes.classList.remove('open'); list.classList.remove('open'); break;
+      default: return;
+    }
+    e.preventDefault();
+  });
+  document.querySelector('.nav.l').onclick = () => show(cur - 1);
+  document.querySelector('.nav.r').onclick = () => show(cur + 1);
+  document.getElementById('b-prev').onclick = () => show(cur - 1);
+  document.getElementById('b-next').onclick = () => show(cur + 1);
+  document.getElementById('b-notes').onclick = () => toggle(notes);
+  document.getElementById('b-list').onclick = () => toggle(list);
+  document.getElementById('b-full').onclick = () => document.documentElement.requestFullscreen();
+  list.addEventListener('click', e => { if (e.target.tagName === 'A') list.classList.remove('open'); });
+  let tx = null;
+  addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, { passive: true });
+  addEventListener('touchend', e => { if (tx === null) return; const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 50) show(cur + (dx < 0 ? 1 : -1)); tx = null; });
+
+  fromHash();
+})();
+</script>
+</body>
+</html>
