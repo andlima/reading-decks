@@ -1,0 +1,539 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Creation of the Body</title>
+<!-- Theology of the Body for Beginners · study deck. Self-contained: one file, no build step. Fonts load from
+     Google Fonts when online and fall back to system fonts offline. -->
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&amp;family=Source+Sans+3:wght@400;600&amp;display=swap">
+<style>
+/* ===== THEME (per book; see templates/themes/) ===== */
+/* fonts: https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Source+Sans+3:wght@400;600&display=swap */
+/* Theology of the Body for Beginners · Cana: deep wine, warm linen, a gold accent on dark slides */
+:root {
+  --display: 'Cormorant Garamond', Georgia, 'Liberation Serif', serif;
+  --body: 'Source Sans 3', Arial, sans-serif;
+  --paper: #F7F2EB; --paper-alt: #EFE7DC; --card: #FFFCF7; --line: #D9CCBF;
+  --navy: #3D1420; --ink: #2E1A1F; --ink-soft: #4A3A3E; --muted: #6E5F62;
+  --accent: #8C2B3C; --accent-soft: #F5E1E1; --accent-2: #4F6450; --accent-2-soft: #E2EADF;
+  --ink-on-dark: #F1E8E2; --muted-on-dark: #CDB8B9; --card-on-dark: #52222F; --line-on-dark: #7A4A55;
+  --chart-1: #8C2B3C; --chart-2: #4F6450;
+  --chrome-bg: #24090F; --chrome-fg: #DCCACB; --chrome-line: #5E3540; --chrome-kbd: #3D1420; --chrome-overlay: rgba(36,9,15,.97);
+  --gold: #E3BE72;
+}
+.dark { --accent: var(--gold); }
+.stage h1, .stage h2 { font-weight: 600; letter-spacing: .2px; }
+.stage .head { padding-bottom: 26px; border-bottom: 2px solid var(--line); }
+.stage .dark .head { border-color: var(--line-on-dark); }
+.stage .card { border-width: 0 0 0 5px; border-radius: 0; }
+.stage .card .t { font: 600 40px/1.12 var(--display); }
+.stage .quote, .stage .statement { font-style: italic; }
+.stage .footer { padding-top: 14px; border-top: 1px solid var(--line); }
+.stage .dark .footer { border-color: var(--line-on-dark); }
+.stage .card .b { font-size: 30px; }
+.stage .note { font-size: 30px; }
+.stage .steps { gap: 28px; }
+.stage .step .n { width: 170px; font-size: 38px; white-space: nowrap; }
+.stage .step .b { font-size: 30px; }
+.stage .step .b strong { color: var(--navy); }
+.stage th, .stage td { font-size: 30px; padding: 18px 22px; }
+.stage .card ul { font-size: 30px; }
+
+/* ===== SLIDE CONTENT (1920x1080 stage, px units are stage pixels) ===== */
+* { margin: 0; box-sizing: border-box; }
+body { font-family: var(--body); color: var(--ink); background: var(--chrome-bg); }
+.stage > section { width: 1920px; height: 1080px; overflow: hidden; position: relative; isolation: isolate;
+  padding: 128px 128px 160px; background: var(--paper); display: none; flex-direction: column; gap: 32px; }
+.stage > section.active { display: flex; animation: fadein .35s ease-out both; }
+@keyframes fadein { from { opacity: 0; } }
+.stage > section > aside { display: none; }
+section.alt { background: var(--paper-alt); }
+section.dark { background: var(--navy); }
+p, li, h1, h2, h3, td, th { overflow-wrap: break-word; text-wrap: pretty; }
+
+h1 { font-family: var(--display); font-size: 120px; font-weight: 600; line-height: 1.05; color: var(--navy); }
+h2 { font-family: var(--display); font-size: 64px; font-weight: 600; line-height: 1.1; color: var(--navy); }
+h3 { font-family: var(--display); font-size: 36px; font-weight: 600; line-height: 1.2; color: var(--navy); }
+p { font-size: 32px; line-height: 1.4; color: var(--ink-soft); }
+ul, ol { font-size: 28px; line-height: 1.4; color: var(--ink-soft); padding-left: 36px; }
+.dark h1, .dark h2, .dark h3, .dark .statement, .dark .quote, .dark .eq { color: var(--paper); }
+.dark p, .dark ul, .dark ol, .dark .lead { color: var(--ink-on-dark); }
+
+.head { display: flex; flex-direction: column; gap: 8px; }
+.eyebrow { font-size: 24px; font-weight: 600; letter-spacing: 3px; color: var(--accent); text-transform: uppercase; }
+.lead { font-size: 36px; line-height: 1.35; color: var(--ink); }
+.small { font-size: 24px; line-height: 1.35; color: var(--muted); }
+.dark .small { color: var(--muted-on-dark); }
+.note { font-size: 28px; line-height: 1.4; color: var(--ink-soft); }
+.statement { font-family: var(--display); font-size: 48px; line-height: 1.25; color: var(--navy); }
+.quote { font-family: var(--display); font-size: 40px; line-height: 1.3; color: var(--navy); border-left: 6px solid var(--accent); padding-left: 32px; }
+.accent { color: var(--accent); }
+.teal { color: var(--accent-2); }
+.grow { flex: 1; }
+
+.row { display: flex; gap: 32px; align-items: stretch; }
+.col { display: flex; flex-direction: column; gap: 24px; }
+.center { align-items: center; }
+
+.card { flex: 1; background: var(--card); border: 2px solid var(--line); border-radius: 16px; padding: 28px 32px; display: flex; flex-direction: column; gap: 14px; }
+.card .t { font-size: 30px; font-weight: 600; line-height: 1.25; color: var(--navy); }
+.card .b { font-size: 27px; line-height: 1.4; color: var(--ink-soft); }
+.card .sym { font-family: var(--display); font-size: 56px; line-height: 1.1; color: var(--navy); }
+.card.hi { border-color: var(--accent); background: var(--accent-soft); }
+.card.tl { border-color: var(--accent-2); background: var(--accent-2-soft); }
+.dark .card { background: var(--card-on-dark); border-color: var(--line-on-dark); }
+.dark .card .t, .dark .card .sym { color: var(--paper); }
+.dark .card .b { color: var(--ink-on-dark); }
+
+.node { background: var(--card); border: 2px solid var(--navy); border-radius: 16px; padding: 24px 32px; font-size: 30px; line-height: 1.3; font-weight: 600; color: var(--navy); text-align: center; }
+.node.hi { background: var(--navy); color: var(--paper); }
+.dark .node { background: var(--card-on-dark); border-color: var(--ink-on-dark); color: var(--paper); }
+.dark .node.hi { background: var(--accent); border-color: var(--accent); }
+.pill { font-size: 24px; font-weight: 600; line-height: 1.2; color: var(--paper); background: var(--accent-2); padding: 10px 24px; border-radius: 40px; }
+.pill.or { background: var(--accent); }
+.arrow { align-self: center; flex: none; width: 64px; height: 32px; background: var(--accent);
+  clip-path: polygon(0 25%, 60% 25%, 60% 0, 100% 50%, 60% 100%, 60% 75%, 0 75%); }
+.varrow { align-self: center; flex: none; width: 32px; height: 56px; background: var(--accent);
+  clip-path: polygon(25% 0, 75% 0, 75% 60%, 100% 60%, 50% 100%, 0 60%, 25% 60%); }
+.plus { font-family: var(--display); font-size: 64px; line-height: 1; color: var(--accent); align-self: center; }
+
+.eq { font-family: var(--display); font-size: 40px; line-height: 1.3; color: var(--navy); text-align: center; }
+.eq.big { font-size: 52px; }
+.eq.left { text-align: left; }
+.eqbox { background: var(--card); border: 2px solid var(--line); border-radius: 16px; padding: 24px 32px; display: flex; flex-direction: column; gap: 10px; }
+.eqbox.hi { border-color: var(--accent); background: var(--accent-soft); }
+.eqbox .cap { font-size: 24px; line-height: 1.35; color: var(--muted); text-align: center; }
+.dark .eqbox { background: var(--card-on-dark); border-color: var(--line-on-dark); }
+.dark .eqbox .cap { color: var(--muted-on-dark); }
+
+table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 28px; line-height: 1.3; color: var(--ink); }
+th, td { padding: .35em .6em; text-align: left; border-bottom: 2px solid var(--line); }
+tr.hd { background: var(--navy); }
+tr.hd th { color: var(--paper); font-weight: 600; }
+tr.band { background: var(--paper-alt); }
+
+.steps { display: flex; flex-direction: column; gap: 16px; }
+.step { display: flex; gap: 24px; align-items: flex-start; }
+.step .n { font-family: var(--display); font-size: 44px; line-height: 1; color: var(--accent); width: 56px; flex: none; }
+.step .b { font-size: 28px; line-height: 1.4; color: var(--ink-soft); flex: 1; }
+.dark .step .b { color: var(--ink-on-dark); }
+
+/* glyphs: book diagrams redrawn as our own schematic <symbol>s, used with <use> */
+.glyph { display: block; width: 320px; height: 320px; color: var(--navy); flex: none; }
+.glyph.sm { width: 200px; height: 200px; }
+.dark .glyph { color: var(--paper); }
+figure { display: flex; flex-direction: column; gap: 12px; align-items: center; }
+figcaption { font-size: 24px; line-height: 1.35; color: var(--muted); text-align: center; max-width: 520px; }
+
+/* bar chart as painted divs (series colours must pass the dataviz validator: use --chart-1/--chart-2) */
+.chart { display: flex; align-items: flex-end; gap: 12px; height: 300px; border-bottom: 2px solid var(--line); }
+.chart .g { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; gap: 6px; height: 100%; }
+.chart .bar { width: 100%; background: var(--chart-1); border-radius: 4px 4px 0 0; }
+.chart .bar.or { background: var(--chart-2); }
+.chart .v { font-size: 24px; line-height: 1.1; color: var(--ink-soft); text-align: center; }
+.xl { display: flex; gap: 12px; }
+.xl p { flex: 1; font-size: 24px; line-height: 1.2; color: var(--muted); text-align: center; }
+.legend { display: flex; gap: 32px; align-items: center; }
+.legend .sw { width: 28px; height: 28px; border-radius: 6px; background: var(--chart-1); }
+.legend .sw.or { background: var(--chart-2); }
+.legend p { font-size: 24px; color: var(--ink-soft); }
+
+.footer { position: absolute; left: 128px; bottom: 64px; width: 1664px; font-size: 24px; color: var(--muted); }
+.dark .footer { color: var(--muted-on-dark); }
+
+/* ===== VIEWER CHROME ===== */
+html, body { height: 100%; }
+body { overflow: hidden; }
+.stage { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px;
+  transform-origin: 0 0; box-shadow: 0 8px 48px rgba(0,0,0,.45); }
+.hud { position: fixed; right: 20px; bottom: 14px; font: 14px/1.4 var(--body); color: var(--chrome-fg);
+  display: flex; gap: 16px; align-items: center; user-select: none; }
+.hud button { background: none; border: 1px solid var(--chrome-line); color: var(--chrome-fg); border-radius: 6px;
+  padding: 2px 10px; font: inherit; cursor: pointer; }
+.hud button:hover, .hud a:hover { color: var(--paper); border-color: var(--chrome-fg); }
+.hud .decknav { display: flex; gap: 8px; }
+.hud a { color: var(--chrome-fg); text-decoration: none; border: 1px solid var(--chrome-line); border-radius: 6px; padding: 2px 10px; }
+.nav { position: fixed; top: 0; bottom: 0; width: 20%; cursor: pointer; }
+.nav.l { left: 0; } .nav.r { right: 0; }
+.panel { position: fixed; left: 0; right: 0; bottom: 0; max-height: 40vh; overflow: auto; display: none;
+  background: var(--paper); color: var(--ink); border-top: 4px solid var(--accent); padding: 20px 32px 28px;
+  font: 18px/1.5 var(--body); }
+.panel.open { display: block; }
+.panel h4 { font: 600 13px/1 var(--body); letter-spacing: 2px; color: var(--accent); margin-bottom: 10px; }
+.list { position: fixed; inset: 0; background: var(--chrome-overlay); color: var(--paper); overflow: auto; display: none;
+  padding: 48px 64px; font: 18px/1.5 var(--body); }
+.list.open { display: block; }
+.list h3 { font: 600 28px/1.2 var(--display); color: var(--paper); margin-bottom: 20px; }
+.list ol { columns: 2; column-gap: 48px; padding-left: 28px; color: var(--paper); font-size: 18px; }
+.list li { margin-bottom: 6px; break-inside: avoid; }
+.list a { color: var(--paper); text-decoration: none; }
+.list a:hover, .list li.cur a { color: var(--accent); }
+.list li.cur a { font-weight: 600; }
+.list .keys { margin-top: 28px; color: var(--chrome-fg); font-size: 15px; }
+.list kbd { background: var(--chrome-kbd); border: 1px solid var(--chrome-line); border-radius: 4px; padding: 1px 6px; font: inherit; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="g-trinity" viewBox="0 0 300 270">
+    <line x1="70" y1="70" x2="230" y2="70" stroke="currentColor" stroke-width="4"/>
+    <line x1="70" y1="70" x2="150" y2="205" stroke="currentColor" stroke-width="4" stroke-dasharray="10 8"/>
+    <line x1="230" y1="70" x2="150" y2="205" stroke="currentColor" stroke-width="4" stroke-dasharray="10 8"/>
+    <circle cx="70" cy="70" r="46" fill="var(--card)" stroke="currentColor" stroke-width="5"/>
+    <circle cx="230" cy="70" r="46" fill="var(--card)" stroke="currentColor" stroke-width="5"/>
+    <circle cx="150" cy="205" r="46" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="5"/>
+    <text x="70" y="79" text-anchor="middle" font-size="24" font-family="var(--body)" fill="currentColor">Father</text>
+    <text x="230" y="79" text-anchor="middle" font-size="24" font-family="var(--body)" fill="currentColor">Son</text>
+    <text x="150" y="214" text-anchor="middle" font-size="24" font-family="var(--body)" fill="currentColor">Spirit</text>
+  </symbol>
+  <symbol id="g-family" viewBox="0 0 300 270">
+    <line x1="70" y1="70" x2="230" y2="70" stroke="currentColor" stroke-width="4"/>
+    <line x1="70" y1="70" x2="150" y2="205" stroke="currentColor" stroke-width="4" stroke-dasharray="10 8"/>
+    <line x1="230" y1="70" x2="150" y2="205" stroke="currentColor" stroke-width="4" stroke-dasharray="10 8"/>
+    <circle cx="70" cy="70" r="46" fill="var(--card)" stroke="currentColor" stroke-width="5"/>
+    <circle cx="230" cy="70" r="46" fill="var(--card)" stroke="currentColor" stroke-width="5"/>
+    <circle cx="150" cy="205" r="46" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="5"/>
+    <text x="70" y="79" text-anchor="middle" font-size="24" font-family="var(--body)" fill="currentColor">Man</text>
+    <text x="230" y="79" text-anchor="middle" font-size="20" font-family="var(--body)" fill="currentColor">Woman</text>
+    <text x="150" y="214" text-anchor="middle" font-size="24" font-family="var(--body)" fill="currentColor">Child</text>
+  </symbol>
+</svg>
+<div class="stage">
+
+<section id="cover" class="dark">
+<p class="eyebrow">Christopher West · Theology of the Body for Beginners · Chapter 2</p>
+<h1>The Creation of the Body</h1>
+<p class="lead" style="width:1300px">Christ's first appeal sends us back to “the beginning”. There John Paul II finds three original experiences, solitude, unity and nakedness, and the body's spousal meaning: it is made to be a gift.</p>
+<div class="grow"></div>
+<div class="col" style="gap:8px">
+<p class="statement" style="width:1400px">“From the beginning it was not so.”</p>
+<p class="small">Jesus, Matthew 19:8, the appeal West's chapter is built on</p>
+</div>
+<p class="footer">West, Theology of the Body for Beginners · Chapter 2 · pp. 27–39</p>
+<aside>Chapter 2 covers the first of the three "appeals" of Christ on which John Paul II builds Part I of the catechesis. Asked about divorce, Jesus points past the law of Moses to God's original plan. West follows John Paul II's reading of Genesis 1 and 2 through three original experiences and ends with the idea that gives the whole TOB its centre, the spousal meaning of the body.</aside>
+</section>
+
+<section id="roadmap">
+<div class="head">
+<p class="eyebrow">The plan of the chapter</p>
+<h2>Back to the beginning, and what we find there</h2>
+</div>
+<div class="row center">
+<div class="card"><p class="eyebrow">pp. 27–31</p><p class="t">The appeal</p><p class="b">Jesus points behind the fall to God's first plan.</p></div>
+<div class="arrow"></div>
+<div class="card"><p class="eyebrow">pp. 31–35</p><p class="t">Solitude and unity</p><p class="b">Adam discovers he is a person, then meets another.</p></div>
+<div class="arrow"></div>
+<div class="card"><p class="eyebrow">pp. 35–37</p><p class="t">Communion, nakedness</p><p class="b">An image of the Trinity, seen without shame.</p></div>
+<div class="arrow"></div>
+<div class="card hi"><p class="eyebrow">pp. 37–39</p><p class="t">The spousal meaning</p><p class="b">The body is made to express love as gift.</p></div>
+</div>
+<p class="note">Read Genesis as symbol, not science: it says what we are for, not how we were assembled.</p>
+<p class="footer">West, Theology of the Body for Beginners · Chapter 2</p>
+<aside>Four movements. First Christ's appeal to the beginning. Then the three original experiences that John Paul II reads out of Genesis 2. Then what they imply: human communion images the divine communion. Finally the "spousal meaning of the body", which West calls the fundamental component of human existence.</aside>
+</section>
+
+<section id="journey">
+<div class="head">
+<p class="eyebrow">Chapter 2 · pp. 27–28</p>
+<h2>A journey that starts with a sign</h2>
+</div>
+<div class="row">
+<div class="card"><p class="eyebrow">West's image</p><p class="t">Backpacking</p><p class="b">Hiking with his sons, joys and blisters alike, is an outward sign of an inner journey.</p></div>
+<div class="card"><p class="eyebrow">Benedict XVI on the Magi</p><p class="t">Restless hearts</p><p class="b">Their outer pilgrimage expressed an inner one. It took courage to read the star as a sign and set out.</p></div>
+<div class="card hi"><p class="eyebrow">West's point</p><p class="t">The greatest sign</p><p class="b">In creation it is the body as masculine and feminine. Reading it takes the same courage.</p></div>
+</div>
+<p class="note">Pope Francis: Jesus taught a “way”, learned only by walking it.</p>
+<p class="footer">West, Theology of the Body for Beginners · Chapter 2 · pp. 27–28</p>
+<aside>West opens with the idea that the Christian life is a journey, not a set of answers. The Magi read a sign in the sky and followed it. He invites the reader to read the sign of the body in the same way, as the starting point of a pilgrimage rather than a puzzle to settle.</aside>
+</section>
+
+<section id="appeal">
+<div class="head">
+<p class="eyebrow">Chapter 2 · Matthew 19:3-9 · pp. 28–29</p>
+<h2>The appeal to “the beginning”</h2>
+</div>
+<div class="steps">
+<div class="step"><p class="n">Question</p><p class="b"><strong>Is divorce lawful?</strong> The Pharisees test Jesus on the law of Moses.</p></div>
+<div class="step"><p class="n">Answer</p><p class="b"><strong>Go back further.</strong> The Creator made them male and female, and the two become one flesh (Gen 1:27; 2:24).</p></div>
+<div class="step"><p class="n">Moses</p><p class="b"><strong>A concession.</strong> Divorce was allowed because of hardness of heart.</p></div>
+<div class="step"><p class="n">Jesus</p><p class="b"><strong>Not the norm.</strong> “From the beginning it was not so.” The fallen state is not what we were made for.</p></div>
+</div>
+<p class="note">For John Paul II this is the key: to understand ourselves we must look to God's plan before sin, not only at how things are now.</p>
+<p class="footer">West, Theology of the Body for Beginners · Chapter 2 · pp. 28–29</p>
+<aside>The first appeal comes in a dispute about divorce. Jesus answers a legal question by pointing to creation. John Paul II takes the reply as a method: the meaning of the human person is found by looking back to the beginning. The tension between the sexes comes from sin, not from nature (CCC 1607).</aside>
+</section>
+
+<section id="gender">
+<div class="head">
+<p class="eyebrow">Chapter 2 · pp. 28–30</p>
+<h2>West on gender: his argument</h2>
+</div>
+<div class="row">
+<div class="card"><p class="eyebrow">The word</p><p class="t">The root <em>gen-</em></p><p class="b">Generate, genesis, genitals, gender: to bring to birth. Gender, he argues, rests on how one is designed to generate.</p></div>
+<div class="card"><p class="eyebrow">The roles</p><p class="t">Father and mother</p><p class="b">The two roles that cannot be swapped. A society that drops gender, he warns, will “de-generate”.</p></div>
+<div class="card tl"><p class="eyebrow">Hard cases</p><p class="t">Anomaly and norm</p><p class="b">Rare intersex conditions do not overturn human nature; the hope for those who suffer lies in redemption.</p></div>
+</div>
+<p class="note">These are West's claims, drawing on Francis and John Paul II. Many readers dispute them; the slide reports the argument, it does not settle it.</p>
+<p class="footer">West, Theology of the Body for Beginners · Chapter 2 · pp. 28–30</p>
+<aside>West applies the appeal to the beginning to current debates about gender identity. He starts from a social network offering dozens of gender options, then a free-text field, and asks what "true gender identity" could mean. His answer ties gender to the capacity to generate. He cites Francis against ideologies that separate identity from biological difference. This deck reports his position without endorsing or rebutting it.</aside>
+</section>
+
+<section id="tyres">
+<div class="head">
+<p class="eyebrow">Chapter 2 · pp. 30–31</p>
+<h2>Driving on flat tyres</h2>
+</div>
+<div class="row center grow">
+<div class="col grow">
+<p class="lead">West's image: everyone drives on flat tyres and assumes that bumping along is normal.</p>
+<p class="note">Jesus says, in effect, that in the beginning there was air in the tyres, and that he came to fill them again (CCC 2336, 1615). We cannot go back to innocence, but by grace we can live God's original plan.</p>
+</div>
+<div class="card hi" style="flex:0 0 560px"><p class="eyebrow">What the image rejects</p><p class="t">Normalizing the fall</p><p class="b">Lust, blame and power struggles between the sexes are real, but they are damage, not design.</p></div>
+</div>
+<p class="footer">West, Theology of the Body for Beginners · Chapter 2 · pp. 30–31</p>
+<aside>The flat-tyre image recurs through the book. It captures two claims at once: our experience of sexuality is distorted, and the distortion is not the original condition. Christ's appeal is not nostalgia, since we cannot return to Eden; it is the promise that grace restores what sin deflated.</aside>
+</section>
+
+<section id="experiences">
+<div class="head">
+<p class="eyebrow">Chapter 2 · pp. 31–32</p>
+<h2>Three original experiences</h2>
+</div>
+<div class="row">
+<div class="card"><p class="eyebrow">Gen 2:18-20</p><p class="t">Solitude</p><p class="b">Alone among the animals: the discovery of being a person.</p></div>
+<div class="card"><p class="eyebrow">Gen 2:21-24</p><p class="t">Unity</p><p class="b">“Bone of my bones”: communion with another person.</p></div>
+<div class="card hi"><p class="eyebrow">Gen 2:25</p><p class="t">Nakedness</p><p class="b">Naked without shame: seeing and being seen in love.</p></div>
+</div>
+<p class="note">We have no memory of innocence, but John Paul II holds that an echo of it sounds in every heart (TOB 11:1). Genesis speaks in symbol (CCC 375): like an optometrist and a lover describing the same eyes, science and Genesis say different things that need not clash.</p>
+<p class="footer">West, Theology of the Body for Beginners · Chapter 2 · pp. 31–32</p>
+<aside>John Paul II reads the second creation account as a description of three experiences that define the person. West notes that his longer commentary, Theology of the Body Explained, treats them in more depth. The optometrist and lover image explains how the Genesis account can be true without being a scientific report.</aside>
+</section>
+
+<section id="solitude">
+<div class="head">
+<p class="eyebrow">Chapter 2 · original solitude · pp. 32–33</p>
+<h2>Solitude: discovering a person</h2>
+</div>
+<div class="steps">
+<div class="step"><p class="n">Alone</p><p class="b"><strong>“Not good that the man should be alone.”</strong> <em>Adam</em> here means the human being; the sexes are not yet distinguished.</p></div>
+<div class="step"><p class="n">Naming</p><p class="b"><strong>No helper fit for him.</strong> Naming the animals, Adam learns he is different from them all.</p></div>
+<div class="step"><p class="n">Person</p><p class="b"><strong>Somebody, not something.</strong> Dust plus the breath of life (Gen 2:7): a subject with an inner life, free.</p></div>
+<div class="step"><p class="n">Called</p><p class="b"><strong>To love.</strong> He finds his call to love God and neighbour, expressed in and through the body (TOB 7:2).</p></div>
+</div>
+<p class="footer">West, Theology of the Body for Beginners · Chapter 2 · pp. 32–33</p>
+<aside>Original solitude is not loneliness in the ordinary sense. It is the discovery that the human being is unlike every other creature: a person, aware of himself, able to choose. That self-awareness is the precondition for love, and the body is where the person's choices are expressed.</aside>
+</section>
+
+<section id="freedom">
+<div class="head">
+<p class="eyebrow">Chapter 2 · original solitude · pp. 33–34</p>
+<h2>Free, for love</h2>
+</div>
+<div class="row">
+<div class="card"><p class="eyebrow">Why freedom</p><p class="t">Love cannot be forced</p><p class="b">God made us free because coerced love is not love at all.</p></div>
+<div class="card tl"><p class="eyebrow">The risk</p><p class="t">Free to refuse</p><p class="b">In solitude Adam also finds he can say no to the call to love.</p></div>
+<div class="card hi"><p class="eyebrow">The limit</p><p class="t">Not ours to define</p><p class="b">The tree of knowledge (Gen 2:16-17): we choose, but we do not decide what is good.</p></div>
+</div>
+<p class="note">West: God is “pro-choice” in the sense that he gave us choice. Cut off from love, freedom becomes self-indulgence, and in the end death.</p>
+<p class="footer">West, Theology of the Body for Beginners · Chapter 2 · pp. 33–34</p>
+<aside>West draws a theology of freedom from the same passage. Freedom exists for the sake of love, and therefore carries the real possibility of refusal. The tree of the knowledge of good and evil marks the boundary: the human being is free to choose the good but not to redefine it.</aside>
+</section>
+
+<section id="unity">
+<div class="head">
+<p class="eyebrow">Chapter 2 · original unity · pp. 34–35</p>
+<h2>Unity: “bone of my bones”</h2>
+</div>
+<div class="row center grow">
+<div class="col grow">
+<p class="lead">Waking from the deep sleep, the man sees a body unlike any animal he has named: one that expresses a person. His cry is wonder (Gen 2:23).</p>
+<p class="note">The rib is a figure for a shared humanity. Unity ends being alone <em>without the other</em>, but confirms solitude in the deeper sense: both remain persons.</p>
+</div>
+<div class="card hi" style="flex:0 0 560px"><p class="eyebrow">Why human union differs</p><p class="t">Eros expressed agape</p><p class="b">In the beginning, desire flowed from freedom to love. Animals mate; persons give themselves.</p></div>
+</div>
+<p class="footer">West, Theology of the Body for Beginners · Chapter 2 · pp. 34–35</p>
+<aside>Original unity is the discovery of another person who shares one's humanity and differs in sex. West stresses that the first union was free: desire and self-giving love were not at odds. This is what makes human sexual union different in kind from the mating of animals.</aside>
+</section>
+
+<section id="communion">
+<div class="head">
+<p class="eyebrow">Chapter 2 · communion of persons · pp. 35–36</p>
+<h2>An image of the Trinity</h2>
+</div>
+<div class="row center" style="gap:56px">
+<figure><svg class="glyph" style="width:400px;height:360px"><use href="#g-trinity"/></svg><figcaption>Father and Son in mutual gift; their love is the Spirit</figcaption></figure>
+<figure><svg class="glyph" style="width:400px;height:360px"><use href="#g-family"/></svg><figcaption>Man and woman in mutual gift; their love can become a third</figcaption></figure>
+<div class="col grow">
+<p class="note">We image God not only as individuals with minds but in the communion of man and woman (TOB 9:3), “perhaps the deepest theological aspect” of all that can be said about man.</p>
+<p class="small">God is neither man nor woman (CCC 370); the analogy points beyond itself.</p>
+</div>
+</div>
+<p class="footer">West, Theology of the Body for Beginners · Chapter 2 · pp. 35–36</p>
+<aside>The diagram is our own schematic. John Paul II calls the one-flesh union a sacramental expression of a communion of persons (TOB 31:2). Within the Trinity, the Father gives himself to the Son, the Son returns the gift, and their love is the Holy Spirit. The blessing of fruitfulness points to a third who proceeds from the two. For John Paul II this makes the TOB "also a theology of sex" (TOB 9:5), and marriage the "primordial sacrament".</aside>
+</section>
+
+<section id="nakedness">
+<div class="head">
+<p class="eyebrow">Chapter 2 · original nakedness · pp. 36–37</p>
+<h2>Naked without shame</h2>
+</div>
+<div class="row">
+<div class="card tl"><p class="eyebrow">What we know</p><p class="t">Shame protects</p><p class="b">Surprised by a stranger, we cover up: not because the body is bad, but to guard it from a using look.</p></div>
+<div class="card"><p class="eyebrow">Flip it</p><p class="t">No lust, no fear</p><p class="b">The “peace of the interior gaze” (TOB 13:1): nothing to defend, since love casts out fear (1 Jn 4:18).</p></div>
+<div class="card hi"><p class="eyebrow">What eros was for</p><p class="t">To bless, not grasp</p><p class="b">Desire “free with the very freedom of the gift” (TOB 15:1).</p></div>
+</div>
+<p class="note">John Paul II calls Genesis 2:25 “precisely the key”. Lust is the flat-tyre syndrome; at the core of sex is still God's goodness (Gen 1:31).</p>
+<p class="footer">West, Theology of the Body for Beginners · Chapter 2 · pp. 36–37</p>
+<aside>We understand original nakedness only by contrast with our experience of shame. Shame defends the dignity of the person against being treated as an object. Without lust there would be nothing to defend against, so nakedness could be total openness. West reads this as the original form of eros: a desire that blesses the other instead of taking from them.</aside>
+</section>
+
+<section id="spousal">
+<div class="head">
+<p class="eyebrow">Chapter 2 · the spousal meaning · pp. 37–38</p>
+<h2>The spousal meaning of the body</h2>
+</div>
+<div class="row center grow">
+<div class="col grow">
+<p class="statement">The body's power to express love: a love in which the person becomes a gift (TOB 15:1).</p>
+<p class="note">Man finds himself only in the sincere gift of self (<em>Gaudium et Spes</em> 24). Christ's “This is my body, given for you” (Lk 22:19) is love realized in a body.</p>
+</div>
+<div class="card hi" style="flex:0 0 560px"><p class="eyebrow">West's illustration</p><p class="t">Made to complete</p><p class="b">Each sex is complete in every bodily system but one, and each gamete carries half the chromosomes. “Be fruitful” is a call to love in God's image.</p></div>
+</div>
+<p class="footer">West, Theology of the Body for Beginners · Chapter 2 · pp. 37–38</p>
+<aside>This is the central concept of the TOB. "Spousal" here does not mean only married: it names the body's built-in capacity to express self-giving love. West's biological illustration is the reproductive system, the one system that is incomplete in each person alone. Genesis calls union "knowledge" and links it directly to generation (Gen 4:1).</aside>
+</section>
+
+<section id="fundamental">
+<div class="head">
+<p class="eyebrow">Chapter 2 · pp. 38–39</p>
+<h2>“The fundamental component of human existence”</h2>
+</div>
+<div class="row">
+<div class="card"><p class="eyebrow">The original model</p><p class="t">Marriage</p><p class="b">The first way the body's spousal meaning is lived, but not the only one.</p></div>
+<div class="card"><p class="eyebrow">The ultimate meaning</p><p class="t">Celibacy for the kingdom</p><p class="b">Not a rejection of sexuality but a direct embrace of what it signifies: Christ and the Church (Mt 19:12).</p></div>
+<div class="card hi"><p class="eyebrow">For everyone</p><p class="t">A call to holiness</p><p class="b">Any self-giving like Christ's lives the spousal meaning.</p></div>
+</div>
+<p class="note">John Paul II calls the spousal meaning “indispensable for knowing who man is and who he ought to be” (TOB 18:4). The road runs from creation to the redemption of the body (Rom 8).</p>
+<p class="footer">West, Theology of the Body for Beginners · Chapter 2 · pp. 38–39</p>
+<aside>West widens the concept so that it does not apply only to married people. Every vocation is spousal in this sense, and the single and celibate live it as truly as the married. That is why John Paul II calls it the fundamental component of human existence (TOB 15:5) and ties it to the universal call to holiness.</aside>
+</section>
+
+<section id="sources" class="alt">
+<div class="head">
+<p class="eyebrow">Sources</p>
+<h2>Where this comes from</h2>
+</div>
+<p class="note">Christopher West, <em>Theology of the Body for Beginners: Rediscovering the Meaning of Life, Love, Sex and Gender</em>, St. John Paul II Edition (North Palm Beach, FL: Beacon Publishing, 2018). Chapter 2, pp. 27–39. West cites John Paul II, <em>Man and Woman He Created Them: A Theology of the Body</em> (TOB, by audience and paragraph), and the <em>Catechism of the Catholic Church</em> (CCC).</p>
+<p class="note">Unofficial study notes written in our own words, not affiliated with the author or publisher. Short quotations are the author's and are marked as such. Positions on contested questions are reported as the author's. Diagrams are our own schematics. The book is worth buying and reading in full.</p>
+<p class="small">Notes text © the deck author, CC BY-NC-SA 4.0. Quoted passages remain © their author.</p>
+<p class="footer">West, Theology of the Body for Beginners · sources</p>
+<aside>Page numbers are the print pages the Kindle edition reports; inside a chapter they are approximate.</aside>
+</section>
+
+<section id="next" class="dark">
+<div class="head">
+<p class="eyebrow">Where this leads</p>
+<h2>Next: the redemption of the body</h2>
+</div>
+<div class="row">
+<div class="card"><p class="t">Carry forward</p><ul><li>Solitude, unity, nakedness</li><li>Human communion as an image of the Trinity</li><li>The spousal meaning: the body as gift</li></ul></div>
+<div class="card"><p class="t">Watch for in Chapter 3</p><ul><li>Christ's appeal to the heart (Mt 5:27-28)</li><li>Original sin, shame and lust</li><li>Life according to the Spirit</li></ul></div>
+</div>
+<p class="footer">Theology of the Body for Beginners · next: Chapter 3, The Redemption of the Body (p. 40)</p>
+<aside>Chapter 3 takes up the second appeal: Christ's words about looking at a woman lustfully, committing adultery in the heart. It covers the fall, the birth of shame and lust, and how grace frees desire.</aside>
+</section>
+
+</div>
+
+<div class="nav l" title="Previous (←)"></div>
+<div class="nav r" title="Next (→)"></div>
+<div class="hud">
+  <button id="b-prev" title="Previous (←)">‹</button>
+  <span id="counter"></span>
+  <button id="b-next" title="Next (→)">›</button>
+  <button id="b-notes" title="Speaker notes (N)">notes</button>
+  <button id="b-list" title="Slide list (?)">slides</button>
+  <button id="b-full" title="Fullscreen (F)">⛶</button>
+  <span class="decknav"><a class="home" href="ch01-what-is-tob.html" title="Previous: What Is the Theology of the Body?">‹ Ch 1</a><a class="home" href="index.html" title="This book's decks">index</a></span>
+</div>
+<div class="panel" id="notes"></div>
+<div class="list" id="list">
+  <h3>The Creation of the Body</h3>
+  <ol id="outline"></ol>
+  <p class="keys"><kbd>→</kbd> <kbd>space</kbd> next · <kbd>←</kbd> previous · <kbd>Home</kbd>/<kbd>End</kbd> · <kbd>N</kbd> notes · <kbd>?</kbd> this list · <kbd>F</kbd> fullscreen · <kbd>Esc</kbd> close. Link to a slide with <kbd>#N</kbd> in the URL.</p>
+</div>
+
+<script>
+(function () {
+  const stage = document.querySelector('.stage');
+  const slides = [...stage.querySelectorAll(':scope > section')];
+  const n = slides.length;
+  let cur = -1;
+  const esc = t => t.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+
+  function fit() {
+    const k = Math.min(innerWidth / 1920, innerHeight / 1080);
+    stage.style.transform = `translate(${-960 * k}px, ${-540 * k}px) scale(${k})`;
+  }
+  addEventListener('resize', fit); fit();
+
+  // outline from each slide's h1/h2 (or .statement)
+  const outline = document.getElementById('outline');
+  outline.innerHTML = slides.map((s, i) => {
+    const h = s.querySelector('h1, h2') || s.querySelector('.statement');
+    return `<li><a href="#${i + 1}">${esc((h ? h.textContent : '(untitled)').replace(/\s+/g, ' ').trim())}</a></li>`;
+  }).join('');
+
+  const counter = document.getElementById('counter');
+  const notes = document.getElementById('notes');
+  const list = document.getElementById('list');
+  function show(i, push = true) {
+    i = Math.max(0, Math.min(n - 1, i));
+    if (i === cur) return;
+    if (cur >= 0) slides[cur].classList.remove('active');
+    cur = i;
+    slides[cur].classList.add('active');
+    counter.textContent = `${cur + 1} / ${n}`;
+    const a = slides[cur].querySelector(':scope > aside');
+    notes.innerHTML = '<h4>SPEAKER NOTES</h4>' + (a ? esc(a.textContent) : '<i>No notes for this slide.</i>');
+    list.querySelectorAll('li').forEach((li, k) => li.classList.toggle('cur', k === cur));
+    if (push) history.replaceState(null, '', '#' + (cur + 1));
+  }
+  function fromHash() { const m = location.hash.match(/\d+/); show(m ? +m[0] - 1 : 0, false); }
+  addEventListener('hashchange', fromHash);
+
+  const toggle = el => el.classList.toggle('open');
+  addEventListener('keydown', e => {
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    switch (e.key) {
+      case 'ArrowRight': case 'ArrowDown': case 'PageDown': case ' ': case 'j': case 'l': show(cur + 1); break;
+      case 'ArrowLeft': case 'ArrowUp': case 'PageUp': case 'Backspace': case 'k': case 'h': show(cur - 1); break;
+      case 'Home': show(0); break;
+      case 'End': show(n - 1); break;
+      case 'n': case 'N': toggle(notes); break;
+      case '?': case 'o': case 'O': toggle(list); break;
+      case 'f': case 'F': document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); break;
+      case 'Escape': notes.classList.remove('open'); list.classList.remove('open'); break;
+      default: return;
+    }
+    e.preventDefault();
+  });
+  document.querySelector('.nav.l').onclick = () => show(cur - 1);
+  document.querySelector('.nav.r').onclick = () => show(cur + 1);
+  document.getElementById('b-prev').onclick = () => show(cur - 1);
+  document.getElementById('b-next').onclick = () => show(cur + 1);
+  document.getElementById('b-notes').onclick = () => toggle(notes);
+  document.getElementById('b-list').onclick = () => toggle(list);
+  document.getElementById('b-full').onclick = () => document.documentElement.requestFullscreen();
+  list.addEventListener('click', e => { if (e.target.tagName === 'A') list.classList.remove('open'); });
+  let tx = null;
+  addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, { passive: true });
+  addEventListener('touchend', e => { if (tx === null) return; const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 50) show(cur + (dx < 0 ? 1 : -1)); tx = null; });
+
+  fromHash();
+})();
+</script>
+</body>
+</html>
