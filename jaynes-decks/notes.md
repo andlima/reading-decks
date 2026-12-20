@@ -977,3 +977,522 @@ parameter estimation. Discrete index first.
   suppressing inconvenient prior information is the charlatan's tool.
 - Chapter 7 (p. 198), The central, Gaussian or normal distribution, opens
   with de Morgan (1838).
+
+## Chapter 7 — The central, Gaussian or normal distribution [pp. 198–242]
+
+Epigraph: Augustus de Morgan (1838), hoping that a simple explanation of the
+"celebrated integral" would one day be found. Jaynes's opening: de Morgan was
+puzzled that methods built on the Gaussian error law worked so well even when
+the law was implausible as a frequency statement. Feller (after-dinner speech,
+mid-1950s) denounced Gaussian probability distributions for errors because real
+error frequencies are almost never Gaussian; Barnard (1983) still asked why we
+have so long managed with normality assumptions. Jaynes claims to explain both
+the ubiquitous use and the ubiquitous success, once probability distributions
+are read by their information content, not by imagined frequencies. Placed
+early on purpose, even though it leans on later results (maximum entropy,
+Ch 11).
+
+### 7.1 The gravitating phenomenon [199–200]
+- A central distribution toward which many operations gravitate and which,
+  once reached, stays stable: φ(x) = (2π)^{-1/2} exp(−x²/2) (7.1). Binomial and
+  beta go Gaussian for many trials (Ch 4); posteriors go Gaussian for many data
+  (Ch 6). Basis of kinetic theory and statistical mechanics; population
+  dynamics; economics (used apologetically).
+- Cumulative Φ(x) = ∫_{−∞}^x φ(t)dt = ½[1 + erf(x)] (7.2). Fig. 7.1: the bell
+  curve on [−3, 3], peak about 0.4.
+- Names "Gaussian" and "normal" are both historical accidents and misleading;
+  "central distribution" would carry the right connotations.
+- Three derivations follow, each revealing one property.
+
+### 7.2 The Herschel–Maxwell derivation [200–202]
+- Herschel (1850): 2D errors (x, y) in a star position. P1: knowing x tells
+  nothing about y, so ρ(x,y) = f(x)f(y) (7.3). P2: in polar form the density
+  is independent of angle, g(r) (7.4). Hence f(x)f(y) = g(√(x²+y²)) (7.5),
+  log[f(x)/f(0)] + log[f(y)/f(0)] = log[f(√(x²+y²))/f(0)] (7.6): a function of
+  x plus one of y that depends only on x²+y², so log[f(x)/f(0)] = a x², with a
+  < 0 for normalizability: f(x) = √(α/π) exp(−αx²) (7.7); ρ = (α/π)
+  exp{−α(x²+y²)} (7.8).
+- Maxwell (1860): same argument in 3D gives the Maxwellian velocity
+  distribution ∝ exp{−α(v_x²+v_y²+v_z²)}.
+- Beauty: two qualitative conditions, incompatible in general, are compatible
+  for exactly one distribution. Einstein (1905) got the Lorentz transformation
+  the same way. Uses only geometric invariance, no probability theory.
+
+### 7.3 The Gauss derivation [202–203]
+- Location θ from n+1 observations, factorized sampling distribution;
+  likelihood equation Σ ∂/∂θ log f(x_i|θ) = 0 (7.9). Write log f(x|θ) =
+  g(θ − x) = g(u) (7.10); MLE satisfies Σ g′(θ̂ − x_i) = 0 (7.11).
+- Demand that the MLE be the sample mean θ̂ = x̄ (7.12). Special sample
+  x₀ = (n+1)u, others 0 (7.13): then θ̂ = u, g′(−nu) + n g′(u) = 0; n = 1 gives
+  g′ odd, so g′(nu) = n g′(u) (7.14): g′ linear, g = ½au² + b (7.15).
+- Result: f(x|θ) = √(α/2π) exp{−½α(x−θ)²} (7.16). Necessary and sufficient
+  for (MLE) = (arithmetic mean) (7.17); only the scale α is free.
+
+### 7.4 Historical importance of Gauss's result [203–205]
+- Gauss (1809) gave it as a passing remark in an astronomy work; Laplace saw
+  its merit and the name stuck. De Moivre (1733) had found the curve by
+  accident without seeing its importance.
+- Euler (1749), "Great Inequality of Jupiter and Saturn": 75 observations
+  over 164 years (1582–1745), eight orbital parameters. Today an 8×8 matrix
+  inversion, a minute on a desk computer (algorithm in Ch 19). Euler failed
+  because he thought combining observations would "multiply the errors": the
+  first devout believer in Murphy's Law (Jaynes). Practitioners knew better:
+  Hipparchus averaged star measurements for the precession of the equinoxes;
+  averaging was routine by Tycho Brahe's time.
+- Daniel Bernoulli (1777): archer shooting at a vertical line; hits should be
+  denser near the mark, so treating observations equally (arithmetic mean)
+  tacitly says all errors are equally likely. He saw probability ≠ frequency
+  (better than Venn and Neyman later), yet failed to see that equal weights
+  do not mean a uniform error law. Gauss, 32 years later: MLE = mean picks
+  out the Gaussian, not the uniform.
+- Laplace (1783) had the Gaussian as limit of the binomial and wanted it
+  tabulated, but used exp(−a|x|) (much harder) for errors; still solved
+  Jupiter–Saturn (1787) through the principle that combining observations
+  improves accuracy. Seeing Gauss in 1809 he understood "in a flash" and gave
+  the central limit theorem and the general reduction of observations (1810,
+  1812). Not until Einstein did so simple an argument change practice so much.
+
+### 7.5 The Landon derivation [205–207]
+- Vernon D. Landon (1941), electrical engineer: circuit noise from very
+  different sources (tubes, neon signs, resistors, astrophysical) cannot be
+  told apart by any known test; ratio-of-peak-to-RMS style statistics failed.
+  So the distribution must be fixed by theory. A hierarchy p(v|σ) with one
+  scale σ² = mean square voltage; adding a small independent increment ε with
+  any distribution q(ε) should keep the form and only move σ up.
+- Convolution f(v′) = ∫ dε p(v′−ε|σ) q(ε) (7.18); expand to second order
+  (7.19–7.20) with ⟨ε⟩ = 0; invariance needs f = p + ⟨ε²⟩ ∂p/∂σ² (7.21);
+  so ∂p/∂σ² = ½ ∂²p/∂v² (7.22), the diffusion equation; with p(v|σ=0) = δ(v):
+  p(v|σ) = (2πσ²)^{-1/2} exp(−v²/2σ²) (7.23).
+- An incremental central limit theorem: noise is built by adding small
+  pulses one at a time (electron collisions); once Gaussian, it stays Gaussian;
+  the result is independent of q(ε) because only the second moment matters
+  for the one-time distribution. Higher-order time correlations (power
+  spectrum via Wiener–Khinchin; fourth-order correlations) would distinguish
+  sources.
+- Exercise 7.1: n increments, n → ∞ with n⟨ε²⟩ fixed makes it exact.
+  Exercise 7.2: drop ⟨ε⟩ = 0 → Fokker–Planck, drifting solutions
+  exp{−(v − aσ²)²/2σ²}.
+
+### 7.6 Why the ubiquitous use of Gaussian distributions? [207–210]
+- Little mathematics, a conceptual reorientation. The scientist rarely knows
+  the error frequencies; he knows their general magnitude (e.g. mean square
+  from the Nyquist thermal noise law). Fit only the first two moments and
+  impose nothing else: by maximum entropy (Ch 11) the Gaussian is the honest
+  state of knowledge. Using it tells the robot: "I know only two moments; do
+  not assume anything else."
+- Past noise informs future noise only through features we believe
+  reproducible (coarse ones such as mean square). If the full frequency
+  distribution were truly known, probability theory agrees with orthodoxy
+  (Exercise 7.3: with lots of frequency data p(e|I) → f(e), Bernoulli's
+  conjecture), but usually it is not.
+- Economics: only rough magnitude known; Gaussian with σ a nuisance
+  parameter (Bretthorst 1988: often safest even in physics; a faulty apparatus
+  can exceed the Nyquist floor). Bayes' theorem extracts what the data say
+  about the noise. Gaussian beaten only with information about the actual
+  errors beyond two moments and beyond the data.
+- Key sentence: normality was never an assumption
+  of physical fact but a valid description of our state of knowledge. The
+  reason for using it is that frequencies are *unknown*. Anything else would
+  be a gratuitous assumption (Ch 1 desiderata).
+
+### 7.7 Why the ubiquitous success? [210–211]
+- Success depends on the estimator and on the errors actually present in the
+  one data set at hand; frequencies in imagined other data sets are
+  irrelevant unless known and informative about this one. Orthodoxy dwelt on
+  imagined data sets, so could not explain the success.
+- True statement: for a fixed estimator, its long-run variability is set by
+  the long-run error frequencies, if they exist. But nobody showed the
+  sampling distribution must equal those frequencies to give good estimates.
+
+### 7.8 What estimator should we use? [211–213]
+- Orthodox default: maximum likelihood. No proof it is the most accurate
+  even in the long run: two logical gaps. Keynes (1921): the job is the one
+  real case, not an imaginary long run.
+- Gauss: (MLE) = (sample mean) (7.24) only for the Gaussian; otherwise the
+  two differ — which is better? Most models are iid: p(x₁…x_n|μI) = Π f(x_i−μ)
+  (7.25). Bayes gives the optimal estimate per data set (posterior mean for
+  squared error, median for absolute error); for non-Gaussian models it is a
+  linear combination Σ w_i y_i with weights that depend on the data
+  configuration, so nonlinear overall.
+- Model y_i = μ₀ + e_i (7.27), Gaussian errors (7.28):
+  Σ(y_i − μ₀)² = n[(μ₀ − ȳ)² + s²] (7.29), with ȳ = μ₀ + ē and
+  s² = ē² − ē̄² (mean of squares minus square of mean) (7.30): only the first
+  two moments of the data enter (sufficient statistics), hence only the first
+  two moments of the actual noise ē, ē² (7.31) matter.
+- The error of the mean is Δ = ȳ − μ₀ = ē (7.32): the average of the actual
+  errors in this data set, not an average over a distribution. True whatever
+  the errors look like, even if all of it sits in e₁.
+
+### 7.9 Error cancellation [213–215]
+- Linear estimate (μ)_est = Σ w_i y_i, w_i ≥ 0, Σ w_i = 1 (7.33);
+  Δ² = (Σ w_i e_i)² (7.34), ⟨Δ²⟩ = Σ w_i w_j ⟨e_i e_j⟩ (7.35) = σ² Σ w_i² for
+  iid errors (7.36). Write w_i = 1/n + q_i with Σ q_i = 0:
+  ⟨Δ²⟩ = σ²(1/n + Σ q_i²) (7.37), minimum σ²/n (7.38) iff all q_i = 0. Uniform
+  weights give maximum error cancellation, whatever p(e_i|I) is (unless the
+  prior on μ is sharply informative).
+- So among sampling distributions that estimate μ by the mean, the Gaussian
+  is the one with maximum error cancellation. Answer to de Morgan (Jaynes's
+  boxed statement, paraphrased): assigning an independent Gaussian to
+  additive noise does not represent error frequencies correctly; it makes
+  them irrelevant, in two respects: (1) nothing beyond ē and ē² affects the
+  estimate or its claimed accuracy; (2) maximum error cancellation among
+  linear estimators.
+- Exercise 7.4: correlated errors with covariance C, K = C⁻¹:
+  w_i = Σ_j K_ij / Σ_ij K_ij (7.39), ⟨Δ²⟩_min = (Σ_ij K_ij)⁻¹ (7.40).
+- de Groot and Goel (1980): only normal distributions have linear posterior
+  expectations — but that is about posterior expectations; (7.38) is about
+  sampling risk. Open problem: most general sampling distribution that
+  estimates location by a linear function.
+
+### 7.10 The near irrelevance of sampling frequency distributions [215–216]
+- With parameters fixed during the data set and additive noise
+  y_i = f(x_i) + e_i, differences e_i − e_j = y_i − y_j are known from the
+  data: the error distribution is known up to one translation e₀. Whether it
+  is Gaussian-shaped is visible in the data; the prior frequency expectation
+  is made irrelevant by the data. What remains is the likelihood.
+- Restated: any error vector with the same ē gives the same estimate of μ;
+  same first two moments, same estimates of μ, σ and same accuracy claims,
+  whatever the frequency distribution. What matters is whether the error law
+  describes our *prior information* about the errors in this data set.
+- Do otherwise only with extra information beyond two moments: e.g.
+  digitizing errors |e_i| ≤ δ/2 with δ < σ; a truncated model beats the
+  Gaussian (see §7.17).
+
+### 7.11 The remarkable efficiency of information transfer [216–218]
+- Maximum entropy H = −∫ p log p subject to ⟨e⟩ = α, ⟨e²⟩ = α² + β² (7.41)
+  gives the Gaussian (7.42). Prescribing first and second moments and nothing
+  else uniquely determines it; inferences then use the noise only through
+  those moments. General theorem (later): maxent sampling distributions lead
+  to inferences that depend only on the constraints put in.
+- Circumstances we have no information about are not used. Rules that
+  inject error frequencies as ad hoc assumptions claim something for nothing
+  (arbitrary, almost certainly false information); they fail outside a small
+  class of problems. Probabilities need not relate to frequencies to be useful.
+- Safe and conservative: probability spreads over everything the information
+  allows; vague input yields wide posteriors that still contain the truth. It
+  misleads only if given false information. Errors assumed too small: false
+  accuracy claims and hallucinated effects — de Morgan (1872): attributing to
+  the Moon's orbit all the tremors of a shaky telescope. Assumed too large:
+  over-conservative claims and blunt perception (real effects dismissed as
+  noise). True mean and mean-square: the safest middle course.
+
+### 7.12 Other sampling distributions [218–219]
+- Rare special cases: error from a small rotating object at unknown angle,
+  e = α cos θ: p(e|I) = [π√(α² − e²)]⁻¹, e² < α² — sharp bound, better
+  estimates than the Gaussian even with α unknown. e = α tan θ: Cauchy
+  p(e|I) = α/[π(α² + e²)]; orthodoxy calls it pathological; no difficulty for
+  Bayes, and instructive.
+
+### 7.13 Nuisance parameters as safety devices [219–220]
+- Unknown σ: assuming a value is dangerous folly; let the model admit the
+  ignorance by treating σ as a parameter.
+- Joint posterior p(μσ|DI) (7.43) rearranges by the product rule to
+  p(μ|σDI) p(σ|DI) (7.44); integrating σ out, p(μ|DI) = ∫ dσ p(μ|σDI) p(σ|DI)
+  (7.45): a weighted average over σ, weighted by everything known about σ.
+- Marginalizing throws nothing away: the robot estimates σ from all the
+  evidence and folds it in; if the data pin σ = σ₀, p(σ|DI) → δ(σ−σ₀) and we
+  recover the known-σ answer. Onus on us to put every relevant parameter in
+  the model; leaving one out cripples the robot (marginalization paradox
+  Ch 15, data-pooling paradox Ch 8). Including an unknown, uninteresting
+  parameter and integrating it out can improve inference by orders of
+  magnitude: it forewarns the robot about a disturbing complication.
+- Hazards (machines, drugs, food additives): engineering design or chemistry
+  gives far more than any feasible random testing; random experiments learn
+  only like √(number of trials). Their real role: guard against completely
+  unexpected bad effects (cf. 6.123–6.144).
+
+### 7.14 More general properties [220–221]
+- Gauss's argument rests on intuition (why should the best estimate be the
+  mean?). The Gaussian's real standing: four mathematical stability
+  properties plus one inferential one (mid-20th century):
+  (A) a smooth single-peaked function raised to high powers goes Gaussian
+  (Ch 6); (B) product of Gaussians is Gaussian; (C) convolution of Gaussians
+  is Gaussian; (D) Fourier transform of a Gaussian is Gaussian; (E) maximum
+  entropy for given variance, so any operation that discards information but
+  conserves variance drives toward the Gaussian (CLT: convolution).
+- (A), (E): why the Gaussian is approached; (B), (C), (D): why it is kept.
+
+### 7.15 Convolution of Gaussians [221–222]
+- φ(x−μ|σ) = σ⁻¹φ((x−μ)/σ) = √(w/2π) exp{−½w(x−μ)²}, weight w = 1/σ² (7.46).
+  Product (7.47), complete the square (7.48) with
+  x̂ = (w₁μ₁ + w₂y − w₂μ₂)/(w₁+w₂); integrate x:
+  ∫ dx φ(x−μ₁|σ₁) φ(y−x−μ₂|σ₂) = φ(y−μ|σ) (7.49), μ = μ₁+μ₂,
+  σ² = σ₁² + σ₂²: means and variances add.
+
+### 7.16 The central limit theorem [222–224]
+- Cumulants (Appendix C). Editor's Exercise 7.5 (an editor's note, not
+  Jaynes): Jaynes never derives the CLT in this section; he derives its only
+  known exception. Sketch: characteristic function φ(α) = ∫ f e^{iαx} (7.50),
+  n-fold convolution h_n (7.51), [φ(α)]ⁿ = exp{n(C₀ + iαC₁ − α²C₂/2 + …)}
+  (7.52); dropping cumulants above C₂ gives
+  h_n(y) ≈ (2πnσ²)^{-1/2} exp{−(y − n⟨x⟩)²/2nσ²} (7.53). Asks when this is a
+  good approximation and whether it holds for ratios of probabilities.
+- Probability densities: Z_i = 1, Fourier transforms converge (7.54); works
+  for discrete, continuous, mixed. Sum y = x₁ + x₂: cumulative (7.56),
+  density f(y) = ∫ dx₁ f₁(x₁) f₂(y − x₁) (7.57) = f₁ * f₂; by induction
+  h_n = f₁ * … * f_n (7.58). Characteristic functions (7.59–7.60) turn
+  convolution into multiplication: h_n(q) = (1/2π) ∫ dα [φ(α)]ⁿ e^{−iαq}
+  (7.61–7.62); the mean x̄ = q/n has density n h_n(n x̄) (7.63).
+- Which distribution has the mean of n observations distributed like one
+  observation? φⁿ(α/n) = φ(α), i.e. n log φ(α) = log φ(nα) (7.65), so
+  log φ(α) = Cα for α > 0 (7.66), φ(α) = exp{iαθ − k|α|} (7.67):
+  p(x|I) = (1/π) k/[k² + (x−θ)²] (7.68), the Cauchy distribution (median θ,
+  quartiles θ ± k). Averaging Cauchy data does not help at all.
+
+### 7.17 Accuracy of computations [224–227]
+- Programmer's trade-off: misleading inaccuracy vs wasted precision (double
+  precision on a big machine when nobody needs it). Probability results
+  seldom need more than three figures; aim for four reliably.
+- Sum S = Σ_{n=1}^N a_n of N terms of order unity (7.69), each digitized to
+  increment ε (10⁻⁶ for six decimals; 2⁻¹⁶ = 1/65536 for 16 bits). Worst case
+  Nε/2 — enormously unlikely (Euler's mistake). Errors cancel, net grows like
+  √N: almost all error vectors have about the same cancellation (a
+  combinatorial fact behind the √N rule).
+- Uniform error on (−ε/2, ε/2): variance ε²/12 (7.70); S has variance
+  Nε²/12. P(|error| > ε√N) = 2[1 − Φ(3.46)] ≈ 0.0006 (7.71), ε√N being
+  √12 = 3.46 standard deviations. 1% chance beyond 0.74ε√N (2.58 sd). For
+  four figures with 99%: 0.74ε√N ≤ 10⁻⁴N, ε < 1.35×10⁻⁴√N (7.72).
+- Surprise: N = 100 roughly equal terms need only three-figure accuracy in
+  each term for virtual certainty of four figures in the sum. Proviso: errors
+  must be logically independent; with correlations (knowing e₁ tells about
+  e_n) the CLT fails (Exercise 7.7: positive correlation can make the sum's
+  error much larger). Exercise 7.6: Fourier series Σ a_n sin nθ.
+- Orthodox textbook (McClave and Benson 1988, p. 99): "retain twice as many
+  decimals in s² as you want in s" — wrong, since δs/s = ½ δ(s²)/s²: four
+  significant figures in s² give s to better than four. And their n/(n−1)
+  factor in "s²" makes four-figure accuracy a joke even at n = 100.
+
+### 7.18 Galton's discovery [227–229]
+- Rescaled convolution: ∫ dx φ(x|σ₁) φ(y − ax|σ₂) = φ(y|σ), σ = √(a²σ₁² +
+  σ₂²) (7.73–7.74). Galton (1886): heights of adult males in England roughly
+  Gaussian, μ = 68.1 in, σ = 2.6 in (7.75). Midparent
+  h_mid = ½(h_father + 1.08 h_mother) (7.76); 928 adults from 205 midparents.
+  Children of tall parents are tall but spread, less than the whole
+  population's ±σ.
+- Why the population's spread does not grow: reversion (children of tall
+  parents taller than average, shorter than their parents). Systematic
+  reversion balances random spreading; a constant overall distribution hides
+  a time-dependent game of selection, drift and spreading.
+- Parents' deviation x ~ φ(x|σ₁), children of midparent x spread as
+  φ(y − ax|σ₂); stability needs σ = σ₁: a = ±√(1 − σ₂²/σ₁²) (7.77). a may be
+  negative (alternating generations); |a| > 1 explodes (would need σ₂² < 0);
+  boundary σ₂ = 0, |a| = 1: every sub-population breeds true ("unit root").
+- Oversimplified but historically decisive; its freedom from nonessential
+  detail was its merit. Galton's age used probability and frequency
+  interchangeably; harmless here because his data were frequencies (Ch 9:
+  with lots of frequency data, probability ≈ frequency).
+- Exercise 7.8: redo with four variables (father, mother, son, daughter);
+  class project for physicists and biologists together (fruit flies, plants).
+- Einstein (1905): Boltzmann exp(−E/kT), E = u + mv²/2, Gaussian in
+  velocity; diffusion p(y|xt) ∝ exp{−(y−x)²/4Dt} (7.78) countered by drift
+  from forces −∇u. Galton's (7.77) is the logical twin of D = λkT
+  (diffusion coefficient, mobility, temperature): equilibrium as a balance
+  of random spreading and systematic counter-drift.
+
+### 7.19 Population dynamics and Darwinian evolution [229–231]
+- If reversion does not satisfy (7.77), or short people have fewer children,
+  the distribution drifts: a mechanism for evolution (Galton was Darwin's
+  cousin).
+- Astronomers (Laplace, Gauss) treated telescope vagaries as "error law" to
+  be eliminated; a telescope maker studies those errors with a star as a
+  fixed target: one man's noise is another man's signal. Noise can be the
+  phenomenon of interest, first seen clearly in biology.
+- Biometrika (Pearson and Weldon, 1901), Weldon's opening editorial: natural
+  selection needs individual differences; the first step is estimating the
+  frequency of deviations. Morphologists averaged variation away as noise;
+  Weldon saw individual variations as the engine of evolutionary change.
+  (Mutation mechanisms were unknown; they expected gradual change.)
+
+### 7.20 Evolution of humming-birds and flowers [231–233]
+- Beak-length "noise"; a long-beak mutant reaches nectar in deeper flowers
+  and feeds its young better. Two-way: a deep-flower mutant is visited
+  preferentially by long-beaked birds, so its pollen goes to the right
+  flowers. Positive feedback over millions of years → bird–flower symbiosis
+  that looks designed. Short-beaked birds survive on shallow flowers;
+  equilibrium of coupled populations; with independent breeding, eventually
+  two species.
+- Einstein independently: thermal fluctuations are the engine of
+  irreversible processes, not noise to average out; today the
+  fluctuation–dissipation theorems (derived from maxent in Ch 11) generalize
+  Galton and Einstein; Nyquist's law was the first in physics.
+- Many still miss this: biologists who invoke the second law for evolution,
+  physicists who modify equations of motion for the second law. Natural
+  selection is a different process from the second law; man can suspend or
+  reverse it (wars, medicine, dog breeding) but not the second law; the
+  second law always runs the same way, evolution does not (Gould). Same
+  mutations, different environments (heat loss: good in Brazil, fatal in
+  Finland), different creatures.
+
+### 7.21 Application to economics [233–234]
+- Analogy for economic equilibrium: "turbulence" of individual behaviour as
+  the engine driving macroeconomic change toward Adam Smith's equilibrium;
+  Keynes (1936) "animal spirits" saw the turbulence but not its role in
+  keeping the economy moving. The equilibrium is never reached because of
+  exogenous variables on the same time scale: wars, droughts, taxes,
+  tariffs, bank reserve requirements, …
+- Small disturbances: independent decisions (buy a car or save) should
+  average out by √N into small ripples; but a slight common influence (a
+  month of bad weather, a 1% interest change) can pull many agents into
+  phase: organized waves. Positive feedback, as with birds and flowers; the
+  macroeconomy may be inherently unstable for reasons unrelated to
+  capitalism or socialism: no restoring force, or a small event starting an
+  oscillating limit cycle (business cycles?). Restoring equilibrium needs
+  erratic individuals to spread the phases again: contrarians may be
+  necessary for a stable economy. Economic data are hard because the rules
+  keep changing; entropy and probability as logic should predict
+  instability conditions, as in physics and meteorology. A wise government
+  might prevent phase locking, as trading suspensions damp stock swings.
+
+### 7.22 The great inequality of Jupiter and Saturn [234–235]
+- Halley (1676): Jupiter's mean motion (30.35°/yr) accelerating, Saturn's
+  (12.22°/yr) decelerating: Jupiter drifting toward the Sun, end of the world.
+  Euler, Lagrange, Lambert failed. Euler's 75 inconsistent equations in 8
+  unknowns: C(75, 8) ≈ 1.69 × 10¹⁰ (7.79) ways to pick eight, 16 billion
+  different estimates; he got two unknowns reasonably and won the French
+  Academy prize (1749).
+- Laplace (born 1749) solved it in 1787 with probability theory: the drift
+  is part of an ~880-year oscillation from a near resonance,
+  2 × (Saturn's period) ≈ 5 × (Jupiter's period) (7.80): 2·360/12.22 = 58.92
+  yr vs 5·360/30.35 = 59.32 yr (7.81), difference 0.66% in Halley's time and
+  shrinking. Jupiter reversed as predicted; the first half-cycle observed by
+  man ends about 2012. Laplace "saved the world".
+
+### 7.23 Resolution of distributions into Gaussians [235–236]
+- A Gaussian frequency distribution is loose evidence (far from proof) of
+  equilibrium. Quetelet (1835, 1869) erred twice: (1) normal data ⇒
+  homogeneous population; (2) non-normal ⇒ inhomogeneity, to be resolved into
+  Gaussian sub-species. Galton corrected (1): by (7.73) a Gaussian can be an
+  overlap of narrower Gaussians; such subpopulations are artifacts (like sine
+  waves of a Fourier transform) unless shown to be real; Galton measured the
+  widths. (2) is not wrong, but ambiguous without extra prior information.
+- Problem: find f(x) ≥ 0 with ∫ dx φ(y − x|σ) f(x) = g(y) (7.82). Not unique
+  in general; perhaps unique for fixed kernel width σ.
+
+### 7.24 Hermite polynomial solutions [236–238]
+- Rescaled Hermite polynomials: φ(x − a)/φ(x) = exp{xa − a²/2} = Σ R_n(x)
+  aⁿ/n! (7.83); Rodrigues form (7.84); R₀ = 1, R₁ = x, R₂ = x² − 1,
+  R₃ = x³ − 3x, R₄ = x⁴ − 6x² + 3; H_n(x) = 2^{n/2} R_n(x√2). Orthogonality
+  ∫ R_m R_n φ = n! δ_mn (7.85); key property ∫ dx φ(y − x) R_n(x) = yⁿ (7.86).
+- So for g(y) = Σ a_n yⁿ (7.87): f(x) = Σ a_n σⁿ R_n(x/σ) (7.88), unique for
+  entire g. Expanding R_n (7.89–7.90): f(x) = Σ_m (−1)^m σ^{2m}/(2^m m!)
+  g^{(2m)}(x) = g − (σ²/2)g″ + (σ⁴/8)g⁗ − … (7.91). As σ → 0, f → g. First
+  two terms = "edge detection" in image reconstruction; broader kernel needs
+  more fine derivatives. But: is f ≥ 0? Is it stable under small changes of
+  g? What if g is piecewise continuous (rectangular)?
+
+### 7.25 Fourier transform relations [238–239]
+- With F(k) = ∫ f e^{ikx} (7.92): exp{−k²σ²/2} F(k) = G(k) (7.93). If g has
+  a jump, G falls off like 1/k, so F blows up like exp{+k²σ²/2}/k: violent
+  oscillations; discontinuous first derivative (triangle): k⁻²; any
+  discontinuity in any derivative: no physically acceptable f; the formal
+  (7.91) degenerates into derivatives of delta functions.
+- Quetelet's real goal, a discrete mixture g(y) = Σ a_j φ(x − x_j), needs F
+  not to decay, so G must fall like exp{−k²σ²/2}: g must be at least as
+  smooth as a Gaussian of width σ.
+- Practical difficulty: empirical g is only finitely many noisy values; many
+  smooth fits, wildly different f by (7.88)/(7.91). No definite solution as an
+  inversion; finding the mixture is itself an inference problem, a hierarchy
+  of subproblems.
+
+### 7.26 There is hope after all [239–240]
+- As Bayesian inference rather than inversion, Quetelet's goal is nearly
+  realized: Sivia and Carlile (1992) resolved noisy data into up to nine
+  Gaussian components (molecular excitation lines). Many still confuse
+  inversion with inference; "generalized inverse" problems become a
+  straightforward Bayesian exercise once the (hitherto unmentioned) prior
+  information is specified.
+- For entire g, over what σ is (7.88) non-negative? σ → 0: f → g ≥ 0;
+  σ → ∞: impossible if g has structure finer than σ. Exercise 7.9: conjecture
+  a functional σ_max[g] with f ≥ 0 iff 0 ≤ σ < σ_max (hint: 7.91).
+- So Quetelet–Galton's goal was ambiguous: a smooth non-Gaussian can come
+  from many superpositions of different widths; subpopulations mean nothing
+  biologically without prior information that that width is real.
+
+### 7.27 Comments [240–242]
+#### 7.27.1 Terminology again [240–242]
+- The field is cursed with bad terminology; electrical engineers fix theirs
+  by committee (megacycles → megahertz overnight); probability has no central
+  authority, so only tentative suggestions.
+- "Normal distribution": Karl Pearson (1920) claimed it (to dodge the
+  Gauss–Legendre priority quarrel), Seal (1967) credits Galton; but Gauss
+  (1823) already called X′Xβ = X′y for y = Xβ + e the "normal equations"
+  (normal = perpendicular: least distance from a point to a plane), and the
+  constant-density ellipsoid the "normal surface"; the name drifted to the
+  distribution. Colloquial "normal" = standard, sane: implies other
+  distributions are abnormal. In fact the Gaussian is the abnormal one, with
+  unique properties; experience with it misled people into thinking methods
+  like confidence intervals work for others too.
+- "Gaussian": Stigler's (1980) law of eponymy, no discovery is named for its
+  discoverer: Laplace knew its properties when Gauss was six; de Moivre found
+  it before Laplace was born; Gauss's 1809 derivation (7.16) popularized it.
+- "Central distribution" fits: the stable, equilibrium form toward which
+  others gravitate (large-number limit, convolution, stochastic
+  transformation) and which is kept under even more transformations.
+  Boltzmann (1870s): collisions bring a Maxwellian; Kennard (1938): once
+  reached it persists in any conservative force field without collisions.
+- Jaynes still says "Gaussian": priority no longer matters, it carries no
+  value judgment (loaded names like "unbiased", "admissible", "uniformly
+  most powerful" cause confusion), and scientists all know it.
+- Boltzmann distribution, exponential in energy, is Gaussian in velocities;
+  general tendency toward it is a maxent property (Ch 11): repeated
+  transformations that discard information but conserve some quantities
+  tend to the maxent distribution under those constraints. CLT is the case
+  of repeated convolution conserving first and second moments.
+- "Central limit theorem": Pólya (1920) meant central to probability theory
+  (German: Über den zentralen Grenzwertsatz der
+  Wahrscheinlichkeitsrechnung, no ambiguity); students read "central limit".
+  Happily, "limit toward a central distribution" is the right picture.
+
+#### Footnotes worth keeping [p. 242 and endnotes]
+- 1: any exp{−ax²} is called a Gaussian function.
+- 2: Einstein's postulates (same laws for all moving observers; same speed
+  of light) contradictory in general, compatible for one transformation law.
+- 3: Murphy's Law. 4: ten errors with the same sign: (0.5)⁹ ≈ 0.002.
+- 5: the universal noise ("grass" on an oscilloscope, the hiss and snow of a
+  TV on an unused channel) is amplified thermal noise from the antenna.
+- 7: Landon's original case was g(ε) = [π√(a² − ε²)]⁻¹, an added sinusoid of
+  unknown phase; he had found the Fokker–Planck equation independently.
+- 8: second-order correlations are universal, fourth-order are not:
+  arguments that Maxwell demons are impossible because thermal radiation is
+  universal fail; Hanbury Brown–Twiss interferometer (1956) is such a
+  fourth-order "demon" measuring star diameters.
+- 9: Nyquist: V² = 4kTR Δf; at 300 K, about 4 × 10⁻¹⁵ W per MHz; weaker
+  signals are lost unless prior information about the signal is used
+  (Bretthorst 1988, Part 2).
+- 10: further information (fourth moment, upper bound) → generalized maxent
+  noise distributions (Gray and Gubbins 1984, Zellner 1988).
+- 11: Feller, in that speech, scolded those who confuse the long run with the
+  individual case, yet judged individual inferences by long-run properties.
+  Outside the Gaussian, an estimator optimal over all data sets can be poor
+  for this one: different data sets call for different estimators
+  (sufficiency, ancillarity, Fisher, Ch 8); Bayes picks the best for each
+  data set automatically. 12: try it on the Cauchy p(y|μI) = π⁻¹/[1+(y−μ)²]
+  (7.26).
+- 13: "uncontrolled" errors are not "undetermined by anything" (mind
+  projection fallacy), only not determined by what the experimenter
+  controls or observes.
+- 15: sufficient statistics exist exactly for maxent-generated families; the
+  statistics are the constraints (Ch 8). 16: probabilities may relate to
+  frequencies; whether they do depends on the problem (Galton; Ch 9).
+- 18: delta functions are legitimate (Appendix B; Lighthill 1957, Dyson 1958).
+- 20: "unit root" economics; Keynes's stickiness of prices and wages; Sims
+  (1988) Bayesian view. 21: heights in developed nations rose over 200
+  years, usually credited to nutrition; differential fertility would be true
+  Darwinian drift; more research needed.
+- 22: evolution by discrete steps (Fisher 1930), neo-Darwinism; steps small,
+  so gradualism works pragmatically. 23: 1993 ad, "Specific purpose" of the
+  sickle-billed humming-bird, spun into a DNA polymerase ad.
+- 24: invoking the second law for evolution goes the wrong way: primordial
+  soup has higher entropy; living matter obeys thousands of extra
+  constraints; removing constraints raises entropy (Gibbs). 25: Liouville's
+  theorem implies, not contradicts, the second law (Jaynes 1963b, 1965;
+  muscle efficiency 1989). 26: random drift also operates (parrots' colours);
+  Tax (1960) Evolution After Darwin; Dawkins (1987).
+- 27: the Ch 19 algorithm (19.24, 19.37) is in effect a weighted average over
+  Euler's billions of estimates, with optimal weights.
+- 28: Andrews and Mallows (1974); Titterington, Smith and Makov (1985).
+- 29: ad hoc mixture programs (ad: "Dr Smith found two peaks… Dr Jones found
+  three"), unstable as noise grows; a Bayesian program (Bretthorst 1988)
+  degrades gracefully, relaxing to the prior.
+
+Chapter 8, Sufficiency, ancillarity, and all that, begins on p. 243.

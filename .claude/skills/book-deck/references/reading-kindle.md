@@ -33,6 +33,11 @@ Setup already exists (see the machine-wide memory `waydroid-kindle-setup`).
   print-replica pages skip screens on turns.
 - Turn pages with `adb shell input tap 790 520` (next) / `tap 60 520` (previous)
   in that portrait window; capture with `adb exec-out screencap -p > page.png`.
+- A page-turn tap that lands on a footnote link opens a footnote sheet and
+  stalls the capture loop (identical screens repeat); check the tail for
+  duplicates. Close the sheet with its × or by tapping the page, not with
+  `keyevent 4`: Back leaves the book for Home, where a stray tap opens a
+  different book. Return to a position through the TOC entry, not "Back to".
 - TOC comes from the book's own printed Contents pages (print page numbers
   match the reader's "Page N of M").
 - `waydroid shell` and container restarts need sudo; pacman installs and adb-key

@@ -17,6 +17,7 @@ online and fall back to Georgia and the system sans-serif offline.
 | 4 Elementary hypothesis testing (21 slides) | `ch04-hypothesis-testing.html` |
 | 5 Queer uses for probability theory (20 slides) | `ch05-queer-uses.html` |
 | 6 Elementary parameter estimation (20 slides) | `ch06-parameter-estimation.html` |
+| 7 The central, Gaussian or normal distribution (20 slides) | `ch07-central-gaussian.html` |
 
 Earlier Slides-type artifacts were built from the folder sources now in
 `archive/` (not published, not updated); their URLs live in the project memory.
