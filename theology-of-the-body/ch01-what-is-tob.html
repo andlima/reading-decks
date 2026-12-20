@@ -1,0 +1,568 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What Is the Theology of the Body?</title>
+<!-- Theology of the Body for Beginners · study deck. Self-contained: one file, no build step. Fonts load from
+     Google Fonts when online and fall back to system fonts offline. -->
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&amp;family=Source+Sans+3:wght@400;600&amp;display=swap">
+<style>
+/* ===== THEME (per book; see templates/themes/) ===== */
+/* fonts: https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Source+Sans+3:wght@400;600&display=swap */
+/* Theology of the Body for Beginners · Cana: deep wine, warm linen, a gold accent on dark slides */
+:root {
+  --display: 'Cormorant Garamond', Georgia, 'Liberation Serif', serif;
+  --body: 'Source Sans 3', Arial, sans-serif;
+  --paper: #F7F2EB; --paper-alt: #EFE7DC; --card: #FFFCF7; --line: #D9CCBF;
+  --navy: #3D1420; --ink: #2E1A1F; --ink-soft: #4A3A3E; --muted: #6E5F62;
+  --accent: #8C2B3C; --accent-soft: #F5E1E1; --accent-2: #4F6450; --accent-2-soft: #E2EADF;
+  --ink-on-dark: #F1E8E2; --muted-on-dark: #CDB8B9; --card-on-dark: #52222F; --line-on-dark: #7A4A55;
+  --chart-1: #8C2B3C; --chart-2: #4F6450;
+  --chrome-bg: #24090F; --chrome-fg: #DCCACB; --chrome-line: #5E3540; --chrome-kbd: #3D1420; --chrome-overlay: rgba(36,9,15,.97);
+  --gold: #E3BE72;
+}
+.dark { --accent: var(--gold); }
+.stage h1, .stage h2 { font-weight: 600; letter-spacing: .2px; }
+.stage .head { padding-bottom: 26px; border-bottom: 2px solid var(--line); }
+.stage .dark .head { border-color: var(--line-on-dark); }
+.stage .card { border-width: 0 0 0 5px; border-radius: 0; }
+.stage .card .t { font: 600 40px/1.12 var(--display); }
+.stage .quote, .stage .statement { font-style: italic; }
+.stage .footer { padding-top: 14px; border-top: 1px solid var(--line); }
+.stage .dark .footer { border-color: var(--line-on-dark); }
+.stage .card .b { font-size: 30px; }
+.stage .note { font-size: 30px; }
+.stage .steps { gap: 28px; }
+.stage .step .n { width: 170px; font-size: 38px; white-space: nowrap; }
+.stage .step .b { font-size: 30px; }
+.stage .step .b strong { color: var(--navy); }
+.stage th, .stage td { font-size: 30px; padding: 18px 22px; }
+.stage .card ul { font-size: 30px; }
+
+/* ===== SLIDE CONTENT (1920x1080 stage, px units are stage pixels) ===== */
+* { margin: 0; box-sizing: border-box; }
+body { font-family: var(--body); color: var(--ink); background: var(--chrome-bg); }
+.stage > section { width: 1920px; height: 1080px; overflow: hidden; position: relative; isolation: isolate;
+  padding: 128px 128px 160px; background: var(--paper); display: none; flex-direction: column; gap: 32px; }
+.stage > section.active { display: flex; animation: fadein .35s ease-out both; }
+@keyframes fadein { from { opacity: 0; } }
+.stage > section > aside { display: none; }
+section.alt { background: var(--paper-alt); }
+section.dark { background: var(--navy); }
+p, li, h1, h2, h3, td, th { overflow-wrap: break-word; text-wrap: pretty; }
+
+h1 { font-family: var(--display); font-size: 120px; font-weight: 600; line-height: 1.05; color: var(--navy); }
+h2 { font-family: var(--display); font-size: 64px; font-weight: 600; line-height: 1.1; color: var(--navy); }
+h3 { font-family: var(--display); font-size: 36px; font-weight: 600; line-height: 1.2; color: var(--navy); }
+p { font-size: 32px; line-height: 1.4; color: var(--ink-soft); }
+ul, ol { font-size: 28px; line-height: 1.4; color: var(--ink-soft); padding-left: 36px; }
+.dark h1, .dark h2, .dark h3, .dark .statement, .dark .quote, .dark .eq { color: var(--paper); }
+.dark p, .dark ul, .dark ol, .dark .lead { color: var(--ink-on-dark); }
+
+.head { display: flex; flex-direction: column; gap: 8px; }
+.eyebrow { font-size: 24px; font-weight: 600; letter-spacing: 3px; color: var(--accent); text-transform: uppercase; }
+.lead { font-size: 36px; line-height: 1.35; color: var(--ink); }
+.small { font-size: 24px; line-height: 1.35; color: var(--muted); }
+.dark .small { color: var(--muted-on-dark); }
+.note { font-size: 28px; line-height: 1.4; color: var(--ink-soft); }
+.statement { font-family: var(--display); font-size: 48px; line-height: 1.25; color: var(--navy); }
+.quote { font-family: var(--display); font-size: 40px; line-height: 1.3; color: var(--navy); border-left: 6px solid var(--accent); padding-left: 32px; }
+.accent { color: var(--accent); }
+.teal { color: var(--accent-2); }
+.grow { flex: 1; }
+
+.row { display: flex; gap: 32px; align-items: stretch; }
+.col { display: flex; flex-direction: column; gap: 24px; }
+.center { align-items: center; }
+
+.card { flex: 1; background: var(--card); border: 2px solid var(--line); border-radius: 16px; padding: 28px 32px; display: flex; flex-direction: column; gap: 14px; }
+.card .t { font-size: 30px; font-weight: 600; line-height: 1.25; color: var(--navy); }
+.card .b { font-size: 27px; line-height: 1.4; color: var(--ink-soft); }
+.card .sym { font-family: var(--display); font-size: 56px; line-height: 1.1; color: var(--navy); }
+.card.hi { border-color: var(--accent); background: var(--accent-soft); }
+.card.tl { border-color: var(--accent-2); background: var(--accent-2-soft); }
+.dark .card { background: var(--card-on-dark); border-color: var(--line-on-dark); }
+.dark .card .t, .dark .card .sym { color: var(--paper); }
+.dark .card .b { color: var(--ink-on-dark); }
+
+.node { background: var(--card); border: 2px solid var(--navy); border-radius: 16px; padding: 24px 32px; font-size: 30px; line-height: 1.3; font-weight: 600; color: var(--navy); text-align: center; }
+.node.hi { background: var(--navy); color: var(--paper); }
+.dark .node { background: var(--card-on-dark); border-color: var(--ink-on-dark); color: var(--paper); }
+.dark .node.hi { background: var(--accent); border-color: var(--accent); }
+.pill { font-size: 24px; font-weight: 600; line-height: 1.2; color: var(--paper); background: var(--accent-2); padding: 10px 24px; border-radius: 40px; }
+.pill.or { background: var(--accent); }
+.arrow { align-self: center; flex: none; width: 64px; height: 32px; background: var(--accent);
+  clip-path: polygon(0 25%, 60% 25%, 60% 0, 100% 50%, 60% 100%, 60% 75%, 0 75%); }
+.varrow { align-self: center; flex: none; width: 32px; height: 56px; background: var(--accent);
+  clip-path: polygon(25% 0, 75% 0, 75% 60%, 100% 60%, 50% 100%, 0 60%, 25% 60%); }
+.plus { font-family: var(--display); font-size: 64px; line-height: 1; color: var(--accent); align-self: center; }
+
+.eq { font-family: var(--display); font-size: 40px; line-height: 1.3; color: var(--navy); text-align: center; }
+.eq.big { font-size: 52px; }
+.eq.left { text-align: left; }
+.eqbox { background: var(--card); border: 2px solid var(--line); border-radius: 16px; padding: 24px 32px; display: flex; flex-direction: column; gap: 10px; }
+.eqbox.hi { border-color: var(--accent); background: var(--accent-soft); }
+.eqbox .cap { font-size: 24px; line-height: 1.35; color: var(--muted); text-align: center; }
+.dark .eqbox { background: var(--card-on-dark); border-color: var(--line-on-dark); }
+.dark .eqbox .cap { color: var(--muted-on-dark); }
+
+table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 28px; line-height: 1.3; color: var(--ink); }
+th, td { padding: .35em .6em; text-align: left; border-bottom: 2px solid var(--line); }
+tr.hd { background: var(--navy); }
+tr.hd th { color: var(--paper); font-weight: 600; }
+tr.band { background: var(--paper-alt); }
+
+.steps { display: flex; flex-direction: column; gap: 16px; }
+.step { display: flex; gap: 24px; align-items: flex-start; }
+.step .n { font-family: var(--display); font-size: 44px; line-height: 1; color: var(--accent); width: 56px; flex: none; }
+.step .b { font-size: 28px; line-height: 1.4; color: var(--ink-soft); flex: 1; }
+.dark .step .b { color: var(--ink-on-dark); }
+
+/* glyphs: book diagrams redrawn as our own schematic <symbol>s, used with <use> */
+.glyph { display: block; width: 320px; height: 320px; color: var(--navy); flex: none; }
+.glyph.sm { width: 200px; height: 200px; }
+.dark .glyph { color: var(--paper); }
+figure { display: flex; flex-direction: column; gap: 12px; align-items: center; }
+figcaption { font-size: 24px; line-height: 1.35; color: var(--muted); text-align: center; max-width: 520px; }
+
+/* bar chart as painted divs (series colours must pass the dataviz validator: use --chart-1/--chart-2) */
+.chart { display: flex; align-items: flex-end; gap: 12px; height: 300px; border-bottom: 2px solid var(--line); }
+.chart .g { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; gap: 6px; height: 100%; }
+.chart .bar { width: 100%; background: var(--chart-1); border-radius: 4px 4px 0 0; }
+.chart .bar.or { background: var(--chart-2); }
+.chart .v { font-size: 24px; line-height: 1.1; color: var(--ink-soft); text-align: center; }
+.xl { display: flex; gap: 12px; }
+.xl p { flex: 1; font-size: 24px; line-height: 1.2; color: var(--muted); text-align: center; }
+.legend { display: flex; gap: 32px; align-items: center; }
+.legend .sw { width: 28px; height: 28px; border-radius: 6px; background: var(--chart-1); }
+.legend .sw.or { background: var(--chart-2); }
+.legend p { font-size: 24px; color: var(--ink-soft); }
+
+.footer { position: absolute; left: 128px; bottom: 64px; width: 1664px; font-size: 24px; color: var(--muted); }
+.dark .footer { color: var(--muted-on-dark); }
+
+/* ===== VIEWER CHROME ===== */
+html, body { height: 100%; }
+body { overflow: hidden; }
+.stage { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px;
+  transform-origin: 0 0; box-shadow: 0 8px 48px rgba(0,0,0,.45); }
+.hud { position: fixed; right: 20px; bottom: 14px; font: 14px/1.4 var(--body); color: var(--chrome-fg);
+  display: flex; gap: 16px; align-items: center; user-select: none; }
+.hud button { background: none; border: 1px solid var(--chrome-line); color: var(--chrome-fg); border-radius: 6px;
+  padding: 2px 10px; font: inherit; cursor: pointer; }
+.hud button:hover, .hud a:hover { color: var(--paper); border-color: var(--chrome-fg); }
+.hud .decknav { display: flex; gap: 8px; }
+.hud a { color: var(--chrome-fg); text-decoration: none; border: 1px solid var(--chrome-line); border-radius: 6px; padding: 2px 10px; }
+.nav { position: fixed; top: 0; bottom: 0; width: 20%; cursor: pointer; }
+.nav.l { left: 0; } .nav.r { right: 0; }
+.panel { position: fixed; left: 0; right: 0; bottom: 0; max-height: 40vh; overflow: auto; display: none;
+  background: var(--paper); color: var(--ink); border-top: 4px solid var(--accent); padding: 20px 32px 28px;
+  font: 18px/1.5 var(--body); }
+.panel.open { display: block; }
+.panel h4 { font: 600 13px/1 var(--body); letter-spacing: 2px; color: var(--accent); margin-bottom: 10px; }
+.list { position: fixed; inset: 0; background: var(--chrome-overlay); color: var(--paper); overflow: auto; display: none;
+  padding: 48px 64px; font: 18px/1.5 var(--body); }
+.list.open { display: block; }
+.list h3 { font: 600 28px/1.2 var(--display); color: var(--paper); margin-bottom: 20px; }
+.list ol { columns: 2; column-gap: 48px; padding-left: 28px; color: var(--paper); font-size: 18px; }
+.list li { margin-bottom: 6px; break-inside: avoid; }
+.list a { color: var(--paper); text-decoration: none; }
+.list a:hover, .list li.cur a { color: var(--accent); }
+.list li.cur a { font-weight: 600; }
+.list .keys { margin-top: 28px; color: var(--chrome-fg); font-size: 15px; }
+.list kbd { background: var(--chrome-kbd); border: 1px solid var(--chrome-line); border-radius: 4px; padding: 1px 6px; font: inherit; }
+</style>
+</head>
+<body>
+<div class="stage">
+
+<section id="cover" class="dark">
+<p class="eyebrow">Christopher West · Theology of the Body for Beginners · Introduction and Chapter 1</p>
+<h1>What Is the Theology of the Body?</h1>
+<p class="lead" style="width:1300px">Why West wrote the book, and what John Paul II's Wednesday catechesis claims: that the body, made male and female, is a sign that tells the story of God's love.</p>
+<div class="grow"></div>
+<div class="col" style="gap:8px">
+<p class="statement" style="width:1400px">“The body, and it alone, is capable of making visible what is invisible: the spiritual and the divine.”</p>
+<p class="small">St. John Paul II, TOB 19:4, quoted by West, p. 14</p>
+</div>
+<p class="footer">West, Theology of the Body for Beginners · Introduction and Chapter 1 · pp. 5–26</p>
+<aside>This deck covers the short Introduction and Chapter 1, the foundation for the rest of the book. Throughout, "TOB 19:4" means John Paul II's Wednesday audience 19, paragraph 4, and "CCC" is the Catechism. The quotation on the cover is the thesis the whole chapter unpacks: the body is a sign of something invisible.</aside>
+</section>
+
+<section id="roadmap">
+<div class="head">
+<p class="eyebrow">The plan of the unit</p>
+<h2>From a personal hunger to a whole vision of reality</h2>
+</div>
+<div class="row center">
+<div class="card"><p class="eyebrow">Introduction</p><p class="t">A hunger</p><p class="b">Two false menus for desire, and West's search for a third.</p></div>
+<div class="arrow"></div>
+<div class="card"><p class="eyebrow">pp. 9–13</p><p class="t">What the TOB is</p><p class="b">129 talks; the body read as theology, not against it.</p></div>
+<div class="arrow"></div>
+<div class="card"><p class="eyebrow">pp. 13–21</p><p class="t">The body as sign</p><p class="b">Sacrament, mystery and the spousal analogy.</p></div>
+<div class="arrow"></div>
+<div class="card hi"><p class="eyebrow">pp. 21–26</p><p class="t">Why it matters</p><p class="b">Battle, culture, method and the map of the rest.</p></div>
+</div>
+<p class="note">West calls this chapter a foundation. Chapters 2 to 8 then follow the order of John Paul II's own manuscript.</p>
+<p class="footer">West, Theology of the Body for Beginners · Introduction and Chapter 1</p>
+<aside>Four movements. The introduction is autobiographical and sets up the problem. The chapter then says what the Theology of the Body is, develops its central idea that the body is a sign, and closes with why this matters for the Church and the culture, plus a map of the catechesis that the following chapters follow.</aside>
+</section>
+
+<section id="menus">
+<div class="head">
+<p class="eyebrow">Introduction · pp. 5–6</p>
+<h2>Two menus for desire, and a third</h2>
+</div>
+<div class="row">
+<div class="card"><p class="eyebrow">What he was taught</p><p class="t">Starvation diet</p><p class="b">Rules about sex with no reasons behind them. Desire treated as something to shut down.</p></div>
+<div class="card"><p class="eyebrow">What the culture offered</p><p class="t">Fast food</p><p class="b">Instant gratification that feeds the hunger, then leaves it sicker than before.</p></div>
+<div class="card hi"><p class="eyebrow">What he went looking for</p><p class="t">A banquet</p><p class="b">Desire neither starved nor indulged, but redeemed and pointed at what can satisfy it.</p></div>
+</div>
+<p class="note">West's question: are suppression and indulgence really the only options? The book is his answer.</p>
+<p class="footer">West, Theology of the Body for Beginners · Introduction · pp. 5–6</p>
+<aside>West's image of two bad diets frames the whole book. Raised Catholic, he received prohibitions without a positive vision, so the Church seemed to offer starvation. The culture offered the opposite, a fast-food gospel. Both treat desire as the problem or as the goal. His alternative is that Christ came to redeem desire, to redirect the ache toward an infinite feast.</aside>
+</section>
+
+<section id="search">
+<div class="head">
+<p class="eyebrow">Introduction · pp. 6–8</p>
+<h2>How West met the Theology of the Body</h2>
+</div>
+<div class="steps">
+<div class="step"><p class="n">1988</p><p class="b"><strong>A dare in prayer.</strong> As a student he asks God to show him what sexuality is for.</p></div>
+<div class="step"><p class="n">1988–91</p><p class="b"><strong>A spousal thread.</strong> Scripture runs from a wedding in Eden to the wedding feast of the Lamb; prophets and the Song of Songs speak of God's love in marital terms; Ephesians 5 calls the one-flesh union a “great mystery”.</p></div>
+<div class="step"><p class="n">1993</p><p class="b"><strong>A name for it.</strong> Someone tells him his reading sounds like John Paul II's Theology of the Body. Reading it becomes his life's work.</p></div>
+<div class="step"><p class="n">2018</p><p class="b"><strong>This edition.</strong> Revises the 2004 book after two decades of teaching, the canonization of John Paul II and new debates about gender.</p></div>
+</div>
+<p class="footer">West, Theology of the Body for Beginners · Introduction · pp. 6–8</p>
+<aside>The introduction narrates a path from personal confusion to a scriptural pattern to John Paul II's catechesis. The pattern he found on his own, the Bible as a love story bookended by weddings, becomes the backbone of chapter 1. The St. John Paul II edition adds material from Benedict XVI and Francis and addresses newer questions about gender.</aside>
+</section>
+
+<section id="stars">
+<div class="head">
+<p class="eyebrow">Chapter 1 · pp. 9–10</p>
+<h2>“What does this have to do with the stars?”</h2>
+</div>
+<div class="row center grow">
+<div class="col grow">
+<p class="lead">West opens with an anecdote: an old priest finds a young couple on a hillside at night. Instead of scolding them, he asks what they are doing has to do with the stars.</p>
+<p class="note">That is the Theology of the Body's question, asked at length: what does being made male and female, and called to become one flesh, tell us about the whole of reality?</p>
+</div>
+<div class="card hi" style="flex:0 0 520px"><p class="eyebrow">The wager</p><p class="t">Sex is a key, not a footnote</p><p class="b">Read rightly, the body opens onto the meaning of life, not only onto a code of conduct.</p></div>
+</div>
+<p class="footer">West, Theology of the Body for Beginners · Chapter 1 · pp. 9–10</p>
+<aside>The monsignor's question turns a moral confrontation into a cosmic one. West uses it to say the TOB is not first a list of rules but a way of reading sexuality as connected to everything else: creation, God, salvation, destiny.</aside>
+</section>
+
+<section id="talks">
+<div class="head">
+<p class="eyebrow">Chapter 1 · pp. 10–11</p>
+<h2>The Wednesday catechesis</h2>
+</div>
+<table>
+<tr class="hd"><th>When</th><th>What happened</th></tr>
+<tr><td>August 1978</td><td>Cardinal Wojtyła brings a nearly finished manuscript, titled “theology of the body”, to the conclave.</td></tr>
+<tr class="band"><td>October 1978</td><td>Elected Pope; the manuscript becomes his first major teaching project.</td></tr>
+<tr><td>1979–1984</td><td>Delivered as 129 Wednesday general audiences, September 1979 to November 1984.</td></tr>
+<tr class="band"><td>Since</td><td>George Weigel calls it a “theological time bomb” that will force a rethink of nearly every article of the Creed.</td></tr>
+</table>
+<p class="footer">West, Theology of the Body for Beginners · Chapter 1 · pp. 10–11</p>
+<aside>The TOB is a series of short addresses given over five years at the Pope's weekly audiences. West stresses that it was prepared before the election, so it reflects Wojtyła's long pastoral and philosophical work. Weigel's "time bomb" image suggests its effects are still to come. References in the book cite the audience number and paragraph.</aside>
+</section>
+
+<section id="chain">
+<div class="head">
+<p class="eyebrow">Chapter 1 · pp. 11–12</p>
+<h2>From the body to the Trinity</h2>
+</div>
+<div class="row center">
+<div class="node">The body</div><div class="arrow"></div>
+<div class="node">Sexual difference</div><div class="arrow"></div>
+<div class="node">One flesh</div><div class="arrow"></div>
+<div class="node">Christ and the Church</div><div class="arrow"></div>
+<div class="node hi">Father, Son and Spirit</div>
+</div>
+<p class="lead">The body is not only <em>bio</em>-logical but <em>theo</em>-logical: through sexual difference and the call to communion it tells a divine story.</p>
+<p class="note">So the TOB is about the meaning of life, not only sex (TOB 46:6); how we read sexuality “concerns the whole Bible” (TOB 69:8). The command to love as Christ loves is written into the body by our being male and female.</p>
+<p class="footer">West, Theology of the Body for Beginners · Chapter 1 · pp. 11–12</p>
+<aside>West's chain is the chapter in miniature. Each link points beyond itself: the body to the difference between man and woman, that difference to their communion, that communion to Christ's union with the Church, and that union to the communion of persons in God. John Paul II says the teaching is valid for understanding the human person in general, not only married people (TOB 102:5).</aside>
+</section>
+
+<section id="manichaeism">
+<div class="head">
+<p class="eyebrow">Chapter 1 · pp. 12–13</p>
+<h2>Not demonizing the body, divinizing it</h2>
+</div>
+<div class="row">
+<div class="card tl"><p class="eyebrow">The old error</p><p class="t">Manichaeism</p><p class="b">Mani taught that matter is evil. Its heirs give the body an “anti-value” (TOB 45:3).</p></div>
+<div class="card"><p class="eyebrow">The Christian claim</p><p class="t">“Very good”</p><p class="b">Creation is good (Gen 1:31). Evil has no clay of its own: it twists the good, and redemption untwists it.</p></div>
+<div class="card hi"><p class="eyebrow">West's reversal</p><p class="t">Undervalued</p><p class="b">The culture's problem is not that it makes too much of sex but too little.</p></div>
+</div>
+<p class="note">The flesh is “the hinge of salvation” (CCC 1015). The answer to distortion is the redemption of the body, not its rejection; separating body from soul has another name, death.</p>
+<p class="footer">West, Theology of the Body for Beginners · Chapter 1 · pp. 12–13</p>
+<aside>Religious people can be tempted to treat the body as unspiritual. West, with Pope Francis, admits that some Christian writers fell into this. Against it he sets the goodness of creation and the idea that evil is a parasite on good. His slogan: Christianity does not demonize the body, it divinizes it. Even the problem of pornography is, for him, a problem of valuing the body too little.</aside>
+</section>
+
+<section id="suffering">
+<div class="head">
+<p class="eyebrow">Chapter 1 · p. 13</p>
+<h2>When the body hurts</h2>
+</div>
+<p class="lead" style="max-width:1500px">Disease, disability, trauma, addiction, confusion about gender and death all tempt us to resent our bodies. How can the body be good, and God love?</p>
+<div class="col" style="gap:8px">
+<p class="quote" style="max-width:1450px">“If the agony on the cross had not happened, the truth that God is love would have been unfounded.”</p>
+<p class="small">St. John Paul II, quoted by West, p. 13</p>
+</div>
+<p class="note" style="max-width:1500px">West adds a parallel: without the Resurrection, the goodness of the body would be unfounded (1 Cor 15:17). Joined to Christ, wounds can become redemptive (2 Cor 4:10).</p>
+<p class="footer">West, Theology of the Body for Beginners · Chapter 1 · p. 13</p>
+<aside>Here West addresses the obvious objection to a theology that praises the body. His answer is Christological: God does not explain suffering from outside but enters it in the passion and transforms it in the resurrection. Learning the theology of the body therefore leads into the mystery of Christ's suffering body.</aside>
+</section>
+
+<section id="sacrament">
+<div class="head">
+<p class="eyebrow">Chapter 1 · pp. 13–14</p>
+<h2>Matter matters: the body as sacrament</h2>
+</div>
+<div class="row">
+<div class="card"><p class="eyebrow">Worship</p><p class="t">Through things</p><p class="b">Water, oil, bread, wine, laid-on hands, a spoken confession, the one-flesh union.</p></div>
+<div class="card"><p class="eyebrow">Sacrament, broadly</p><p class="t">A visible sign</p><p class="b">Something seen that makes the invisible mystery of God present. The Word was seen and touched (1 Jn 1:1-2).</p></div>
+<div class="card hi"><p class="eyebrow">The summit of the sign language</p><p class="t">Male and female</p><p class="b">Creation speaks of God (CCC 341); its high point is humanity made male and female (Gen 1:27-28).</p></div>
+</div>
+<p class="note">In West's gloss, “theology of the body” is another way of saying “image of God”.</p>
+<p class="footer">West, Theology of the Body for Beginners · Chapter 1 · pp. 13–14</p>
+<aside>West uses "sacrament" in the ancient, broad sense: any sign that makes the invisible God visible, not only the seven sacraments. Catholic worship is physical through and through, and he sees that as consistent with a God who speaks through creation. The human body, especially as male and female, is the clearest word in that sign language.</aside>
+</section>
+
+<section id="thesis">
+<div class="head">
+<p class="eyebrow">Chapter 1 · TOB 19:4 · pp. 14–15</p>
+<h2>The thesis, unpacked</h2>
+</div>
+<div class="row">
+<div class="card"><p class="eyebrow">1</p><p class="t">Your body is you</p><p class="b">Not a shell you own. Break someone's jaw and it is assault, not damage to property.</p></div>
+<div class="card tl"><p class="eyebrow">2</p><p class="t">Sin dims the sign</p><p class="b">The body “loses its character as a sign” (TOB 40:4) for us, though not in itself: we stop seeing.</p></div>
+<div class="card hi"><p class="eyebrow">3</p><p class="t">The main door</p><p class="b">Because God took flesh, the body enters theology “through the main door” (TOB 23:4).</p></div>
+</div>
+<p class="note">The body was made to carry into the visible world the mystery hidden in God from eternity, and so to be its sign (TOB 19:4).</p>
+<p class="footer">West, Theology of the Body for Beginners · Chapter 1 · pp. 14–15</p>
+<aside>The single most quoted line of the TOB is the one on the cover. West unpacks it in three steps. First, the person is a unity, so the body expresses the person. Second, sin damages our ability to read the sign, not the sign itself. Third, the Incarnation makes the body a necessary subject of theology rather than an afterthought.</aside>
+</section>
+
+<section id="mystery">
+<div class="head">
+<p class="eyebrow">Chapter 1 · pp. 15–16</p>
+<h2>What “mystery” means here</h2>
+</div>
+<div class="row center">
+<div class="card tl"><p class="eyebrow">Not this</p><p class="t">An unsolvable puzzle</p><p class="b">Something we cannot understand and should stop asking about.</p></div>
+<div class="arrow"></div>
+<div class="card hi"><p class="eyebrow">But this</p><p class="t">God's secret, made known</p><p class="b">God is an eternal exchange of love and has destined us to share in it (Eph 3:9; CCC 221).</p></div>
+</div>
+<p class="note">So God is neither tyrant nor mere lawgiver. The good news is that the banquet is a gift, and its image is written into the body as male and female.</p>
+<p class="footer">West, Theology of the Body for Beginners · Chapter 1 · pp. 15–16</p>
+<aside>When the TOB says the body signifies the divine mystery, "mystery" carries its Pauline sense: a plan once hidden and now revealed. The content of that secret is that God is a communion of love and wants us to share it. This sets up the spousal analogy on the next slides.</aside>
+</section>
+
+<section id="spousal">
+<div class="head">
+<p class="eyebrow">Chapter 1 · pp. 16–18</p>
+<h2>The Bible as a love story</h2>
+</div>
+<div class="row center">
+<div class="node">A wedding in Eden<br><span class="small">Genesis 2</span></div><div class="arrow"></div>
+<div class="node">The Song of Songs<br><span class="small">at the centre</span></div><div class="arrow"></div>
+<div class="node hi">The wedding of the Lamb<br><span class="small" style="color:inherit">Revelation 19</span></div>
+</div>
+<p class="statement">West's five-word summary: “God wants to marry us.”</p>
+<p class="note">The prophets speak of God as husband (Is 62:5; Hos 2:19). Benedict XVI says God's love “may certainly be called eros”, purified and one with agape; the Song expresses the essence of biblical faith, union with God.</p>
+<p class="footer">West, Theology of the Body for Beginners · Chapter 1 · pp. 16–18</p>
+<aside>This is the spousal or nuptial analogy, the heart of West's reading. Scripture begins and ends with a marriage and keeps returning to marital language for God's covenant. Francis notes that the same verb "cleave" is used for spouses and for the soul clinging to God. West leans on Benedict XVI's encyclical on love to defend using even erotic imagery for God.</aside>
+</section>
+
+<section id="ephesians">
+<div class="head">
+<p class="eyebrow">Chapter 1 · Ephesians 5 · pp. 18–21</p>
+<h2>The “great mystery” and its sacraments</h2>
+</div>
+<div class="steps">
+<div class="step"><p class="n">Eph 5</p><p class="b"><strong>The key text.</strong> Paul quotes “the two shall become one flesh” and applies it to Christ and the Church; John Paul II calls it the “summa” of Christian teaching (TOB 87:3).</p></div>
+<div class="step"><p class="n">Cross</p><p class="b"><strong>The marriage bed.</strong> With Augustine and Fulton Sheen, West reads Calvary as the new Adam giving himself for his bride, the Church born from his side.</p></div>
+<div class="step"><p class="n">Baptism</p><p class="b"><strong>The nuptial bath</strong> that prepares the bride (CCC 1617).</p></div>
+<div class="step"><p class="n">Eucharist</p><p class="b"><strong>The summit.</strong> Christ gives his body to his bride: “This is my body, given for you.”</p></div>
+</div>
+<p class="note">Every analogy limps: the divine mystery stays beyond it (TOB 95b:1). But it gives a real way in.</p>
+<p class="footer">West, Theology of the Body for Beginners · Chapter 1 · pp. 18–21</p>
+<aside>Ephesians 5:31-32 is the text John Paul II treats as the crown of Scripture's themes. West traces the analogy through the sacraments: the cross as wedding, baptism as bath, the Eucharist as consummation. He tells of his father-in-law weeping at Mass the morning after his own wedding on hearing the words of consecration. West also stresses the limits: the analogy reveals without exhausting.</aside>
+</section>
+
+<section id="bride">
+<div class="head">
+<p class="eyebrow">Chapter 1 · pp. 18–21</p>
+<h2>Bridegroom and Bride: what West draws from it</h2>
+</div>
+<div class="row">
+<div class="card"><p class="eyebrow">The analogy</p><p class="t">God gives first</p><p class="b">God is always Bridegroom, humanity always Bride, because we first receive love (1 Jn 4:10).</p></div>
+<div class="card"><p class="eyebrow">West's reading</p><p class="t">Two ways of signing</p><p class="b">The woman's body speaks first of receiving divine life (Mary); the man's of giving it, as father.</p></div>
+<div class="card tl"><p class="eyebrow">West's conclusions</p><p class="t">Contested ground</p><p class="b">He argues this is why only men are ordained, and that the same misreading drives same-sex marriage.</p></div>
+</div>
+<p class="note">These are West's applications, presented in the book as following from the sign. Many readers, including some Christians, dispute them.</p>
+<p class="footer">West, Theology of the Body for Beginners · Chapter 1 · pp. 18–21</p>
+<aside>This slide reports West's argument without endorsing or refuting it. His premise is that grace builds on nature, so sexual difference carries theological meaning. From the Bridegroom-Bride pattern he draws conclusions on the all-male priesthood and on marriage. He grounds the woman's role in Mary's consent, which he calls the literal fulfilment of the analogy.</aside>
+</section>
+
+<section id="battle">
+<div class="head">
+<p class="eyebrow">Chapter 1 · pp. 21–23</p>
+<h2>Why so much is at stake</h2>
+</div>
+<div class="row">
+<div class="card"><p class="eyebrow">A spiritual battle</p><p class="t">The target</p><p class="b">If sex is the chief sign of union with God, an enemy aims there: look for what is most profaned.</p></div>
+<div class="card"><p class="eyebrow">Ethics and culture</p><p class="t">The substratum</p><p class="b">The union of man and woman is the “deepest substratum” of ethics and culture (TOB 45:3).</p></div>
+<div class="card hi"><p class="eyebrow">A culture of death</p><p class="t">Pleasure as goal</p><p class="b">Cut off from meaning, sex shrinks to pleasure; people become means and children obstacles.</p></div>
+</div>
+<p class="note">As sex goes, so go marriage, family and the world. Each of us exists because of an unbroken chain of unions.</p>
+<p class="footer">West, Theology of the Body for Beginners · Chapter 1 · pp. 21–23</p>
+<aside>West explains why sexuality is contested so fiercely. Ephesians 5 is followed by the armour of God in Ephesians 6. John Paul II places sexuality where the powers of good and evil fight. West then connects personal sexual ethics to the health of culture, and calls the result of separating sex from meaning a culture of death. Pleasure, in his account, is a gift that follows from love, not its aim.</aside>
+</section>
+
+<section id="method">
+<div class="head">
+<p class="eyebrow">Chapter 1 · pp. 23–26</p>
+<h2>Method, and the map of what follows</h2>
+</div>
+<div class="row" style="gap:48px">
+<div class="col" style="flex:0 0 560px">
+<div class="card tl"><p class="t">From legalism…</p><p class="b">“How far can I go?”</p></div>
+<div class="card hi"><p class="t">…to liberty</p><p class="b">“What truth sets me free to love?” Start from experience; trust it to confirm the truth.</p></div>
+</div>
+<table>
+<tr class="hd"><th>Christ's appeal</th><th>Chapter</th></tr>
+<tr><td>To the “beginning”, Mt 19</td><td>2 Creation</td></tr>
+<tr class="band"><td>To the heart, Mt 5</td><td>3 Redemption</td></tr>
+<tr><td>To the resurrection, Mt 22</td><td>4 Resurrection</td></tr>
+<tr class="band"><td>Celibacy; the Sacrament</td><td>5 to 8</td></tr>
+</table>
+</div>
+<p class="footer">West, Theology of the Body for Beginners · Chapter 1 · pp. 23–26</p>
+<aside>John Paul II's method is phenomenological: he begins from lived experience. West frames the shift as moving from a legalistic question to a question about freedom. The catechesis has two parts. Part one, "The Words of Christ", rests on three sayings of Jesus that open onto our origin, our history and our destiny, then celibacy. Part two, "The Sacrament", treats marriage and ends with the sexual ethic. The table shows which chapter of West covers each.</aside>
+</section>
+
+<section id="sources" class="alt">
+<div class="head">
+<p class="eyebrow">Sources</p>
+<h2>Where this comes from</h2>
+</div>
+<p class="note">Christopher West, <em>Theology of the Body for Beginners: Rediscovering the Meaning of Life, Love, Sex and Gender</em>, St. John Paul II Edition (North Palm Beach, FL: Beacon Publishing, 2018). Introduction and Chapter 1, pp. 5–26. West cites John Paul II, <em>Man and Woman He Created Them: A Theology of the Body</em> (TOB, by audience and paragraph), and the <em>Catechism of the Catholic Church</em> (CCC).</p>
+<p class="note">Unofficial study notes written in our own words, not affiliated with the author or publisher. Short quotations are the author's and are marked as such. Positions on contested questions are reported as the author's. The book is worth buying and reading in full.</p>
+<p class="small">Notes text © the deck author, CC BY-NC-SA 4.0. Quoted passages remain © their author.</p>
+<p class="footer">West, Theology of the Body for Beginners · sources</p>
+<aside>Page numbers are the print pages the Kindle edition reports; inside a chapter they are approximate.</aside>
+</section>
+
+<section id="next" class="dark">
+<div class="head">
+<p class="eyebrow">Where this leads</p>
+<h2>Next: the creation of the body</h2>
+</div>
+<div class="row">
+<div class="card"><p class="t">Carry forward</p><ul><li>The body as a sign of the invisible (TOB 19:4)</li><li>The spousal analogy, Genesis to Revelation</li><li>Redeem desire, neither starve nor indulge it</li></ul></div>
+<div class="card"><p class="t">Watch for in Chapter 2</p><ul><li>Christ's appeal to “the beginning”</li><li>Original solitude, unity and nakedness</li><li>The spousal meaning of the body</li></ul></div>
+</div>
+<p class="footer">Theology of the Body for Beginners · next: Chapter 2, The Creation of the Body (p. 27)</p>
+<aside>Chapter 2 takes up the first of Christ's three appeals, to "the beginning" in Matthew 19, and develops John Paul II's original experiences of solitude, unity and nakedness without shame.</aside>
+</section>
+
+</div>
+
+<div class="nav l" title="Previous (←)"></div>
+<div class="nav r" title="Next (→)"></div>
+<div class="hud">
+  <button id="b-prev" title="Previous (←)">‹</button>
+  <span id="counter"></span>
+  <button id="b-next" title="Next (→)">›</button>
+  <button id="b-notes" title="Speaker notes (N)">notes</button>
+  <button id="b-list" title="Slide list (?)">slides</button>
+  <button id="b-full" title="Fullscreen (F)">⛶</button>
+  <span class="decknav"><a class="home" href="index.html" title="This book's decks">index</a></span>
+</div>
+<div class="panel" id="notes"></div>
+<div class="list" id="list">
+  <h3>What Is the Theology of the Body?</h3>
+  <ol id="outline"></ol>
+  <p class="keys"><kbd>→</kbd> <kbd>space</kbd> next · <kbd>←</kbd> previous · <kbd>Home</kbd>/<kbd>End</kbd> · <kbd>N</kbd> notes · <kbd>?</kbd> this list · <kbd>F</kbd> fullscreen · <kbd>Esc</kbd> close. Link to a slide with <kbd>#N</kbd> in the URL.</p>
+</div>
+
+<script>
+(function () {
+  const stage = document.querySelector('.stage');
+  const slides = [...stage.querySelectorAll(':scope > section')];
+  const n = slides.length;
+  let cur = -1;
+  const esc = t => t.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+
+  function fit() {
+    const k = Math.min(innerWidth / 1920, innerHeight / 1080);
+    stage.style.transform = `translate(${-960 * k}px, ${-540 * k}px) scale(${k})`;
+  }
+  addEventListener('resize', fit); fit();
+
+  // outline from each slide's h1/h2 (or .statement)
+  const outline = document.getElementById('outline');
+  outline.innerHTML = slides.map((s, i) => {
+    const h = s.querySelector('h1, h2') || s.querySelector('.statement');
+    return `<li><a href="#${i + 1}">${esc((h ? h.textContent : '(untitled)').replace(/\s+/g, ' ').trim())}</a></li>`;
+  }).join('');
+
+  const counter = document.getElementById('counter');
+  const notes = document.getElementById('notes');
+  const list = document.getElementById('list');
+  function show(i, push = true) {
+    i = Math.max(0, Math.min(n - 1, i));
+    if (i === cur) return;
+    if (cur >= 0) slides[cur].classList.remove('active');
+    cur = i;
+    slides[cur].classList.add('active');
+    counter.textContent = `${cur + 1} / ${n}`;
+    const a = slides[cur].querySelector(':scope > aside');
+    notes.innerHTML = '<h4>SPEAKER NOTES</h4>' + (a ? esc(a.textContent) : '<i>No notes for this slide.</i>');
+    list.querySelectorAll('li').forEach((li, k) => li.classList.toggle('cur', k === cur));
+    if (push) history.replaceState(null, '', '#' + (cur + 1));
+  }
+  function fromHash() { const m = location.hash.match(/\d+/); show(m ? +m[0] - 1 : 0, false); }
+  addEventListener('hashchange', fromHash);
+
+  const toggle = el => el.classList.toggle('open');
+  addEventListener('keydown', e => {
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    switch (e.key) {
+      case 'ArrowRight': case 'ArrowDown': case 'PageDown': case ' ': case 'j': case 'l': show(cur + 1); break;
+      case 'ArrowLeft': case 'ArrowUp': case 'PageUp': case 'Backspace': case 'k': case 'h': show(cur - 1); break;
+      case 'Home': show(0); break;
+      case 'End': show(n - 1); break;
+      case 'n': case 'N': toggle(notes); break;
+      case '?': case 'o': case 'O': toggle(list); break;
+      case 'f': case 'F': document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); break;
+      case 'Escape': notes.classList.remove('open'); list.classList.remove('open'); break;
+      default: return;
+    }
+    e.preventDefault();
+  });
+  document.querySelector('.nav.l').onclick = () => show(cur - 1);
+  document.querySelector('.nav.r').onclick = () => show(cur + 1);
+  document.getElementById('b-prev').onclick = () => show(cur - 1);
+  document.getElementById('b-next').onclick = () => show(cur + 1);
+  document.getElementById('b-notes').onclick = () => toggle(notes);
+  document.getElementById('b-list').onclick = () => toggle(list);
+  document.getElementById('b-full').onclick = () => document.documentElement.requestFullscreen();
+  list.addEventListener('click', e => { if (e.target.tagName === 'A') list.classList.remove('open'); });
+  let tx = null;
+  addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, { passive: true });
+  addEventListener('touchend', e => { if (tx === null) return; const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 50) show(cur + (dx < 0 ? 1 : -1)); tx = null; });
+
+  fromHash();
+})();
+</script>
+</body>
+</html>

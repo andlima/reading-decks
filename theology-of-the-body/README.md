@@ -1,0 +1,22 @@
+# Theology of the Body for Beginners — chapter study decks
+
+Citation: Christopher West, *Theology of the Body for Beginners: Rediscovering
+the Meaning of Life, Love, Sex and Gender*, St. John Paul II Edition (North
+Palm Beach, FL: Beacon Publishing, 2018).
+Theme: `tob`.
+
+One self-contained HTML deck per chapter, with speaker notes and print-page
+references. Use the arrow keys to move, N for notes, ? for the slide list,
+and F for fullscreen. The URL fragment `#N` opens slide N.
+
+The decks summarize West's presentation of St. John Paul II's Theology of the
+Body as the book gives it. Positions on contested questions are reported as
+West's or John Paul II's, not endorsed or disputed by the notes.
+
+| Chapter | Deck |
+|---|---|
+| Introduction and 1 What Is the Theology of the Body? | [Open deck](ch01-what-is-tob.html) |
+
+The [reading notes](notes.md) cover the whole book and follow the
+[print-page map](toc.md). Page numbers are the print pages the Kindle edition
+reports.

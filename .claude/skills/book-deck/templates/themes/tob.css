@@ -1,0 +1,30 @@
+/* fonts: https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Source+Sans+3:wght@400;600&display=swap */
+/* Theology of the Body for Beginners · Cana: deep wine, warm linen, a gold accent on dark slides */
+:root {
+  --display: 'Cormorant Garamond', Georgia, 'Liberation Serif', serif;
+  --body: 'Source Sans 3', Arial, sans-serif;
+  --paper: #F7F2EB; --paper-alt: #EFE7DC; --card: #FFFCF7; --line: #D9CCBF;
+  --navy: #3D1420; --ink: #2E1A1F; --ink-soft: #4A3A3E; --muted: #6E5F62;
+  --accent: #8C2B3C; --accent-soft: #F5E1E1; --accent-2: #4F6450; --accent-2-soft: #E2EADF;
+  --ink-on-dark: #F1E8E2; --muted-on-dark: #CDB8B9; --card-on-dark: #52222F; --line-on-dark: #7A4A55;
+  --chart-1: #8C2B3C; --chart-2: #4F6450;
+  --chrome-bg: #24090F; --chrome-fg: #DCCACB; --chrome-line: #5E3540; --chrome-kbd: #3D1420; --chrome-overlay: rgba(36,9,15,.97);
+  --gold: #E3BE72;
+}
+.dark { --accent: var(--gold); }
+.stage h1, .stage h2 { font-weight: 600; letter-spacing: .2px; }
+.stage .head { padding-bottom: 26px; border-bottom: 2px solid var(--line); }
+.stage .dark .head { border-color: var(--line-on-dark); }
+.stage .card { border-width: 0 0 0 5px; border-radius: 0; }
+.stage .card .t { font: 600 40px/1.12 var(--display); }
+.stage .quote, .stage .statement { font-style: italic; }
+.stage .footer { padding-top: 14px; border-top: 1px solid var(--line); }
+.stage .dark .footer { border-color: var(--line-on-dark); }
+.stage .card .b { font-size: 30px; }
+.stage .note { font-size: 30px; }
+.stage .steps { gap: 28px; }
+.stage .step .n { width: 170px; font-size: 38px; white-space: nowrap; }
+.stage .step .b { font-size: 30px; }
+.stage .step .b strong { color: var(--navy); }
+.stage th, .stage td { font-size: 30px; padding: 18px 22px; }
+.stage .card ul { font-size: 30px; }
