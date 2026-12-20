@@ -50,7 +50,13 @@ so convert every formula on a slide, not just the boxed ones.
   too tall.
 - A bare name such as `A` or `B` in running text may stay plain; anything with
   a relation, function, subscript or operator goes in `\( \)`.
-- Lint counts each formula as one word. Screenshot every slide with math.
+- Write `<` inside TeX as `&lt;` (lint warns on a raw one). KaTeX reads the
+  decoded text, so the output is the same, and the HTML stays well formed.
+- Plain numbers in prose (1/3 defective, 2/5 > 1/3 in a sentence), chart
+  legends and words such as "Median ± interquartile" may stay plain;
+  typeset legends tend to wrap.
+- Lint counts each formula as one word. `find_plain_math.py` finds what is
+  left; screenshot every slide with math.
 
 ## Budgets that avoid fix passes
 

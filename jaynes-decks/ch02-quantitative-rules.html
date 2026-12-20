@@ -200,13 +200,13 @@ body { background: #0E1626; overflow: hidden; }
 <div class="card">
 <p class="eyebrow">2.1</p>
 <p class="t">The product rule</p>
-<p class="b">Structural consistency (IIIa) applied to ABC|D forces the associativity equation. Its solution is the product rule.</p>
+<p class="b">Structural consistency (IIIa) applied to \(ABC|D\) forces the associativity equation. Its solution is the product rule.</p>
 </div>
 <x-shape kind="arrow-right" class="arrow"></x-shape>
 <div class="card">
 <p class="eyebrow">2.2</p>
 <p class="t">The sum rule</p>
-<p class="b">Consistency between AB and A¬B forces a second functional equation. Its solution is the sum rule.</p>
+<p class="b">Consistency between \(AB\) and \(A\lnot B\) forces a second functional equation. Its solution is the sum rule.</p>
 </div>
 <x-shape kind="arrow-right" class="arrow"></x-shape>
 <div class="card">
@@ -231,23 +231,23 @@ body { background: #0E1626; overflow: hidden; }
 <h2>Deciding AB is two elementary decisions</h2>
 </div>
 <div class="row center">
-<p class="node" style="width:300px">(1) decide B is true<br>B|C</p>
+<p class="node" style="width:300px">(1) decide B is true<br>\(B|C\)</p>
 <x-shape kind="arrow-right" class="arrow"></x-shape>
-<p class="node" style="width:380px">(2) B accepted, decide A<br>A|BC</p>
+<p class="node" style="width:380px">(2) B accepted, decide A<br>\(A|BC\)</p>
 <p class="plus" style="font-size:40px; padding:0 24px">or</p>
-<p class="node" style="width:300px">(1′) decide A is true<br>A|C</p>
+<p class="node" style="width:300px">(1′) decide A is true<br>\(A|C\)</p>
 <x-shape kind="arrow-right" class="arrow"></x-shape>
-<p class="node" style="width:380px">(2′) A accepted, decide B<br>B|AC</p>
+<p class="node" style="width:380px">(2′) A accepted, decide B<br>\(B|AC\)</p>
 </div>
 <div class="row">
 <div class="eqbox hi" style="flex:1">
 <p class="eq">\[(AB|C) = F\big[(B|C),\, (A|BC)\big]\]</p>
-<p class="cap">(2.1). A|C and B|A are not needed: once B is known, what A looked like without B is irrelevant. If B is false, AB is false whatever A does.</p>
+<p class="cap">(2.1). \(A|C\) and \(B|A\) are not needed: once B is known, what A looked like without B is irrelevant. If B is false, AB is false whatever A does.</p>
 </div>
 <div class="card">
-<p class="t">Why not F[(A|C), (B|C)]?</p>
+<p class="t">Why not \(F[(A|C), (B|C)]\)?</p>
 <p class="b">Plausible that the next person has blue eyes, plausible that their hair is black, plausible that both hold. Plausible that the left eye is blue, plausible that the right eye is brown, absurd that both hold. No function of the two separate plausibilities can tell these apart.</p>
-<p class="small">Tribus (1969) checked all 11 forms; only F(x, y) and F(w, u) survive the qualitative tests.</p>
+<p class="small">Tribus (1969) checked all 11 forms; only \(F(x, y)\) and \(F(w, u)\) survive the qualitative tests.</p>
 </div>
 </div>
 <p class="footer">Jaynes, §2.1 · equations (2.1) to (2.3)</p>
@@ -276,11 +276,11 @@ body { background: #0E1626; overflow: hidden; }
 <div class="row">
 <div class="card">
 <p class="t">Before solving: what desideratum II already fixes</p>
-<p class="b">F must be continuous and monotonic increasing in both arguments: raising B|C or A|BC can never lower AB|C. The trivial solution F = constant violates this.</p>
+<p class="b">F must be continuous and monotonic increasing in both arguments: raising \(B|C\) or \(A|BC\) can never lower \(AB|C\). The trivial solution \(F = \text{constant}\) violates this.</p>
 </div>
 <div class="card tl">
 <p class="t">The general nontrivial solution</p>
-<p class="b">There exists a positive, continuous, monotonic w with w[F(x, y)] = w(x) w(y), equation (2.26). The constant r in the derivation must be 1, and H(x) stays arbitrary, so w is otherwise free at this stage.</p>
+<p class="b">There exists a positive, continuous, monotonic \(w\) with \(w[F(x, y)] = w(x)\, w(y)\), equation (2.26). The constant \(r\) in the derivation must be 1, and \(H(x)\) stays arbitrary, so \(w\) is otherwise free at this stage.</p>
 </div>
 </div>
 <p class="footer">Jaynes, §2.1 · equations (2.11) to (2.27)</p>
@@ -323,17 +323,17 @@ body { background: #0E1626; overflow: hidden; }
 <div class="col" style="width:760px">
 <div class="eqbox">
 <p class="eq">\[w(\lnot A|B) = S\big[w(A|B)\big]\]</p>
-<p class="cap">(2.36). Some relation must exist, since A¬A is always false and A + ¬A always true. Common sense: \(S\) continuous, monotonic decreasing, \(S(0) = 1\), \(S(1) = 0\).</p>
+<p class="cap">(2.36). Some relation must exist, since \(A\lnot A\) is always false and \(A + \lnot A\) always true. Common sense: \(S\) continuous, monotonic decreasing, \(S(0) = 1\), \(S(1) = 0\).</p>
 </div>
 <div class="eqbox">
 <p class="eq">\[x\, S\!\left[\frac{S(y)}{x}\right] = y\, S\!\left[\frac{S(x)}{y}\right]\]</p>
-<p class="cap">(2.45). Forced by writing the product rule for AB and for A¬B and demanding they agree for all A, B, C, in particular for \(B = AD\). Special case \(y = 1\): \(S[S(x)] = x\), \(S\) is self-reciprocal.</p>
+<p class="cap">(2.45). Forced by writing the product rule for \(AB\) and for \(A\lnot B\) and demanding they agree for all A, B, C, in particular for \(B = AD\). Special case \(y = 1\): \(S[S(x)] = x\), \(S\) is self-reciprocal.</p>
 </div>
 </div>
 <div class="col grow">
 <div class="eqbox hi">
 <p class="eq big">\[S(x) = (1 - x^m)^{1/m}\]</p>
-<p class="cap">(2.58), the most general solution with \(S(0) = 1\); it then satisfies \(S(1) = 0\) on its own. Cox (1946) first, Aczél (1966) without differentiability. Any \(0 < m < \infty\).</p>
+<p class="cap">(2.58), the most general solution with \(S(0) = 1\); it then satisfies \(S(1) = 0\) on its own. Cox (1946) first, Aczél (1966) without differentiability. Any \(0 &lt; m &lt; \infty\).</p>
 </div>
 <div class="eqbox">
 <p class="eq">\[w^m(A|B) + w^m(\lnot A|B) = 1\]</p>
@@ -383,19 +383,19 @@ body { background: #0E1626; overflow: hidden; }
 <div class="card">
 <p class="sym">\(\{A_1, \dots, A_n\}\)</p>
 <p class="t">The propositions we reason about</p>
-<p class="b">Chapter 1 showed AND and NOT generate every logic function of them. We now have a rule for AB and a rule for ¬A.</p>
+<p class="b">Chapter 1 showed AND and NOT generate every logic function of them. We now have a rule for \(AB\) and a rule for \(\lnot A\).</p>
 </div>
 <x-shape kind="arrow-right" class="arrow"></x-shape>
 <div class="card">
-<p class="sym">2ⁿ basic conjunctions</p>
+<p class="sym">\(2^n\) basic conjunctions</p>
 <p class="t">Assign these from background information</p>
 <p class="b">Every other proposition is a logical sum of basic conjunctions, which are mutually exclusive, so (2.85) gives its plausibility as a plain sum.</p>
 </div>
 <x-shape kind="arrow-right" class="arrow"></x-shape>
 <div class="card hi">
-<p class="sym">2^(2ⁿ) propositions</p>
+<p class="sym">\(2^{2^n}\) propositions</p>
 <p class="t">All of them determined</p>
-<p class="b">For n = 4: the plausibilities of 16 basic conjunctions fix those of all 65 536 propositions in the Boolean algebra.</p>
+<p class="b">For \(n = 4\): the plausibilities of 16 basic conjunctions fix those of all 65 536 propositions in the Boolean algebra.</p>
 </div>
 </div>
 <p class="note">In practice this is almost always more than we need. If the background information fixes the plausibility of a few basic conjunctions, that may be enough for the small corner of the algebra we care about. The point is that no third rule is ever required.</p>
@@ -423,7 +423,7 @@ body { background: #0E1626; overflow: hidden; }
 <div class="col grow">
 <div class="card">
 <p class="t">The strong syllogisms, exactly</p>
-<p class="b">“A ⇒ B, A true, so B true” and “A ⇒ B, B false, so A false” are the two equations on the left, with plausibility 1 and 0. The sum rule at \(p \to 0\) or \(1\) is the primitive postulate of Aristotelian logic: if A is true, ¬A is false.</p>
+<p class="b">“\(A \Rightarrow B\), A true, so B true” and “\(A \Rightarrow B\), B false, so A false” are the two equations on the left, with plausibility 1 and 0. The sum rule at \(p \to 0\) or \(1\) is the primitive postulate of Aristotelian logic: if A is true, \(\lnot A\) is false.</p>
 </div>
 <div class="card hi">
 <p class="t">The relation in one sentence</p>
@@ -446,8 +446,8 @@ body { background: #0E1626; overflow: hidden; }
 </div>
 <table>
 <tr class="hd"><th style="width:14%; text-align:left">Syllogism</th><th style="width:40%; text-align:left">Premises</th><th style="text-align:left">What the rules give</th></tr>
-<tr><td>(1.3)</td><td>A ⇒ B, and B is true</td><td>\(p(B|AC) = 1\) and \(p(B|C) \le 1\), so \(p(A|BC) \ge p(A|C)\). A becomes more plausible.</td></tr>
-<tr class="band"><td>(1.4)</td><td>A ⇒ B, and A is false</td><td>\(p(B|\lnot AC) \le p(B|C)\). B becomes less plausible.</td></tr>
+<tr><td>(1.3)</td><td>\(A \Rightarrow B\), and B is true</td><td>\(p(B|AC) = 1\) and \(p(B|C) \le 1\), so \(p(A|BC) \ge p(A|C)\). A becomes more plausible.</td></tr>
+<tr class="band"><td>(1.4)</td><td>\(A \Rightarrow B\), and A is false</td><td>\(p(B|\lnot AC) \le p(B|C)\). B becomes less plausible.</td></tr>
 <tr><td>(1.5)</td><td>A makes B more plausible, and B is true</td><td>\(p(B|AC) > p(B|C)\), so \(p(A|BC) > p(A|C)\). A becomes more plausible: the policeman’s reasoning.</td></tr>
 </table>
 <p class="note"><b>Why the policeman is almost certain:</b> \(p(B|AC)\) cannot exceed 1, so a large rise in the plausibility of guilt happens only when \(p(B|C)\) is very small, and masked men with bags crawling out of broken windows are otherwise very unlikely. Conversely, if knowing A would raise B only slightly, observing B can raise A only slightly.</p>
@@ -463,7 +463,7 @@ body { background: #0E1626; overflow: hidden; }
 <div class="card">
 <p class="sym">Gap 1 · Which rules?</p>
 <p class="t">Infinitely many, apparently</p>
-<p class="b">Every monotonic choice of p(x) seems to give rules with different content. Nothing has singled one out.</p>
+<p class="b">Every monotonic choice of \(p(x)\) seems to give rules with different content. Nothing has singled one out.</p>
 </div>
 <div class="card">
 <p class="sym">Gap 2 · Which numbers?</p>
@@ -536,7 +536,7 @@ body { background: #0E1626; overflow: hidden; }
 </div>
 <div class="card">
 <p class="t">So the first gap closes</p>
-<p class="b">Different choices of p(x) are not different rules. They are different ways to wire the robot’s memory: it may store any strict monotonic function of \(p_i\) internally, and its externally observable behavior is identical.</p>
+<p class="b">Different choices of \(p(x)\) are not different rules. They are different ways to wire the robot’s memory: it may store any strict monotonic function of \(p_i\) internally, and its externally observable behavior is identical.</p>
 </div>
 <div class="card">
 <p class="t">The right way to say it</p>
@@ -667,7 +667,7 @@ body { background: #0E1626; overflow: hidden; }
 </div>
 <div class="card hi">
 <p class="t">Most propositions are not sets of points</p>
-<p class="b">“It will rain today” and “the roof will leak” are plain statements of fact. One can force a resolution, say by counting penguins, but it is idle. AB means only that both are true; Jaynes keeps Boole’s A + B and AB rather than ∪, ∩ to head off the set-theory reading.</p>
+<p class="b">“It will rain today” and “the roof will leak” are plain statements of fact. One can force a resolution, say by counting penguins, but it is idle. AB means only that both are true; Jaynes keeps Boole’s \(A + B\) and \(AB\) rather than \(\cup\), \(\cap\) to head off the set-theory reading.</p>
 </div>
 </div>
 <div class="row">

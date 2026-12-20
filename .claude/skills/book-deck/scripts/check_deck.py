@@ -11,6 +11,7 @@ Checks the publishing rules (publishing.md) and the layout budgets (slide-patter
   FAIL  TeX delimiters without KaTeX loaded, or TeX in speaker notes
   FAIL  leftover {{PLACEHOLDER}} or template filler text
   WARN  quoted passage longer than QUOTE_WARN words
+  WARN  a raw '<' inside TeX (write &lt;; plain-text maths: find_plain_math.py)
   WARN  a slide with more than SLIDE_WORDS visible words (overflow risk)
   WARN  deck outside SLIDES_MIN..SLIDES_MAX slides, or over DECK_WORDS words
   WARN  a slide without speaker notes (<aside>)
@@ -69,6 +70,9 @@ def check(path: Path) -> bool:
             if "\\(" in a or "\\[" in a:
                 fails.append("TeX inside speaker notes (<aside>): notes are shown as plain text, use Unicode there")
                 break
+        raw_lt = [m.group(0) for m in re.finditer(r"\\\(.*?\\\)|\\\[.*?\\\]", body, re.S) if "<" in m.group(0)]
+        if raw_lt:
+            warns.append(f"raw '<' inside TeX, write &lt;: {raw_lt[0][:50]}")
     if re.search(r"\{\{[A-Z_]+\}\}", src):
         fails.append("unfilled {{PLACEHOLDER}}")
     for f in FILLER:

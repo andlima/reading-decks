@@ -50,10 +50,15 @@ hand-off.
    has an eyebrow, a footer citation and speaker notes in `<aside>`. Keep the
    cover quote and any other quote to a sentence or two and attribute it.
 5. **Lint and look.** `python3 scripts/check_deck.py <deck.html>` must pass with
-   no FAIL; fix warnings unless they are deliberate. Then
+   no FAIL; fix warnings unless they are deliberate. For a book with maths,
+   `python3 scripts/find_plain_math.py <deck.html>` lists formulas still
+   written as plain text; convert them to TeX (see the Mathematics section of
+   `references/slide-patterns.md`) or leave them on purpose. Then
    `scripts/shoot.sh <deck.html> <scratch-out-dir>` (run with the sandbox
-   disabled; Chromium aborts inside it) and Read the PNGs for overflow and
-   clipped text. Fix and repeat until the slides fit.
+   disabled; Chromium aborts inside it), `scripts/contact_sheet.sh
+   <scratch-out-dir>` to tile the PNGs four to a sheet, and Read the sheets for
+   overflow, clipped text and columns pushed off the stage. Fix and repeat
+   until the slides fit.
 6. **Publish and record.** Follow `references/publishing.md`. Run
    `python3 scripts/build_index.py` to regenerate the book's `index.html` and
    the root one, and to refill the `<span class="decknav">` slot in every
@@ -67,8 +72,10 @@ hand-off.
 
 ## Revising an existing deck
 
-Edit the HTML file in place, re-run `check_deck.py`, screenshot the changed
-slides, republish to the same artifact URL. Do not create a second copy.
+Edit the HTML file in place, re-run `check_deck.py` (and `find_plain_math.py`
+when maths changed), screenshot the changed slides, republish to the same
+artifact URL. Do not create a second copy. To compare with the published
+version, `git show HEAD:<deck.html>` into the scratchpad and shoot that copy.
 
 ## Hard rules
 
