@@ -7,7 +7,8 @@ Checks the publishing rules (publishing.md) and the layout budgets (slide-patter
   FAIL  raster images or data: URIs (page screenshots are never allowed)
   FAIL  any quoted passage longer than QUOTE_FAIL words
   FAIL  no sources slide (section id="sources")
-  FAIL  external resources from hosts other than Google Fonts
+  FAIL  external resources other than Google Fonts and pinned, SRI-checked KaTeX on jsDelivr
+  FAIL  TeX delimiters without KaTeX loaded, or TeX in speaker notes
   FAIL  leftover {{PLACEHOLDER}} or template filler text
   WARN  quoted passage longer than QUOTE_WARN words
   WARN  a slide with more than SLIDE_WORDS visible words (overflow risk)
@@ -56,8 +57,18 @@ def check(path: Path) -> bool:
     if re.search(r"<img\b|<picture\b|data:image/|url\(\s*['\"]?data:", src, re.I):
         fails.append("raster image or data: URI present (no page screenshots in decks)")
     for host in set(re.findall(r"(?:src|href)=[\"']https?://([^/\"']+)", src, re.I)):
-        if host not in {"fonts.googleapis.com", "fonts.gstatic.com"}:
+        if host not in {"fonts.googleapis.com", "fonts.gstatic.com", "cdn.jsdelivr.net"}:
             fails.append(f"external resource from {host}")
+    for tag in re.findall(r"<(?:script|link)\b[^>]*cdn\.jsdelivr\.net[^>]*>", src, re.I):
+        if not re.search(r"cdn\.jsdelivr\.net/npm/katex@\d+\.\d+\.\d+/", tag) or "integrity=" not in tag:
+            fails.append("jsDelivr allowed only for KaTeX at a pinned version with an integrity (SRI) hash")
+    if "\\(" in body or "\\[" in body:
+        if "katex.min.js" not in src:
+            fails.append("TeX delimiters \\( or \\[ in slides but KaTeX is not loaded")
+        for a in re.findall(r"<aside\b.*?</aside>", body, flags=re.S | re.I):
+            if "\\(" in a or "\\[" in a:
+                fails.append("TeX inside speaker notes (<aside>): notes are shown as plain text, use Unicode there")
+                break
     if re.search(r"\{\{[A-Z_]+\}\}", src):
         fails.append("unfilled {{PLACEHOLDER}}")
     for f in FILLER:
@@ -69,6 +80,7 @@ def check(path: Path) -> bool:
     total, no_notes = 0, []
     for i, s in enumerate(slides, 1):
         visible = text(re.sub(r"<aside\b.*?</aside>", " ", s, flags=re.S | re.I))
+        visible = re.sub(r"\\\(.*?\\\)|\\\[.*?\\\]", " math ", visible, flags=re.S)  # a formula counts as one word
         w = words(visible)
         total += w
         if w > SLIDE_WORDS:

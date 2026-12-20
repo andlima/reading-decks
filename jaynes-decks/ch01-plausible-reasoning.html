@@ -9,6 +9,25 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400..700&amp;display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&amp;display=swap">
+<!-- KaTeX renders the TeX between \( \) (inline) and \[ \] (display); pinned version with SRI. -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css" integrity="sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js" integrity="sha384-a1WQdjRj162i159OYq041X6I4K8NenkrI09LlPmiHg0YOb7CR+wJOraXwK9abpnE" crossorigin="anonymous"></script>
+<script>
+// Called once auto-render has loaded: typeset, then keep punctuation that follows inline math on the same line.
+function renderMath() {
+  renderMathInElement(document.body, {
+    delimiters: [{left: '\\[', right: '\\]', display: true}, {left: '\\(', right: '\\)', display: false}],
+    ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code', 'option', 'aside'], throwOnError: false});
+  document.querySelectorAll('.katex').forEach(k => {
+    const m = k.parentElement.matches('span:not([class])') && k.parentElement.childNodes.length === 1 ? k.parentElement : k;
+    const t = m.nextSibling;
+    if (!t || t.nodeType !== 3 || !/^[,.;:)\]?!]/.test(t.data)) return;
+    const w = document.createElement('span'); w.style.whiteSpace = 'nowrap';
+    m.replaceWith(w); w.append(m, t.data[0]); t.data = t.data.slice(1);
+  });
+}
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/contrib/auto-render.min.js" integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous" onload="renderMath()"></script>
 <style>
 /* ---- deck.css (shared look) ---- */
 body { font-family: 'IBM Plex Sans', Arial, sans-serif; color: #1C2433; }
@@ -141,6 +160,10 @@ body { background: #0E1626; overflow: hidden; }
 .list li.cur a { color: #B8622A; font-weight: 600; }
 .list .keys { margin-top: 28px; color: #8E9AAD; font-size: 15px; }
 .list kbd { background: #1E3050; border: 1px solid #3A4D70; border-radius: 4px; padding: 1px 6px; font: inherit; }
+.katex { font-size: 1.08em; }
+.eq .katex-display { margin: 0; text-align: inherit; }
+.eq .katex { font-size: 0.9em; }
+.eq .katex-display > .katex { text-align: inherit; }
 </style>
 </head>
 <body>
@@ -369,24 +392,24 @@ body { background: #0E1626; overflow: hidden; }
 <div class="col" style="width:960px">
 <table>
 <tr class="hd"><th style="width:22%; text-align:left">Symbol</th><th style="width:30%; text-align:left">Name</th><th style="text-align:left">Reads as</th></tr>
-<tr><td>AB</td><td>logical product, conjunction</td><td>both A and B are true</td></tr>
-<tr class="band"><td>A + B</td><td>logical sum, disjunction</td><td>at least one of A, B is true</td></tr>
-<tr><td>Ā (here ¬A)</td><td>denial</td><td>A is false</td></tr>
-<tr class="band"><td>A = B</td><td>equal truth value</td><td>same truth, not same number</td></tr>
-<tr><td>A ⇒ B</td><td>implication</td><td>A = AB, i.e. A¬B is false</td></tr>
+<tr><td>\(AB\)</td><td>logical product, conjunction</td><td>both A and B are true</td></tr>
+<tr class="band"><td>\(A + B\)</td><td>logical sum, disjunction</td><td>at least one of A, B is true</td></tr>
+<tr><td>\(\bar A\) (here \(\lnot A\))</td><td>denial</td><td>A is false</td></tr>
+<tr class="band"><td>\(A = B\)</td><td>equal truth value</td><td>same truth, not same number</td></tr>
+<tr><td>\(A \Rightarrow B\)</td><td>implication</td><td>\(A = AB\), i.e. \(A\lnot B\) is false</td></tr>
 </table>
 <p class="small">These symbols stand for propositions, never for numbers. Order in a product does not matter: AB and BA say the same thing. Parentheses as in algebra: AB + C means (AB) + C.</p>
 </div>
 <div class="card" style="flex:1">
 <p class="t">The obvious identities (1.12)</p>
 <ul>
-<li>Idempotence: AA = A, A + A = A</li>
-<li>Commutativity: AB = BA, A + B = B + A</li>
-<li>Associativity: A(BC) = (AB)C</li>
-<li>Distributivity: A(B + C) = AB + AC and A + BC = (A + B)(A + C)</li>
-<li>Duality: ¬(AB) = ¬A + ¬B and ¬(A + B) = ¬A ¬B</li>
+<li>Idempotence: \(AA = A\), \(A + A = A\)</li>
+<li>Commutativity: \(AB = BA\), \(A + B = B + A\)</li>
+<li>Associativity: \(A(BC) = (AB)C\)</li>
+<li>Distributivity: \(A(B + C) = AB + AC\) and \(A + BC = (A + B)(A + C)\)</li>
+<li>Duality: \(\lnot(AB) = \lnot A + \lnot B\) and \(\lnot(A + B) = \lnot A \lnot B\)</li>
 </ul>
-<p class="small">Also useful: if B = AD then A¬B = ¬B and B¬A = ¬A (1.13).</p>
+<p class="small">Also useful: if \(B = AD\) then \(A\lnot B = \lnot B\) and \(B\lnot A = \lnot A\) (1.13).</p>
 </div>
 </div>
 <p class="note">Most primitive axiom of plausible reasoning: two propositions with the same truth value are equally plausible. Trivial, yet Boole himself slipped on it in 1854.</p>
@@ -407,12 +430,12 @@ body { background: #0E1626; overflow: hidden; }
 <tr><td style="text-align:center">false</td><td style="text-align:center">true</td><td style="text-align:center">true</td></tr>
 <tr class="band"><td style="text-align:center">false</td><td style="text-align:center">false</td><td style="text-align:center">true</td></tr>
 </table>
-<p class="small">A ⇒ B is false in exactly one case: A true and B false. That is all the strong syllogisms (1.1) and (1.2) ever use.</p>
+<p class="small">\(A \Rightarrow B\) is false in exactly one case: A true and B false. That is all the strong syllogisms (1.1) and (1.2) ever use.</p>
 </div>
 <div class="col grow">
 <div class="card">
-<p class="t">What A ⇒ B asserts</p>
-<p class="b">Only that A = AB. Nothing about whether A or B is true, and nothing about B following from A by any argument.</p>
+<p class="t">What \(A \Rightarrow B\) asserts</p>
+<p class="b">Only that \(A = AB\). Nothing about whether A or B is true, and nothing about B following from A by any argument.</p>
 </div>
 <div class="card hi">
 <p class="t">Startling consequences</p>
@@ -436,19 +459,19 @@ body { background: #0E1626; overflow: hidden; }
 <div class="card">
 <p class="sym">{AND, OR, NOT}</p>
 <p class="t">Adequate, by construction</p>
-<p class="b">Any logic function of n propositions is a logical sum of the basic conjunctions on which it is true: disjunctive normal form. Of the 2³² functions of five propositions, only the contradiction A¬A needs anything else.</p>
+<p class="b">Any logic function of n propositions is a logical sum of the basic conjunctions on which it is true: disjunctive normal form. Of the \(2^{32}\) functions of five propositions, only the contradiction \(A\lnot A\) needs anything else.</p>
 </div>
 <x-shape kind="arrow-right" class="arrow"></x-shape>
 <div class="card">
 <p class="sym">{AND, NOT}</p>
 <p class="t">OR is not needed</p>
-<p class="b">Duality: A + B = ¬(¬A ¬B). Neither of the two survivors can be built from the other, so this is a minimal pair. Chapter 2 only needs rules for these two.</p>
+<p class="b">Duality: \(A + B = \lnot(\lnot A \lnot B)\). Neither of the two survivors can be built from the other, so this is a minimal pair. Chapter 2 only needs rules for these two.</p>
 </div>
 <x-shape kind="arrow-right" class="arrow"></x-shape>
 <div class="card hi">
 <p class="sym">{NAND}</p>
 <p class="t">One operation suffices</p>
-<p class="b">A↑B ≡ ¬(AB). Then ¬A = A↑A, AB = (A↑B)↑(A↑B), A + B = (A↑A)↑(B↑B). NOR alone works just as well.</p>
+<p class="b">\(A \uparrow B \equiv \lnot(AB)\). Then \(\lnot A = A \uparrow A\), \(AB = (A \uparrow B) \uparrow (A \uparrow B)\), \(A + B = (A \uparrow A) \uparrow (B \uparrow B)\). NOR alone works just as well.</p>
 </div>
 </div>
 <p class="note">This is why a chip of four NAND gates, and nothing else, can build any logic circuit. For the robot, the lesson is that an adequate set of <b>rules for plausibility</b> only has to cover conjunction and negation.</p>
@@ -493,24 +516,24 @@ body { background: #0E1626; overflow: hidden; }
 <div class="row center">
 <div class="card tl">
 <p class="t">Notation first</p>
-<p class="b"><b>A|B</b> is the plausibility of A given that B is true, a real number (Keynes, Cox). <b>A|BC</b>: A given both B and C. <b>(A|B) &gt; (C|B)</b>: given B, A is more plausible than C.</p>
-<p class="small">Never defined when the premises contradict each other: B and C in A|BC are always compatible.</p>
+<p class="b">\(A|B\) is the plausibility of A given that B is true, a real number (Keynes, Cox). \(A|BC\): A given both B and C. \((A|B) > (C|B)\): given B, A is more plausible than C.</p>
+<p class="small">Never defined when the premises contradict each other: B and C in \(A|BC\) are always compatible.</p>
 </div>
 <div class="col grow">
 <div class="card">
 <p class="t">Suppose the information changes from C to C′ such that</p>
-<p class="b">(A|C′) &gt; (A|C) &nbsp;&nbsp;&nbsp; A gets more plausible (1.34)</p>
-<p class="b">(B|AC′) = (B|AC) &nbsp;&nbsp;&nbsp; B given A is unchanged (1.35)</p>
+<p class="b">\((A|C') > (A|C)\) &nbsp;&nbsp;&nbsp; A gets more plausible (1.34)</p>
+<p class="b">\((B|AC') = (B|AC)\) &nbsp;&nbsp;&nbsp; B given A is unchanged (1.35)</p>
 </div>
 <x-shape kind="arrow-down" class="varrow"></x-shape>
 <div class="card hi">
 <p class="t">Then the robot must have</p>
-<p class="b">(AB|C′) ≥ (AB|C) &nbsp;&nbsp;&nbsp; the pair never gets less plausible (1.36)</p>
-<p class="b">(¬A|C′) &lt; (¬A|C) &nbsp;&nbsp;&nbsp; the denial must lose (1.37)</p>
+<p class="b">\((AB|C') \ge (AB|C)\) &nbsp;&nbsp;&nbsp; the pair never gets less plausible (1.36)</p>
+<p class="b">\((\lnot A|C') < (\lnot A|C)\) &nbsp;&nbsp;&nbsp; the denial must lose (1.37)</p>
 </div>
 </div>
 </div>
-<p class="note">Add continuity: if A|C moves only infinitesimally, so do AB|C and ¬A|C. Where these requirements are actually used, and why, is shown in Chapter 2.</p>
+<p class="note">Add continuity: if \(A|C\) moves only infinitesimally, so do \(AB|C\) and \(\lnot A|C\). Where these requirements are actually used, and why, is shown in Chapter 2.</p>
 <p class="footer">Jaynes, §1.7 · equations (1.29) to (1.38)</p>
 <aside>Spells out what "qualitative correspondence with common sense" means in formulas. Only the sense of direction is fixed. These conditions, together with continuity, are what Chapter 2 uses to pin down the functional equations.</aside>
 </section>
@@ -577,7 +600,7 @@ body { background: #0E1626; overflow: hidden; }
 <div class="card">
 <p class="t">Watch for</p>
 <ul>
-<li>“Implies” means A = AB, never deducibility</li>
+<li>“Implies” means \(A = AB\), never deducibility</li>
 <li>Logical links are not causal links</li>
 <li>The mind projection fallacy, everywhere</li>
 </ul>

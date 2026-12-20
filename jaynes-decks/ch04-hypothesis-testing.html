@@ -9,6 +9,25 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400..700&amp;display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&amp;display=swap">
+<!-- KaTeX renders the TeX between \( \) (inline) and \[ \] (display); pinned version with SRI. -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css" integrity="sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js" integrity="sha384-a1WQdjRj162i159OYq041X6I4K8NenkrI09LlPmiHg0YOb7CR+wJOraXwK9abpnE" crossorigin="anonymous"></script>
+<script>
+// Called once auto-render has loaded: typeset, then keep punctuation that follows inline math on the same line.
+function renderMath() {
+  renderMathInElement(document.body, {
+    delimiters: [{left: '\\[', right: '\\]', display: true}, {left: '\\(', right: '\\)', display: false}],
+    ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code', 'option', 'aside'], throwOnError: false});
+  document.querySelectorAll('.katex').forEach(k => {
+    const m = k.parentElement.matches('span:not([class])') && k.parentElement.childNodes.length === 1 ? k.parentElement : k;
+    const t = m.nextSibling;
+    if (!t || t.nodeType !== 3 || !/^[,.;:)\]?!]/.test(t.data)) return;
+    const w = document.createElement('span'); w.style.whiteSpace = 'nowrap';
+    m.replaceWith(w); w.append(m, t.data[0]); t.data = t.data.slice(1);
+  });
+}
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/contrib/auto-render.min.js" integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous" onload="renderMath()"></script>
 <style>
 /* ---- deck.css (shared look) ---- */
 body { font-family: 'IBM Plex Sans', Arial, sans-serif; color: #1C2433; }
@@ -175,6 +194,10 @@ body { background: #0E1626; overflow: hidden; }
 .list li.cur a { color: #B8622A; font-weight: 600; }
 .list .keys { margin-top: 28px; color: #8E9AAD; font-size: 15px; }
 .list kbd { background: #1E3050; border: 1px solid #3A4D70; border-radius: 4px; padding: 1px 6px; font: inherit; }
+.katex { font-size: 1.08em; }
+.eq .katex-display { margin: 0; text-align: inherit; }
+.eq .katex { font-size: 0.9em; }
+.eq .katex-display > .katex { text-align: inherit; }
 </style>
 </head>
 <body>
@@ -231,12 +254,12 @@ body { background: #0E1626; overflow: hidden; }
 </div>
 <div class="eqbox hi" style="width:1664px">
 <p class="cap">The fundamental principle of all probabilistic inference (4.1)</p>
-<p class="eq">To judge the truth or falsity of A, calculate P(A|E₁E₂⋯), conditional on all the evidence at hand.</p>
+<p class="eq">To judge the truth or falsity of A, calculate \(P(A|E_1E_2\cdots)\), conditional on all the evidence at hand.</p>
 </div>
 <div class="row">
 <div class="card">
 <p class="t">Honesty means all the evidence</p>
-<p class="b">Taking an arbitrarily chosen subset either ignores evidence we have or presumes evidence we do not have. So some information X is always available: at the least, everything since the robot left the factory. Nothing is “absolute”; inferences take the form P(A|DX).</p>
+<p class="b">Taking an arbitrarily chosen subset either ignores evidence we have or presumes evidence we do not have. So some information X is always available: at the least, everything since the robot left the factory. Nothing is “absolute”; inferences take the form \(P(A|DX)\).</p>
 </div>
 <div class="card tl">
 <p class="t">“Prior” is logical, not temporal</p>
@@ -258,14 +281,14 @@ body { background: #0E1626; overflow: hidden; }
 <div class="row">
 <div class="col grow" style="gap:20px">
 <div class="eqbox">
-<p class="cap">X = prior information, H = a hypothesis to be tested, D = the data; the product rule (4.2)</p>
-<p class="eq">P(DH|X) = P(D|HX) P(H|X) = P(H|DX) P(D|X)</p>
+<p class="cap">\(X = {}\) prior information, \(H = {}\) a hypothesis to be tested, \(D = {}\) the data; the product rule (4.2)</p>
+<p class="eq">\[P(DH|X) = P(D|HX)\, P(H|X) = P(H|DX)\, P(D|X)\]</p>
 </div>
 <div class="eqbox hi">
 <p class="cap">Solved for the posterior probability of H (4.3), the same mathematics as (3.50) to (3.51)</p>
-<p class="eq big">P(H|DX) = P(H|X) · P(D|HX) / P(D|X)</p>
+<p class="eq big">\[P(H|DX) = P(H|X)\, \frac{P(D|HX)}{P(D|X)}\]</p>
 </div>
-<p class="note">Reading P(D|HX) with H fixed and D varying, it is the sampling distribution of Chapter 3. With D fixed and H varying, it is the <b>likelihood</b> L(H): not a probability for H, but a dimensionless function that becomes one after multiplication by a prior and a normalization. Constant factors in it are irrelevant.</p>
+<p class="note">Reading \(P(D|HX)\) with H fixed and D varying, it is the sampling distribution of Chapter 3. With D fixed and H varying, it is the <b>likelihood</b> \(L(H)\): not a probability for H, but a dimensionless function that becomes one after multiplication by a prior and a normalization. Constant factors in it are irrelevant.</p>
 </div>
 <div class="col" style="width:600px; flex:none; gap:20px">
 <div class="card tl">
@@ -289,16 +312,16 @@ body { background: #0E1626; overflow: hidden; }
 <div class="row">
 <div class="col grow" style="gap:20px">
 <div class="eqbox">
-<p class="cap">Divide (4.3) for H by the same for ¬H; P(D|X) drops out. Odds on H (4.6), updated by a likelihood ratio (4.7)</p>
-<p class="eq">O(H|DX) = O(H|X) · P(D|HX) / P(D|¬HX)</p>
+<p class="cap">Divide (4.3) for H by the same for ¬H; \(P(D|X)\) drops out. Odds on H (4.6), updated by a likelihood ratio (4.7)</p>
+<p class="eq">\[O(H|DX) = O(H|X)\, \frac{P(D|HX)}{P(D|\lnot HX)}\]</p>
 </div>
 <div class="eqbox hi">
 <p class="cap">Evidence for H, in decibels (4.8), (4.9): terms now add</p>
-<p class="eq">e(H|DX) ≡ 10 log₁₀ O(H|DX) = e(H|X) + 10 log₁₀ [P(D|HX)/P(D|¬HX)]</p>
+<p class="eq">\[e(H|DX) \equiv 10 \log_{10} O(H|DX) = e(H|X) + 10 \log_{10} \frac{P(D|HX)}{P(D|\lnot HX)}\]</p>
 </div>
 <div class="eqbox">
 <p class="cap">Several logically independent pieces of data, given HX and given ¬HX (4.13)</p>
-<p class="eq">e(H|DX) = e(H|X) + 10 Σᵢ log₁₀ [P(Dᵢ|HX)/P(Dᵢ|¬HX)]</p>
+<p class="eq">\[e(H|DX) = e(H|X) + 10 \sum_i \log_{10} \frac{P(D_i|HX)}{P(D_i|\lnot HX)}\]</p>
 </div>
 </div>
 <div class="col" style="width:560px; flex:none; gap:16px">
@@ -353,12 +376,12 @@ body { background: #0E1626; overflow: hidden; }
 <div class="row">
 <div class="col grow" style="gap:20px">
 <div class="eqbox">
-<p class="cap">Data D = D₁D₂D₃⋯ (4.10); the likelihood ratio expands by the product rule (4.11)</p>
-<p class="eq">e(H|DX) = e(H|X) + 10 log₁₀ [P(D₁|HX)/P(D₁|¬HX)] + 10 log₁₀ [P(D₂|D₁HX)/P(D₂|D₁¬HX)] + ⋯</p>
+<p class="cap">Data \(D = D_1D_2D_3\cdots\) (4.10); the likelihood ratio expands by the product rule (4.11)</p>
+<p class="eq">\[\begin{aligned} e(H|DX) = e(H|X) &+ 10 \log_{10} \frac{P(D_1|HX)}{P(D_1|\lnot HX)} \\ &+ 10 \log_{10} \frac{P(D_2|D_1HX)}{P(D_2|D_1\lnot HX)} + \cdots \end{aligned}\]</p>
 </div>
 <div class="eqbox hi">
-<p class="cap">When knowledge of D₁ does not change the probability of D₂ (4.12), one says D₁ and D₂ are “independent”</p>
-<p class="eq">P(D₂|D₁HX) = P(D₂|HX)</p>
+<p class="cap">When knowledge of \(D_1\) does not change the probability of \(D_2\) (4.12), one says \(D_1\) and \(D_2\) are “independent”</p>
+<p class="eq">\[P(D_2|D_1HX) = P(D_2|HX)\]</p>
 </div>
 <p class="note">A semantic confusion: in common language “independence” of events implies physical, causal independence. What is meant here is <b>logical</b> independence of the probabilities the robot assigns. Neither kind implies the other.</p>
 </div>
@@ -389,21 +412,21 @@ body { background: #0E1626; overflow: hidden; }
 </div>
 <div class="card tl">
 <p class="t">Two hypotheses, by indifference</p>
-<p class="b">A ≡ bad batch (1/3 defective), B ≡ good batch (1/6). ¬A = B (4.14). P(A|X) = 1/11, so e(A|X) = 10 log₁₀(1/10) = −10 db (4.15), and e(B|X) = +10 db.</p>
+<p class="b">\(A \equiv{}\) bad batch (1/3 defective), \(B \equiv{}\) good batch (1/6). \(\lnot A = B\) (4.14). \(P(A|X) = 1/11\), so \(e(A|X) = 10 \log_{10}(1/10) = -10\) db (4.15), and \(e(B|X) = +10\) db.</p>
 </div>
 </div>
 <div class="col grow" style="gap:20px">
 <div class="eqbox">
 <p class="cap">Sampling probabilities (4.17), (4.18); a bad widget adds (4.19), a good one adds (4.21)</p>
-<p class="eq">10 log₁₀ [(1/3)/(1/6)] = +3 db &nbsp;&nbsp;&nbsp;&nbsp; 10 log₁₀ [(2/3)/(5/6)] = −0.97 ≈ −1 db</p>
+<p class="eq">\[10 \log_{10} \frac{1/3}{1/6} = +3\ \text{db} \qquad 10 \log_{10} \frac{2/3}{5/6} = -0.97 \approx -1\ \text{db}\]</p>
 </div>
 <div class="eqbox hi">
 <p class="cap">After n_b bad and n_g good widgets, with N large so the binomial applies (4.22)</p>
-<p class="eq big">e(A|DX) = e(A|X) + 3 n_b − n_g</p>
+<p class="eq big">\[e(A|DX) = e(A|X) + 3 n_b - n_g\]</p>
 </div>
 <div class="eqbox">
 <p class="cap">Threshold: the sample fraction of bad ones at which no evidence accumulates either way (4.24), (4.25)</p>
-<p class="eq">f_b > 1/4 favours A; exactly, f_t = log(5/4) / [log 2 + log(5/4)] = 0.2435</p>
+<p class="eq">\(f_b > 1/4\) favours A; exactly, \(\displaystyle f_t = \frac{\log(5/4)}{\log 2 + \log(5/4)} = 0.2435\)</p>
 </div>
 </div>
 </div>
@@ -432,7 +455,7 @@ body { background: #0E1626; overflow: hidden; }
 <p class="lbl" style="left:440px; top:280px; width:60px">6</p>
 <p class="lbl" style="left:850px; top:280px; width:60px">12</p>
 </div>
-<p class="small">e(A|DX) in db for the sequence B G B G G B G B G G G B. Twelve widgets, five bad: −10 + 15 − 7 = −2 db (4.23); the probability of a bad batch rises from 0.09 to about 0.4.</p>
+<p class="small">\(e(A|DX)\) in db for the sequence B G B G G B G B G G G B. Twelve widgets, five bad: −10 + 15 − 7 = −2 db (4.23); the probability of a bad batch rises from 0.09 to about 0.4.</p>
 </div>
 <div class="col grow" style="gap:20px">
 <div class="card hi">
@@ -457,18 +480,18 @@ body { background: #0E1626; overflow: hidden; }
 <div class="col grow" style="gap:20px">
 <div class="eqbox">
 <p class="cap">n mutually exclusive, exhaustive hypotheses (4.26), m data sets; the numerator usually factors (4.28)</p>
-<p class="eq">O(Hᵢ|D₁⋯Dₘ X) = O(Hᵢ|X) · P(D₁⋯Dₘ|HᵢX) / P(D₁⋯Dₘ|¬HᵢX)</p>
+<p class="eq">\[O(H_i|D_1 \cdots D_m X) = O(H_i|X)\, \frac{P(D_1 \cdots D_m|H_iX)}{P(D_1 \cdots D_m|\lnot H_iX)}\]</p>
 </div>
 <div class="eqbox hi">
-<p class="cap">Exercise 4.1: if the denominator also factored (4.29) with n > 2, at most one Dⱼ could update Hᵢ at all</p>
-<p class="eq">P(D₁⋯Dₘ|¬HᵢX) = Πⱼ P(Dⱼ|¬HᵢX) &nbsp;&nbsp; only trivially</p>
+<p class="cap">Exercise 4.1: if the denominator also factored (4.29) with \(n > 2\), at most one \(D_j\) could update \(H_i\) at all</p>
+<p class="eq">\[P(D_1 \cdots D_m|\lnot H_iX) = \prod_j P(D_j|\lnot H_iX) \qquad \text{only trivially}\]</p>
 </div>
-<p class="note">Given ¬Hᵢ, several alternatives remain, and the data are not logically independent of each other: each datum shifts which alternative is most plausible. Those who confuse logical with causal independence suppose (4.29) always holds when no Dᵢ physically influences another, and this semantic confusion leads to serious numerical errors (Glymour 1985; Johnson 1985).</p>
+<p class="note">Given \(\lnot H_i\), several alternatives remain, and the data are not logically independent of each other: each datum shifts which alternative is most plausible. Those who confuse logical with causal independence suppose (4.29) always holds when no \(D_i\) physically influences another, and this semantic confusion leads to serious numerical errors (Glymour 1985; Johnson 1985).</p>
 </div>
 <div class="col" style="width:620px; flex:none; gap:20px">
 <div class="card tl">
 <p class="t">Pairwise comparison still works</p>
-<p class="b">Pick two hypotheses and compare only them: the binary case returns. With A₁ as a null hypothesis, if A₅ is favoured by 22.3 db and A₇ by 31.9 db, then A₇ beats A₅ by 9.6 db. But the absolute status of any hypothesis against the whole class still needs the full calculation.</p>
+<p class="b">Pick two hypotheses and compare only them: the binary case returns. With \(A_1\) as a null hypothesis, if \(A_5\) is favoured by 22.3 db and \(A_7\) by 31.9 db, then \(A_7\) beats \(A_5\) by 9.6 db. But the absolute status of any hypothesis against the whole class still needs the full calculation.</p>
 </div>
 <div class="card">
 <p class="t">And it should not hold</p>
@@ -488,7 +511,7 @@ body { background: #0E1626; overflow: hidden; }
 <div class="row">
 <div class="card">
 <p class="t">What the binary test says</p>
-<p class="b">By (4.22), fifty bad widgets give +150 db, so e(A|DX) = +140 db: a bad batch with probability differing from 1 by one part in 10¹⁴. Common sense refuses. Fifty of fifty is not a box where one in three are bad.</p>
+<p class="b">By (4.22), fifty bad widgets give +150 db, so \(e(A|DX) = +140\) db: a bad batch with probability differing from 1 by one part in \(10^{14}\). Common sense refuses. Fifty of fifty is not a box where one in three are bad.</p>
 </div>
 <div class="card">
 <p class="t">What should have been in its memory</p>
@@ -501,7 +524,7 @@ body { background: #0E1626; overflow: hidden; }
 </div>
 <div class="eqbox" style="width:1664px">
 <p class="cap">The hint: a third hypothesis, held in abeyance (4.31), (4.32)</p>
-<p class="eq">C ≡ the machine went entirely wrong, 99% defective; &nbsp; P(C|X) = 10⁻⁶, so e(C|X) = −60 db; A at −10 db, B at +10 db</p>
+<p class="eq">\(C \equiv{}\) the machine went entirely wrong, 99% defective; \(\ P(C|X) = 10^{-6}\), so \(e(C|X) = -60\) db; A at −10 db, B at +10 db</p>
 </div>
 <p class="footer">Jaynes, §4.4 · equations (4.31), (4.32)</p>
 <aside>Jaynes states X here not as a verbal statement but by listing the probabilities, conditional on X, of every proposition used in the problem. That is everything about X relevant to the robot's mathematical problem, and it answers the Chapter 1 question of how the robot is made cognizant of meaning: it need not be.</aside>
@@ -542,11 +565,11 @@ body { background: #0E1626; overflow: hidden; }
 <div class="col grow" style="gap:20px">
 <div class="card hi">
 <p class="t">The A curve turns around</p>
-<p class="b">A rises 3 db per bad widget until C catches up with B. At m = 7 it peaks at +10 db and falls: A is now tested against C, not B.</p>
+<p class="b">A rises 3 db per bad widget until C catches up with B. At \(m = 7\) it peaks at +10 db and falls: A is now tested against C, not B.</p>
 </div>
 <div class="card">
 <p class="t">C climbs out of the grave</p>
-<p class="b">From −60 db, each bad widget adds 7.73 db, then 4.73 db for m > 5. Eleven in a row put it past 0 db.</p>
+<p class="b">From −60 db, each bad widget adds 7.73 db, then 4.73 db for \(m > 5\). Eleven in a row put it past 0 db.</p>
 </div>
 <div class="card tl">
 <p class="t">B does not notice at first</p>
@@ -578,11 +601,11 @@ body { background: #0E1626; overflow: hidden; }
 </div>
 <div class="card tl">
 <p class="t">Threshold of skepticism</p>
-<p class="b">As m → ∞ with f = m_b/m fixed, e(C|DX) → +∞ if f > f_t and → −∞ if f < f_t. The exact threshold is f_t = 0.793951, above 2/3 (Exercise 4.2).</p>
+<p class="b">As \(m \to \infty\) with \(f = m_b/m\) fixed, \(e(C|DX) \to +\infty\) if \(f > f_t\) and \(\to -\infty\) if \(f < f_t\). The exact threshold is \(f_t = 0.793951\), above 2/3 (Exercise 4.2).</p>
 </div>
 </div>
 </div>
-<p class="note">Exercise 4.3 asks for a robot skeptical of unexpectedly low bad counts too: a fraction tending to 1/4, the binary threshold, should eventually make us doubt both A and B, but intuition says it takes far more than ten tests. Does a hypothesis F with P(bad|FX) ≈ 1/4 reproduce that?</p>
+<p class="note">Exercise 4.3 asks for a robot skeptical of unexpectedly low bad counts too: a fraction tending to 1/4, the binary threshold, should eventually make us doubt both A and B, but intuition says it takes far more than ten tests. Does a hypothesis F with \(P(\text{bad}|FX) \approx 1/4\) reproduce that?</p>
 <p class="footer">Jaynes, §4.4 · Fig. 4.2 · Exercises 4.2, 4.3</p>
 <aside>Exercise 4.2 generalizes: with prior probability x for C and a bad fraction y under C, find the threshold f(x, y) in closed form and compare its behaviour with common sense. Jaynes's standing advice: get an analytic solution first; failing that, write a short program and print tables or graphs.</aside>
 </section>
@@ -602,13 +625,13 @@ body { background: #0E1626; overflow: hidden; }
 </div>
 <div class="card tl">
 <p class="t">Improbable, not merely possible</p>
-<p class="b">If the critical level demands e(A|DX) ≥ 20 db, then P(A|DX) > 0.99 and all alternatives together have less than 0.01. Few would hesitate.</p>
+<p class="b">If the critical level demands \(e(A|DX) \ge 20\) db, then \(P(A|DX) > 0.99\) and all alternatives together have less than 0.01. Few would hesitate.</p>
 </div>
 </div>
 <div class="row">
 <div class="card">
 <p class="t">Separation is not enough</p>
-<p class="b">With 1000 alternatives and A 20 db ahead of the best of them, A beats any one alternative 100 : 1 and is the best choice if we must choose now. But the class of alternatives as a whole is about as probable as A. The value of e(A|DX) warns us; we need not be surprised.</p>
+<p class="b">With 1000 alternatives and A 20 db ahead of the best of them, A beats any one alternative 100 : 1 and is the best choice if we must choose now. But the class of alternatives as a whole is about as probable as A. The value of \(e(A|DX)\) warns us; we need not be surprised.</p>
 </div>
 <div class="card">
 <p class="t">No zealot can sample his way to a false conclusion</p>
@@ -626,14 +649,14 @@ body { background: #0E1626; overflow: hidden; }
 <div class="row">
 <div class="col grow" style="gap:20px">
 <div class="eqbox">
-<p class="cap">For a real parameter f, the discrete propositions F′ ≡ (f ≤ q) and F″ ≡ (f > q) define a monotonic function (4.50), (4.51)</p>
-<p class="eq">G(q) ≡ P(F′|Y)</p>
+<p class="cap">For a real parameter \(f\), the discrete propositions \(F' \equiv (f \le q)\) and \(F'' \equiv (f > q)\) define a monotonic function (4.50), (4.51)</p>
+<p class="eq">\[G(q) \equiv P(F'|Y)\]</p>
 </div>
 <div class="eqbox hi">
-<p class="cap">With A ≡ (f ≤ a), B ≡ (f ≤ b), W ≡ (a < f ≤ b): B = A + W, mutually exclusive, so the sum rule gives (4.53) to (4.55)</p>
-<p class="eq">P(a < f ≤ b|Y) = G(b) − G(a) = ∫ₐᵇ df g(f)</p>
+<p class="cap">With \(A \equiv (f \le a)\), \(B \equiv (f \le b)\), \(W \equiv (a < f \le b)\): \(B = A + W\), mutually exclusive, so the sum rule gives (4.53) to (4.55)</p>
+<p class="eq">\[P(a < f \le b|Y) = G(b) - G(a) = \int_a^b df\, g(f)\]</p>
 </div>
-<p class="note">g(f) = G′(f) is the probability distribution function, or probability density function, pdf, for f; G is its cumulative distribution function. The rules were applied only to discrete propositions in finite sets, so Cox’s theorems still protect us. Operate directly on infinite sets and that protection is lost: “we can then derive sense and nonsense with equal ease.”</p>
+<p class="note">\(g(f) = G'(f)\) is the probability distribution function, or probability density function, pdf, for \(f\); \(G\) is its cumulative distribution function. The rules were applied only to discrete propositions in finite sets, so Cox’s theorems still protect us. Operate directly on infinite sets and that protection is lost: “we can then derive sense and nonsense with equal ease.”</p>
 </div>
 <div class="col" style="width:600px; flex:none; gap:20px">
 <div class="card hi">
@@ -642,7 +665,7 @@ body { background: #0E1626; overflow: hidden; }
 </div>
 <div class="card tl">
 <p class="t">f is not really continuous anyway</p>
-<p class="b">A machine makes finitely many widgets, say 10⁸, so f is a multiple of 10⁻⁸. The continuous treatment is an approximation to the exact finite theory. Real data are digitized too.</p>
+<p class="b">A machine makes finitely many widgets, say \(10^8\), so \(f\) is a multiple of \(10^{-8}\). The continuous treatment is an approximation to the exact finite theory. Real data are digitized too.</p>
 </div>
 </div>
 </div>
@@ -657,22 +680,22 @@ body { background: #0E1626; overflow: hidden; }
 <div class="row">
 <div class="col grow" style="gap:20px">
 <div class="eqbox">
-<p class="cap">A ≡ the bad fraction lies in (f, f + df), with prior g(f|X) df; D ≡ N widgets tested, n bad; given f the trials are independent (4.63)</p>
-<p class="eq">P(D|H_f X) = f ⁿ (1 − f)ᴺ⁻ⁿ</p>
+<p class="cap">\(A \equiv{}\) the bad fraction lies in \((f, f + df)\), with prior \(g(f|X)\, df\); \(D \equiv N\) widgets tested, \(n\) bad; given \(f\) the trials are independent (4.63)</p>
+<p class="eq">\[P(D|H_f X) = f^n (1 - f)^{N-n}\]</p>
 </div>
 <div class="eqbox hi">
 <p class="cap">The posterior pdf (4.64), the denominator fixed by normalization (4.60)</p>
-<p class="eq big">g(f|DX) = f ⁿ (1 − f)ᴺ⁻ⁿ g(f|X) / ∫₀¹ df f ⁿ (1 − f)ᴺ⁻ⁿ g(f|X)</p>
+<p class="eq big">\[g(f|DX) = \frac{f^n (1 - f)^{N-n}\, g(f|X)}{\int_0^1 df\, f^n (1 - f)^{N-n}\, g(f|X)}\]</p>
 </div>
 <div class="eqbox">
 <p class="cap">The three-hypothesis test is the special case with the prior (4.65)</p>
-<p class="eq">g(f|X) = (10/11)(1 − 10⁻⁶) δ(f − 1/6) + (1/11)(1 − 10⁻⁶) δ(f − 1/3) + 10⁻⁶ δ(f − 99/100)</p>
+<p class="eq">\[\begin{aligned} g(f|X) = {} &\tfrac{10}{11}(1 - 10^{-6})\, \delta(f - \tfrac{1}{6}) + \tfrac{1}{11}(1 - 10^{-6})\, \delta(f - \tfrac{1}{3}) \\ &+ 10^{-6}\, \delta(f - \tfrac{99}{100}) \end{aligned}\]</p>
 </div>
 </div>
 <div class="col" style="width:600px; flex:none; gap:20px">
 <div class="card tl">
-<p class="t">The limit df → 0, taken carefully</p>
-<p class="b">Resolve A into finitely many discrete values (4.61); the sum rule makes P(D|AX) a weighted average of the P(D|AᵢX) (4.62), and as df → 0 it becomes P(D|H_f X). Trivial here; with a second parameter the same step breeds the Borel–Kolmogorov paradox.</p>
+<p class="t">The limit \(df \to 0\), taken carefully</p>
+<p class="b">Resolve A into finitely many discrete values (4.61); the sum rule makes \(P(D|AX)\) a weighted average of the \(P(D|A_iX)\) (4.62), and as \(df \to 0\) it becomes \(P(D|H_f X)\). Trivial here; with a second parameter the same step breeds the Borel–Kolmogorov paradox.</p>
 </div>
 <div class="card">
 <p class="t">The schoolboy and his sums</p>
@@ -691,22 +714,22 @@ body { background: #0E1626; overflow: hidden; }
 <div class="row">
 <div class="col grow" style="gap:20px">
 <div class="eqbox">
-<p class="cap">Knowing only that good and bad widgets are both possible, as Laplace saw 200 years ago: g(f|X) = 1 (4.66), and (4.64) becomes (4.67)</p>
-<p class="eq">g(f|DX) = (N + 1)! / [n! (N − n)!] · f ⁿ (1 − f)ᴺ⁻ⁿ</p>
+<p class="cap">Knowing only that good and bad widgets are both possible, as Laplace saw 200 years ago: \(g(f|X) = 1\) (4.66), and (4.64) becomes (4.67)</p>
+<p class="eq">\[g(f|DX) = \frac{(N + 1)!}{n!\,(N - n)!}\, f^n (1 - f)^{N-n}\]</p>
 </div>
 <div class="eqbox hi">
 <p class="cap">Peak at the observed fraction (4.68); expanding log g about it (4.69) to (4.72), the de Moivre–Laplace theorem</p>
-<p class="eq">f̂ = n/N &nbsp;&nbsp;&nbsp; g(f|DX) ≈ K exp[−(f − f̂)²/2σ²] &nbsp;&nbsp;&nbsp; σ² = f̂(1 − f̂)/N</p>
+<p class="eq">\[\hat f = \frac{n}{N} \qquad g(f|DX) \approx K \exp\Big[-\frac{(f - \hat f)^2}{2\sigma^2}\Big] \qquad \sigma^2 = \frac{\hat f (1 - \hat f)}{N}\]</p>
 </div>
 <div class="row" style="gap:20px">
 <div class="card" style="padding:20px 28px">
-<p class="t">50% in f̂ ± 0.68 σ</p>
+<p class="t">50% in \(\hat f \pm 0.68\, \sigma\)</p>
 </div>
 <div class="card" style="padding:20px 28px">
-<p class="t">90% in f̂ ± 1.65 σ</p>
+<p class="t">90% in \(\hat f \pm 1.65\, \sigma\)</p>
 </div>
 <div class="card" style="padding:20px 28px">
-<p class="t">99% in f̂ ± 2.57 σ</p>
+<p class="t">99% in \(\hat f \pm 2.57\, \sigma\)</p>
 </div>
 </div>
 </div>
@@ -716,8 +739,8 @@ body { background: #0E1626; overflow: hidden; }
 <p class="b">Found by the Rev. Thomas Bayes (1763), hence “Bayesian”. But (4.3) is only the product rule, known to Bernoulli and de Moivre (1718); Laplace (1774) saw its generality and used it on real problems.</p>
 </div>
 <div class="card hi">
-<p class="t">σ is not a property of f</p>
-<p class="b">Intervals shrink as 1/√N. But σ belongs to the robot’s distribution, not to f: a better-informed robot uses a smaller σ. Calling it the “variance of f” is the mind projection fallacy again.</p>
+<p class="t">\(\sigma\) is not a property of \(f\)</p>
+<p class="b">Intervals shrink as \(1/\sqrt{N}\). But \(\sigma\) belongs to the robot’s distribution, not to \(f\): a better-informed robot uses a smaller \(\sigma\). Calling it the “variance of \(f\)” is the mind projection fallacy again.</p>
 </div>
 </div>
 </div>
@@ -732,20 +755,20 @@ body { background: #0E1626; overflow: hidden; }
 <div class="row">
 <div class="card">
 <p class="t">Simple hypothesis</p>
-<p class="b">A, B, C and H_f each fix a sharp value of f: a single point in the parameter space Ω of all values considered possible.</p>
+<p class="b">A, B, C and \(H_f\) each fix a sharp value of \(f\): a single point in the parameter space \(\Omega\) of all values considered possible.</p>
 </div>
 <div class="card hi">
 <p class="t">Compound hypothesis</p>
-<p class="b">We only care whether f lies in a subset Ω₁ ⊂ Ω, say f > 0.1 means stop and readjust the machine. The particular value is uninteresting: f has become a nuisance parameter.</p>
+<p class="b">We only care whether \(f\) lies in a subset \(\Omega_1 \subset \Omega\), say \(f > 0.1\) means stop and readjust the machine. The particular value is uninteresting: f has become a nuisance parameter.</p>
 </div>
 <div class="card tl">
 <p class="t">The question is trivial</p>
-<p class="b">(4.3) applies to any H, simple or not. Different intervals df are mutually exclusive, so the sum rule becomes an integral over Ω₁.</p>
+<p class="b">(4.3) applies to any H, simple or not. Different intervals \(df\) are mutually exclusive, so the sum rule becomes an integral over \(\Omega_1\).</p>
 </div>
 </div>
 <div class="eqbox hi" style="width:1664px">
 <p class="cap">The nuisance parameter removed by integrating it out of (4.64) (4.73); with a uniform prior, the incomplete beta function (4.74)</p>
-<p class="eq">P(Ω₁|DX) = ∫_{Ω₁} df f ⁿ (1 − f)ᴺ⁻ⁿ g(f|X) / ∫_Ω df f ⁿ (1 − f)ᴺ⁻ⁿ g(f|X)</p>
+<p class="eq">\[P(\Omega_1|DX) = \frac{\int_{\Omega_1} df\, f^n (1 - f)^{N-n}\, g(f|X)}{\int_{\Omega} df\, f^n (1 - f)^{N-n}\, g(f|X)}\]</p>
 </div>
 <p class="note">For any composite hypothesis, apply principle (4.1): sum or integrate out, with respect to appropriate priors, whatever nuisance parameters it contains. One principle tests any number of hypotheses, simple or compound, in the light of the data and the prior information.</p>
 <p class="footer">Jaynes, §4.7 · equations (4.73), (4.74)</p>

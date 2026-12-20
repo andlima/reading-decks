@@ -9,6 +9,25 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400..700&amp;display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&amp;display=swap">
+<!-- KaTeX renders the TeX between \( \) (inline) and \[ \] (display); pinned version with SRI. -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css" integrity="sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js" integrity="sha384-a1WQdjRj162i159OYq041X6I4K8NenkrI09LlPmiHg0YOb7CR+wJOraXwK9abpnE" crossorigin="anonymous"></script>
+<script>
+// Called once auto-render has loaded: typeset, then keep punctuation that follows inline math on the same line.
+function renderMath() {
+  renderMathInElement(document.body, {
+    delimiters: [{left: '\\[', right: '\\]', display: true}, {left: '\\(', right: '\\)', display: false}],
+    ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code', 'option', 'aside'], throwOnError: false});
+  document.querySelectorAll('.katex').forEach(k => {
+    const m = k.parentElement.matches('span:not([class])') && k.parentElement.childNodes.length === 1 ? k.parentElement : k;
+    const t = m.nextSibling;
+    if (!t || t.nodeType !== 3 || !/^[,.;:)\]?!]/.test(t.data)) return;
+    const w = document.createElement('span'); w.style.whiteSpace = 'nowrap';
+    m.replaceWith(w); w.append(m, t.data[0]); t.data = t.data.slice(1);
+  });
+}
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/contrib/auto-render.min.js" integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous" onload="renderMath()"></script>
 <style>
 /* ---- deck.css (shared look) ---- */
 body { font-family: 'IBM Plex Sans', Arial, sans-serif; color: #1C2433; }
@@ -153,6 +172,10 @@ body { background: #0E1626; overflow: hidden; }
 .list li.cur a { color: #B8622A; font-weight: 600; }
 .list .keys { margin-top: 28px; color: #8E9AAD; font-size: 15px; }
 .list kbd { background: #1E3050; border: 1px solid #3A4D70; border-radius: 4px; padding: 1px 6px; font: inherit; }
+.katex { font-size: 1.08em; }
+.eq .katex-display { margin: 0; text-align: inherit; }
+.eq .katex { font-size: 0.9em; }
+.eq .katex-display > .katex { text-align: inherit; }
 </style>
 </head>
 <body>
@@ -218,7 +241,7 @@ body { background: #0E1626; overflow: hidden; }
 </div>
 <div class="row">
 <div class="eqbox hi" style="flex:1">
-<p class="eq">(AB|C) = F[(B|C), (A|BC)]</p>
+<p class="eq">\[(AB|C) = F\big[(B|C),\, (A|BC)\big]\]</p>
 <p class="cap">(2.1). A|C and B|A are not needed: once B is known, what A looked like without B is irrelevant. If B is false, AB is false whatever A does.</p>
 </div>
 <div class="card">
@@ -238,16 +261,16 @@ body { background: #0E1626; overflow: hidden; }
 <div class="row">
 <div class="eqbox" style="flex:1">
 <p class="cap">Treat BC as one proposition, then expand it</p>
-<p class="eq">(ABC|D) = F[ F[(C|D), (B|CD)], (A|BCD) ]</p>
+<p class="eq">\[(ABC|D) = F\big[F[(C|D), (B|CD)],\, (A|BCD)\big]\]</p>
 </div>
 <div class="eqbox" style="flex:1">
 <p class="cap">Treat AB as one proposition instead</p>
-<p class="eq">(ABC|D) = F[ (C|D), F[(B|CD), (A|BCD)] ]</p>
+<p class="eq">\[(ABC|D) = F\big[(C|D),\, F[(B|CD), (A|BCD)]\big]\]</p>
 </div>
 </div>
 <x-shape kind="arrow-down" class="varrow"></x-shape>
 <div class="eqbox hi">
-<p class="eq big">F[F(x, y), z] = F[x, F(y, z)]</p>
+<p class="eq big">\[F[F(x, y), z] = F[x, F(y, z)]\]</p>
 <p class="cap">(2.13), the associativity equation. Abel (1826) first; Aczél (1966) lists 98 references and proves the general solution in 11 pages without differentiability; Cox (1961) gives the short proof used here, assuming F differentiable.</p>
 </div>
 <div class="row">
@@ -269,23 +292,23 @@ body { background: #0E1626; overflow: hidden; }
 <h2>The product rule, and what common sense adds to w</h2>
 </div>
 <div class="eqbox hi">
-<p class="eq big">w(AB|C) = w(A|BC) w(B|C) = w(B|AC) w(A|C)</p>
+<p class="eq big">\[w(AB|C) = w(A|BC)\, w(B|C) = w(B|AC)\, w(A|C)\]</p>
 <p class="cap">(2.28). Necessary for consistency in the sense of IIIa, and also sufficient: every way of expanding (ABCDEFG|H) by successive partitions gives the same result.</p>
 </div>
 <div class="row">
 <div class="card">
 <p class="t">Certainty</p>
-<p class="b">If A is certain given C, then AB and B are the same proposition in that logical environment, so w(B|C) = w(A|C) w(B|C) for every B.</p>
-<p class="eq left" style="font-size:34px">certainty ⇔ w = 1</p>
+<p class="b">If A is certain given C, then AB and B are the same proposition in that logical environment, so \(w(B|C) = w(A|C)\, w(B|C)\) for every B.</p>
+<p class="eq left" style="font-size:34px">certainty \(\iff w = 1\)</p>
 </div>
 <div class="card">
 <p class="t">Impossibility</p>
-<p class="b">If A is impossible given C, then AB is too, so w(A|C) = w(A|C) w(B|C) for every B. Only 0 or +∞ work; −∞ is excluded by continuity.</p>
-<p class="eq left" style="font-size:34px">impossibility ⇔ w = 0, by convention</p>
+<p class="b">If A is impossible given C, then AB is too, so \(w(A|C) = w(A|C)\, w(B|C)\) for every B. Only \(0\) or \(+\infty\) work; \(-\infty\) is excluded by continuity.</p>
+<p class="eq left" style="font-size:34px">impossibility \(\iff w = 0\), by convention</p>
 </div>
 <div class="card tl">
 <p class="t">What w is so far</p>
-<p class="b">Positive, continuous, monotonic, running from 0 (impossible) to 1 (certain). Between those limits it is still completely arbitrary. The choice 0 ≤ w ≤ 1 loses nothing: w₂ = 1/w₁ would do equally well with equations of a less familiar form.</p>
+<p class="b">Positive, continuous, monotonic, running from 0 (impossible) to 1 (certain). Between those limits it is still completely arbitrary. The choice \(0 \le w \le 1\) loses nothing: \(w_2 = 1/w_1\) would do equally well with equations of a less familiar form.</p>
 </div>
 </div>
 <p class="footer">Jaynes, §2.1 · equations (2.28) to (2.35)</p>
@@ -299,26 +322,26 @@ body { background: #0E1626; overflow: hidden; }
 <div class="row">
 <div class="col" style="width:760px">
 <div class="eqbox">
-<p class="eq">w(¬A|B) = S[ w(A|B) ]</p>
-<p class="cap">(2.36). Some relation must exist, since A¬A is always false and A + ¬A always true. Common sense: S continuous, monotonic decreasing, S(0) = 1, S(1) = 0.</p>
+<p class="eq">\[w(\lnot A|B) = S\big[w(A|B)\big]\]</p>
+<p class="cap">(2.36). Some relation must exist, since A¬A is always false and A + ¬A always true. Common sense: \(S\) continuous, monotonic decreasing, \(S(0) = 1\), \(S(1) = 0\).</p>
 </div>
 <div class="eqbox">
-<p class="eq">x S[ S(y) / x ] = y S[ S(x) / y ]</p>
-<p class="cap">(2.45). Forced by writing the product rule for AB and for A¬B and demanding they agree for all A, B, C, in particular for B = AD. Special case y = 1: S[S(x)] = x, S is self-reciprocal.</p>
+<p class="eq">\[x\, S\!\left[\frac{S(y)}{x}\right] = y\, S\!\left[\frac{S(x)}{y}\right]\]</p>
+<p class="cap">(2.45). Forced by writing the product rule for AB and for A¬B and demanding they agree for all A, B, C, in particular for \(B = AD\). Special case \(y = 1\): \(S[S(x)] = x\), \(S\) is self-reciprocal.</p>
 </div>
 </div>
 <div class="col grow">
 <div class="eqbox hi">
-<p class="eq big">S(x) = (1 − xᵐ)^(1/m)</p>
-<p class="cap">(2.58), the most general solution with S(0) = 1; it then satisfies S(1) = 0 on its own. Cox (1946) first, Aczél (1966) without differentiability. Any 0 &lt; m &lt; ∞.</p>
+<p class="eq big">\[S(x) = (1 - x^m)^{1/m}\]</p>
+<p class="cap">(2.58), the most general solution with \(S(0) = 1\); it then satisfies \(S(1) = 0\) on its own. Cox (1946) first, Aczél (1966) without differentiability. Any \(0 < m < \infty\).</p>
 </div>
 <div class="eqbox">
-<p class="eq">wᵐ(A|B) + wᵐ(¬A|B) = 1</p>
+<p class="eq">\[w^m(A|B) + w^m(\lnot A|B) = 1\]</p>
 <p class="cap">(2.60). The same function w that obeys the product rule must also obey this sum rule.</p>
 </div>
 </div>
 </div>
-<p class="note">The hard part of the derivation is the asymptotic analysis of S near 1 (equations 2.47 to 2.57), which shows that the shape of the curve y = S(x) is already determined by what (2.45) says infinitesimally above it.</p>
+<p class="note">The hard part of the derivation is the asymptotic analysis of \(S\) near 1 (equations 2.47 to 2.57), which shows that the shape of the curve \(y = S(x)\) is already determined by what (2.45) says infinitesimally above it.</p>
 <p class="footer">Jaynes, §2.2 · equations (2.36) to (2.60)</p>
 <aside>The second functional equation. Its solution is a one-parameter family, but the parameter m turns out to be harmless, as the next slide shows. The domain of validity of (2.45) is the region on or above the curve y = S(x) in the unit square.</aside>
 </section>
@@ -330,24 +353,24 @@ body { background: #0E1626; overflow: hidden; }
 <div class="row">
 <div class="eqbox" style="flex:1">
 <p class="cap">Product rule (2.63)</p>
-<p class="eq big">p(AB|C) = p(A|C) p(B|AC) = p(B|C) p(A|BC)</p>
+<p class="eq big">\[p(AB|C) = p(A|C)\, p(B|AC) = p(B|C)\, p(A|BC)\]</p>
 </div>
 <div class="eqbox" style="width:560px">
 <p class="cap">Sum rule (2.64)</p>
-<p class="eq big">p(A|B) + p(¬A|B) = 1</p>
+<p class="eq big">\[p(A|B) + p(\lnot A|B) = 1\]</p>
 </div>
 </div>
 <div class="row">
 <div class="eqbox" style="flex:1">
 <p class="cap">Generalized sum rule (2.66), by applying both rules repeatedly</p>
-<p class="eq">p(A + B|C) = p(A|C) + p(B|C) − p(AB|C)</p>
+<p class="eq">\[p(A + B|C) = p(A|C) + p(B|C) - p(AB|C)\]</p>
 </div>
 <div class="eqbox" style="flex:1">
-<p class="cap">Mutually exclusive propositions, p(AᵢAⱼ|B) = p(Aᵢ|B) δᵢⱼ (2.85)</p>
-<p class="eq">p(A₁ + ⋯ + Aₘ|B) = Σ p(Aᵢ|B)</p>
+<p class="cap">Mutually exclusive propositions, \(p(A_iA_j|B) = p(A_i|B)\, \delta_{ij}\) (2.85)</p>
+<p class="eq">\[p(A_1 + \cdots + A_m|B) = \sum_{i=1}^{m} p(A_i|B)\]</p>
 </div>
 </div>
-<p class="note">No loss of generality: w was only required to be continuous, monotonic increasing, 0 for impossibility and 1 for certainty. So is wᵐ. The exponent m buys nothing not already in the arbitrariness of w, and p(x) is simply any such function.</p>
+<p class="note">No loss of generality: w was only required to be continuous, monotonic increasing, 0 for impossibility and 1 for certainty. So is \(w^m\). The exponent \(m\) buys nothing not already in the arbitrariness of \(w\), and \(p(x)\) is simply any such function.</p>
 <p class="footer">Jaynes, §2.2 · equations (2.62) to (2.66), (2.85)</p>
 <aside>The central statement of the chapter. Everything else in the book is built from these two rules plus the principle of indifference. Note that (2.85) is what conventional treatments take as an axiom; here it is a theorem.</aside>
 </section>
@@ -358,7 +381,7 @@ body { background: #0E1626; overflow: hidden; }
 </div>
 <div class="row center">
 <div class="card">
-<p class="sym">{A₁, …, Aₙ}</p>
+<p class="sym">\(\{A_1, \dots, A_n\}\)</p>
 <p class="t">The propositions we reason about</p>
 <p class="b">Chapter 1 showed AND and NOT generate every logic function of them. We now have a rule for AB and a rule for ¬A.</p>
 </div>
@@ -376,7 +399,7 @@ body { background: #0E1626; overflow: hidden; }
 </div>
 </div>
 <p class="note">In practice this is almost always more than we need. If the background information fixes the plausibility of a few basic conjunctions, that may be enough for the small corner of the algebra we care about. The point is that no third rule is ever required.</p>
-<p class="small"><b>Exercise 2.1:</b> is there a general formula for p(C|A + B) from the two rules alone? Derive it, or explain why not. <b>Exercise 2.2:</b> for mutually exclusive Aᵢ, show p(C|A₁ + ⋯ + Aₙ, X) is a weighted average of the p(C|AᵢX) with weights p(Aᵢ|X).</p>
+<p class="small"><b>Exercise 2.1:</b> is there a general formula for \(p(C|A + B)\) from the two rules alone? Derive it, or explain why not. <b>Exercise 2.2:</b> for mutually exclusive \(A_i\), show \(p(C|A_1 + \cdots + A_n, X)\) is a weighted average of the \(p(C|A_iX)\) with weights \(p(A_i|X)\).</p>
 <p class="footer">Jaynes, §2.2 · after equation (2.66), and (2.85)</p>
 <aside>Mirrors the Chapter 1 result that conjunction and negation are an adequate set of operations. Here product and sum rules are an adequate set of rules. Exercise 2.1 is a trap: no such general formula exists; Exercise 2.2 is the weighted-average result (2.67).</aside>
 </section>
@@ -389,18 +412,18 @@ body { background: #0E1626; overflow: hidden; }
 <div class="col" style="width:700px">
 <div class="eqbox">
 <p class="cap">Let C stand for the major premise (2.69)</p>
-<p class="eq">C ≡ (A ⇒ B)</p>
+<p class="eq">\[C \equiv (A \Rightarrow B)\]</p>
 </div>
 <div class="eqbox">
 <p class="cap">Then the product rule gives (2.70), (2.71)</p>
-<p class="eq">p(B|AC) = p(AB|C) / p(A|C) = 1</p>
-<p class="eq">p(A|¬BC) = p(A¬B|C) / p(¬B|C) = 0</p>
+<p class="eq">\[p(B|AC) = \frac{p(AB|C)}{p(A|C)} = 1\]</p>
+<p class="eq">\[p(A|\lnot BC) = \frac{p(A\lnot B|C)}{p(\lnot B|C)} = 0\]</p>
 </div>
 </div>
 <div class="col grow">
 <div class="card">
 <p class="t">The strong syllogisms, exactly</p>
-<p class="b">“A ⇒ B, A true, so B true” and “A ⇒ B, B false, so A false” are the two equations on the left, with plausibility 1 and 0. The sum rule at p → 0 or 1 is the primitive postulate of Aristotelian logic: if A is true, ¬A is false.</p>
+<p class="b">“A ⇒ B, A true, so B true” and “A ⇒ B, B false, so A false” are the two equations on the left, with plausibility 1 and 0. The sum rule at \(p \to 0\) or \(1\) is the primitive postulate of Aristotelian logic: if A is true, ¬A is false.</p>
 </div>
 <div class="card hi">
 <p class="t">The relation in one sentence</p>
@@ -418,16 +441,16 @@ body { background: #0E1626; overflow: hidden; }
 <h2>One form of the product rule answers Chapter 1’s question</h2>
 </div>
 <div class="eqbox hi">
-<p class="eq big">p(A|BC) = p(A|C) · p(B|AC) / p(B|C)</p>
-<p class="cap">(2.73). The change in A’s plausibility is the ratio p(B|AC) / p(B|C): how much more expected B is if A holds than it is anyway.</p>
+<p class="eq big">\[p(A|BC) = p(A|C)\, \frac{p(B|AC)}{p(B|C)}\]</p>
+<p class="cap">(2.73). The change in A’s plausibility is the ratio \(p(B|AC) / p(B|C)\): how much more expected B is if A holds than it is anyway.</p>
 </div>
 <table>
 <tr class="hd"><th style="width:14%; text-align:left">Syllogism</th><th style="width:40%; text-align:left">Premises</th><th style="text-align:left">What the rules give</th></tr>
-<tr><td>(1.3)</td><td>A ⇒ B, and B is true</td><td>p(B|AC) = 1 and p(B|C) ≤ 1, so p(A|BC) ≥ p(A|C). A becomes more plausible.</td></tr>
-<tr class="band"><td>(1.4)</td><td>A ⇒ B, and A is false</td><td>p(B|¬AC) ≤ p(B|C). B becomes less plausible.</td></tr>
-<tr><td>(1.5)</td><td>A makes B more plausible, and B is true</td><td>p(B|AC) &gt; p(B|C), so p(A|BC) &gt; p(A|C). A becomes more plausible: the policeman’s reasoning.</td></tr>
+<tr><td>(1.3)</td><td>A ⇒ B, and B is true</td><td>\(p(B|AC) = 1\) and \(p(B|C) \le 1\), so \(p(A|BC) \ge p(A|C)\). A becomes more plausible.</td></tr>
+<tr class="band"><td>(1.4)</td><td>A ⇒ B, and A is false</td><td>\(p(B|\lnot AC) \le p(B|C)\). B becomes less plausible.</td></tr>
+<tr><td>(1.5)</td><td>A makes B more plausible, and B is true</td><td>\(p(B|AC) > p(B|C)\), so \(p(A|BC) > p(A|C)\). A becomes more plausible: the policeman’s reasoning.</td></tr>
 </table>
-<p class="note"><b>Why the policeman is almost certain:</b> p(B|AC) cannot exceed 1, so a large rise in the plausibility of guilt happens only when p(B|C) is very small, and masked men with bags crawling out of broken windows are otherwise very unlikely. Conversely, if knowing A would raise B only slightly, observing B can raise A only slightly.</p>
+<p class="note"><b>Why the policeman is almost certain:</b> \(p(B|AC)\) cannot exceed 1, so a large rise in the plausibility of guilt happens only when \(p(B|C)\) is very small, and masked men with bags crawling out of broken windows are otherwise very unlikely. Conversely, if knowing A would raise B only slightly, observing B can raise A only slightly.</p>
 <p class="footer">Jaynes, §2.3 · equations (2.72) to (2.79)</p>
 <aside>Chapter 1 asked what determines whether evidence B raises A almost to certainty or only negligibly. The answer is the ratio in (2.73). Keynes, Jeffreys, Pólya, Cox, Tribus, de Finetti and Rosenkrantz all noted the complete qualitative correspondence with common sense.</aside>
 </section>
@@ -456,11 +479,11 @@ body { background: #0E1626; overflow: hidden; }
 <div class="row">
 <div class="eqbox" style="flex:1">
 <p class="cap">Mutually exclusive: the cross terms of the extended sum rule vanish (2.85)</p>
-<p class="eq">p(A₁ + ⋯ + Aₘ|B) = Σ p(Aᵢ|B)</p>
+<p class="eq">\[p(A_1 + \cdots + A_m|B) = \sum\nolimits_{i=1}^{m} p(A_i|B)\]</p>
 </div>
 <div class="eqbox" style="flex:1">
 <p class="cap">Also exhaustive: one and only one is true (2.86)</p>
-<p class="eq">Σᵢ p(Aᵢ|B) = 1</p>
+<p class="eq">\[\sum\nolimits_{i=1}^{n} p(A_i|B) = 1\]</p>
 </div>
 </div>
 <p class="small">Equation (2.86) alone cannot fix the individual values. Jaynes warns this is a delicate area, retarded 150 years by debates fought with intuitions, and asks the reader to follow the logic instead.</p>
@@ -475,23 +498,23 @@ body { background: #0E1626; overflow: hidden; }
 <div class="row center">
 <div class="card">
 <p class="t">Problem I</p>
-<p class="b">Mutually exclusive, exhaustive {A₁, …, Aₙ} on information B. Find the p(Aᵢ|B)ᴵ.</p>
+<p class="b">Mutually exclusive, exhaustive \(\{A_1, \dots, A_n\}\) on information B. Find the \(p(A_i|B)_{\text{I}}\).</p>
 </div>
 <x-shape kind="arrow-right" class="arrow"></x-shape>
 <div class="card">
 <p class="t">Problem II: labels 1, 2 swapped</p>
-<p class="b">A′₁ ≡ A₂, A′₂ ≡ A₁. Same propositions, same B, so p(A₁|B)ᴵ = p(A′₂|B)ᴵᴵ: the transformation equations (2.88, 2.89), valid whatever B says.</p>
+<p class="b">\(A'_1 \equiv A_2\), \(A'_2 \equiv A_1\). Same propositions, same B, so \(p(A_1|B)_{\text{I}} = p(A'_2|B)_{\text{II}}\): the transformation equations (2.88, 2.89), valid whatever B says.</p>
 </div>
 <x-shape kind="arrow-right" class="arrow"></x-shape>
 <div class="card hi">
-<p class="t">If B is indifferent between A₁, A₂</p>
-<p class="b">Then I and II are the same state of knowledge, labels included. IIIc gives the symmetry equations (2.90); combined with (2.88): p(A₁|B) = p(A₂|B) (2.91).</p>
+<p class="t">If B is indifferent between \(A_1, A_2\)</p>
+<p class="b">Then I and II are the same state of knowledge, labels included. IIIc gives the symmetry equations (2.90); combined with (2.88): \(p(A_1|B) = p(A_2|B)\) (2.91).</p>
 </div>
 </div>
 <div class="row">
 <div class="eqbox hi" style="width:640px">
 <p class="cap">All n! permutations, plus (2.86)</p>
-<p class="eq big">p(Aᵢ|B) = 1/n</p>
+<p class="eq big">\[p(A_i|B) = \frac{1}{n}\]</p>
 </div>
 <div class="card">
 <p class="t">Why this is uniqueness, not a guess</p>
@@ -509,15 +532,15 @@ body { background: #0E1626; overflow: hidden; }
 <div class="row">
 <div class="card">
 <p class="t">What (2.95) actually determined</p>
-<p class="b">The numerical value of p(x) = p(Aᵢ|B), whatever monotonic p we chose. Not the value of x = Aᵢ|B we started from. The same holds in general.</p>
+<p class="b">The numerical value of \(p(x) = p(A_i|B)\), whatever monotonic \(p\) we chose. Not the value of \(x = A_i|B\) we started from. The same holds in general.</p>
 </div>
 <div class="card">
 <p class="t">So the first gap closes</p>
-<p class="b">Different choices of p(x) are not different rules. They are different ways to wire the robot’s memory: it may store any strict monotonic function of pᵢ internally, and its externally observable behavior is identical.</p>
+<p class="b">Different choices of p(x) are not different rules. They are different ways to wire the robot’s memory: it may store any strict monotonic function of \(p_i\) internally, and its externally observable behavior is identical.</p>
 </div>
 <div class="card">
 <p class="t">The right way to say it</p>
-<p class="b">The plausibility x = A|B is an arbitrary monotonic function of p, defined on 0 ≤ p ≤ 1. It is p that is rigidly fixed by the data, not x. We have no further use for x.</p>
+<p class="b">The plausibility \(x = A|B\) is an arbitrary monotonic function of \(p\), defined on \(0 \le p \le 1\). It is \(p\) that is rigidly fixed by the data, not \(x\). We have no further use for \(x\).</p>
 </div>
 </div>
 <div class="row">
@@ -557,20 +580,20 @@ body { background: #0E1626; overflow: hidden; }
 </div>
 <div class="col grow">
 <div class="eqbox">
-<p class="cap">Aᵢ ≡ “ball i is drawn”. B is indifferent among the ten, so (2.95)</p>
-<p class="eq">p(Aᵢ|B) = 1/10</p>
+<p class="cap">\(A_i \equiv{}\) “ball \(i\) is drawn”. B is indifferent among the ten, so (2.95)</p>
+<p class="eq">\[p(A_i|B) = \tfrac{1}{10}\]</p>
 </div>
 <div class="eqbox">
-<p class="cap">“Black” is A₄ + A₆ + A₇, mutually exclusive, so (2.85)</p>
-<p class="eq">p(black|B) = 3/10</p>
+<p class="cap">“Black” is \(A_4 + A_6 + A_7\), mutually exclusive, so (2.85)</p>
+<p class="eq">\[p(\text{black}|B) = \tfrac{3}{10}\]</p>
 </div>
 <div class="eqbox hi">
 <p class="cap">N balls, A true on a subset of M of them (2.99)</p>
-<p class="eq big">p(A|B) = M / N</p>
+<p class="eq big">\[p(A|B) = \frac{M}{N}\]</p>
 </div>
 </div>
 </div>
-<p class="note">This was the original mathematical definition of probability, James Bernoulli (1713), used for the next 150 years and the opening sentence of Laplace’s Théorie Analytique (1812). Here it is a theorem, derived from consistency, not a definition. Exercise 2.3: with a = P(A|C) and b = P(B|C), show 0 ≤ P(AB|C) ≤ min(a, b) and max(a, b) ≤ P(A + B|C) ≤ 1, and the sharper bounds when a + b exceeds or falls short of 1.</p>
+<p class="note">This was the original mathematical definition of probability, James Bernoulli (1713), used for the next 150 years and the opening sentence of Laplace’s Théorie Analytique (1812). Here it is a theorem, derived from consistency, not a definition. Exercise 2.3: with \(a = P(A|C)\) and \(b = P(B|C)\), show \(0 \le P(AB|C) \le \min(a, b)\) and \(\max(a, b) \le P(A + B|C) \le 1\), and the sharper bounds when \(a + b\) exceeds or falls short of 1.</p>
 <p class="footer">Jaynes, §2.4 · equations (2.96) to (2.99)</p>
 <aside>The classical ratio of favourable to possible cases, Laplace's definition, is recovered as a consequence of the principle of indifference plus the sum rule for mutually exclusive propositions. Two chapters of reasoning to get back to 1812, but now the status of the result is clear.</aside>
 </section>
@@ -582,7 +605,7 @@ body { background: #0E1626; overflow: hidden; }
 <div class="row">
 <div class="card">
 <p class="t">Capital P for propositions</p>
-<p class="b">P(A|B): the arguments are propositions. Other symbols, such as f(r|np), denote ordinary mathematical functions whose arguments are numbers. Small p is used loosely, with arguments of either kind, as the literature does; its meaning comes from context.</p>
+<p class="b">\(P(A|B)\): the arguments are propositions. Other symbols, such as \(f(r|np)\), denote ordinary mathematical functions whose arguments are numbers. Small p is used loosely, with arguments of either kind, as the literature does; its meaning comes from context.</p>
 <p class="small">The distinction exists to avoid an ambiguity that has been a recent problem in the field.</p>
 </div>
 <div class="card hi">
@@ -622,7 +645,7 @@ body { background: #0E1626; overflow: hidden; }
 <div class="row">
 <div class="card tl">
 <p class="t">Probability theory as a contradiction detector</p>
-<p class="b">Compute p(B|E) for E = E₁E₂ ⋯ Eₙ by program. If E hides a contradiction, the hypothesis space is empty and the program crashes: a diagnostic found empirically.</p>
+<p class="b">Compute \(p(B|E)\) for \(E = E_1E_2 \cdots E_n\) by program. If E hides a contradiction, the hypothesis space is empty and the program crashes: a diagnostic found empirically.</p>
 </div>
 <div class="card tl">
 <p class="t">Undecidability is missing information</p>
@@ -640,7 +663,7 @@ body { background: #0E1626; overflow: hidden; }
 <div class="row">
 <div class="card">
 <p class="t">The Venn diagram helps in one special case</p>
-<p class="b">Two circles A and B inside C show why the negative term appears in p(A + B|C) = p(A|C) + p(B|C) − p(AB|C). But it suggests more than the equation says: that every proposition is a set of points, resolvable into elementary ones ωᵢ, with probability an additive measure. So (2.104) justifies the diagram, not the reverse.</p>
+<p class="b">Two circles A and B inside C show why the negative term appears in \(p(A + B|C) = p(A|C) + p(B|C) - p(AB|C)\). But it suggests more than the equation says: that every proposition is a set of points, resolvable into elementary ones \(\omega_i\), with probability an additive measure. So (2.104) justifies the diagram, not the reverse.</p>
 </div>
 <div class="card hi">
 <p class="t">Most propositions are not sets of points</p>

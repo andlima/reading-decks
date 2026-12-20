@@ -30,6 +30,28 @@ Every slide: `.head` with `.eyebrow` (section reference) and `h2`, a `.footer`
 with the citation (author, section, page), and an `<aside>` with speaker notes
 in our words.
 
+## Mathematics (KaTeX)
+
+Decks load KaTeX (pinned, SRI-checked, from jsDelivr). The template already
+has it; delete that block for a book with no maths. Write formulas as TeX:
+`\[ … \]` inside a `.eq` paragraph for a display equation, `\( … \)` for
+math inside captions, cards, tables and notes. Plain
+Unicode math (`P(A|B) = M/N`, `xᵐ`, `Σ`) looks broken next to typeset math,
+so convert every formula on a slide, not just the boxed ones.
+
+- Keep TeX out of `<aside>` (the notes panel shows plain text; lint fails),
+  `h2` and eyebrows (the slide list and headers are plain text). Use Unicode there.
+- Negation is `\lnot A`, as Chapter 1 of the Jaynes decks announces; `|` stays
+  a bare `|` so `p(A|BC)` is set tight as in the book.
+- Typeset math is wider and taller than the Garamond it replaces. Two
+  equations on one line of a `.eq` will not wrap and push the next column off
+  the stage: stack them as `\[…\]\[…\]` or use `aligned`. Use `\tfrac`,
+  `\sum\nolimits` and `\textstyle` when a display formula makes a box
+  too tall.
+- A bare name such as `A` or `B` in running text may stay plain; anything with
+  a relation, function, subscript or operator goes in `\( \)`.
+- Lint counts each formula as one word. Screenshot every slide with math.
+
 ## Budgets that avoid fix passes
 
 - With the eyebrow + h2 header, a slide fits one row of three or four cards plus

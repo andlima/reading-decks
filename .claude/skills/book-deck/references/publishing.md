@@ -28,7 +28,9 @@ III). This is the user's chosen policy, agreed 2026-11-28.
    and `tools/` folders never enter the repo (`.gitignore` at the root).
    Artifact URLs, local paths and personal details stay in project memory,
    not in READMEs.
-8. **External resources** only from Google Fonts. Everything else inline.
+8. **External resources** only from Google Fonts, plus KaTeX from jsDelivr
+   at a pinned version with SRI hashes (agreed 2026-12-20, for the maths).
+   Everything else inline. Without network the formulas show as raw TeX.
 
 ## Where decks live publicly
 

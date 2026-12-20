@@ -9,6 +9,25 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400..700&amp;display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&amp;display=swap">
+<!-- KaTeX renders the TeX between \( \) (inline) and \[ \] (display); pinned version with SRI. -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css" integrity="sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js" integrity="sha384-a1WQdjRj162i159OYq041X6I4K8NenkrI09LlPmiHg0YOb7CR+wJOraXwK9abpnE" crossorigin="anonymous"></script>
+<script>
+// Called once auto-render has loaded: typeset, then keep punctuation that follows inline math on the same line.
+function renderMath() {
+  renderMathInElement(document.body, {
+    delimiters: [{left: '\\[', right: '\\]', display: true}, {left: '\\(', right: '\\)', display: false}],
+    ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code', 'option', 'aside'], throwOnError: false});
+  document.querySelectorAll('.katex').forEach(k => {
+    const m = k.parentElement.matches('span:not([class])') && k.parentElement.childNodes.length === 1 ? k.parentElement : k;
+    const t = m.nextSibling;
+    if (!t || t.nodeType !== 3 || !/^[,.;:)\]?!]/.test(t.data)) return;
+    const w = document.createElement('span'); w.style.whiteSpace = 'nowrap';
+    m.replaceWith(w); w.append(m, t.data[0]); t.data = t.data.slice(1);
+  });
+}
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/contrib/auto-render.min.js" integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous" onload="renderMath()"></script>
 <style>
 /* ---- deck.css (shared look) ---- */
 body { font-family: 'IBM Plex Sans', Arial, sans-serif; color: #1C2433; }
@@ -175,6 +194,10 @@ body { background: #0E1626; overflow: hidden; }
 .list li.cur a { color: #B8622A; font-weight: 600; }
 .list .keys { margin-top: 28px; color: #8E9AAD; font-size: 15px; }
 .list kbd { background: #1E3050; border: 1px solid #3A4D70; border-radius: 4px; padding: 1px 6px; font: inherit; }
+.katex { font-size: 1.08em; }
+.eq .katex-display { margin: 0; text-align: inherit; }
+.eq .katex { font-size: 0.9em; }
+.eq .katex-display > .katex { text-align: inherit; }
 </style>
 </head>
 <body>
@@ -205,7 +228,7 @@ body { background: #0E1626; overflow: hidden; }
 <div class="card">
 <p class="eyebrow">3.5 – 3.7</p>
 <p class="t">Limits and tools</p>
-<p class="b">Other forms, binomial identities for free, and the limit N → ∞ that turns the hypergeometric into the binomial and multinomial.</p>
+<p class="b">Other forms, binomial identities for free, and the limit \(N \to \infty\) that turns the hypergeometric into the binomial and multinomial.</p>
 </div>
 <x-shape kind="arrow-right" class="arrow"></x-shape>
 <div class="card">
@@ -220,7 +243,7 @@ body { background: #0E1626; overflow: hidden; }
 <p class="b">When is an experiment really like drawing from an urn? And the turn to the inverse problem of Chapter 4.</p>
 </div>
 </div>
-<p class="note">The input is only (3.1) to (3.5): the product rule, the sum rule, the extended sum rule, indifference P(Hᵢ|B) = 1/N, and the Bernoulli urn rule P(A|B) = M/N. Jaynes claims essentially all of conventional probability theory, and much thought to lie beyond it, can be derived from no more than this.</p>
+<p class="note">The input is only (3.1) to (3.5): the product rule, the sum rule, the extended sum rule, indifference \(P(H_i|B) = 1/N\), and the Bernoulli urn rule \(P(A|B) = M/N\). Jaynes claims essentially all of conventional probability theory, and much thought to lie beyond it, can be derived from no more than this.</p>
 <p class="footer">Jaynes, Chapter 3 overview · equations (3.1) to (3.5)</p>
 <aside>Four movements. The first is the core: sampling without replacement worked out in full detail. The second is mostly mathematical convenience. The third is where Jaynes is most polemical, on randomization and the mind projection fallacy. The fourth closes with the question that drives the rest of the book: what do you know about the hypothesis after seeing the data?</aside>
 </section>
@@ -231,7 +254,7 @@ body { background: #0E1626; overflow: hidden; }
 </div>
 <div class="row center">
 <div class="col" style="width:760px; gap:16px">
-<p class="note">B ≡ an urn holds N balls, identical except for their numbers 1 to N. M of them are red, N − M white. Draw a ball blindfolded, record its colour, lay it aside. Repeat until n balls are drawn.</p>
+<p class="note">\(B \equiv{}\) an urn holds \(N\) balls, identical except for their numbers 1 to \(N\). \(M\) of them are red, \(N - M\) white. Draw a ball blindfolded, record its colour, lay it aside. Repeat until \(n\) balls are drawn.</p>
 <div class="row" style="gap:14px">
 <x-shape kind="ellipse" class="ball red"></x-shape>
 <x-shape kind="ellipse" class="ball"></x-shape>
@@ -244,12 +267,12 @@ body { background: #0E1626; overflow: hidden; }
 <x-shape kind="ellipse" class="ball"></x-shape>
 <x-shape kind="ellipse" class="ball"></x-shape>
 </div>
-<p class="small">Rᵢ ≡ red on the i-th draw, Wᵢ ≡ white on the i-th draw. Only red or white can be drawn, so Wᵢ = ¬Rᵢ (3.7).</p>
+<p class="small">\(R_i \equiv{}\) red on the \(i\)-th draw, \(W_i \equiv{}\) white on the \(i\)-th draw. Only red or white can be drawn, so \(W_i = \lnot R_i\) (3.7).</p>
 </div>
 <div class="col grow">
 <div class="eqbox">
 <p class="cap">First draw, from the Bernoulli urn rule (3.8), (3.9)</p>
-<p class="eq">P(R₁|B) = M/N &nbsp;&nbsp;&nbsp; P(W₁|B) = 1 − M/N</p>
+<p class="eq">\[P(R_1|B) = \frac{M}{N} \qquad P(W_1|B) = 1 - \frac{M}{N}\]</p>
 </div>
 <div class="eqbox hi">
 <p class="cap">What these numbers are, and are not</p>
@@ -270,16 +293,16 @@ body { background: #0E1626; overflow: hidden; }
 <div class="col grow" style="gap:20px">
 <div class="eqbox">
 <p class="cap">Second draw: one red ball is gone, so (3.10), (3.11)</p>
-<p class="eq">P(R₁R₂|B) = P(R₁|B) P(R₂|R₁B) = (M/N) · (M − 1)/(N − 1)</p>
+<p class="eq">\[P(R_1R_2|B) = P(R_1|B)\, P(R_2|R_1B) = \frac{M}{N} \cdot \frac{M-1}{N-1}\]</p>
 </div>
 <div class="eqbox">
-<p class="cap">Red on the first r draws (3.12), then white on the next w = n − r (3.15)</p>
-<p class="eq">P(R₁⋯Rᵣ W_{r+1}⋯Wₙ|B) = M! (N − M)! (N − n)! / [(M − r)! (N − M − w)! N!]</p>
+<p class="cap">Red on the first \(r\) draws (3.12), then white on the next \(w = n - r\) (3.15)</p>
+<p class="eq">\[P(R_1 \cdots R_r W_{r+1} \cdots W_n|B) = \frac{M!\,(N-M)!\,(N-n)!}{(M-r)!\,(N-M-w)!\,N!}\]</p>
 </div>
 </div>
 <div class="card hi" style="width:560px; flex:none">
 <p class="t">Why order does not matter</p>
-<p class="b">Every draw puts a factor (N − k + 1) in the denominator, whatever the colours before it. Just before the k-th red ball is drawn there are (M − k + 1) red balls left; just before the k-th white, (N − M − k + 1) white. By the end, the same factors have accumulated in any order (3.17).</p>
+<p class="b">Every draw puts a factor \((N - k + 1)\) in the denominator, whatever the colours before it. Just before the \(k\)-th red ball is drawn there are \((M - k + 1)\) red balls left; just before the \(k\)-th white, \((N - M - k + 1)\) white. By the end, the same factors have accumulated in any order (3.17).</p>
 </div>
 </div>
 <div class="row">
@@ -289,7 +312,7 @@ body { background: #0E1626; overflow: hidden; }
 </div>
 <div class="card">
 <p class="t">Factorials via the gamma function</p>
-<p class="b">With n! = Γ(n + 1), the factorial of a negative integer is infinite, so (3.12) is zero automatically when r > M. No side conditions needed.</p>
+<p class="b">With \(n! = \Gamma(n + 1)\), the factorial of a negative integer is infinite, so (3.12) is zero automatically when \(r > M\). No side conditions needed.</p>
 </div>
 </div>
 <p class="footer">Jaynes, §3.1 · equations (3.10) to (3.17)</p>
@@ -304,22 +327,22 @@ body { background: #0E1626; overflow: hidden; }
 <div class="col grow" style="gap:20px">
 <div class="eqbox">
 <p class="cap">Multiplicity: the number of orders in which r red can appear among n draws (3.18)</p>
-<p class="eq">C(n, r) = n! / [r! (n − r)!] &nbsp;&nbsp; e.g. C(3, 2) = 3: R₁R₂W₃, R₁W₂R₃, W₁R₂R₃</p>
+<p class="eq">\[\binom{n}{r} = \frac{n!}{r!\,(n-r)!} \qquad \text{e.g. } \binom{3}{2} = 3:\ R_1R_2W_3,\ R_1W_2R_3,\ W_1R_2R_3\]</p>
 </div>
 <div class="eqbox hi">
 <p class="cap">Multiplicity × the probability of any one order, the factorials regrouped (3.21), (3.22)</p>
-<p class="eq big">h(r|N, M, n) = C(M, r) C(N − M, n − r) / C(N, n)</p>
+<p class="eq big">\[h(r|N, M, n) = \frac{\binom{M}{r} \binom{N-M}{n-r}}{\binom{N}{n}}\]</p>
 </div>
 <p class="small">Exercise 3.1: why is the multiplicity not n!? The balls carry labels, so permutations of the red balls among themselves are distinguishable arrangements. Hint: (3.15) does not specify which red balls are drawn.</p>
 </div>
 <div class="col" style="width:520px; flex:none; gap:20px">
 <div class="card tl">
 <p class="t">Most probable r</p>
-<p class="b">Set h(r′) = h(r′ − 1): r′ = (n + 1)(M + 1)/(N + 2) (3.26). If r′ is an integer, r′ and r′ − 1 are jointly most probable; otherwise r̂ = INT(r′).</p>
+<p class="b">Set \(h(r') = h(r' - 1)\): \(r' = (n + 1)(M + 1)/(N + 2)\) (3.26). If \(r'\) is an integer, \(r'\) and \(r' - 1\) are jointly most probable; otherwise \(\hat r = \operatorname{INT}(r')\).</p>
 </div>
 <div class="card">
 <p class="t">The first physical prediction</p>
-<p class="b">The most probable fraction f = r/n in the sample is nearly the fraction F = M/N in the urn: a relation between a quantity F in our information and a quantity f measurable in an experiment.</p>
+<p class="b">The most probable fraction \(f = r/n\) in the sample is nearly the fraction \(F = M/N\) in the urn: a relation between a quantity \(F\) in our information and a quantity \(f\) measurable in an experiment.</p>
 </div>
 </div>
 </div>
@@ -347,18 +370,18 @@ body { background: #0E1626; overflow: hidden; }
 <div class="g"><div class="bar" style="height:1px"></div></div>
 </div>
 <div class="xl"><p>0</p><p>1</p><p>2</p><p>3</p><p>4</p><p>5</p><p>6</p><p>7</p><p>8</p><p>9</p><p>10</p></div>
-<p class="small">h(r|100, 10, 50) for r = 0 to 10. The peak at r = 5 is exactly the prediction r′ = (51 × 11)/102 = 5.5, so r̂ = 5. Median 5; quartiles 4 and 6.</p>
+<p class="small">\(h(r|100, 10, 50)\) for \(r = 0\) to 10. The peak at \(r = 5\) is exactly the prediction \(r' = (51 \times 11)/102 = 5.5\), so \(\hat r = 5\). Median 5; quartiles 4 and 6.</p>
 </div>
 <div class="col grow" style="gap:20px">
 <div class="card tl">
 <p class="t">Symmetry under M ↔ n (3.29)</p>
-<p class="b">h(r|N, M, n) = h(r|N, n, M). Drawing 50 balls from an urn with 10 red gives the same distribution as drawing 10 from an urn with 50 red. Table 3.2 is Table 3.1 again.</p>
+<p class="b">\(h(r|N, M, n) = h(r|N, n, M)\). Drawing 50 balls from an urn with 10 red gives the same distribution as drawing 10 from an urn with 50 red. Table 3.2 is Table 3.1 again.</p>
 </div>
 <div class="card">
 <p class="t">Symmetry about the peak (3.30), (3.31)</p>
-<p class="b">Swapping red and white, M ↔ N − M and r ↔ n − r, leaves h unchanged. The peak is mirror-symmetric only when M = N/2 or n = N/2; with N = 99 (Table 3.3) it is slightly skewed.</p>
+<p class="b">Swapping red and white, \(M \leftrightarrow N - M\) and \(r \leftrightarrow n - r\), leaves \(h\) unchanged. The peak is mirror-symmetric only when \(M = N/2\) or \(n = N/2\); with \(N = 99\) (Table 3.3) it is slightly skewed.</p>
 </div>
-<p class="small">Width: the cumulative H(R) = Σ h(r) for r ≤ R (3.28). A discrete distribution has no exact median, so take the R where H is closest to 1/2, likewise quartiles and deciles. Median ± interquartile distance is usually all one needs.</p>
+<p class="small">Width: the cumulative \(H(R) = \sum_{r \le R} h(r)\) (3.28). A discrete distribution has no exact median, so take the \(R\) where \(H\) is closest to \(1/2\), likewise quartiles and deciles. Median ± interquartile distance is usually all one needs.</p>
 </div>
 </div>
 <p class="footer">Jaynes, §3.1 · Tables 3.1 to 3.3 · equations (3.28) to (3.31)</p>
@@ -372,22 +395,22 @@ body { background: #0E1626; overflow: hidden; }
 <div class="row">
 <div class="col grow" style="gap:20px">
 <div class="eqbox">
-<p class="cap">The robot knows either R₁ or W₁ is true, so by Boolean algebra (3.32)</p>
-<p class="eq">R₂ = (R₁ + W₁) R₂ = R₁R₂ + W₁R₂</p>
+<p class="cap">The robot knows either \(R_1\) or \(W_1\) is true, so by Boolean algebra (3.32)</p>
+<p class="eq">\[R_2 = (R_1 + W_1)\, R_2 = R_1R_2 + W_1R_2\]</p>
 </div>
 <div class="eqbox">
 <p class="cap">Sum rule, then product rule (3.33) to (3.35)</p>
-<p class="eq">P(R₂|B) = [(M − 1)/(N − 1)] (M/N) + [M/(N − 1)] [(N − M)/N] = M/N</p>
+<p class="eq">\[P(R_2|B) = \frac{M-1}{N-1} \cdot \frac{M}{N} + \frac{M}{N-1} \cdot \frac{N-M}{N} = \frac{M}{N}\]</p>
 </div>
 <div class="eqbox hi">
 <p class="cap">Third draw: four terms, and again (3.37)</p>
-<p class="eq">P(R₃|B) = M/N</p>
+<p class="eq">\[P(R_3|B) = \frac{M}{N}\]</p>
 </div>
 </div>
 <div class="col" style="width:600px; flex:none; gap:20px">
 <div class="card hi">
 <p class="t">It looked indeterminate</p>
-<p class="b">Before the second draw there are N − 1 balls, but the robot does not know whether M or M − 1 are red. The Bernoulli urn rule seems to have lost its basis. Yet the complications cancel.</p>
+<p class="b">Before the second draw there are \(N - 1\) balls, but the robot does not know whether \(M\) or \(M - 1\) are red. The Bernoulli urn rule seems to have lost its basis. Yet the complications cancel.</p>
 </div>
 <div class="card tl">
 <p class="t">The method</p>
@@ -406,19 +429,19 @@ body { background: #0E1626; overflow: hidden; }
 <div class="row">
 <div class="col grow" style="gap:20px">
 <div class="eqbox">
-<p class="cap">N = 2, M = 1. Before anything, P(R₁|B) = 1/2. Learn that red came on the second draw (3.38)</p>
-<p class="eq">P(R₁|R₂B) = 0</p>
+<p class="cap">\(N = 2\), \(M = 1\). Before anything, \(P(R_1|B) = 1/2\). Learn that red came on the second draw (3.38)</p>
+<p class="eq">\[P(R_1|R_2B) = 0\]</p>
 </div>
 <div class="eqbox hi">
-<p class="cap">In general, both expansions of the product rule, with P(Rⱼ|B) = P(Rₖ|B) = M/N (3.39), (3.40)</p>
-<p class="eq">P(Rⱼ|RₖB) = P(Rₖ|RⱼB) &nbsp;&nbsp; for all j, k</p>
+<p class="cap">In general, both expansions of the product rule, with \(P(R_j|B) = P(R_k|B) = M/N\) (3.39), (3.40)</p>
+<p class="eq">\[P(R_j|R_kB) = P(R_k|R_jB) \qquad \text{for all } j, k\]</p>
 </div>
 <p class="note">Performing the later draw does not physically affect the number of red balls at the k-th draw. But <b>information</b> about its result has exactly the same effect on our state of knowledge as information about an earlier draw. This is the second nonobvious symmetry.</p>
 </div>
 <div class="col" style="width:620px; flex:none; gap:20px">
 <div class="card">
 <p class="t">The propensity view cannot say this</p>
-<p class="b">Penrose (1979) makes it an axiom that present probabilities depend only on what happened earlier; Popper’s “propensity” reads P(A|B) as a partial causal influence of B on A. (3.40) is inexplicable from that standpoint, yet (3.38) makes its logical necessity obvious.</p>
+<p class="b">Penrose (1979) makes it an axiom that present probabilities depend only on what happened earlier; Popper’s “propensity” reads \(P(A|B)\) as a partial causal influence of B on A. (3.40) is inexplicable from that standpoint, yet (3.38) makes its logical necessity obvious.</p>
 </div>
 <div class="card tl">
 <p class="t">Inference runs both ways in time</p>
@@ -437,11 +460,11 @@ body { background: #0E1626; overflow: hidden; }
 <div class="row">
 <div class="card">
 <p class="t">Exchangeable distribution</p>
-<p class="b">p(x₁ ⋯ xₙ|B) invariant under any permutation of the xᵢ. It then depends only on the sample numbers: how many times each outcome occurred. The hypergeometric is exchangeable, so time order and distance in the sequence are irrelevant.</p>
+<p class="b">\(p(x_1 \cdots x_n|B)\) invariant under any permutation of the \(x_i\). It then depends only on the sample numbers: how many times each outcome occurred. The hypergeometric is exchangeable, so time order and distance in the sequence are irrelevant.</p>
 </div>
 <div class="card hi">
 <p class="t">The calculation (3.41) to (3.48)</p>
-<p class="b">RⱼRₖ expands into 2ᵏ⁻² full sequences, each with the same probability as if Rⱼ were first and Rₖ second. So P(RⱼRₖ|B) = M(M − 1)/[N(N − 1)], and P(Rₖ|RⱼB) = (M − 1)/(N − 1), P(Rₖ|WⱼB) = M/(N − 1), for all j ≠ k.</p>
+<p class="b">\(R_jR_k\) expands into \(2^{k-2}\) full sequences, each with the same probability as if \(R_j\) were first and \(R_k\) second. So \(P(R_jR_k|B) = M(M-1)/[N(N-1)]\), and \(P(R_k|R_jB) = (M-1)/(N-1)\), \(P(R_k|W_jB) = M/(N-1)\), for all \(j \ne k\).</p>
 </div>
 <div class="card tl">
 <p class="t">In words, one more time</p>
@@ -450,7 +473,7 @@ body { background: #0E1626; overflow: hidden; }
 </div>
 <div class="eqbox" style="width:1664px">
 <p class="cap">The same relation, for any earlier or later draw (3.47), (3.48)</p>
-<p class="eq big">P(Rₖ|RⱼB) = (M − 1)/(N − 1) &nbsp;&nbsp;&nbsp;&nbsp; P(Rₖ|WⱼB) = M/(N − 1)</p>
+<p class="eq big">\[P(R_k|R_jB) = \frac{M-1}{N-1} \qquad\quad P(R_k|W_jB) = \frac{M}{N-1}\]</p>
 </div>
 <p class="small">Exercise 3.6 at the end of the chapter asks for a backward inference in a case where a forward causal influence really is present. Exchangeable distributions return later with many properties and applications of their own.</p>
 <p class="footer">Jaynes, §3.2 · equations (3.41) to (3.48)</p>
@@ -465,25 +488,25 @@ body { background: #0E1626; overflow: hidden; }
 <div class="col grow" style="gap:20px">
 <div class="eqbox">
 <p class="cap">The new information, as a proposition (3.49), and the product rule symmetry (3.51)</p>
-<p class="eq">R_later ≡ R_{k+1} + ⋯ + Rₙ &nbsp;&nbsp;&nbsp; P(Rₖ|R_later B) = P(Rₖ|B) · P(R_later|Rₖ B) / P(R_later|B)</p>
+<p class="eq">\[R_{\text{later}} \equiv R_{k+1} + \cdots + R_n\]\[P(R_k|R_{\text{later}}B) = P(R_k|B)\, \frac{P(R_{\text{later}}|R_kB)}{P(R_{\text{later}}|B)}\]</p>
 </div>
 <div class="eqbox">
-<p class="cap">Do not sum P(Rⱼ|B): the Rⱼ are not mutually exclusive. Use the denial, white at all later draws (3.53), (3.54)</p>
-<p class="eq">¬R_later = W_{k+1} ⋯ Wₙ &nbsp;&nbsp;&nbsp; P(¬R_later|B) = C(N − M, n − k) / C(N, n − k)</p>
+<p class="cap">Do not sum \(P(R_j|B)\): the \(R_j\) are not mutually exclusive. Use the denial, white at all later draws (3.53), (3.54)</p>
+<p class="eq">\[\lnot R_{\text{later}} = W_{k+1} \cdots W_n\]\[P(\lnot R_{\text{later}}|B) = \binom{N-M}{n-k} \Big/ \binom{N}{n-k}\]</p>
 </div>
 <div class="eqbox hi">
-<p class="cap">Simplest nontrivial case, N = 4, M = 2, n = 3, k = 1 (3.57) to (3.59)</p>
-<p class="eq">P(R₁|B) = 1/2 &nbsp;&nbsp;&nbsp; P(R₁|R₂B) = 1/3 &nbsp;&nbsp;&nbsp; P(R₁|R₂ + R₃, B) = 2/5</p>
+<p class="cap">Simplest nontrivial case, \(N = 4\), \(M = 2\), \(n = 3\), \(k = 1\) (3.57) to (3.59)</p>
+<p class="eq">\[P(R_1|B) = \tfrac{1}{2} \qquad P(R_1|R_2B) = \tfrac{1}{3} \qquad P(R_1|R_2 + R_3, B) = \tfrac{2}{5}\]</p>
 </div>
 </div>
 <div class="col" style="width:600px; flex:none; gap:20px">
 <div class="card hi">
 <p class="t">Most people guess the other way</p>
-<p class="b">Knowing red occurs at least once later “ought” to lower the chance of red at the first draw more than R₂ does. It lowers it less: 2/5 > 1/3. Repaired intuition: R_later assures two later draws, so two balls go, but only an “effective” 6/5 red ones, since P(R₂R₃|R_later B) = 1/5. Remaining 4/5 red over 2 balls: 2/5.</p>
+<p class="b">Knowing red occurs at least once later “ought” to lower the chance of red at the first draw more than \(R_2\) does. It lowers it less: \(2/5 > 1/3\). Repaired intuition: \(R_{\text{later}}\) assures two later draws, so two balls go, but only an “effective” 6/5 red ones, since \(P(R_2R_3|R_{\text{later}}B) = 1/5\). Remaining 4/5 red over 2 balls: 2/5.</p>
 </div>
 <div class="card tl">
 <p class="t">Consistency, in practice</p>
-<p class="b">P(R_later|B) = 5/6 was computed three ways: from (3.54), by the extended sum rule, and by resolving into R₂W₃ + W₂R₃ + R₂R₃. Agreement is what consistency means in practice.</p>
+<p class="b">\(P(R_{\text{later}}|B) = 5/6\) was computed three ways: from (3.54), by the extended sum rule, and by resolving into \(R_2W_3 + W_2R_3 + R_2R_3\). Agreement is what consistency means in practice.</p>
 </div>
 </div>
 </div>
@@ -498,22 +521,22 @@ body { background: #0E1626; overflow: hidden; }
 <div class="row">
 <div class="col grow" style="gap:20px">
 <div class="eqbox">
-<p class="cap">Definition: X takes values xᵢ in n mutually exclusive, exhaustive situations with probabilities pᵢ (3.66)</p>
-<p class="eq big">⟨X⟩ = E(X) = Σ pᵢ xᵢ</p>
+<p class="cap">Definition: \(X\) takes values \(x_i\) in \(n\) mutually exclusive, exhaustive situations with probabilities \(p_i\) (3.66)</p>
+<p class="eq big">\[\langle X \rangle = E(X) = \sum_i p_i x_i\]</p>
 </div>
 <div class="eqbox">
-<p class="cap">Given R_later in the small example: M for draw one is 1, 1, 0 with probabilities 2/5, 2/5, 1/5 (3.67) to (3.71)</p>
-<p class="eq">⟨M⟩ = 1 · 2/5 + 1 · 2/5 + 0 · 1/5 = 4/5</p>
+<p class="cap">Given \(R_{\text{later}}\) in the small example: \(M\) for draw one is 1, 1, 0 with probabilities 2/5, 2/5, 1/5 (3.67) to (3.71)</p>
+<p class="eq">\[\langle M \rangle = 1 \cdot \tfrac{2}{5} + 1 \cdot \tfrac{2}{5} + 0 \cdot \tfrac{1}{5} = \tfrac{4}{5}\]</p>
 </div>
 <div class="eqbox hi">
-<p class="cap">When the fraction F = M/N is unknown (3.72)</p>
-<p class="eq big">P(R₁|B) = ⟨F⟩ ≡ E(F)</p>
+<p class="cap">When the fraction \(F = M/N\) is unknown (3.72)</p>
+<p class="eq big">\[P(R_1|B) = \langle F \rangle \equiv E(F)\]</p>
 </div>
 </div>
 <div class="col" style="width:600px; flex:none; gap:20px">
 <div class="card tl">
 <p class="t">The “effective” M was an expectation</p>
-<p class="b">What intuition called the effective number of red balls in (3.63) is exactly ⟨M⟩. When F is known the Bernoulli rule applies; when it is not, the probability for red is the expectation of F over the joint distribution for M and N.</p>
+<p class="b">What intuition called the effective number of red balls in (3.63) is exactly \(\langle M \rangle\). When \(F\) is known the Bernoulli rule applies; when it is not, the probability for red is the expectation of \(F\) over the joint distribution for \(M\) and \(N\).</p>
 </div>
 <div class="card">
 <p class="t">A general rule, and a misnomer</p>
@@ -546,20 +569,20 @@ body { background: #0E1626; overflow: hidden; }
 </div>
 <div class="xl"><p>0</p><p>1</p><p>2</p><p>3</p><p>4</p><p>5</p><p>6</p><p>7</p><p>8</p><p>9</p><p>10</p></div>
 <div class="legend"><div class="sw"></div><p>Hypergeometric, N = 15, M = 6, n = 10</p><div class="sw or"></div><p>Binomial, n = 10, f = 0.4</p></div>
-<p class="small">After Fig. 3.1. Same peak and same mean ⟨r⟩ = 4, but the binomial is broader. With N = 15 only six balls are red, so r ≤ 6. Beyond N = 100 the two are indistinguishable for most purposes.</p>
+<p class="small">After Fig. 3.1. Same peak and same mean \(\langle r \rangle = 4\), but the binomial is broader. With \(N = 15\) only six balls are red, so \(r \le 6\). Beyond \(N = 100\) the two are indistinguishable for most purposes.</p>
 </div>
 <div class="col grow" style="gap:20px">
 <div class="eqbox hi">
-<p class="cap">The limit of (3.81) factor by factor (3.86); generating function (1 − f + ft)ⁿ (3.87)</p>
-<p class="eq">h(r|N, M, n) → b(r|n, f) ≡ C(n, r) f ʳ (1 − f)ⁿ⁻ʳ</p>
+<p class="cap">The limit of (3.81) factor by factor (3.86); generating function \((1 - f + ft)^n\) (3.87)</p>
+<p class="eq">\[h(r|N, M, n) \to b(r|n, f) \equiv \binom{n}{r} f^r (1-f)^{n-r}\]</p>
 </div>
 <div class="card">
 <p class="t">k colours</p>
-<p class="b">Generalized hypergeometric (3.75): Π C(Nᵢ, rᵢ) / C(ΣNᵢ, Σrᵢ). In the limit, the multinomial (3.89): r!/(r₁! ⋯ rₖ!) f₁ʳ¹ ⋯ fₖʳᵏ.</p>
+<p class="b">Generalized hypergeometric (3.75): \(\prod_i \binom{N_i}{r_i} \big/ \binom{\sum N_i}{\sum r_i}\). In the limit, the multinomial (3.89): \(\dfrac{r!}{r_1! \cdots r_k!}\, f_1^{r_1} \cdots f_k^{r_k}\).</p>
 </div>
 <div class="card tl">
 <p class="t">Probability as a mathematical tool</p>
-<p class="b">Merging two colours in (3.75) and counting two ways gives the identity C(N₁ + N₂, r) = Σ C(N₁, r₁) C(N₂, r − r₁) (3.79) and its relatives. Probabilistic reasoning derives purely mathematical results.</p>
+<p class="b">Merging two colours in (3.75) and counting two ways gives the identity \(\binom{N_1 + N_2}{r} = \sum_{r_1} \binom{N_1}{r_1} \binom{N_2}{r - r_1}\) (3.79) and its relatives. Probabilistic reasoning derives purely mathematical results.</p>
 </div>
 </div>
 </div>
@@ -591,7 +614,7 @@ body { background: #0E1626; overflow: hidden; }
 </div>
 <div class="eqbox">
 <p class="cap">The result, declared to hold whatever the robot knows about the other trials (3.92)</p>
-<p class="eq">C(n, r) (M/N)ʳ ((N − M)/N)ⁿ⁻ʳ, the binomial (3.86)</p>
+<p class="eq">\(\displaystyle \binom{n}{r} \Big(\frac{M}{N}\Big)^{r} \Big(\frac{N-M}{N}\Big)^{n-r}\), the binomial (3.86)</p>
 </div>
 </div>
 </div>
@@ -612,7 +635,7 @@ body { background: #0E1626; overflow: hidden; }
 </div>
 <div class="card">
 <p class="t">The real objection</p>
-<p class="b">Not to the procedure, an honest approximation like any in applied mathematics, but to believing randomization made the equations exact. Then one passes to n → ∞, proves limit theorems, and takes the identity of probability and limiting frequency as a fact about real experiments.</p>
+<p class="b">Not to the procedure, an honest approximation like any in applied mathematics, but to believing randomization made the equations exact. Then one passes to \(n \to \infty\), proves limit theorems, and takes the identity of probability and limiting frequency as a fact about real experiments.</p>
 </div>
 <div class="card">
 <p class="t">Limit theorems</p>
@@ -630,19 +653,19 @@ body { background: #0E1626; overflow: hidden; }
 <div class="row">
 <div class="col grow" style="gap:20px">
 <div class="eqbox">
-<p class="cap">Replacing a red ball raises the chance of red next by ε, a white one lowers it by δ; only the last draw matters (3.93)</p>
-<p class="eq">P(Rₖ|Rₖ₋₁C) = p + ε &nbsp;&nbsp;&nbsp; P(Rₖ|Wₖ₋₁C) = p − δ &nbsp;&nbsp;&nbsp; p = M/N</p>
+<p class="cap">Replacing a red ball raises the chance of red next by \(\epsilon\), a white one lowers it by \(\delta\); only the last draw matters (3.93)</p>
+<p class="eq">\[P(R_k|R_{k-1}C) = p + \epsilon \qquad P(R_k|W_{k-1}C) = p - \delta \qquad p = M/N\]</p>
 </div>
 <div class="eqbox hi">
-<p class="cap">A sequence with c reds after red, c′ reds after white, w whites after white, w′ whites after red, for large counts (3.98)</p>
-<p class="eq">pʳ(1 − p)ⁿ⁻ʳ · exp{ (εc − δc′)/p + (δw − εw′)/(1 − p) }</p>
+<p class="cap">A sequence with \(c\) reds after red, \(c'\) reds after white, \(w\) whites after white, \(w'\) whites after red, for large counts (3.98)</p>
+<p class="eq">\[p^r (1-p)^{n-r} \exp\Big\{ \frac{\epsilon c - \delta c'}{p} + \frac{\delta w - \epsilon w'}{1-p} \Big\}\]</p>
 </div>
-<p class="note">The probability now depends on the <b>order</b> in which red and white appear. With p = 1/2 and ε = δ the factor is exp{2ε[(c − c′) + (w − w′)]}: as n → ∞, results with long runs become arbitrarily more probable than the randomized approximation says.</p>
+<p class="note">The probability now depends on the <b>order</b> in which red and white appear. With \(p = 1/2\) and \(\epsilon = \delta\) the factor is \(\exp\{2\epsilon[(c - c') + (w - w')]\}\): as \(n \to \infty\), results with long runs become arbitrarily more probable than the randomized approximation says.</p>
 </div>
 <div class="col" style="width:600px; flex:none; gap:20px">
 <div class="card tl">
 <p class="t">When to trust the binomial</p>
-<p class="b">The correction is appreciable when εc and the like are of order unity. With ε = 10⁻² the randomized approximation is reasonable for n < 100; beyond that “we might delude ourselves by using it.”</p>
+<p class="b">The correction is appreciable when \(\epsilon c\) and the like are of order unity. With \(\epsilon = 10^{-2}\) the randomized approximation is reasonable for \(n < 100\); beyond that “we might delude ourselves by using it.”</p>
 </div>
 <div class="card">
 <p class="t">And it is notorious</p>
@@ -661,22 +684,22 @@ body { background: #0E1626; overflow: hidden; }
 <div class="row">
 <div class="col grow" style="gap:20px">
 <div class="eqbox">
-<p class="cap">Probabilities for the k-th trial as a vector Vₖ = (P(Rₖ|C), P(Wₖ|C)); (3.93) becomes a transition matrix (3.104) to (3.108)</p>
-<p class="eq">Vₖ = M Vₖ₋₁ = Mᵏ⁻¹ V₁ &nbsp;&nbsp;&nbsp; eigenvalues λ₁ = 1, λ₂ = ε + δ</p>
+<p class="cap">Probabilities for the \(k\)-th trial as a vector \(V_k = (P(R_k|C), P(W_k|C))\); (3.93) becomes a transition matrix (3.104) to (3.108)</p>
+<p class="eq">\[V_k = M V_{k-1} = M^{k-1} V_1 \qquad \text{eigenvalues } \lambda_1 = 1,\ \lambda_2 = \epsilon + \delta\]</p>
 </div>
 <div class="eqbox hi">
-<p class="cap">Diagonalize, Mʳ = SΛʳS⁻¹, and the general solution appears (3.118); its limit (3.125)</p>
-<p class="eq">P(Rₖ|C) = [(p − δ) − (ε + δ)ᵏ⁻¹(pε − qδ)] / (1 − ε − δ) &nbsp;→&nbsp; (p − δ)/(1 − ε − δ)</p>
+<p class="cap">Diagonalize, \(M^r = S \Lambda^r S^{-1}\), and the general solution appears (3.118); its limit (3.125)</p>
+<p class="eq">\[P(R_k|C) = \frac{(p - \delta) - (\epsilon + \delta)^{k-1} (p\epsilon - q\delta)}{1 - \epsilon - \delta} \ \to\ \frac{p - \delta}{1 - \epsilon - \delta}\]</p>
 </div>
 <div class="eqbox">
-<p class="cap">Given red on trial j, Vⱼ = (1, 0) and Vₖ = Mᵏ⁻ʲVⱼ; but P(Rₖ|C) ≠ P(Rⱼ|C), so by the product rule (3.128) to (3.130)</p>
-<p class="eq">P(Rⱼ|RₖC) ≠ P(Rₖ|RⱼC)</p>
+<p class="cap">Given red on trial \(j\), \(V_j = (1, 0)\) and \(V_k = M^{k-j} V_j\); but \(P(R_k|C) \ne P(R_j|C)\), so by the product rule (3.128) to (3.130)</p>
+<p class="eq">\[P(R_j|R_kC) \ne P(R_k|R_jC)\]</p>
 </div>
 </div>
 <div class="col" style="width:600px; flex:none; gap:20px">
 <div class="card">
 <p class="t">Two extreme cases</p>
-<p class="b">ε + δ = 1: the unit matrix, no transitions; the first colour drawn is certain forever. ε + δ = −1: nothing but transitions; colours alternate. Realistic: 0 < ε + δ < 1, and the k-dependence dies away exponentially.</p>
+<p class="b">\(\epsilon + \delta = 1\): the unit matrix, no transitions; the first colour drawn is certain forever. \(\epsilon + \delta = -1\): nothing but transitions; colours alternate. Realistic: \(0 < \epsilon + \delta < 1\), and the \(k\)-dependence dies away exponentially.</p>
 </div>
 <div class="card tl">
 <p class="t">Not exchangeable, even in the limit</p>
@@ -696,22 +719,22 @@ body { background: #0E1626; overflow: hidden; }
 <div class="col grow" style="gap:20px">
 <div class="eqbox hi">
 <p class="cap">If the correlations satisfy (3.131)</p>
-<p class="eq big">pε = qδ</p>
+<p class="eq big">\[p\epsilon = q\delta\]</p>
 </div>
 <div class="eqbox">
 <p class="cap">then (3.118) and (3.128) collapse to (3.133), (3.134)</p>
-<p class="eq">P(Rₖ|C) = p &nbsp;&nbsp;&nbsp; P(Rₖ|RⱼC) = P(Rⱼ|RₖC) = p + q(ε/q)^|k−j|</p>
+<p class="eq">\[P(R_k|C) = p \qquad P(R_k|R_jC) = P(R_j|R_kC) = p + q\, (\epsilon/q)^{|k-j|}\]</p>
 </div>
-<p class="note">Still not exchangeable: the conditional probabilities depend on the separation |k − j|. But forward and backward inferences agree again, although the causal influences ε, δ operate only forward. The symmetry is a consequence of (3.133) alone, as the derivation of (3.40) showed.</p>
+<p class="note">Still not exchangeable: the conditional probabilities depend on the separation \(|k - j|\). But forward and backward inferences agree again, although the causal influences \(\epsilon, \delta\) operate only forward. The symmetry is a consequence of (3.133) alone, as the derivation of (3.40) showed.</p>
 </div>
 <div class="col" style="width:620px; flex:none; gap:20px">
 <div class="card tl">
 <p class="t">What the condition means</p>
-<p class="b">It does not simplify M or switch off the correlations. It makes the initial vector (p, q) proportional to the eigenvector x₁, so the matrix leaves it unchanged: the solution is invariant.</p>
+<p class="b">It does not simplify M or switch off the correlations. It makes the initial vector \((p, q)\) proportional to the eigenvector \(x_1\), so the matrix leaves it unchanged: the solution is invariant.</p>
 </div>
 <div class="card">
 <p class="t">A rationale for the urn</p>
-<p class="b">N balls in L layers; after one is withdrawn, about n = (N − 1)/L sit in the top layer, np red. Toss a red ball back without shaking: P(red next) ≈ (np + 1)/(n + 1) = p + q/n. So ε ≈ q/n, δ ≈ p/n, and pε = qδ holds. Crude, but nothing unreasonable about it.</p>
+<p class="b">\(N\) balls in \(L\) layers; after one is withdrawn, about \(n = (N - 1)/L\) sit in the top layer, \(np\) red. Toss a red ball back without shaking: \(P(\text{red next}) \approx (np + 1)/(n + 1) = p + q/n\). So \(\epsilon \approx q/n\), \(\delta \approx p/n\), and \(p\epsilon = q\delta\) holds. Crude, but nothing unreasonable about it.</p>
 </div>
 </div>
 </div>

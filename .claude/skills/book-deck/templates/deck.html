@@ -8,6 +8,25 @@
      Google Fonts when online and fall back to system fonts offline. -->
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 {{FONT_LINKS}}
+<!-- KaTeX renders the TeX between \( \) (inline) and \[ \] (display); pinned version with SRI. -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css" integrity="sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js" integrity="sha384-a1WQdjRj162i159OYq041X6I4K8NenkrI09LlPmiHg0YOb7CR+wJOraXwK9abpnE" crossorigin="anonymous"></script>
+<script>
+// Called once auto-render has loaded: typeset, then keep punctuation that follows inline math on the same line.
+function renderMath() {
+  renderMathInElement(document.body, {
+    delimiters: [{left: '\\[', right: '\\]', display: true}, {left: '\\(', right: '\\)', display: false}],
+    ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code', 'option', 'aside'], throwOnError: false});
+  document.querySelectorAll('.katex').forEach(k => {
+    const m = k.parentElement.matches('span:not([class])') && k.parentElement.childNodes.length === 1 ? k.parentElement : k;
+    const t = m.nextSibling;
+    if (!t || t.nodeType !== 3 || !/^[,.;:)\]?!]/.test(t.data)) return;
+    const w = document.createElement('span'); w.style.whiteSpace = 'nowrap';
+    m.replaceWith(w); w.append(m, t.data[0]); t.data = t.data.slice(1);
+  });
+}
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/contrib/auto-render.min.js" integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous" onload="renderMath()"></script>
 <style>
 /* ===== THEME (per book; see templates/themes/) ===== */
 {{THEME}}
@@ -144,6 +163,10 @@ body { overflow: hidden; }
 .list li.cur a { font-weight: 600; }
 .list .keys { margin-top: 28px; color: var(--chrome-fg); font-size: 15px; }
 .list kbd { background: var(--chrome-kbd); border: 1px solid var(--chrome-line); border-radius: 4px; padding: 1px 6px; font: inherit; }
+.katex { font-size: 1.08em; }
+.eq .katex-display { margin: 0; text-align: inherit; }
+.eq .katex { font-size: 0.9em; }
+.eq .katex-display > .katex { text-align: inherit; }
 </style>
 </head>
 <body>
@@ -197,7 +220,7 @@ body { overflow: hidden; }
 <div class="row center">
 <div class="col grow">
 <p class="note">Explain the idea in our words. Keep the whole slide under about 200 words of visible text.</p>
-<div class="eqbox hi"><p class="cap">Caption for the formula or key statement</p><p class="eq">P(A|B) = P(AB) / P(B)</p></div>
+<div class="eqbox hi"><p class="cap">Caption for the formula or key statement</p><p class="eq">\[P(A|B) = \frac{P(AB)}{P(B)}\]</p></div>
 </div>
 <figure>
 <svg class="glyph"><use href="#g-halves"/></svg>
