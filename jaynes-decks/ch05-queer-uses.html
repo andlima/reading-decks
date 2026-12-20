@@ -1,0 +1,649 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Queer Uses for Probability Theory</title>
+<!-- Jaynes, Probability Theory · study deck. Self-contained: one file, no build step. Fonts load from
+     Google Fonts when online and fall back to system fonts offline. -->
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400..700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&amp;display=swap">
+<!-- KaTeX renders the TeX between \( \) (inline) and \[ \] (display); pinned version with SRI. -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css" integrity="sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js" integrity="sha384-a1WQdjRj162i159OYq041X6I4K8NenkrI09LlPmiHg0YOb7CR+wJOraXwK9abpnE" crossorigin="anonymous"></script>
+<script>
+// Called once auto-render has loaded: typeset, then keep punctuation that follows inline math on the same line.
+function renderMath() {
+  renderMathInElement(document.body, {
+    delimiters: [{left: '\\[', right: '\\]', display: true}, {left: '\\(', right: '\\)', display: false}],
+    ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code', 'option', 'aside'], throwOnError: false});
+  document.querySelectorAll('.katex').forEach(k => {
+    const m = k.parentElement.matches('span:not([class])') && k.parentElement.childNodes.length === 1 ? k.parentElement : k;
+    const t = m.nextSibling;
+    if (!t || t.nodeType !== 3 || !/^[,.;:)\]?!]/.test(t.data)) return;
+    const w = document.createElement('span'); w.style.whiteSpace = 'nowrap';
+    m.replaceWith(w); w.append(m, t.data[0]); t.data = t.data.slice(1);
+  });
+}
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/contrib/auto-render.min.js" integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous" onload="renderMath()"></script>
+<style>
+/* ===== THEME (per book; see templates/themes/) ===== */
+/* fonts: https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400..700&display=swap | https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&display=swap */
+/* Jaynes, Probability Theory: parchment paper, navy ink, burnt-orange accent, teal second accent. */
+:root {
+  --display: 'EB Garamond', Georgia, serif;
+  --body: 'IBM Plex Sans', Arial, sans-serif;
+  --paper: #F7F4EC; --paper-alt: #EDE7D9; --card: #FFFDF8; --line: #D9D0BC;
+  --navy: #152238; --ink: #1C2433; --ink-soft: #3D4756; --muted: #6B7482;
+  --accent: #B8622A; --accent-soft: #FBEFE4; --accent-2: #2B7A78; --accent-2-soft: #E6F2F1;
+  --ink-on-dark: #C9D1DC; --muted-on-dark: #8E9AAD; --card-on-dark: #1E3050; --line-on-dark: #3A4D70;
+  --chart-1: #1A8CA8; --chart-2: #B8622A;
+  --chrome-bg: #0E1626; --chrome-fg: #8E9AAD; --chrome-line: #3A4D70; --chrome-kbd: #1E3050; --chrome-overlay: rgba(14,22,38,.94);
+}
+
+/* ===== SLIDE CONTENT (1920x1080 stage, px units are stage pixels) ===== */
+* { margin: 0; box-sizing: border-box; }
+body { font-family: var(--body); color: var(--ink); background: var(--chrome-bg); }
+.stage > section { width: 1920px; height: 1080px; overflow: hidden; position: relative; isolation: isolate;
+  padding: 128px 128px 160px; background: var(--paper); display: none; flex-direction: column; gap: 32px; }
+.stage > section.active { display: flex; animation: fadein .35s ease-out both; }
+@keyframes fadein { from { opacity: 0; } }
+.stage > section > aside { display: none; }
+section.alt { background: var(--paper-alt); }
+section.dark { background: var(--navy); }
+p, li, h1, h2, h3, td, th { overflow-wrap: break-word; text-wrap: pretty; }
+
+h1 { font-family: var(--display); font-size: 120px; font-weight: 600; line-height: 1.05; color: var(--navy); }
+h2 { font-family: var(--display); font-size: 64px; font-weight: 600; line-height: 1.1; color: var(--navy); }
+h3 { font-family: var(--display); font-size: 36px; font-weight: 600; line-height: 1.2; color: var(--navy); }
+p { font-size: 32px; line-height: 1.4; color: var(--ink-soft); }
+ul, ol { font-size: 28px; line-height: 1.4; color: var(--ink-soft); padding-left: 36px; }
+.dark h1, .dark h2, .dark h3, .dark .statement, .dark .quote, .dark .eq { color: var(--paper); }
+.dark p, .dark ul, .dark ol, .dark .lead { color: var(--ink-on-dark); }
+
+.head { display: flex; flex-direction: column; gap: 8px; }
+.eyebrow { font-size: 24px; font-weight: 600; letter-spacing: 3px; color: var(--accent); text-transform: uppercase; }
+.lead { font-size: 36px; line-height: 1.35; color: var(--ink); }
+.small { font-size: 24px; line-height: 1.35; color: var(--muted); }
+.dark .small { color: var(--muted-on-dark); }
+.note { font-size: 28px; line-height: 1.4; color: var(--ink-soft); }
+.statement { font-family: var(--display); font-size: 48px; line-height: 1.25; color: var(--navy); }
+.quote { font-family: var(--display); font-size: 40px; line-height: 1.3; color: var(--navy); border-left: 6px solid var(--accent); padding-left: 32px; }
+.accent { color: var(--accent); }
+.teal { color: var(--accent-2); }
+.grow { flex: 1; }
+
+.row { display: flex; gap: 32px; align-items: stretch; }
+.col { display: flex; flex-direction: column; gap: 24px; }
+.center { align-items: center; }
+
+.card { flex: 1; background: var(--card); border: 2px solid var(--line); border-radius: 16px; padding: 28px 32px; display: flex; flex-direction: column; gap: 14px; }
+.card .t { font-size: 30px; font-weight: 600; line-height: 1.25; color: var(--navy); }
+.card .b { font-size: 27px; line-height: 1.4; color: var(--ink-soft); }
+.card .sym { font-family: var(--display); font-size: 56px; line-height: 1.1; color: var(--navy); }
+.card.hi { border-color: var(--accent); background: var(--accent-soft); }
+.card.tl { border-color: var(--accent-2); background: var(--accent-2-soft); }
+.dark .card { background: var(--card-on-dark); border-color: var(--line-on-dark); }
+.dark .card .t, .dark .card .sym { color: var(--paper); }
+.dark .card .b { color: var(--ink-on-dark); }
+
+.node { background: var(--card); border: 2px solid var(--navy); border-radius: 16px; padding: 24px 32px; font-size: 30px; line-height: 1.3; font-weight: 600; color: var(--navy); text-align: center; }
+.node.hi { background: var(--navy); color: var(--paper); }
+.dark .node { background: var(--card-on-dark); border-color: var(--ink-on-dark); color: var(--paper); }
+.dark .node.hi { background: var(--accent); border-color: var(--accent); }
+.pill { font-size: 24px; font-weight: 600; line-height: 1.2; color: var(--paper); background: var(--accent-2); padding: 10px 24px; border-radius: 40px; }
+.pill.or { background: var(--accent); }
+.arrow { align-self: center; flex: none; width: 64px; height: 32px; background: var(--accent);
+  clip-path: polygon(0 25%, 60% 25%, 60% 0, 100% 50%, 60% 100%, 60% 75%, 0 75%); }
+.varrow { align-self: center; flex: none; width: 32px; height: 56px; background: var(--accent);
+  clip-path: polygon(25% 0, 75% 0, 75% 60%, 100% 60%, 50% 100%, 0 60%, 25% 60%); }
+.plus { font-family: var(--display); font-size: 64px; line-height: 1; color: var(--accent); align-self: center; }
+
+.eq { font-family: var(--display); font-size: 40px; line-height: 1.3; color: var(--navy); text-align: center; }
+.eq.big { font-size: 52px; }
+.eq.left { text-align: left; }
+.eqbox { background: var(--card); border: 2px solid var(--line); border-radius: 16px; padding: 24px 32px; display: flex; flex-direction: column; gap: 10px; }
+.eqbox.hi { border-color: var(--accent); background: var(--accent-soft); }
+.eqbox .cap { font-size: 24px; line-height: 1.35; color: var(--muted); text-align: center; }
+.dark .eqbox { background: var(--card-on-dark); border-color: var(--line-on-dark); }
+.dark .eqbox .cap { color: var(--muted-on-dark); }
+
+table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 28px; line-height: 1.3; color: var(--ink); }
+th, td { padding: .35em .6em; text-align: left; border-bottom: 2px solid var(--line); }
+tr.hd { background: var(--navy); }
+tr.hd th { color: var(--paper); font-weight: 600; }
+tr.band { background: var(--paper-alt); }
+
+.steps { display: flex; flex-direction: column; gap: 16px; }
+.step { display: flex; gap: 24px; align-items: flex-start; }
+.step .n { font-family: var(--display); font-size: 44px; line-height: 1; color: var(--accent); width: 56px; flex: none; }
+.step .b { font-size: 28px; line-height: 1.4; color: var(--ink-soft); flex: 1; }
+.dark .step .b { color: var(--ink-on-dark); }
+
+/* glyphs: book diagrams redrawn as our own schematic <symbol>s, used with <use> */
+.glyph { display: block; width: 320px; height: 320px; color: var(--navy); flex: none; }
+.glyph.sm { width: 200px; height: 200px; }
+.dark .glyph { color: var(--paper); }
+figure { display: flex; flex-direction: column; gap: 12px; align-items: center; }
+figcaption { font-size: 24px; line-height: 1.35; color: var(--muted); text-align: center; max-width: 520px; }
+
+/* bar chart as painted divs (series colours must pass the dataviz validator: use --chart-1/--chart-2) */
+.chart { display: flex; align-items: flex-end; gap: 12px; height: 300px; border-bottom: 2px solid var(--line); }
+.chart .g { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; gap: 6px; height: 100%; }
+.chart .bar { width: 100%; background: var(--chart-1); border-radius: 4px 4px 0 0; }
+.chart .bar.or { background: var(--chart-2); }
+.chart .v { font-size: 24px; line-height: 1.1; color: var(--ink-soft); text-align: center; }
+.xl { display: flex; gap: 12px; }
+.xl p { flex: 1; font-size: 24px; line-height: 1.2; color: var(--muted); text-align: center; }
+.legend { display: flex; gap: 32px; align-items: center; }
+.legend .sw { width: 28px; height: 28px; border-radius: 6px; background: var(--chart-1); }
+.legend .sw.or { background: var(--chart-2); }
+.legend p { font-size: 24px; color: var(--ink-soft); }
+
+.footer { position: absolute; left: 128px; bottom: 64px; width: 1664px; font-size: 24px; color: var(--muted); }
+.dark .footer { color: var(--muted-on-dark); }
+
+/* ===== VIEWER CHROME ===== */
+html, body { height: 100%; }
+body { overflow: hidden; }
+.stage { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px;
+  transform-origin: 0 0; box-shadow: 0 8px 48px rgba(0,0,0,.45); }
+.hud { position: fixed; right: 20px; bottom: 14px; font: 14px/1.4 var(--body); color: var(--chrome-fg);
+  display: flex; gap: 16px; align-items: center; user-select: none; }
+.hud button { background: none; border: 1px solid var(--chrome-line); color: var(--chrome-fg); border-radius: 6px;
+  padding: 2px 10px; font: inherit; cursor: pointer; }
+.hud button:hover, .hud a:hover { color: var(--paper); border-color: var(--chrome-fg); }
+.hud .decknav { display: flex; gap: 8px; }
+.hud a { color: var(--chrome-fg); text-decoration: none; border: 1px solid var(--chrome-line); border-radius: 6px; padding: 2px 10px; }
+.nav { position: fixed; top: 0; bottom: 0; width: 20%; cursor: pointer; }
+.nav.l { left: 0; } .nav.r { right: 0; }
+.panel { position: fixed; left: 0; right: 0; bottom: 0; max-height: 40vh; overflow: auto; display: none;
+  background: var(--paper); color: var(--ink); border-top: 4px solid var(--accent); padding: 20px 32px 28px;
+  font: 18px/1.5 var(--body); }
+.panel.open { display: block; }
+.panel h4 { font: 600 13px/1 var(--body); letter-spacing: 2px; color: var(--accent); margin-bottom: 10px; }
+.list { position: fixed; inset: 0; background: var(--chrome-overlay); color: var(--paper); overflow: auto; display: none;
+  padding: 48px 64px; font: 18px/1.5 var(--body); }
+.list.open { display: block; }
+.list h3 { font: 600 28px/1.2 var(--display); color: var(--paper); margin-bottom: 20px; }
+.list ol { columns: 2; column-gap: 48px; padding-left: 28px; color: var(--paper); font-size: 18px; }
+.list li { margin-bottom: 6px; break-inside: avoid; }
+.list a { color: var(--paper); text-decoration: none; }
+.list a:hover, .list li.cur a { color: var(--accent); }
+.list li.cur a { font-weight: 600; }
+.list .keys { margin-top: 28px; color: var(--chrome-fg); font-size: 15px; }
+.list kbd { background: var(--chrome-kbd); border: 1px solid var(--chrome-line); border-radius: 4px; padding: 1px 6px; font: inherit; }
+.katex { font-size: 1.08em; }
+.eq .katex-display { margin: 0; text-align: inherit; }
+.eq .katex { font-size: 0.9em; }
+.eq .katex-display > .katex { text-align: inherit; }
+</style>
+</head>
+<body>
+<!-- Glyph library: our own schematics, not the author's artwork. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="g-ames" viewBox="0 0 200 200">
+    <line x1="24" y1="36" x2="176" y2="96" stroke="currentColor" stroke-width="6"/>
+    <line x1="24" y1="36" x2="24" y2="150" stroke="currentColor" stroke-width="4"/>
+    <line x1="176" y1="96" x2="176" y2="150" stroke="currentColor" stroke-width="4"/>
+    <line x1="24" y1="66" x2="176" y2="66" stroke="currentColor" stroke-width="3" stroke-dasharray="8 6"/>
+    <circle cx="24" cy="36" r="9" fill="currentColor"/>
+    <circle cx="176" cy="96" r="16" fill="currentColor"/>
+    <line x1="100" y1="186" x2="24" y2="36" stroke="currentColor" stroke-width="2" opacity=".6"/>
+    <line x1="100" y1="186" x2="176" y2="96" stroke="currentColor" stroke-width="2" opacity=".6"/>
+    <circle cx="100" cy="186" r="7" fill="none" stroke="currentColor" stroke-width="3"/>
+    <text x="24" y="20" text-anchor="middle" font-size="16" font-family="var(--body)" fill="currentColor">far</text>
+    <text x="176" y="172" text-anchor="middle" font-size="16" font-family="var(--body)" fill="currentColor">near</text>
+    <text x="140" y="58" text-anchor="middle" font-size="14" font-family="var(--body)" fill="currentColor">assumed wall</text>
+  </symbol>
+</svg>
+
+<div class="stage">
+
+<section id="cover" class="dark">
+<p class="eyebrow">E. T. Jaynes · Probability Theory: The Logic of Science · Chapter 5</p>
+<h1>Queer Uses for Probability Theory</h1>
+<p class="lead" style="width:1300px">Running the theory backwards to measure our own beliefs, and a set of case histories: telepathy, polarized opinion, Neptune, a horse race, a white shoe and a courtroom.</p>
+<div class="grow"></div>
+<div class="col" style="gap:8px">
+<p class="statement" style="width:1400px">“Seeing is inference from incomplete information.”</p>
+<p class="small">Jaynes, §5.4, p. 132</p>
+</div>
+<aside>Chapter 5 is a break from building machinery. Jaynes takes the rules of Chapters 1 to 4 off the beaten track, to problems that look odd for probability theory. Some cases are useful, some show the theory misapplied in the way Bernoulli warned about in the epigraph: by leaving out information that common sense knows is relevant. The recurring lesson is that evidence only means something relative to the alternatives on the table and to the prior information of the person reasoning.</aside>
+</section>
+
+<section id="roadmap">
+<div class="head">
+<p class="eyebrow">The plan of the chapter</p>
+<h2>Where the argument goes</h2>
+</div>
+<div class="row center">
+<div class="card"><p class="eyebrow">§5.1 – 5.2</p><p class="t">ESP and deception</p><p class="b">Astonishing data resurrect a cheaper hypothesis.</p></div>
+<div class="arrow"></div>
+<div class="card"><p class="eyebrow">§5.3 – 5.4</p><p class="t">Diverging views</p><p class="b">Same news, opposite updates. Seeing as inference.</p></div>
+<div class="arrow"></div>
+<div class="card"><p class="eyebrow">§5.5 – 5.6</p><p class="t">Neptune, a horse race</p><p class="b">No test without alternatives; no shortcut round Bayes.</p></div>
+<div class="arrow"></div>
+<div class="card hi"><p class="eyebrow">§5.7 – 5.9</p><p class="t">Paradoxes, courts</p><p class="b">Intuition educated by the equations.</p></div>
+</div>
+<p class="note">One thread: whether data support a hypothesis is not a property of the data. It depends on which alternatives are considered and on what the reasoner already knows.</p>
+<p class="footer">Jaynes, Chapter 5 overview · pp. 119–148</p>
+<aside>Four movements. First the ESP experiment, where the formal calculation says yes and common sense says no, and the gap is closed by adding deception hypotheses. Second, the same mechanism explains why people given the same information can move apart. Third, the discovery of Neptune and Richard Jeffrey's rule show what goes wrong when alternatives or the real new information are left unstated. Last, Hempel's paradox and a murder trial show Bayes telling us which facts are relevant.</aside>
+</section>
+
+<section id="device">
+<div class="head">
+<p class="eyebrow">§5.1 · Extrasensory perception</p>
+<h2>Measuring a prior with imagined data</h2>
+</div>
+<div class="row center">
+<div class="col grow">
+<div class="steps">
+<div class="step"><p class="n">1</p><p class="b">Mr Smith claims to guess any number from 1 to 10 we write down. A prior of zero is too dogmatic: then nothing could ever move us.</p></div>
+<div class="step"><p class="n">2</p><p class="b">Intuition only resolves beliefs near 0 db. So imagine the experiment and ask how many correct guesses would bring us to serious doubt.</p></div>
+<div class="step"><p class="n">3</p><p class="b">Jaynes: unmoved after 4, taking it seriously around 10. His prior is about \(-100\) db, give or take 10 to 30 db.</p></div>
+</div>
+</div>
+<div class="col" style="width:620px">
+<div class="eqbox hi"><p class="cap">Each correct guess multiplies the odds by 10</p><p class="eq">\[10\log_{10} 10 = 10 \text{ db per guess}\]</p></div>
+<div class="eqbox"><p class="cap">Device of imaginary results (I. J. Good, 1950)</p><p class="eq">\[e(\text{ESP}|X) \approx -100 \text{ db}\]</p></div>
+</div>
+</div>
+<p class="note">Yet even 1000 correct guesses would not convince him. Alternatives sitting at, say, \(-60\) db rise first: the resurrection of dead hypotheses from Chapter 4.</p>
+<p class="footer">Jaynes, §5.1 · pp. 119–120</p>
+<aside>Good's device runs probability theory backwards. Instead of computing a posterior from a prior, we imagine data and ask at what point our belief would change, then read the prior off the evidence scale. Ten decibels per correct guess because the chance of a lucky guess is one in ten. The catch, which the next slides develop, is that a hypothesis starting at minus one hundred decibels is almost never the one that astonishing data promote.</aside>
+</section>
+
+<section id="stewart">
+<div class="head">
+<p class="eyebrow">§5.2 · Mrs Stewart's telepathic powers</p>
+<h2>Twenty-five standard deviations from chance</h2>
+</div>
+<div class="row center">
+<div class="col grow">
+<p class="note">A card-guessing experiment reported by Soal and Bateman (1954): chance success \(p = 0.2\) per trial, independently. Mrs Stewart scored \(r = 9410\) in \(n = 37100\) trials, a success rate \(f = 0.2536\).</p>
+<p class="note">Chance predicts \(7420 \pm 77\). Her score is 25.8 standard deviations out. With numbers this large, Stirling's approximation turns the binomial into an exponential of an entropy.</p>
+<p class="small">Jaynes cannot vouch that the experiment was done or the data valid, only that they were reported. That, he notes, is our usual position with marvels.</p>
+</div>
+<div class="col" style="width:760px">
+<div class="eqbox"><p class="cap">Null hypothesis \(H_p\): pure chance</p><p class="eq">\[r_{\text{est}} = np \pm \sqrt{np(1-p)}\]</p></div>
+<div class="eqbox hi"><p class="cap">Sampling probability of the data under \(H_p\)</p><p class="eq">\[P(D|H_p) = A\,e^{nH(f,p)} = 3.15\times10^{-139}\]</p></div>
+<div class="eqbox"><p class="cap">Entropy of \((f,1-f)\) relative to \((p,1-p)\)</p><p class="eq">\[H = f\log\tfrac{p}{f} + (1-f)\log\tfrac{1-p}{1-f} = -0.008452\]</p></div>
+</div>
+</div>
+<p class="footer">Jaynes, §5.2 · equations (5.1) to (5.7) · pp. 120–122</p>
+<aside>The prefactor A is the square root of n over two pi r times n minus r, about 0.00476. The point of the entropy form is that it stays accurate far out in the tails, where the familiar normal approximation does not. A probability of ten to the minus 139 looks decisive, but on its own a small probability means nothing: we must ask how probable the data are on the alternatives.</aside>
+</section>
+
+<section id="ratio" class="alt">
+<div class="head">
+<p class="eyebrow">§5.2 – 5.2.1 · Likelihood ratio and the tails</p>
+<h2>Small only means something against an alternative</h2>
+</div>
+<div class="row">
+<div class="col grow">
+<p class="note">Take the Bernoulli class \(H_q\), success rate \(q\) per trial. The best member, \(H_f\) with \(q = f\), has zero entropy, so \(L_f = A = 0.00476\): not small at all. Only now is the smallness of \(L_p\) significant.</p>
+<div class="eqbox hi"><p class="cap">The robot's verdict: the data support \(H_f\) over \(H_p\) enormously</p><p class="eq">\[\frac{L_p}{L_f} = e^{nH} = e^{-313.6} = 6.61\times10^{-137}\]</p></div>
+</div>
+<div class="card tl" style="flex:none;width:640px">
+<p class="t">Digression: the normal approximation</p>
+<p class="b">Keeping only the first term of \(H\) about the peak gives \(e^{-333.1}\) instead, overstating the marvel by</p>
+<p class="eq">\[e^{19.5} = 2.94\times10^{8}\]</p>
+<p class="b">Eight orders of magnitude wrong at \(25.8\,\sigma\). The chi-squared test uses the same approximation; the entropy form is as easy and trustworthy.</p>
+</div>
+</div>
+<p class="footer">Jaynes, §5.2 – 5.2.1 · equations (5.8) to (5.11) · pp. 122–123</p>
+<aside>Within a standard deviation or two of the peak the entropy and chi-squared calculations agree. Far in the tails they part company, and the error always flatters the claimant: people who use chi-squared to support claims of marvels are helped by factors like this one. Jaynes's general warning: never trust a normal approximation far out in the tails of a distribution.</aside>
+</section>
+
+<section id="deception">
+<div class="head">
+<p class="eyebrow">§5.2.2 · Back to Mrs Stewart</p>
+<h2>The hypotheses the calculation left out</h2>
+</div>
+<p class="note">With only \(H_p\) and \(H_f\) in play, an ESP researcher's posterior for \(H_f\) starts with a hundred nines. Common sense entertains more: deception hypotheses \(H_1 \dots H_k\), from clerical error through a prank with a little mirror and selective reporting to fraud.</p>
+<div class="row center">
+<div class="eqbox hi grow"><p class="cap">Posterior once deception is admitted</p><p class="eq">\[P(H_f|DX) = \frac{P_f L_f}{P_f L_f + P_p L_p + \sum_i P_i L_i}\]</p></div>
+<div class="arrow"></div>
+<div class="eqbox" style="width:520px"><p class="cap">If each \(L_i \approx L_f\) and \(P_p L_p\) is negligible, belief needs</p><p class="eq">\[\textstyle\sum_i P_i \ll P_f\]</p></div>
+</div>
+<p class="note">Each deception hypothesis is, to Jaynes, more plausible than \(H_f\), so the condition can never hold. Not because \(P_f = 0\) by dogma, but because every rival that explains the verifiable facts is cheaper.</p>
+<p class="footer">Jaynes, §5.2.2 · equations (5.12) to (5.15) · pp. 123–124</p>
+<aside>It does not matter who is deceived or whether the deception is deliberate. One credible deception hypothesis is enough; Jaynes guesses there are about a hundred. Probability theory gives the results of consistent reasoning from the information actually used. The naive calculation was right about its own inputs, and wrong because it left out what every reader of the report actually knows.</aside>
+</section>
+
+<section id="defeat" class="dark">
+<div class="head">
+<p class="eyebrow">§5.2.2 · Consequences</p>
+<h2>Sensational data defeat their own purpose</h2>
+</div>
+<div class="row">
+<div class="card"><p class="t">The mechanism</p><p class="b">If our prior for deception exceeds our prior for ESP, the more improbable the data are on “no ESP, no deception”, the more we believe in deception.</p></div>
+<div class="card"><p class="t">Laplace, 1814</p><p class="b">Recitals of miracles make error or falsehood probable to the educated, while raising belief among those avid for the marvellous. He was wrong about meteorites until the fall at Laigle in 1803.</p></div>
+<div class="card hi"><p class="t">Jaynes as victim</p><p class="b">Bayesian spectrum analysis gave orders of magnitude better resolution. A 50% gain would have been believed. Free programs let doubters check, and it was accepted.</p></div>
+</div>
+<p class="lead">To persuade, first push the reader's total prior for deception below the prior for the claim.</p>
+<p class="footer">Jaynes, §5.2.2 · pp. 124–126</p>
+<aside>Jaynes draws a lesson that has nothing to do with ESP: a person can tell the truth and not be believed while the doubters reason rationally and consistently, and probability theory as logic reproduces this automatically. The Bretthorst work on nuclear magnetic resonance signals is the personal case: the prior that the authors were charlatans outweighed the prior that a method could be that good. The analysis is still naive in ignoring correlations between trials, but that changes numbers, not conclusions.</aside>
+</section>
+
+<section id="diverge">
+<div class="head">
+<p class="eyebrow">§5.3 · Converging and diverging views</p>
+<h2>One datum can do anything</h2>
+</div>
+<div class="row">
+<div class="col grow">
+<p class="note">Mr A believes S, Mr B doubts it. Give both the same data and one expects them to converge. That is true in special cases only, and no measure of agreement converges as a theorem. Write Bayes in log form for a fixed S under two priors:</p>
+<div class="eqbox"><p class="eq">\[\log\frac{P(S|DI_A)}{P(S|DI_B)} = \log\frac{P(S|I_A)}{P(S|I_B)} + \log\frac{P(D|SI_A)\,P(D|I_B)}{P(D|I_A)\,P(D|SI_B)}\]</p><p class="cap">log posterior = log prior + log likelihood; the \(P(D|I)\) terms do not cancel here</p></div>
+</div>
+</div>
+<table>
+<tr class="hd"><th>With A the believer (log prior &gt; 0)</th><th>Condition on the log likelihood</th></tr>
+<tr><td>Converge</td><td>\(-\log(\text{prior}) &lt; \log(\text{lik}) &lt; 0\)</td></tr>
+<tr class="band"><td>Diverge</td><td>\(\log(\text{lik}) &gt; 0\)</td></tr>
+<tr><td>Converge with reversal</td><td>\(-2\log(\text{prior}) &lt; \log(\text{lik}) &lt; -\log(\text{prior})\)</td></tr>
+<tr class="band"><td>Diverge with reversal</td><td>\(\log(\text{lik}) &lt; -2\log(\text{prior})\)</td></tr>
+</table>
+<p class="footer">Jaynes, §5.3 · equations (5.16) to (5.27) · pp. 126–129</p>
+<aside>Children converge; adults sometimes. Science converges on explanations, while public controversies polarize into extreme camps: Jaynes cites the Dreyfus affair, and in his day nuclear power and abortion. Kahneman and Tversky took divergence in experiments as evidence against Bayesian reasoning. Jaynes asks whether Bayes itself predicts it. The key from the ESP case: we never receive S itself, only someone's claim that S is true.</aside>
+</section>
+
+<section id="drug" class="alt">
+<div class="head">
+<p class="eyebrow">§5.3 · A scenario</p>
+<h2>Mr N says on TV that a common drug is unsafe</h2>
+</div>
+<p class="note">S: the drug is safe. All three viewers agree that if it were unsafe N would say so, \(P(D|\lnot S\,I) = 1\). They differ on how likely N is to say so when it is safe.</p>
+<table>
+<tr class="hd"><th>Viewer</th><th>Opinion of N</th><th>\(P(S|I)\)</th><th>\(P(D|S\,I)\)</th><th>\(P(S|DI)\)</th><th>Change</th></tr>
+<tr><td>A</td><td>honest, doing a public service</td><td>0.9</td><td>0.01</td><td>0.083</td><td>−20 db: stops buying</td></tr>
+<tr class="band"><td>B</td><td>erratic, takes bad news too fast</td><td>0.1</td><td>0.3</td><td>0.032</td><td>−5 db: already against</td></tr>
+<tr><td>C</td><td>a rascal who stirs up trouble</td><td>0.9</td><td>0.99</td><td>0.899</td><td>\(\approx 0\) db: keeps using it</td></tr>
+</table>
+<div class="row">
+<div class="card tl"><p class="t">A and B converge</p><p class="b">Both trust N's word to some extent.</p></div>
+<div class="card hi"><p class="t">A and C diverge</p><p class="b">Their priors for deception differ wildly, not merely run high.</p></div>
+</div>
+<p class="footer">Jaynes, §5.3 · pp. 129–130</p>
+<aside>The posteriors follow from Bayes with the denominator expanded by the sum rule. The changes in decibels are ten times the log of the likelihood ratio: for A, 0.01 gives minus 20; for B, 0.3 gives about minus 5; for C, 0.99 gives a few hundredths of a decibel. The same broadcast moves A sharply against the drug, barely moves B, and leaves C where he was.</aside>
+</section>
+
+<section id="projection">
+<div class="head">
+<p class="eyebrow">§5.3 · Where the conjecture went wrong</p>
+<h2>“D supports S” is not a property of D and S</h2>
+</div>
+<div class="row center">
+<div class="col grow">
+<p class="note">Even viewers who agree about N, with \(P(D|S\,I) = a\) and \(P(D|\lnot S\,I) = b\), but hold priors \(x\) and \(y\), always move the same way and by the same amount on the evidence scale.</p>
+<div class="eqbox"><p class="eq">\[\log\frac{P(S|DI_X)}{P(\lnot S|DI_X)} = \log\frac{x}{1-x} + \log\frac{a}{b}\]</p><p class="cap">The same \(\log(a/b)\) for Y; on the probability scale they may still converge or diverge</p></div>
+</div>
+<div class="card hi" style="flex:none;width:600px"><p class="t">A subtle mind projection fallacy</p><p class="b">Whether D supports S depends on the reasoner's prior information. The same D can support S for one person and refute it for another.</p><p class="b">So Kahneman and Tversky's subjects may be using a richer Bayesian inference than the tests assumed.</p></div>
+</div>
+<p class="note">Wason and Johnson-Laird found people testing “A implies B” as if it meant “B implies A”. Bayes agrees in part: if B makes A more plausible, then A makes B more plausible too.</p>
+<p class="footer">Jaynes, §5.3 · equations (5.28) to (5.32) · pp. 130–132</p>
+<aside>If a equals b, N is worthless and nobody moves. If a exceeds b, distrust drives both viewers opposite to what N intended; as b goes to zero both become certain the drug is safe. Exercise 5.3 asks whether a reversal is possible when the viewers disagree about N. On the logic tests, Jaynes adds that subjects may have found the staged questions foolish, and that natural selection gives strong grounds to expect basically Bayesian reasoning when stakes are real.</aside>
+</section>
+
+<section id="seeing">
+<div class="head">
+<p class="eyebrow">§5.4 · Visual perception</p>
+<h2>Evolution into Bayesianity?</h2>
+</div>
+<div class="row center">
+<div class="col grow">
+<p class="note">Adelbert Ames Jr built rooms and objects that fool the eye about size, shape and distance; Hadley Cantril filmed them. In infancy the brain learns rules: near things look larger, show more parallax, hide far ones. We keep rules that work.</p>
+<p class="note">The failures are not in the lens or the retina. They are the brain's inference meeting data that clash with its prior information, the exact moment an alternative hypothesis is resurrected. That alternative is what we see.</p>
+<p class="small">Reasoning that conflicts with Bayes would be a survival disadvantage. Given Cox's theorems, to deny that we reason in a Bayesian way is to say we reason inconsistently on purpose.</p>
+</div>
+<figure>
+<svg class="glyph"><use href="#g-ames"/></svg>
+<figcaption>A room with a slanted back wall, seen through one peephole. The brain assumes a square room, so the far person looks small and the near one large.</figcaption>
+</figure>
+</div>
+<p class="footer">Jaynes, §5.4 · pp. 132–133</p>
+<aside>In the Ames room a child walking across the room seems to double in height, because perceived size and distance correlate the wrong way. The diagram is our own plan-view sketch of the idea, not a figure from the book. Jaynes's suggestion is that Bayesian inference may be the high-level organizing principle that neuroscience of vision lacks.</aside>
+</section>
+
+<section id="neptune" class="alt">
+<div class="head">
+<p class="eyebrow">§5.5 · The discovery of Neptune</p>
+<h2>Against which alternatives is Newton tested?</h2>
+</div>
+<p class="note">Uranus strayed from its Newtonian path. “Newton is false” already sat near \(-50\) db, so Leverrier and Adams resurrected a cheaper idea at \(-20\) db: another planet. Galle found Neptune within a degree of the prediction on 23 September 1846. How much did Newton gain? Let T be Newton's theory and N the verified prediction.</p>
+<div class="eqbox hi"><p class="eq">\[P(T|NX) = P(T|X)\,\frac{P(N|TX)}{P(N|TX)P(T|X) + P(N|\lnot T X)P(\lnot T|X)}\]</p></div>
+<div class="row">
+<div class="card"><p class="t">Only rival forbids planets beyond Uranus</p><p class="b">\(P(N|\lnot T X) = 0\), so \(P(T|NX) = 1\) whatever the prior: deduction.</p></div>
+<div class="card"><p class="t">Only rival is Einstein</p><p class="b">Same prediction here, so \(P(T|NX) = P(T|X)\): no change at all.</p></div>
+</div>
+<p class="footer">Jaynes, §5.5 · equations (5.33) to (5.36) · pp. 133–135</p>
+<aside>The quantity P of N given not-T has no meaning until we say what replaces Newton. Scientists know this without mathematics: an experiment that supported the Wilson theory last week can demolish it today, once someone proposes a better theory whose curve goes right through the points. The strong and weak syllogisms of Chapter 1 are the two forms of Bayes' theorem behind this slide.</aside>
+</section>
+
+<section id="arbuthnot">
+<div class="head">
+<p class="eyebrow">§5.5.1 · Digression on alternative hypotheses</p>
+<h2>Improbable data alone never refute a hypothesis</h2>
+</div>
+<p class="note">Unless the facts are impossible on \(H_0\), it is meaningless to ask how much they confirm or refute it in themselves. Probability theory ranks \(H_0\) only against stated alternatives, and cannot invent new ones.</p>
+<div class="row">
+<div class="card"><p class="eyebrow">Arbuthnot, 1710</p><p class="t">More boys than girls 82 years running</p><p class="b">On \(H_0\) the chance is \(2^{-82}\), about \(-247\) db, so he inferred Divine Providence.</p></div>
+<div class="card hi"><p class="eyebrow">What went wrong</p><p class="t">Three flaws</p><p class="b">Providence predicts nothing definite. Any specific record is that improbable on \(H_0\). Years were assumed independent.</p></div>
+<div class="card tl"><p class="eyebrow">Bernoulli, Laplace</p><p class="t">Implied alternatives</p><p class="b">Orbit poles clustered: attraction beats chance. Comet poles scattered: comets are not regular members.</p></div>
+</div>
+<p class="note">A formal significance test is always \(H_0\) against a class of alternatives, a generalization of the multiple-hypothesis tests of Chapter 4.</p>
+<p class="footer">Jaynes, §5.5.1 · pp. 135–137</p>
+<aside>Jeffreys made the practical point in 1939: there is no use rejecting a hypothesis unless in favour of a definite alternative that fits better. Arbuthnot was apparently the first to reject a statistical hypothesis because it made the data improbable, but by his reasoning the hypothesis would have been rejected whatever the data. An exchangeable model allowing correlation between years could make his record far more probable. Real significance tests had to wait for Laplace, about a century later.</aside>
+</section>
+
+<section id="polya">
+<div class="head">
+<p class="eyebrow">§5.5.2 · Back to Newton</p>
+<h2>Pólya's thirteen thousand was an odds factor</h2>
+</div>
+<div class="row center">
+<div class="col grow">
+<p class="note">Pólya's implied rival \(H_1\): one more planet, any direction equally likely. A 1° cone covers about \(10^{-3}\) steradian, so \(P(N|H_1X) \approx 10^{-3}/4\pi = 1/13000\).</p>
+<p class="note">He took 13000 as the gain in probability, which needs a prior below 1/13000: absurd for Newton, so he saw an inconsistency in Bayes. It is the ratio of posterior to prior odds.</p>
+</div>
+<div class="col" style="width:720px">
+<div class="eqbox hi"><p class="eq">\[\frac{O(T|NX)}{O(T|X)} = \frac{P(N|TX)}{P(N|\lnot T X)} = 13000\]</p><p class="cap">\(10\log_{10} 13000 = 41\) db of evidence for Newton</p></div>
+<div class="eqbox"><p class="cap">Rival \(H_2\): the planet lies in the ecliptic</p><p class="eq">\[10\log_{10} 180 = 23 \text{ db}\]</p></div>
+</div>
+</div>
+<p class="note">The real work of science is not this arithmetic. It is inventing alternatives that fit better; once found, the evidence usually speaks for itself.</p>
+<p class="footer">Jaynes, §5.5.2 · equations (5.37), (5.38) · pp. 137–140</p>
+<aside>A happy ending: at Jaynes's 1956 Stanford lectures Pólya sat in the front row, and when questions came from the audience he would turn round and answer them correctly before Jaynes could. Exercise 5.4 continues the story with Pluto: predicted by Lowell, found by Tombaugh, then judged too light to explain Neptune's wanderings, then the discrepancies themselves found unreal. Where does Newton stand after each step?</aside>
+</section>
+
+<section id="jeffrey" class="alt">
+<div class="head">
+<p class="eyebrow">§5.6 · Horse racing and weather forecasting</p>
+<h2>Uncertain evidence needs no new rule</h2>
+</div>
+<div class="row">
+<div class="col grow">
+<p class="note">Richard C. Jeffrey: new information B may be uncertain, with probability \(q\), so he proposes a weighted average. Bayes, conditioned on what was really learned, a proposition C with \(P(B|CI) = q\), gives:</p>
+<div class="eqbox"><p class="cap">Jeffrey's rule</p><p class="eq">\[P(A)_J = q\,P(A|BI) + (1-q)\,P(A|\lnot B I)\]</p></div>
+<div class="eqbox hi"><p class="cap">Bayes, from the sum and product rules</p><p class="eq">\[P(A|CI) = q\,P(A|BCI) + (1-q)\,P(A|\lnot B CI)\]</p></div>
+</div>
+<div class="col" style="width:560px">
+<div class="row center" style="gap:16px"><div class="node">C</div><div class="arrow"></div><div class="node">B</div><div class="arrow"></div><div class="node hi">A</div></div>
+<p class="small">They agree only if C bears on A solely through B: moonlight, the sun reaching us by reflection.</p>
+<div class="row center" style="gap:16px"><div class="node">C</div><div class="arrow"></div><div class="node hi">A</div></div>
+<p class="small">By day the sun shines on us directly. A forecast of rain (C) bears on my horse (A) through more than a muddy track (B): glare, a rival who hates clouds.</p>
+</div>
+</div>
+<p class="footer">Jaynes, §5.6 · equations (5.39) to (5.45) · pp. 140–142</p>
+<aside>Jeffrey's rule follows from probability theory only if q is the prior probability of B, which is the case he excludes. Otherwise it violates the desideratum of using all the information. The fix is the ESP lesson again: if B is uncertain, B was not what we learned. Jaynes adds that the full answer for the horse race is vastly more complicated, as it should be, and that the cost of the computation exceeds anything we could win on the horse. Bayes remains the normative standard that approximations aim at.</aside>
+</section>
+
+<section id="hempel">
+<div class="head">
+<p class="eyebrow">§5.7 · Paradoxes of intuition</p>
+<h2>A black crow can count against “all crows are black”</h2>
+</div>
+<p class="note">Hempel: an instance supports its hypothesis; “all crows are black” is equivalent to “all non-black things are non-crows”, so a white shoe supports it. Good (1967) refuted the premise with two worlds.</p>
+<table>
+<tr class="hd"><th>World</th><th>Birds</th><th>Black crows</th><th>White crows</th><th>Black crows per bird</th></tr>
+<tr><td>1</td><td>1 000 000</td><td>100</td><td>0</td><td>\(10^{-4}\)</td></tr>
+<tr class="band"><td>2</td><td>2 000 000</td><td>200 000</td><td>1 800 000</td><td>\(10^{-1}\)</td></tr>
+</table>
+<div class="row center">
+<div class="eqbox hi grow"><p class="cap">One bird observed, a black crow: evidence for World 2</p><p class="eq">\[10\log_{10}\frac{200000/2000000}{100/1000000} = 30 \text{ db}\]</p></div>
+<p class="note" style="width:620px">Odds of 1000 to 1 against the hypothesis. Support depends on the alternatives and the prior information.</p>
+</div>
+<p class="footer">Jaynes, §5.7 · equation (5.46) · pp. 143–144</p>
+<aside>Hempel rejected Good's counterexample as an unfair use of background information, which is exactly the information that decides the question. Jaynes counts about a hundred such paradoxes that come from faulty intuition rather than faulty mathematics: someone asserts an intuitively appealing principle and, when the analysis exposes it, rejects the analysis instead of educating the intuition. The marginalization paradox in Chapter 15 is another.</aside>
+</section>
+
+<section id="court" class="alt">
+<div class="head">
+<p class="eyebrow">§5.8 · Bayesian jurisprudence</p>
+<h2>What a motive is worth depends on who else had one</h2>
+</div>
+<p class="note">A murder in a city of ten million: any one person starts at \(-70\) db. A conviction threshold of about \(+40\) db, roughly one error in 10000 convictions, means about 110 db of evidence against this particular person.</p>
+<div class="eqbox"><p class="cap">Learning that the suspect had a motive, with \(P(\text{motive}|\text{guilty}) \approx 1\)</p><p class="eq">\[e(\text{guilty}|\text{motive}) \approx -70 - 10\log_{10} P(\text{motive}|\text{not guilty})\]</p></div>
+<div class="row center">
+<div class="eqbox hi" style="flex:none;width:820px"><p class="cap">With \(N_m\) people in the city who had a motive</p><p class="eq">\[e(\text{guilty}|\text{motive}) \approx -10\log_{10}(N_m - 1)\]</p></div>
+<p class="note grow">The city's size cancels. A victim loved by all makes a motive damning; an unsavoury one makes it weak.</p>
+</div>
+<p class="footer">Jaynes, §5.8 · equations (5.47) to (5.49) · pp. 144–146</p>
+<aside>Jaynes argues for a threshold that weighs the innocent against the damage done by guilty people set free, and notes that a judge holding juries to plus 40 decibels might never make a false conviction in a working life. Being seen near the scene works the same way: its weight depends on how many innocent people were also nearby. Even where numbers are out of reach, Bayes says which facts are relevant. A footnote separates questions of fact, which this suits, from value judgments such as whether a doctor acted reasonably.</aside>
+</section>
+
+<section id="comments" class="dark">
+<div class="head">
+<p class="eyebrow">§5.9 · Comments</p>
+<h2>Confidence in a theory, and what “queer” means</h2>
+</div>
+<div class="row">
+<div class="card"><p class="t">Misner's principle</p><p class="b">Trust a theory fully only once you know where it fails. Yet nobody's confidence rose because a theory was overthrown, and momentum conservation is trusted because no limit is known.</p></div>
+<div class="card"><p class="t">Newton's hidden limit?</p><p class="b">\(F = ma\) and \(E = mc^2\) give \(F = (E/c^2)\,a\). If particles are extended, \(c\) sets how fast all parts feel a force: a testable transient.</p></div>
+<div class="card hi"><p class="t">What is queer?</p><p class="b">Off the beaten track for now. Jurisprudence and serious psychological tests may become respectable uses tomorrow.</p></div>
+</div>
+<p class="lead">Scientific practice runs on instincts not yet analysed; the logic of science is only part of it.</p>
+<p class="footer">Jaynes, §5.9 – 5.9.1 · equation (5.50) · pp. 146–148</p>
+<aside>Misner's idea is that relativity, by bounding Newtonian mechanics, also confirmed it within its domain, as the first law of thermodynamics did for the caloric theory. Jaynes finds it attractive but at odds with how scientists actually think. He leaves as an exercise the derivation of F equals E over c squared times a from the extended-particle picture, and closes unsure whether the sceptical conservatism that greets new ideas helps or hinders progress.</aside>
+</section>
+
+<section id="sources" class="alt">
+<div class="head">
+<p class="eyebrow">Sources</p>
+<h2>About these notes</h2>
+</div>
+<p class="note">E. T. Jaynes, Probability Theory: The Logic of Science, ed. G. Larry Bretthorst (Cambridge University Press, 2003), Chapter 5, pp. 119–148.</p>
+<p class="note">Works the chapter discusses: Soal and Bateman (1954) on the card experiments; Laplace, Essai philosophique sur les probabilités (1814); Pólya, Mathematics and Plausible Reasoning, vol. II (1954); R. C. Jeffrey, The Logic of Decision (1983); I. J. Good, “The white shoe is a red herring” (1967).</p>
+<p class="note">Unofficial study notes written in our own words, not affiliated with the author or publisher. Short quotations are the author's and are marked as such. Diagrams are our own schematics of ideas in the book. The book is worth buying and reading in full.</p>
+<p class="small">Notes text © the deck author, CC BY-NC-SA 4.0. Quoted passages remain © their author.</p>
+<aside>Keep this slide in every deck. It is the attribution the publishing checklist requires.</aside>
+</section>
+
+<section id="next" class="dark">
+<div class="head">
+<p class="eyebrow">Where this leads</p>
+<h2>Carry forward, and what comes next</h2>
+</div>
+<div class="row">
+<div class="card"><p class="t">Carry forward</p><ul><li>No hypothesis is tested in itself: name the alternatives.</li><li>We learn claims, not facts; deception is always a hypothesis.</li><li>Evidence is relative to the reasoner's prior information.</li></ul></div>
+<div class="card"><p class="t">Watch for</p><ul><li>Chapter 6: elementary parameter estimation, with the urn of Chapter 3 inverted.</li><li>Significance tests rebuilt on stated alternatives.</li><li>More intuition paradoxes in Chapters 15 and 17.</li></ul></div>
+</div>
+<p class="footer">Jaynes, Probability Theory · next: Chapter 6, Elementary parameter estimation</p>
+<aside>Chapter 6 turns from choosing among a few hypotheses to estimating an index over very many, which is parameter estimation. It starts by inverting the urn sampling distributions of Chapter 3: given the draws, what can we infer about the urn's contents?</aside>
+</section>
+
+</div>
+
+<div class="nav l" title="Previous (←)"></div>
+<div class="nav r" title="Next (→)"></div>
+<div class="hud">
+  <button id="b-prev" title="Previous (←)">‹</button>
+  <span id="counter"></span>
+  <button id="b-next" title="Next (→)">›</button>
+  <button id="b-notes" title="Speaker notes (N)">notes</button>
+  <button id="b-list" title="Slide list (?)">slides</button>
+  <button id="b-full" title="Fullscreen (F)">⛶</button>
+  <span class="decknav"><a class="home" href="ch04-hypothesis-testing.html" title="Previous: Elementary Hypothesis Testing">‹ Ch 4</a><a class="home" href="index.html" title="This book's decks">index</a></span>
+</div>
+<div class="panel" id="notes"></div>
+<div class="list" id="list">
+  <h3>Queer Uses for Probability Theory</h3>
+  <ol id="outline"></ol>
+  <p class="keys"><kbd>→</kbd> <kbd>space</kbd> next · <kbd>←</kbd> previous · <kbd>Home</kbd>/<kbd>End</kbd> · <kbd>N</kbd> notes · <kbd>?</kbd> this list · <kbd>F</kbd> fullscreen · <kbd>Esc</kbd> close. Link to a slide with <kbd>#N</kbd> in the URL.</p>
+</div>
+
+<script>
+(function () {
+  const stage = document.querySelector('.stage');
+  const slides = [...stage.querySelectorAll(':scope > section')];
+  const n = slides.length;
+  let cur = -1;
+  const esc = t => t.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+
+  function fit() {
+    const k = Math.min(innerWidth / 1920, innerHeight / 1080);
+    stage.style.transform = `translate(${-960 * k}px, ${-540 * k}px) scale(${k})`;
+  }
+  addEventListener('resize', fit); fit();
+
+  // outline from each slide's h1/h2 (or .statement)
+  const outline = document.getElementById('outline');
+  outline.innerHTML = slides.map((s, i) => {
+    const h = s.querySelector('h1, h2') || s.querySelector('.statement');
+    return `<li><a href="#${i + 1}">${esc((h ? h.textContent : '(untitled)').replace(/\s+/g, ' ').trim())}</a></li>`;
+  }).join('');
+
+  const counter = document.getElementById('counter');
+  const notes = document.getElementById('notes');
+  const list = document.getElementById('list');
+  function show(i, push = true) {
+    i = Math.max(0, Math.min(n - 1, i));
+    if (i === cur) return;
+    if (cur >= 0) slides[cur].classList.remove('active');
+    cur = i;
+    slides[cur].classList.add('active');
+    counter.textContent = `${cur + 1} / ${n}`;
+    const a = slides[cur].querySelector(':scope > aside');
+    notes.innerHTML = '<h4>SPEAKER NOTES</h4>' + (a ? esc(a.textContent) : '<i>No notes for this slide.</i>');
+    list.querySelectorAll('li').forEach((li, k) => li.classList.toggle('cur', k === cur));
+    if (push) history.replaceState(null, '', '#' + (cur + 1));
+  }
+  function fromHash() { const m = location.hash.match(/\d+/); show(m ? +m[0] - 1 : 0, false); }
+  addEventListener('hashchange', fromHash);
+
+  const toggle = el => el.classList.toggle('open');
+  addEventListener('keydown', e => {
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    switch (e.key) {
+      case 'ArrowRight': case 'ArrowDown': case 'PageDown': case ' ': case 'j': case 'l': show(cur + 1); break;
+      case 'ArrowLeft': case 'ArrowUp': case 'PageUp': case 'Backspace': case 'k': case 'h': show(cur - 1); break;
+      case 'Home': show(0); break;
+      case 'End': show(n - 1); break;
+      case 'n': case 'N': toggle(notes); break;
+      case '?': case 'o': case 'O': toggle(list); break;
+      case 'f': case 'F': document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); break;
+      case 'Escape': notes.classList.remove('open'); list.classList.remove('open'); break;
+      default: return;
+    }
+    e.preventDefault();
+  });
+  document.querySelector('.nav.l').onclick = () => show(cur - 1);
+  document.querySelector('.nav.r').onclick = () => show(cur + 1);
+  document.getElementById('b-prev').onclick = () => show(cur - 1);
+  document.getElementById('b-next').onclick = () => show(cur + 1);
+  document.getElementById('b-notes').onclick = () => toggle(notes);
+  document.getElementById('b-list').onclick = () => toggle(list);
+  document.getElementById('b-full').onclick = () => document.documentElement.requestFullscreen();
+  list.addEventListener('click', e => { if (e.target.tagName === 'A') list.classList.remove('open'); });
+  let tx = null;
+  addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, { passive: true });
+  addEventListener('touchend', e => { if (tx === null) return; const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 50) show(cur + (dx < 0 ? 1 : -1)); tx = null; });
+
+  fromHash();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,368 @@
+# Jaynes, *Probability Theory: The Logic of Science* — contents
+
+Print page numbers as shown in the Kindle edition’s table of contents (Cambridge
+University Press, 2003; the Kindle app’s “Page N of 727” matches them).
+
+- Editor’s foreword
+- Preface
+
+## Part I: Principles and elementary applications — p. 2
+
+- **1. Plausible reasoning** — p. 3
+  - 1.1 Deductive and plausible reasoning — p. 3
+  - 1.2 Analogies with physical theories — p. 6
+  - 1.3 The thinking computer — p. 7
+  - 1.4 Introducing the robot — p. 8
+  - 1.5 Boolean algebra — p. 9
+  - 1.6 Adequate sets of operations — p. 12
+  - 1.7 The basic desiderata — p. 17
+  - 1.8 Comments — p. 19
+    - 1.8.1 Common language vs. formal logic — p. 21
+    - 1.8.2 Nitpicking — p. 23
+- **2. The quantitative rules** — p. 24
+  - 2.1 The product rule — p. 24
+  - 2.2 The sum rule — p. 30
+  - 2.3 Qualitative properties — p. 35
+  - 2.4 Numerical values — p. 37
+  - 2.5 Notation and finite-sets policy — p. 43
+  - 2.6 Comments — p. 44
+    - 2.6.1 ‘Subjective’ vs. ‘objective’ — p. 44
+    - 2.6.2 Gödel’s theorem — p. 45
+    - 2.6.3 Venn diagrams — p. 47
+    - 2.6.4 The ‘Kolmogorov axioms’ — p. 49
+- **3. Elementary sampling theory** — p. 51
+  - 3.1 Sampling without replacement — p. 52
+  - 3.2 Logic vs. propensity — p. 60
+  - 3.3 Reasoning from less precise information — p. 64
+  - 3.4 Expectations — p. 66
+  - 3.5 Other forms and extensions — p. 68
+  - 3.6 Probability as a mathematical tool — p. 68
+  - 3.7 The binomial distribution — p. 69
+  - 3.8 Sampling with replacement — p. 72
+    - 3.8.1 Digression: a sermon on reality vs. models — p. 73
+  - 3.9 Correction for correlations — p. 75
+  - 3.10 Simplification — p. 81
+  - 3.11 Comments — p. 82
+    - 3.11.1 A look ahead — p. 84
+- **4. Elementary hypothesis testing** — p. 86
+  - 4.1 Prior probabilities — p. 87
+  - 4.2 Testing binary hypotheses with binary data — p. 90
+  - 4.3 Nonextensibility beyond the binary case — p. 97
+  - 4.4 Multiple hypothesis testing — p. 98
+    - 4.4.1 Digression on another derivation — p. 101
+  - 4.5 Continuous probability distribution functions — p. 107
+  - 4.6 Testing an infinite number of hypotheses — p. 109
+    - 4.6.1 Historical digression — p. 112
+  - 4.7 Simple and compound (or composite) hypotheses — p. 115
+  - 4.8 Comments — p. 116
+    - 4.8.1 Etymology — p. 116
+    - 4.8.2 What have we accomplished? — p. 117
+- **5. Queer uses for probability theory** — p. 119
+  - 5.1 Extrasensory perception — p. 119
+  - 5.2 Mrs Stewart’s telepathic powers — p. 120
+    - 5.2.1 Digression on the normal approximation — p. 122
+    - 5.2.2 Back to Mrs Stewart — p. 122
+  - 5.3 Converging and diverging views — p. 126
+  - 5.4 Visual perception – evolution into Bayesianity? — p. 132
+  - 5.5 The discovery of Neptune — p. 133
+    - 5.5.1 Digression on alternative hypotheses — p. 135
+    - 5.5.2 Back to Newton — p. 137
+  - 5.6 Horse racing and weather forecasting — p. 140
+    - 5.6.1 Discussion — p. 142
+  - 5.7 Paradoxes of intuition — p. 143
+  - 5.8 Bayesian jurisprudence — p. 144
+  - 5.9 Comments — p. 146
+    - 5.9.1 What is queer? — p. 148
+- **6. Elementary parameter estimation** — p. 149
+  - 6.1 Inversion of the urn distributions — p. 149
+  - 6.2 Both N and R unknown — p. 150
+  - 6.3 Uniform prior — p. 152
+  - 6.4 Predictive distributions — p. 154
+  - 6.5 Truncated uniform priors — p. 157
+  - 6.6 A concave prior — p. 158
+  - 6.7 The binomial monkey prior — p. 160
+  - 6.8 Metamorphosis into continuous parameter estimation — p. 163
+  - 6.9 Estimation with a binomial sampling distribution — p. 163
+    - 6.9.1 Digression on optional stopping — p. 166
+  - 6.10 Compound estimation problems — p. 167
+  - 6.11 A simple Bayesian estimate: quantitative prior information — p. 168
+    - 6.11.1 From posterior distribution function to estimate — p. 172
+  - 6.12 Effects of qualitative prior information — p. 177
+  - 6.13 Choice of a prior — p. 178
+  - 6.14 On with the calculation! — p. 179
+  - 6.15 The Jeffreys prior — p. 181
+  - 6.16 The point of it all — p. 183
+  - 6.17 Interval estimation — p. 186
+  - 6.18 Calculation of variance — p. 186
+  - 6.19 Generalization and asymptotic forms — p. 188
+  - 6.20 Rectangular sampling distribution — p. 190
+  - 6.21 Small samples — p. 192
+  - 6.22 Mathematical trickery — p. 193
+  - 6.23 Comments — p. 195
+- **7. The central, Gaussian or normal distribution** — p. 198
+  - 7.1 The gravitating phenomenon — p. 199
+  - 7.2 The Herschel–Maxwell derivation — p. 200
+  - 7.3 The Gauss derivation — p. 202
+  - 7.4 Historical importance of Gauss’s result — p. 203
+  - 7.5 The Landon derivation — p. 205
+  - 7.6 Why the ubiquitous use of Gaussian distributions? — p. 207
+  - 7.7 Why the ubiquitous success? — p. 210
+  - 7.8 What estimator should we use? — p. 211
+  - 7.9 Error cancellation — p. 213
+  - 7.10 The near irrelevance of sampling frequency distributions — p. 215
+  - 7.11 The remarkable efficiency of information transfer — p. 216
+  - 7.12 Other sampling distributions — p. 218
+  - 7.13 Nuisance parameters as safety devices — p. 219
+  - 7.14 More general properties — p. 220
+  - 7.15 Convolution of Gaussians — p. 221
+  - 7.16 The central limit theorem — p. 222
+  - 7.17 Accuracy of computations — p. 224
+  - 7.18 Galton’s discovery — p. 227
+  - 7.19 Population dynamics and Darwinian evolution — p. 229
+  - 7.20 Evolution of humming-birds and flowers — p. 231
+  - 7.21 Application to economics — p. 233
+  - 7.22 The great inequality of Jupiter and Saturn — p. 234
+  - 7.23 Resolution of distributions into Gaussians — p. 235
+  - 7.24 Hermite polynomial solutions — p. 236
+  - 7.25 Fourier transform relations — p. 238
+  - 7.26 There is hope after all — p. 239
+  - 7.27 Comments — p. 240
+    - 7.27.1 Terminology again — p. 240
+- **8. Sufficiency, ancillarity, and all that** — p. 243
+  - 8.1 Sufficiency — p. 243
+  - 8.2 Fisher sufficiency — p. 245
+    - 8.2.1 Examples — p. 246
+    - 8.2.2 The Blackwell–Rao theorem — p. 247
+  - 8.3 Generalized sufficiency — p. 248
+  - 8.4 Sufficiency plus nuisance parameters — p. 249
+  - 8.5 The likelihood principle — p. 250
+  - 8.6 Ancillarity — p. 253
+  - 8.7 Generalized ancillary information — p. 254
+  - 8.8 Asymptotic likelihood: Fisher information — p. 256
+  - 8.9 Combining evidence from different sources — p. 257
+  - 8.10 Pooling the data — p. 260
+    - 8.10.1 Fine-grained propositions — p. 261
+  - 8.11 Sam’s broken thermometer — p. 262
+  - 8.12 Comments — p. 264
+    - 8.12.1 The fallacy of sample re-use — p. 264
+    - 8.12.2 A folk theorem — p. 266
+    - 8.12.3 Effect of prior information — p. 267
+    - 8.12.4 Clever tricks and gamesmanship — p. 267
+- **9. Repetitive experiments: probability and frequency** — p. 270
+  - 9.1 Physical experiments — p. 271
+  - 9.2 The poorly informed robot — p. 274
+  - 9.3 Induction — p. 276
+  - 9.4 Are there general inductive rules? — p. 277
+  - 9.5 Multiplicity factors — p. 280
+  - 9.6 Partition function algorithms — p. 281
+    - 9.6.1 Solution by inspection — p. 282
+  - 9.7 Entropy algorithms — p. 285
+  - 9.8 Another way of looking at it — p. 289
+  - 9.9 Entropy maximization — p. 290
+  - 9.10 Probability and frequency — p. 292
+  - 9.11 Significance tests — p. 293
+    - 9.11.1 Implied alternatives — p. 296
+  - 9.12 Comparison of psi and chi-squared — p. 300
+  - 9.13 The chi-squared test — p. 302
+  - 9.14 Generalization — p. 304
+  - 9.15 Halley’s mortality table — p. 305
+  - 9.16 Comments — p. 310
+    - 9.16.1 The irrationalists — p. 310
+    - 9.16.2 Superstitions — p. 312
+- **10. Physics of ‘random experiments’** — p. 314
+  - 10.1 An interesting correlation — p. 314
+  - 10.2 Historical background — p. 315
+  - 10.3 How to cheat at coin and die tossing — p. 317
+    - 10.3.1 Experimental evidence — p. 320
+  - 10.4 Bridge hands — p. 321
+  - 10.5 General random experiments — p. 324
+  - 10.6 Induction revisited — p. 326
+  - 10.7 But what about quantum theory? — p. 327
+  - 10.8 Mechanics under the clouds — p. 329
+  - 10.9 More on coins and symmetry — p. 331
+  - 10.10 Independence of tosses — p. 335
+  - 10.11 The arrogance of the uninformed — p. 338
+
+## Part II: Advanced applications — p. 342
+
+- **11. Discrete prior probabilities: the entropy principle** — p. 343
+  - 11.1 A new kind of prior information — p. 343
+  - 11.2 Minimum ∑ p2i — p. 345
+  - 11.3 Entropy: Shannon’s theorem — p. 346
+  - 11.4 The Wallis derivation — p. 351
+  - 11.5 An example — p. 354
+  - 11.6 Generalization: a more rigorous proof — p. 355
+  - 11.7 Formal properties of maximum entropy distributions — p. 358
+  - 11.8 Conceptual problems – frequency correspondence — p. 365
+  - 11.9 Comments — p. 370
+- **12. Ignorance priors and transformation groups** — p. 372
+  - 12.1 What are we trying to do? — p. 372
+  - 12.2 Ignorance priors — p. 374
+  - 12.3 Continuous distributions — p. 374
+  - 12.4 Transformation groups — p. 378
+    - 12.4.1 Location and scale parameters — p. 378
+    - 12.4.2 A Poisson rate — p. 382
+    - 12.4.3 Unknown probability for success — p. 382
+    - 12.4.4 Bertrand’s problem — p. 386
+  - 12.5 Comments — p. 394
+- **13. Decision theory, historical background** — p. 397
+  - 13.1 Inference vs. decision — p. 397
+  - 13.2 Daniel Bernoulli’s suggestion — p. 398
+  - 13.3 The rationale of insurance — p. 400
+  - 13.4 Entropy and utility — p. 402
+  - 13.5 The honest weatherman — p. 402
+  - 13.6 Reactions to Daniel Bernoulli and Laplace — p. 404
+  - 13.7 Wald’s decision theory — p. 406
+  - 13.8 Parameter estimation for minimum loss — p. 410
+  - 13.9 Reformulation of the problem — p. 412
+  - 13.10 Effect of varying loss functions — p. 415
+  - 13.11 General decision theory — p. 417
+  - 13.12 Comments — p. 418
+    - 13.12.1 ‘Objectivity’ of decision theory — p. 418
+    - 13.12.2 Loss functions in human society — p. 421
+    - 13.12.3 A new look at the Jeffreys prior — p. 423
+    - 13.12.4 Decision theory is not fundamental — p. 423
+    - 13.12.5 Another dimension? — p. 424
+- **14. Simple applications of decision theory** — p. 426
+  - 14.1 Definitions and preliminaries — p. 427
+  - 14.2 Sufficiency and information — p. 428
+  - 14.3 Loss functions and criteria of optimum performance — p. 430
+  - 14.4 A discrete example — p. 433
+  - 14.5 How would our robot do it? — p. 437
+  - 14.6 Historical remarks — p. 438
+    - 14.6.1 The classical matched filter — p. 439
+  - 14.7 The widget problem — p. 440
+    - 14.7.1 Solution for Stage 2 — p. 443
+    - 14.7.2 Solution for Stage 3 — p. 445
+    - 14.7.3 Solution for Stage 4 — p. 449
+  - 14.8 Comments — p. 450
+- **15. Paradoxes of probability theory** — p. 451
+  - 15.1 How do paradoxes survive and grow? — p. 451
+  - 15.2 Summing a series the easy way — p. 452
+  - 15.3 Nonconglomerability — p. 453
+  - 15.4 The tumbling tetrahedra — p. 456
+  - 15.5 Solution for a finite number of tosses — p. 459
+  - 15.6 Finite vs. countable additivity — p. 464
+  - 15.7 The Borel–Kolmogorov paradox — p. 467
+  - 15.8 The marginalization paradox — p. 470
+    - 15.8.1 On to greater disasters — p. 474
+  - 15.9 Discussion — p. 478
+    - 15.9.1 The DSZ Example #5 — p. 480
+    - 15.9.2 Summary — p. 483
+  - 15.10 A useful result after all? — p. 484
+  - 15.11 How to mass-produce paradoxes — p. 485
+  - 15.12 Comments — p. 486
+- **16. Orthodox methods: historical background** — p. 490
+  - 16.1 The early problems — p. 490
+  - 16.2 Sociology of orthodox statistics — p. 492
+  - 16.3 Ronald Fisher, Harold Jeffreys, and Jerzy Neyman — p. 493
+  - 16.4 Pre-data and post-data considerations — p. 499
+  - 16.5 The sampling distribution for an estimator — p. 500
+  - 16.6 Pro-causal and anti-causal bias — p. 503
+  - 16.7 What is real, the probability or the phenomenon? — p. 505
+  - 16.8 Comments — p. 506
+    - 16.8.1 Communication difficulties — p. 507
+- **17. Principles and pathology of orthodox statistics** — p. 509
+  - 17.1 Information loss — p. 510
+  - 17.2 Unbiased estimators — p. 511
+  - 17.3 Pathology of an unbiased estimate — p. 516
+  - 17.4 The fundamental inequality of the sampling variance — p. 518
+  - 17.5 Periodicity: the weather in Central Park — p. 520
+    - 17.5.1 The folly of pre-filtering data — p. 521
+  - 17.6 A Bayesian analysis — p. 527
+  - 17.7 The folly of randomization — p. 531
+  - 17.8 Fisher: common sense at Rothamsted — p. 532
+    - 17.8.1 The Bayesian safety device — p. 532
+  - 17.9 Missing data — p. 533
+  - 17.10 Trend and seasonality in time series — p. 534
+    - 17.10.1 Orthodox methods — p. 535
+    - 17.10.2 The Bayesian method — p. 536
+    - 17.10.3 Comparison of Bayesian and orthodox estimates — p. 540
+    - 17.10.4 An improved orthodox estimate — p. 541
+    - 17.10.5 The orthodox criterion of performance — p. 544
+  - 17.11 The general case — p. 547
+  - 17.12 Comments — p. 550
+- **18. The Ap distribution and rule of succession** — p. 553
+  - 18.1 Memory storage for old robots — p. 553
+  - 18.2 Relevance — p. 555
+  - 18.3 A surprising consequence — p. 557
+  - 18.4 Outer and inner robots — p. 559
+  - 18.5 An application — p. 561
+  - 18.6 Laplace’s rule of succession — p. 563
+  - 18.7 Jeffreys’ objection — p. 566
+  - 18.8 Bass or carp? — p. 567
+  - 18.9 So where does this leave the rule? — p. 568
+  - 18.10 Generalization — p. 568
+  - 18.11 Confirmation and weight of evidence — p. 571
+    - 18.11.1 Is indifference based on knowledge or ignorance? — p. 573
+  - 18.12 Carnap’s inductive methods — p. 574
+  - 18.13 Probability and frequency in exchangeable sequences — p. 576
+  - 18.14 Prediction of frequencies — p. 576
+  - 18.15 One-dimensional neutron multiplication — p. 579
+    - 18.15.1 The frequentist solution — p. 579
+    - 18.15.2 The Laplace solution — p. 581
+  - 18.16 The de Finetti theorem — p. 586
+  - 18.17 Comments — p. 588
+- **19. Physical measurements** — p. 589
+  - 19.1 Reduction of equations of condition — p. 589
+  - 19.2 Reformulation as a decision problem — p. 592
+    - 19.2.1 Sermon on Gaussian error distributions — p. 592
+  - 19.3 The underdetermined case: K is singular — p. 594
+  - 19.4 The overdetermined case: K can be made nonsingular — p. 595
+  - 19.5 Numericale valuation of the result — p. 596
+  - 19.6 Accuracy of the estimates — p. 597
+  - 19.7 Comments — p. 599
+    - 19.7.1 A paradox — p. 599
+- **20. Model comparison** — p. 601
+  - 20.1 Formulation of the problem — p. 602
+  - 20.2 The fair judge and the cruel realist — p. 603
+    - 20.2.1 Parameters known in advance — p. 604
+    - 20.2.2 Parameters unknown — p. 604
+  - 20.3 But where is the idea of simplicity? — p. 605
+  - 20.4 An example: linear response models — p. 607
+    - 20.4.1 Digression: the old sermon still another time — p. 608
+  - 20.5 Comments — p. 613
+    - 20.5.1 Final causes — p. 614
+- **21. Outliers and robustness** — p. 615
+  - 21.1 The experimenter’s dilemma — p. 615
+  - 21.2 Robustness — p. 617
+  - 21.3 The two-model model — p. 619
+  - 21.4 Exchangeable selection — p. 620
+  - 21.5 The general Bayesian solution — p. 622
+  - 21.6 Pure outliers — p. 624
+  - 21.7 One receding datum — p. 625
+- **22. Introduction to communication theory** — p. 627
+  - 22.1 Origins of the theory — p. 627
+  - 22.2 The noiseless channel — p. 628
+  - 22.3 The information source — p. 634
+  - 22.4 Does the English language have statistical properties? — p. 636
+  - 22.5 Optimum encoding: letter frequencies known — p. 638
+  - 22.6 Better encoding from knowledge of digram frequencies — p. 641
+  - 22.7 Relation to a stochastic model — p. 644
+  - 22.8 The noisy channel — p. 648
+- **Appendix A: Other approaches to probability theory** — p. 651
+  - A.1 The Kolmogorov system of probability — p. 651
+  - A.2 The de Finetti system of probability — p. 655
+  - A.3 Comparative probability — p. 656
+  - A.4 Holdouts against universal comparability — p. 658
+  - A.5 Speculations about lattice theories — p. 659
+- **Appendix B: Mathematical formalities and style** — p. 661
+  - B.1 Notation and logical hierarchy — p. 661
+  - B.2 Our ‘cautious approach’ policy — p. 662
+  - B.3 Willy Feller on measure theory — p. 663
+  - B.4 Kronecker vs. Weierstrasz — p. 665
+  - B.5 What is a legitimate mathematical function? — p. 666
+    - B.5.1 Delta-functions — p. 668
+    - B.5.2 Nondifferentiable functions — p. 668
+    - B.5.3 Bogus nondifferentiable functions — p. 669
+  - B.6 Counting infinite sets? — p. 671
+  - B.7 The Hausdorff sphere paradox and mathematical diseases — p. 672
+  - B.8 What am I supposed to publish? — p. 674
+  - B.9 Mathematical courtesy — p. 675
+- **Appendix C: Convolutions and cumulants** — p. 677
+  - C.1 Relation of cumulants and moments — p. 679
+  - C.2 Examples — p. 680
+- References — p. 683
+- Bibliography — p. 705
+- Author index — p. 721
+- Subject index — p. 724

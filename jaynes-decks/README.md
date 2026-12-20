@@ -11,10 +11,11 @@ online and fall back to Georgia and the system sans-serif offline.
 
 | Chapter | Deck |
 |---|---|
-| 1 Plausible reasoning (15 slides) | `ch01-plausible-reasoning.html` |
-| 2 The quantitative rules (18 slides) | `ch02-quantitative-rules.html` |
-| 3 Elementary sampling theory (20 slides) | `ch03-elementary-sampling.html` |
-| 4 Elementary hypothesis testing (20 slides) | `ch04-hypothesis-testing.html` |
+| 1 Plausible reasoning (16 slides) | `ch01-plausible-reasoning.html` |
+| 2 The quantitative rules (19 slides) | `ch02-quantitative-rules.html` |
+| 3 Elementary sampling theory (21 slides) | `ch03-elementary-sampling.html` |
+| 4 Elementary hypothesis testing (21 slides) | `ch04-hypothesis-testing.html` |
+| 5 Queer uses for probability theory (20 slides) | `ch05-queer-uses.html` |
 
 Earlier Slides-type artifacts were built from the folder sources now in
 `archive/` (not published, not updated); their URLs live in the project memory.
