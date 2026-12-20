@@ -21,6 +21,7 @@ Run after adding, renaming or removing a deck or book.
 import html
 import re
 import sys
+from functools import cache
 from pathlib import Path
 
 CSS = """
@@ -102,6 +103,16 @@ def label(stem: str) -> str:
     return "" if not m else ("Ch " if m.group(1) == "ch" else "Part ") + m.group(2)
 
 
+@cache
+def language_widget() -> str:
+    template = Path(__file__).resolve().parent.parent / "templates" / "languages.html"
+    return template.read_text(encoding="utf-8").strip()
+
+
+def translated(pt: str, es: str) -> str:
+    return f' data-pt="{html.escape(pt)}" data-es="{html.escape(es)}"'
+
+
 def fill_decknav(decks: list[Path]) -> None:
     """Rewrite each deck's decknav slot with prev / index / next links."""
     infos = [(d, *deck_info(d)) for d in decks]
@@ -116,6 +127,9 @@ def fill_decknav(decks: list[Path]) -> None:
             links.append(f'<a class="home" href="{html.escape(nd.name)}" title="Next: {html.escape(nt)}">{label(nd.stem) or "next"} ›</a>')
         s = d.read_text(encoding="utf-8")
         new, k = re.subn(r'<span class="decknav">.*?</span>', '<span class="decknav">' + "".join(links) + "</span>", s, count=1, flags=re.S)
+        # Keep localized decks self-contained, even when opened from disk.
+        new = re.sub(r"<!-- languages:start -->.*?<!-- languages:end -->",
+                     lambda _: language_widget(), new, flags=re.S)
         if k == 0:
             print(f"  {d.name}: no decknav slot, prev/next links not added")
         elif new != s:
@@ -123,12 +137,41 @@ def fill_decknav(decks: list[Path]) -> None:
 
 
 def book_page(folder: Path, decks: list[Path], name: str, cite: str) -> None:
+    # Books with translated READMEs opt in to the same selector as their decks.
+    metadata = [folder / f"README.{lang}.md" for lang in ("pt-BR", "es-419")]
+    multilingual = all(p.is_file() for p in metadata)
+
+    def attrs(pt: str, es: str) -> str:
+        return translated(pt, es) if multilingual else ""
+
+    names = ""
+    if multilingual:
+        headings = [p.read_text(encoding="utf-8").splitlines()[0] for p in metadata]
+        names = translated(*(h.removeprefix("# ").split(" — ")[0] for h in headings))
+
     items = []
     for d in decks:
         title, n = deck_info(d)
-        items.append(f'<li><a href="{html.escape(d.name)}"><span class="n">{label(d.stem)}</span>'
-                     f'<span class="t">{html.escape(title)}</span><span class="c">{n} slides</span></a></li>')
-    extras = " · ".join(f'<a href="{n}">{n}</a>' for n in ("README.md", "toc.md", "notes.md") if (folder / n).exists())
+        number = label(d.stem)
+        part = number.replace("Part ", "Parte ").replace("Ch ", "Cap. ")
+        title_attrs = ""
+        if multilingual:
+            cover = re.search(r'<h1( data-pt="[^"]*" data-es="[^"]*")>', d.read_text(encoding="utf-8"))
+            if not cover:
+                sys.exit(f"{d}: missing translated cover title")
+            title_attrs = cover[1]
+        count_attrs = attrs(f"{n} slides", f"{n} diapositivas")
+        items.append(f'<li><a href="{html.escape(d.name)}"><span class="n"{attrs(part, part)}>{number}</span>'
+                     f'<span class="t"{title_attrs}>{html.escape(title)}</span>'
+                     f'<span class="c"{count_attrs}>{n} slides</span></a></li>')
+    links = []
+    for file, pt, es in [("README", "Sobre o estudo", "Acerca del estudio"),
+                         ("toc", "Mapa dos capítulos", "Mapa de capítulos"),
+                         ("notes", "Notas de leitura", "Notas de lectura")]:
+        if (folder / f"{file}.md").exists():
+            if multilingual and not all((folder / f"{file}.{lang}.md").is_file() for lang in ("pt-BR", "es-419")):
+                sys.exit(f"{folder}: missing translations for {file}.md")
+            links.append(f'<a href="{file}.md"{attrs(pt, es)}>{file}.md</a>')
     # Optional link to a public-domain edition in the book's README.
     readme = folder / "README.md"
     reading = re.search(
@@ -138,11 +181,22 @@ def book_page(folder: Path, decks: list[Path], name: str, cite: str) -> None:
     )
     if reading:
         label_text, url = reading.groups()
-        extras += f' · <a href="{html.escape(url)}">{html.escape(label_text)}</a>'
+        link_attrs = attrs("Ler o texto em inglês", "Leer el texto en inglés")
+        links.append(f'<a{link_attrs} href="{html.escape(url)}">{html.escape(label_text)}</a>')
+    up = attrs("← Todos os livros", "← Todos los libros")
+    count = f"{len(decks)} decks"
+    foot = FOOT
+    if multilingual:
+        counts = attrs(f"{len(decks)} apresentações", f"{len(decks)} presentaciones")
+        count = f"<span{counts}>{count}</span>"
+        rights = attrs(
+            "Notas independentes sob licença CC BY-NC-SA 4.0. As citações mantêm seus direitos originais. Sem vínculo com autores ou editoras.",
+            "Notas independientes bajo licencia CC BY-NC-SA 4.0. Las citas conservan sus derechos originales. Sin vínculo con autores ni editoriales.")
+        foot = FOOT.replace("<footer>", f"<footer{rights}>").replace("</main>", language_widget() + "\n</main>")
     page = HEAD.format(title=html.escape(name), css=CSS)
-    page += f'<a class="up" href="../index.html">← All books</a>\n<h1>{html.escape(name)}</h1>\n'
+    page += f'<a class="up"{up} href="../index.html">← All books</a>\n<h1{names}>{html.escape(name)}</h1>\n'
     page += f'<p class="lede">{md_inline(cite) if cite else ""}</p>\n'
-    page += f'<p class="cite">{len(decks)} decks · {extras}</p>\n<ol>\n' + "\n".join(items) + "\n</ol>\n" + FOOT
+    page += f'<p class="cite">{count} · {" · ".join(links)}</p>\n<ol>\n' + "\n".join(items) + "\n</ol>\n" + foot
     (folder / "index.html").write_text(page, encoding="utf-8")
 
 

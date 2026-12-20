@@ -1,0 +1,105 @@
+<!-- languages:start -->
+<style>
+.languages { display:flex; align-items:center; padding:3px; gap:2px; border-radius:9px; width:max-content;
+  color:var(--ink); background:var(--card); border:1px solid var(--line); }
+.languages button { font:600 13px/1.3 'IBM Plex Sans',system-ui,sans-serif; cursor:pointer; color:inherit;
+  padding:7px 11px; border-radius:6px; border:0; background:transparent; }
+.languages button:hover { text-decoration:underline; }
+.languages [aria-pressed="true"] { background:var(--navy, var(--ink)); color:var(--paper, var(--bg)); }
+main .languages { float:right; margin-top:-6px; }
+main h1 { clear:both; }
+.stage ~ .languages { position:fixed; right:14px; top:10px; z-index:1; }
+body:has(.list.open) .languages { display:none; }
+@media (max-height:650px) {
+  .stage ~ .languages { top:2px; right:4px; padding:1px; }
+  .stage ~ .languages button { padding:3px 7px; font-size:12px; }
+}
+@media (max-width:460px) {
+  main .languages { float:none; margin:0 0 18px; }
+  main li a { gap:8px; padding:14px 10px; flex-wrap:wrap; }
+  main .n { font-size:17px; }
+  main .c { font-size:12px; }
+}
+</style>
+<div class="languages" role="group" aria-label="Language">
+  <button lang="en" title="English" aria-label="English" aria-pressed="true">EN</button>
+  <button lang="pt-BR" title="Português (Brasil)" aria-label="Português (Brasil)" aria-pressed="false">PT-BR</button>
+  <button lang="es-419" title="Español (Latinoamérica)" aria-label="Español (Latinoamérica)" aria-pressed="false">ES</button>
+</div>
+<script>
+(() => {
+  const group = document.querySelector('.languages');
+  const buttons = [...group.querySelectorAll('button')];
+  const storageKey = 'reading-decks:language:' + new URL('.', location.href).pathname;
+  const valid = value => buttons.some(b => b.lang === value);
+  const translations = [];
+  function bind(node, field, pt, es) {
+    const values = {en:node[field], 'pt-BR':pt, 'es-419':es};
+    translations.push(lang => { node[field] = values[lang]; });
+  }
+  document.querySelectorAll('[data-pt]').forEach(el => {
+    bind(el, 'textContent', el.dataset.pt, el.dataset.es);
+  });
+  document.querySelectorAll('[data-pt-label]').forEach(el => {
+    bind(el, 'ariaLabel', el.dataset.ptLabel, el.dataset.esLabel);
+  });
+  bind(group, 'ariaLabel', 'Idioma', 'Idioma');
+  const heading = document.querySelector('h1');
+  const isDeck = !!document.querySelector('.stage');
+  if (!isDeck) document.querySelector('main').prepend(group);
+  if (isDeck) {
+    for (const link of document.querySelectorAll('.decknav a')) {
+      const part = link.textContent.replace('Part ', 'Parte ');
+      const index = link.textContent === 'index';
+      const prev = part.includes('‹');
+      bind(link, 'textContent', index ? 'índice' : part, index ? 'índice' : part);
+      bind(link, 'title', index ? 'Índice do livro' : prev ? 'Parte anterior' : 'Próxima parte',
+                         index ? 'Índice del libro' : prev ? 'Parte anterior' : 'Parte siguiente');
+    }
+    for (const [selector, pt, es] of [
+      ['.nav.l, #b-prev', 'Anterior (←)', 'Anterior (←)'],
+      ['.nav.r, #b-next', 'Próximo (→)', 'Siguiente (→)'],
+      ['#b-notes', 'Notas do apresentador (N)', 'Notas del presentador (N)'],
+      ['#b-list', 'Lista de slides (?)', 'Lista de diapositivas (?)'],
+      ['#b-full', 'Tela cheia (F)', 'Pantalla completa (F)']
+    ]) document.querySelectorAll(selector).forEach(el => bind(el, 'title', pt, es));
+  }
+  const links = document.querySelectorAll('.decknav a, main li a');
+  const files = document.querySelectorAll('main .cite a[href$=".md"]');
+  const originalFiles = [...files].map(a => a.getAttribute('href'));
+  function apply(lang) {
+    document.documentElement.lang = lang;
+    buttons.forEach(b => b.setAttribute('aria-pressed', String(b.lang === lang)));
+    translations.forEach(render => render(lang));
+    document.title = heading.textContent;
+    links.forEach(a => {
+      const url = new URL(a.href);
+      url.searchParams.set('lang', lang);
+      a.href = url.href;
+    });
+    files.forEach((a, i) => {
+      a.href = lang === 'en' ? originalFiles[i] : originalFiles[i].replace('.md', '.' + lang + '.md');
+    });
+    document.dispatchEvent(new Event('decklanguage'));
+  }
+  function init() {
+    let lang = new URL(location.href).searchParams.get('lang');
+    if (!valid(lang)) {
+      try { lang = localStorage.getItem(storageKey); } catch {}
+    }
+    apply(valid(lang) ? lang : 'en');
+  }
+  buttons.forEach(b => b.addEventListener('click', () => {
+    const lang = b.lang;
+    try { localStorage.setItem(storageKey, lang); } catch {}
+    const url = new URL(location.href);
+    url.searchParams.set('lang', lang);
+    // Local files may forbid changing the query via replaceState.
+    try { history.replaceState(null, '', url); } catch {}
+    apply(lang);
+  }));
+  init();
+  addEventListener('pageshow', e => { if (e.persisted) init(); });
+})();
+</script>
+<!-- languages:end -->

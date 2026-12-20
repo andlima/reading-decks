@@ -34,7 +34,7 @@
 .stage .dark .question { color: var(--paper); }
 .stage .footer { padding-top: 16px; border-top: 1px solid var(--line); }
 .stage .dark .footer { border-color: var(--line-on-dark); }
-.stage .footer span { float: right; letter-spacing: 3px; font-size: 21px; }
+.stage .footer span:last-child { float: right; letter-spacing: 3px; font-size: 21px; }
 .stage .folio { color: var(--accent); font: 600 36px/1 var(--display); }
 body .hud { background: var(--chrome-bg); padding: 5px 8px; border-radius: 8px; bottom: 7px; gap: 10px; }
 body .panel.open { bottom: 50px; }

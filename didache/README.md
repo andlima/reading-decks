@@ -4,6 +4,10 @@ Citation: *The Teaching of the Twelve Apostles*, in J. B. Lightfoot and J. R. Ha
 
 Reading: [Read the English text on Wikisource](https://en.wikisource.org/wiki/Didache_%28Lightfoot_translation%29)
 
+Choose **EN**, **PT-BR** or **ES** on the [index](index.html) or any slide. English is the default. The browser remembers your selection. Direct links can include `?lang=pt-BR` or `?lang=es-419` before a slide number such as `#8`.
+
+[Português (Brasil)](README.pt-BR.md) · [Español (Latinoamérica)](README.es-419.md)
+
 The Greek title *Didache* means *teaching*. This early Christian manual begins with a choice between two ways of living and ends with a call to stay awake.
 
 The English translation is in the public domain. The [1891 volume](https://archive.org/details/apostolicfathers00lighuoft) gives the print context. References such as 1.23 use the small numbered divisions of the Wikisource transcription. Other editions divide the chapters differently.
