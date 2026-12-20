@@ -40,7 +40,11 @@ Unicode math (`P(A|B) = M/N`, `xᵐ`, `Σ`) looks broken next to typeset math,
 so convert every formula on a slide, not just the boxed ones.
 
 - Keep TeX out of `<aside>` (the notes panel shows plain text; lint fails),
-  `h2` and eyebrows (the slide list and headers are plain text). Use Unicode there.
+  `h2` and eyebrows, card eyebrows included (the slide list and headers are
+  plain text, and eyebrows are upper-cased, which turns `n+2` into `N+2`).
+  Use Unicode there or move the formula into the card body; lint warns.
+- Never give a slide a `section id` that the template's controls already use
+  (`counter`, for one): the duplicate blanks the slide; lint fails.
 - Negation is `\lnot A`, as Chapter 1 of the Jaynes decks announces; `|` stays
   a bare `|` so `p(A|BC)` is set tight as in the book.
 - Typeset math is wider and taller than the Garamond it replaces. Two

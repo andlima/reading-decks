@@ -1,0 +1,651 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elementary Parameter Estimation</title>
+<!-- Jaynes, Probability Theory · study deck. Self-contained: one file, no build step. Fonts load from
+     Google Fonts when online and fall back to system fonts offline. -->
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400..700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&amp;display=swap">
+<!-- KaTeX renders the TeX between \( \) (inline) and \[ \] (display); pinned version with SRI. -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css" integrity="sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js" integrity="sha384-a1WQdjRj162i159OYq041X6I4K8NenkrI09LlPmiHg0YOb7CR+wJOraXwK9abpnE" crossorigin="anonymous"></script>
+<script>
+// Called once auto-render has loaded: typeset, then keep punctuation that follows inline math on the same line.
+function renderMath() {
+  renderMathInElement(document.body, {
+    delimiters: [{left: '\\[', right: '\\]', display: true}, {left: '\\(', right: '\\)', display: false}],
+    ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code', 'option', 'aside'], throwOnError: false});
+  document.querySelectorAll('.katex').forEach(k => {
+    const m = k.parentElement.matches('span:not([class])') && k.parentElement.childNodes.length === 1 ? k.parentElement : k;
+    const t = m.nextSibling;
+    if (!t || t.nodeType !== 3 || !/^[,.;:)\]?!]/.test(t.data)) return;
+    const w = document.createElement('span'); w.style.whiteSpace = 'nowrap';
+    m.replaceWith(w); w.append(m, t.data[0]); t.data = t.data.slice(1);
+  });
+}
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/contrib/auto-render.min.js" integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous" onload="renderMath()"></script>
+<style>
+/* ===== THEME (per book; see templates/themes/) ===== */
+/* fonts: https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400..700&display=swap | https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&display=swap */
+/* Jaynes, Probability Theory: parchment paper, navy ink, burnt-orange accent, teal second accent. */
+:root {
+  --display: 'EB Garamond', Georgia, serif;
+  --body: 'IBM Plex Sans', Arial, sans-serif;
+  --paper: #F7F4EC; --paper-alt: #EDE7D9; --card: #FFFDF8; --line: #D9D0BC;
+  --navy: #152238; --ink: #1C2433; --ink-soft: #3D4756; --muted: #6B7482;
+  --accent: #B8622A; --accent-soft: #FBEFE4; --accent-2: #2B7A78; --accent-2-soft: #E6F2F1;
+  --ink-on-dark: #C9D1DC; --muted-on-dark: #8E9AAD; --card-on-dark: #1E3050; --line-on-dark: #3A4D70;
+  --chart-1: #1A8CA8; --chart-2: #B8622A;
+  --chrome-bg: #0E1626; --chrome-fg: #8E9AAD; --chrome-line: #3A4D70; --chrome-kbd: #1E3050; --chrome-overlay: rgba(14,22,38,.94);
+}
+
+/* ===== SLIDE CONTENT (1920x1080 stage, px units are stage pixels) ===== */
+* { margin: 0; box-sizing: border-box; }
+body { font-family: var(--body); color: var(--ink); background: var(--chrome-bg); }
+.stage > section { width: 1920px; height: 1080px; overflow: hidden; position: relative; isolation: isolate;
+  padding: 128px 128px 160px; background: var(--paper); display: none; flex-direction: column; gap: 32px; }
+.stage > section.active { display: flex; animation: fadein .35s ease-out both; }
+@keyframes fadein { from { opacity: 0; } }
+.stage > section > aside { display: none; }
+section.alt { background: var(--paper-alt); }
+section.dark { background: var(--navy); }
+p, li, h1, h2, h3, td, th { overflow-wrap: break-word; text-wrap: pretty; }
+
+h1 { font-family: var(--display); font-size: 120px; font-weight: 600; line-height: 1.05; color: var(--navy); }
+h2 { font-family: var(--display); font-size: 64px; font-weight: 600; line-height: 1.1; color: var(--navy); }
+h3 { font-family: var(--display); font-size: 36px; font-weight: 600; line-height: 1.2; color: var(--navy); }
+p { font-size: 32px; line-height: 1.4; color: var(--ink-soft); }
+ul, ol { font-size: 28px; line-height: 1.4; color: var(--ink-soft); padding-left: 36px; }
+.dark h1, .dark h2, .dark h3, .dark .statement, .dark .quote, .dark .eq { color: var(--paper); }
+.dark p, .dark ul, .dark ol, .dark .lead { color: var(--ink-on-dark); }
+
+.head { display: flex; flex-direction: column; gap: 8px; }
+.eyebrow { font-size: 24px; font-weight: 600; letter-spacing: 3px; color: var(--accent); text-transform: uppercase; }
+.lead { font-size: 36px; line-height: 1.35; color: var(--ink); }
+.small { font-size: 24px; line-height: 1.35; color: var(--muted); }
+.dark .small { color: var(--muted-on-dark); }
+.note { font-size: 28px; line-height: 1.4; color: var(--ink-soft); }
+.statement { font-family: var(--display); font-size: 48px; line-height: 1.25; color: var(--navy); }
+.quote { font-family: var(--display); font-size: 40px; line-height: 1.3; color: var(--navy); border-left: 6px solid var(--accent); padding-left: 32px; }
+.accent { color: var(--accent); }
+.teal { color: var(--accent-2); }
+.grow { flex: 1; }
+
+.row { display: flex; gap: 32px; align-items: stretch; }
+.col { display: flex; flex-direction: column; gap: 24px; }
+.center { align-items: center; }
+
+.card { flex: 1; background: var(--card); border: 2px solid var(--line); border-radius: 16px; padding: 28px 32px; display: flex; flex-direction: column; gap: 14px; }
+.card .t { font-size: 30px; font-weight: 600; line-height: 1.25; color: var(--navy); }
+.card .b { font-size: 27px; line-height: 1.4; color: var(--ink-soft); }
+.card .sym { font-family: var(--display); font-size: 56px; line-height: 1.1; color: var(--navy); }
+.card.hi { border-color: var(--accent); background: var(--accent-soft); }
+.card.tl { border-color: var(--accent-2); background: var(--accent-2-soft); }
+.dark .card { background: var(--card-on-dark); border-color: var(--line-on-dark); }
+.dark .card .t, .dark .card .sym { color: var(--paper); }
+.dark .card .b { color: var(--ink-on-dark); }
+
+.node { background: var(--card); border: 2px solid var(--navy); border-radius: 16px; padding: 24px 32px; font-size: 30px; line-height: 1.3; font-weight: 600; color: var(--navy); text-align: center; }
+.node.hi { background: var(--navy); color: var(--paper); }
+.dark .node { background: var(--card-on-dark); border-color: var(--ink-on-dark); color: var(--paper); }
+.dark .node.hi { background: var(--accent); border-color: var(--accent); }
+.pill { font-size: 24px; font-weight: 600; line-height: 1.2; color: var(--paper); background: var(--accent-2); padding: 10px 24px; border-radius: 40px; }
+.pill.or { background: var(--accent); }
+.arrow { align-self: center; flex: none; width: 64px; height: 32px; background: var(--accent);
+  clip-path: polygon(0 25%, 60% 25%, 60% 0, 100% 50%, 60% 100%, 60% 75%, 0 75%); }
+.varrow { align-self: center; flex: none; width: 32px; height: 56px; background: var(--accent);
+  clip-path: polygon(25% 0, 75% 0, 75% 60%, 100% 60%, 50% 100%, 0 60%, 25% 60%); }
+.plus { font-family: var(--display); font-size: 64px; line-height: 1; color: var(--accent); align-self: center; }
+
+.eq { font-family: var(--display); font-size: 40px; line-height: 1.3; color: var(--navy); text-align: center; }
+.eq.big { font-size: 52px; }
+.eq.left { text-align: left; }
+.eqbox { background: var(--card); border: 2px solid var(--line); border-radius: 16px; padding: 24px 32px; display: flex; flex-direction: column; gap: 10px; }
+.eqbox.hi { border-color: var(--accent); background: var(--accent-soft); }
+.eqbox .cap { font-size: 24px; line-height: 1.35; color: var(--muted); text-align: center; }
+.dark .eqbox { background: var(--card-on-dark); border-color: var(--line-on-dark); }
+.dark .eqbox .cap { color: var(--muted-on-dark); }
+
+table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 28px; line-height: 1.3; color: var(--ink); }
+th, td { padding: .35em .6em; text-align: left; border-bottom: 2px solid var(--line); }
+tr.hd { background: var(--navy); }
+tr.hd th { color: var(--paper); font-weight: 600; }
+tr.band { background: var(--paper-alt); }
+
+.steps { display: flex; flex-direction: column; gap: 16px; }
+.step { display: flex; gap: 24px; align-items: flex-start; }
+.step .n { font-family: var(--display); font-size: 44px; line-height: 1; color: var(--accent); width: 56px; flex: none; }
+.step .b { font-size: 28px; line-height: 1.4; color: var(--ink-soft); flex: 1; }
+.dark .step .b { color: var(--ink-on-dark); }
+
+/* glyphs: book diagrams redrawn as our own schematic <symbol>s, used with <use> */
+.glyph { display: block; width: 320px; height: 320px; color: var(--navy); flex: none; }
+.glyph.sm { width: 200px; height: 200px; }
+.dark .glyph { color: var(--paper); }
+figure { display: flex; flex-direction: column; gap: 12px; align-items: center; }
+figcaption { font-size: 24px; line-height: 1.35; color: var(--muted); text-align: center; max-width: 520px; }
+
+/* bar chart as painted divs (series colours must pass the dataviz validator: use --chart-1/--chart-2) */
+.chart { display: flex; align-items: flex-end; gap: 12px; height: 300px; border-bottom: 2px solid var(--line); }
+.chart .g { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; gap: 6px; height: 100%; }
+.chart .bar { width: 100%; background: var(--chart-1); border-radius: 4px 4px 0 0; }
+.chart .bar.or { background: var(--chart-2); }
+.chart .v { font-size: 24px; line-height: 1.1; color: var(--ink-soft); text-align: center; }
+.xl { display: flex; gap: 12px; }
+.xl p { flex: 1; font-size: 24px; line-height: 1.2; color: var(--muted); text-align: center; }
+.legend { display: flex; gap: 32px; align-items: center; }
+.legend .sw { width: 28px; height: 28px; border-radius: 6px; background: var(--chart-1); }
+.legend .sw.or { background: var(--chart-2); }
+.legend p { font-size: 24px; color: var(--ink-soft); }
+
+.footer { position: absolute; left: 128px; bottom: 64px; width: 1664px; font-size: 24px; color: var(--muted); }
+.dark .footer { color: var(--muted-on-dark); }
+
+/* ===== VIEWER CHROME ===== */
+html, body { height: 100%; }
+body { overflow: hidden; }
+.stage { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px;
+  transform-origin: 0 0; box-shadow: 0 8px 48px rgba(0,0,0,.45); }
+.hud { position: fixed; right: 20px; bottom: 14px; font: 14px/1.4 var(--body); color: var(--chrome-fg);
+  display: flex; gap: 16px; align-items: center; user-select: none; }
+.hud button { background: none; border: 1px solid var(--chrome-line); color: var(--chrome-fg); border-radius: 6px;
+  padding: 2px 10px; font: inherit; cursor: pointer; }
+.hud button:hover, .hud a:hover { color: var(--paper); border-color: var(--chrome-fg); }
+.hud .decknav { display: flex; gap: 8px; }
+.hud a { color: var(--chrome-fg); text-decoration: none; border: 1px solid var(--chrome-line); border-radius: 6px; padding: 2px 10px; }
+.nav { position: fixed; top: 0; bottom: 0; width: 20%; cursor: pointer; }
+.nav.l { left: 0; } .nav.r { right: 0; }
+.panel { position: fixed; left: 0; right: 0; bottom: 0; max-height: 40vh; overflow: auto; display: none;
+  background: var(--paper); color: var(--ink); border-top: 4px solid var(--accent); padding: 20px 32px 28px;
+  font: 18px/1.5 var(--body); }
+.panel.open { display: block; }
+.panel h4 { font: 600 13px/1 var(--body); letter-spacing: 2px; color: var(--accent); margin-bottom: 10px; }
+.list { position: fixed; inset: 0; background: var(--chrome-overlay); color: var(--paper); overflow: auto; display: none;
+  padding: 48px 64px; font: 18px/1.5 var(--body); }
+.list.open { display: block; }
+.list h3 { font: 600 28px/1.2 var(--display); color: var(--paper); margin-bottom: 20px; }
+.list ol { columns: 2; column-gap: 48px; padding-left: 28px; color: var(--paper); font-size: 18px; }
+.list li { margin-bottom: 6px; break-inside: avoid; }
+.list a { color: var(--paper); text-decoration: none; }
+.list a:hover, .list li.cur a { color: var(--accent); }
+.list li.cur a { font-weight: 600; }
+.list .keys { margin-top: 28px; color: var(--chrome-fg); font-size: 15px; }
+.list kbd { background: var(--chrome-kbd); border: 1px solid var(--chrome-line); border-radius: 4px; padding: 1px 6px; font: inherit; }
+.katex { font-size: 1.08em; }
+.eq .katex-display { margin: 0; text-align: inherit; }
+.eq .katex { font-size: 0.9em; }
+.eq .katex-display > .katex { text-align: inherit; }
+</style>
+</head>
+<body>
+<!-- Glyph library: our own schematics, not the author's artwork. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="g-taxi" viewBox="0 0 320 200">
+    <line x1="20" y1="170" x2="306" y2="170" stroke="currentColor" stroke-width="3"/>
+    <line x1="20" y1="170" x2="20" y2="14" stroke="currentColor" stroke-width="3"/>
+    <line x1="60" y1="170" x2="60" y2="20" stroke="currentColor" stroke-width="3" stroke-dasharray="7 6" opacity=".7"/>
+    <path d="M60 30 C 92 96, 140 136, 290 156" fill="none" stroke="currentColor" stroke-width="5"/>
+    <line x1="290" y1="156" x2="290" y2="170" stroke="currentColor" stroke-width="3"/>
+    <circle cx="34" cy="170" r="5" fill="currentColor"/>
+    <circle cx="46" cy="170" r="5" fill="currentColor"/>
+    <circle cx="60" cy="170" r="6" fill="currentColor"/>
+    <text x="60" y="194" text-anchor="middle" font-size="16" font-family="var(--body)" fill="currentColor">largest datum</text>
+    <text x="316" y="194" text-anchor="end" font-size="16" font-family="var(--body)" fill="currentColor">prior bound</text>
+    <text x="200" y="62" text-anchor="middle" font-size="16" font-family="var(--body)" fill="currentColor">posterior for the width</text>
+  </symbol>
+</svg>
+
+<div class="stage">
+
+<section id="cover" class="dark">
+<p class="eyebrow">E. T. Jaynes · Probability Theory: The Logic of Science · Chapter 6</p>
+<h1>Elementary Parameter Estimation</h1>
+<p class="lead" style="width:1300px">Inverting the urn, choosing a single number from a posterior, and a particle counter that shows how much even qualitative prior information is worth.</p>
+<div class="grow"></div>
+<div class="col" style="gap:8px">
+<p class="statement" style="width:1500px">“Even purely qualitative prior information which has nothing to do with frequencies can greatly alter the conclusions we draw from a given data set.”</p>
+<p class="small">Jaynes, §6.18</p>
+</div>
+<aside>Chapter 6 opens by dissolving two familiar splits. Point and interval estimation come out of one calculation, the posterior distribution. Hypothesis testing and estimation are the same thing once the hypotheses are numerous: choosing hypothesis number t among very many is estimating t. The chapter starts with a discrete index, the contents of an urn, then lets the index become continuous, and ends with a long worked example about counting particles in which two robots with slightly different prior knowledge reach quite different estimates.</aside>
+</section>
+
+<section id="roadmap">
+<div class="head">
+<p class="eyebrow">The plan of the chapter</p>
+<h2>Where the argument goes</h2>
+</div>
+<div class="row center">
+<div class="card"><p class="eyebrow">§6.1 – 6.7</p><p class="t">The urn inverted</p><p class="b">Given the draws, what is in the urn? Four priors, four lessons.</p></div>
+<div class="arrow"></div>
+<div class="card"><p class="eyebrow">§6.8 – 6.10</p><p class="t">Going continuous</p><p class="b">Bernoulli trials, Laplace's rule, optional stopping.</p></div>
+<div class="arrow"></div>
+<div class="card"><p class="eyebrow">§6.11 – 6.15</p><p class="t">Counting particles</p><p class="b">Mean, median, mode, maximum likelihood, Jeffreys.</p></div>
+<div class="arrow"></div>
+<div class="card hi"><p class="eyebrow">§6.16 – 6.23</p><p class="t">Mr A and Mr B</p><p class="b">One qualitative fact changes the estimate. Then a taxicab.</p></div>
+</div>
+<p class="note">One thread: the posterior distribution is the whole answer. Estimates and error bars are summaries of it, and prior information, quantitative or not, shapes it.</p>
+<p class="footer">Jaynes, Chapter 6 overview · pp. 149–197</p>
+<aside>The first half is mathematically simple and conceptually surprising: the same data, read through different priors for the urn's contents, can say a lot, nothing about the unsampled balls, or exactly what intuition expects. The second half moves to a physics setting, a radioactive source and an imperfect counter, where Jaynes compares Bayesian estimates with the maximum likelihood estimate an orthodox visitor would give, then shows how a single qualitative fact, that the source is steady, lets one robot learn from neighbouring seconds.</aside>
+</section>
+
+<section id="inversion">
+<div class="head">
+<p class="eyebrow">§6.1 – 6.2 · Inversion of the urn distributions</p>
+<h2>Do the draws tell us anything about the urn's size?</h2>
+</div>
+<div class="row">
+<div class="col grow">
+<p class="note">Chapter 3 predicted a sample from a known urn: \(N\) balls, \(R\) red. Now the data \(D = (n, r)\) are known and \((N, R)\) are not. The sampling distribution is still the hypergeometric:</p>
+<div class="eqbox"><p class="eq">\[p(D|NRI) = \binom{N}{n}^{-1}\binom{R}{r}\binom{N-R}{n-r}\]</p></div>
+<p class="note">Intuition: drawing \(n\) balls proves \(N \ge n\) and nothing more, so the posterior for \(N\) is the prior cut off below \(n\) and renormalized. Laplace took this as a principle.</p>
+</div>
+<div class="col" style="width:860px">
+<div class="eqbox hi"><p class="cap">It holds only if, for every \(N \ge n\), the prior for \(R\) satisfies</p><p class="eq">\[\sum_R \binom{R}{r}\binom{N-R}{n-r}\,p(R|NI) = f(n,r)\binom{N}{n}\]</p></div>
+<div class="card tl"><p class="t">When it fails</p><p class="b">Know in advance that \(R &lt; 0.06\,N\), then draw \((n, r) = (10, 6)\): the data prove \(N > 100\).</p></div>
+</div>
+</div>
+<p class="footer">Jaynes, §6.1 – 6.2 · equations (6.1) to (6.13) · pp. 149–152</p>
+<aside>The condition is a discrete integral equation that the prior for R must satisfy, and it is the assumption hiding inside the intuition. Most reasonable priors do satisfy it, which makes estimating N uninteresting, so the rest of the urn discussion fixes N and asks about R. The point is that different priors for R lead to very different conclusions from the same draws.</aside>
+</section>
+
+<section id="uniform" class="alt">
+<div class="head">
+<p class="eyebrow">§6.3 – 6.4 · Uniform prior, predictive distributions</p>
+<h2>Laplace's rule of succession, and a check on pollsters</h2>
+</div>
+<div class="row">
+<div class="col grow">
+<div class="eqbox"><p class="cap">Every \(R\) from 0 to \(N\) equally likely beforehand</p><p class="eq">\[p(R|DNI_0) = \binom{N+1}{n+1}^{-1}\binom{R}{r}\binom{N-R}{n-r}\]</p></div>
+<p class="note">Most probable \(R' = (N+1)\,r/n\). The expected red fraction among the balls left in the urn, and the probability that the next draw is red, agree:</p>
+<div class="eqbox hi"><p class="eq">\[p(R_{n+1}|DNI_0) = \langle F\rangle = \frac{r+1}{n+2}\]</p><p class="cap">Independent of \(N\); as \(N \to \infty\), \(p \pm \sqrt{p(1-p)/(n+3)}\)</p></div>
+</div>
+<div class="col" style="width:640px">
+<div class="card tl"><p class="t">Exact under extreme conditions</p><p class="b">Sample everything: \(R = r\) for certain. Sample nothing: the prior returns. One red ball drawn: probability proportional to \(R\).</p></div>
+<div class="card hi"><p class="t">A poll of 1600, 41% in favour</p><p class="b">For a \(\pm 3\%\) relative margin we need \(n + 3 = \frac{0.59}{0.41}\cdot\frac{1}{0.03^2} \approx 1599\). Pollsters seem to use this theory.</p></div>
+</div>
+</div>
+<p class="footer">Jaynes, §6.3 – 6.4 · equations (6.14) to (6.36) · pp. 152–157</p>
+<aside>A probability is not a frequency, but the predictive probability for one draw equals the expected frequency over a specified class of draws. The rule of succession has been central to the controversies over induction; Laplace derived it from a mixture of binomials, the urn derivation goes back to 1799 and was found again by Broad, Wrinch and Jeffreys, and Johnson. Chapter 18 returns to it. The surprise Jaynes stresses is that the urn size drops out entirely.</aside>
+</section>
+
+<section id="priors">
+<div class="head">
+<p class="eyebrow">§6.5 – 6.6 · Truncated and concave priors</p>
+<h2>The uniform prior counts as two observations</h2>
+</div>
+<div class="row">
+<div class="card"><p class="eyebrow">Truncated prior</p><p class="t">Often no change at all</p><p class="b">Suppose we know \(0 &lt; R &lt; N\). If the sample already has both colours it proves \(R \ne 0, N\) by deduction, so the posterior is the same as before. A sampling-only theory would differ: the sample space changed.</p></div>
+<div class="card hi"><p class="eyebrow">The rule of succession</p><p class="t">A weighted average</p><p class="eq">\[\frac{r+1}{n+2} = \frac{n\cdot\frac{r}{n} + 2\cdot\frac12}{n+2}\]</p><p class="b">The data weigh \(n\); the prior mean \(\tfrac12\) weighs 2, like one red and one white seen.</p></div>
+<div class="card tl"><p class="eyebrow">Concave prior</p><p class="t">The pre-prior</p><p class="eq">\[p(R) \propto \frac{1}{R(N-R)}\]</p><p class="b">The prior that one red and one white turn into the uniform one. Estimates become exactly the observed fraction \(r/n\), with near-instabilities as \(N\) grows.</p></div>
+</div>
+<p class="note">Different priors need not give different conclusions, and whether they do depends on which data we happen to get.</p>
+<p class="footer">Jaynes, §6.5 – 6.6 · equations (6.37) to (6.54) · pp. 157–160</p>
+<aside>With the truncated prior and no red ball drawn, the posterior does change, but only by squeezing into a smaller range: the relative probabilities inside the range stay the same. The concave prior emphasizes extreme compositions. As N goes to infinity it tends to an improper prior, which gives absurd answers to some questions and sensible ones when the data are informative enough to remove the singularity.</aside>
+</section>
+
+<section id="monkeys" class="dark">
+<div class="head">
+<p class="eyebrow">§6.7 · The binomial monkey prior</p>
+<h2>A prior that makes sampling useless</h2>
+</div>
+<div class="row center">
+<div class="col grow">
+<p class="note">Monkeys filled the urn, each ball red with probability \(g\) independently. The posterior estimate for the red fraction among the balls still in the urn:</p>
+<div class="eqbox hi"><p class="eq">\[\frac{(R-r)_{\text{est}}}{N-n} = g \pm \sqrt{\frac{g(1-g)}{N-n}}\]</p><p class="cap">Exactly what we would have said with no data at all</p></div>
+</div>
+<div class="col" style="width:640px">
+<div class="card"><p class="t">Why</p><p class="b">Independent tosses cut every logical link between balls. Seeing some tells nothing about the rest, even after 99% of the population.</p></div>
+<div class="card hi"><p class="t">Right, not wrong</p><p class="b">If your prior really is binomial, sampling is futile unless you sample nearly everything.</p></div>
+</div>
+</div>
+<p class="footer">Jaynes, §6.7 · equations (6.55) to (6.65) · pp. 160–163</p>
+<aside>Compare the uniform prior, where the estimate came from the data; here it comes entirely from the prior, and survey samplers would hate the result. Logical independence in the prior survives into the posterior; Exercise 6.4 asks for the conditions of this law of conservation of logical independence. Jaynes leaves a deep question for Part 2: does the mere appearance of a binomial distribution already imply that the events are logically independent?</aside>
+</section>
+
+<section id="binomial">
+<div class="head">
+<p class="eyebrow">§6.8 – 6.9 · Continuous parameter estimation</p>
+<h2>From dense hypotheses to a parameter θ</h2>
+</div>
+<div class="row">
+<div class="col grow">
+<p class="note">When neighbouring hypotheses predict nearly the same data, treat the index as a continuous \(\theta\). And back: “\(\theta\) lies in \((a, b)\)” is a compound hypothesis, so interval estimation is compound hypothesis testing.</p>
+<p class="note">Bernoulli trials, each a success with probability \(\theta\) independently, \(r\) successes in \(n\). With a uniform prior we get Bayes's original result:</p>
+<div class="eqbox"><p class="eq">\[p(\theta|DI) = \frac{(n+1)!}{r!\,(n-r)!}\,\theta^r(1-\theta)^{n-r}\]</p></div>
+</div>
+<div class="col" style="width:800px">
+<div class="eqbox hi"><p class="cap">Laplace's own derivation of the rule</p><p class="eq">\[\langle\theta\rangle = \frac{r+1}{n+2},\qquad (\theta)_{\text{est}} = p \pm \sqrt{\frac{p(1-p)}{n+3}}\]</p></div>
+<div class="card tl"><p class="t">Improper priors</p><p class="b">The concave pre-prior becomes \(d\theta/\theta(1-\theta)\), Haldane's prior. Take the limit of a ratio of finite sums, not a ratio of infinite ones.</p></div>
+</div>
+</div>
+<p class="footer">Jaynes, §6.8 – 6.9 · equations (6.66) to (6.76) · pp. 163–166</p>
+<aside>Convention from here on: Greek letters for continuous parameters, Latin for discrete indices and data. The order of binary results can be meaningless, meaningful but irrelevant, or crucial, as with recoveries after a new medicine when the urn may be changing. The model states whether order is known; probability theory should say whether it matters. The continuous results are the infinite-urn limits of the urn results, which did not depend on N anyway.</aside>
+</section>
+
+<section id="stopping" class="alt">
+<div class="head">
+<p class="eyebrow">§6.9.1 · Digression on optional stopping</p>
+<h2>Saying a truth twice adds nothing</h2>
+</div>
+<p class="note">Did we fix \(n\) in advance, stop after \(r\) successes, or stop when the log-odds hit a target? Some statisticians say the stopping rule changes the inference about \(\theta\).</p>
+<div class="row center">
+<div class="eqbox" style="flex:none;width:520px"><p class="cap">Boolean algebra</p><p class="eq">\[AA = A\]</p></div>
+<div class="arrow"></div>
+<div class="eqbox hi grow"><p class="cap">Knowing \(n\) from the data or from the plan makes no difference</p><p class="eq">\[p(\theta|nDI) = p(\theta|DI)\]</p></div>
+</div>
+<div class="row">
+<div class="card"><p class="t">The rule</p><p class="b">Inference depends on the data observed, not on data sets that might have been observed. A stopping rule changes the sample space, not rational inference.</p></div>
+<div class="card tl"><p class="t">Unobserved data</p><p class="b">True but unseen data are relevant. For us they act like nuisance parameters; for orthodox methods they mean the wrong sampling distribution.</p></div>
+</div>
+<p class="footer">Jaynes, §6.9.1 · equations (6.77) to (6.79) · pp. 166–167</p>
+<aside>Probability theory as logic keeps the Boolean identity: the same truth value gets the same probability, so redundant information is never counted twice. Jaynes names Armitage (1960) among those holding that parts of the sample space for values of r that did not occur stay relevant after r is known. Chapter 8 develops the consequences, which he calls spooky, including apparent psychokinesis.</aside>
+</section>
+
+<section id="particles">
+<div class="head">
+<p class="eyebrow">§6.10 – 6.11 · Compound estimation, a particle counter</p>
+<h2>Two random processes, only the last one seen</h2>
+</div>
+<div class="row center" style="gap:18px">
+<div class="node">source strength \(s\)</div><div class="arrow"></div><div class="node">particles \(n\)</div><div class="arrow"></div><div class="node hi">counts \(c\)</div>
+</div>
+<div class="row">
+<div class="col grow">
+<div class="eqbox"><p class="cap">Many nuclei, each rarely emits: particles per second</p><p class="eq">\[p(n|s) = e^{-s}\frac{s^n}{n!}\]</p></div>
+<div class="eqbox"><p class="cap">Each particle counted with efficiency \(\phi\): counts are Poisson too</p><p class="eq">\[p(c|\phi s) = e^{-s\phi}\frac{(s\phi)^c}{c!},\qquad \langle c\rangle = s\phi\]</p></div>
+</div>
+<div class="col" style="width:720px">
+<div class="eqbox hi"><p class="cap">Seeing \(c\), infer \(n\): a Poisson shifted up by \(c\)</p><p class="eq">\[p(n|\phi cs) = e^{-s(1-\phi)}\frac{[s(1-\phi)]^{n-c}}{(n-c)!}\]</p><p class="eq">\[\langle n\rangle = c + s(1-\phi)\]</p></div>
+</div>
+</div>
+<p class="footer">Jaynes, §6.10 – 6.11 · equations (6.80) to (6.90) · pp. 167–172</p>
+<aside>The same structure fits disease incidence and deaths, or mosquitoes bred and mosquitoes caught: the last stage is public record, the first is censored. If the efficiency is known, counts are logically independent; if it is unknown, they stay causally independent but each one teaches us about it. The chain is our own drawing of the logic: knowing n makes s irrelevant to c, the same situation as the horse race of Chapter 5.</aside>
+</section>
+
+<section id="summaries" class="alt">
+<div class="head">
+<p class="eyebrow">§6.11.1 · From posterior distribution to estimate</p>
+<h2>Which single number? It depends on the cost of error</h2>
+</div>
+<table>
+<tr class="hd"><th>Estimate</th><th>Minimizes</th><th>Strengths</th><th>Weaknesses</th></tr>
+<tr><td>Posterior mean \(\langle\alpha\rangle\)</td><td>expected \((\alpha^* - \alpha)^2\)</td><td>easy; Gauss and Legendre's least squares</td><td>chases the tails; \(\langle\lambda(\alpha)\rangle \ne \lambda(\langle\alpha\rangle)\)</td></tr>
+<tr class="band"><td>Posterior median</td><td>expected \(|\alpha^+ - \alpha|\)</td><td>Laplace, 1774; robust; invariant</td><td>was hard to compute by hand</td></tr>
+<tr><td>Posterior mode</td><td>none here</td><td>with a flat prior, the MLE</td><td>ignores the spread entirely</td></tr>
+</table>
+<div class="row center">
+<div class="eqbox hi grow"><p class="cap">Mean squared error splits into a choice we control and a spread we cannot</p><p class="eq">\[\langle(\alpha-\alpha^*)^2\rangle = (\alpha^* - \langle\alpha\rangle)^2 + \operatorname{var}(\alpha)\]</p></div>
+<p class="note" style="width:600px">One rich man in a poor village moves the average wealth, not the median. Every percentile survives any monotonic change of variable.</p>
+</div>
+<p class="footer">Jaynes, §6.11.1 · equations (6.91) to (6.98) · pp. 172–175</p>
+<aside>Choosing an estimate is a decision, which needs value judgments; Chapters 13 and 14 treat it properly. The variance is the variance of the robot's distribution for alpha, not of alpha itself. Robustness can always be bought by throwing away cogent information, which nobody would want if aware of it. Computers make quartiles trivial, so only habit keeps mean and standard deviation in front, though Jaynes notes that moments have a theoretical significance that Chapter 7 brings out.</aside>
+</section>
+
+<section id="visitor">
+<div class="head">
+<p class="eyebrow">§6.11.1 · An orthodox statistician visits the lab</p>
+<h2>Fifteen counts: 150 particles, or 105?</h2>
+</div>
+<p class="note">Efficiency \(\phi = 0.1\), source strength \(s = 100\) per second, so we expect 10 counts. This second we got \(c = 15\).</p>
+<div class="row">
+<div class="eqbox" style="flex:none;width:560px"><p class="cap">Maximum likelihood: each count is ten particles</p><p class="eq">\[(n)_{\text{MLE}} = \frac{c}{\phi} = 150\]</p></div>
+<div class="eqbox hi grow"><p class="cap">The robot, using what we know about the source</p><p class="eq">\[\langle n\rangle = s + (c - \langle c\rangle) = 100 + 5 = 105\]</p></div>
+</div>
+<div class="row">
+<div class="card"><p class="t">Five extra counts, five extra particles</p><p class="b">Not fifty. At 10 counts a second, \(\pm 3\) counts happen with a perfectly steady flux, while a flux swing of \(\pm\sqrt{100} = \pm 10\) particles shows up as only \(\pm 1\) count.</p></div>
+<div class="card tl"><p class="t">Same mathematics, a disease</p><p class="b">If the disease is rarely fatal, yearly deaths are poor evidence of changing incidence. If nearly everyone who catches it dies, deaths track incidence closely.</p></div>
+</div>
+<p class="footer">Jaynes, §6.11.1 · equations (6.99) to (6.102) · pp. 175–177</p>
+<aside>Jaynes quotes Cramér calling maximum likelihood the most important general method of estimation then known. The difference is not a matter of taste: the likelihood alone maximizes the probability of the counts given n, while Bayes first multiplies by the prior for n implied by the known source strength. A low-efficiency counter cannot measure fluctuations in the arrival rate; its fluctuations are mostly its own. Exercise 6.5 adds counter dead time.</aside>
+</section>
+
+<section id="robots">
+<div class="head">
+<p class="eyebrow">§6.12 – 6.14 · Qualitative prior information</p>
+<h2>Mr A and Mr B, and how much the prior range matters</h2>
+</div>
+<div class="row">
+<div class="card"><p class="eyebrow">Mr A</p><p class="t">Knows nothing about the source</p><p class="b">Perhaps an accelerator switched on and off at random. Each second stands alone.</p></div>
+<div class="card hi"><p class="eyebrow">Mr B</p><p class="t">One qualitative fact</p><p class="b">A long-lived radioactive sample in a fixed place: a steady strength \(s\), value unknown.</p></div>
+</div>
+<div class="row">
+<div class="col grow">
+<p class="note">Both know \(\phi = 0.1\); the first second gives \(c_1 = 10\). Mr A takes a uniform prior up to some \(N\), an ad hoc stand-in for “the lab is not vaporized”. Prior details above \(n_1 \approx 270\) change his answer by less than one part in \(10^4\), so let \(N \to \infty\) after applying Bayes.</p>
+</div>
+<div class="eqbox hi" style="flex:none;width:820px"><p class="eq">\[p(n_1|\phi c_1 I_A) = \binom{n_1}{c_1}\phi^{c_1+1}(1-\phi)^{n_1-c_1}\]</p><p class="cap">Mode \(c_1/\phi = 100\), mean \((c_1+1-\phi)/\phi = 109\); Mr B gets the same, for now</p></div>
+</div>
+<p class="footer">Jaynes, §6.12 – 6.14 · equations (6.103) to (6.119) · pp. 177–181</p>
+<aside>For a theory that treats probability as a physical fact, Mr A has no basis for a prior at all. For us the prior describes his own state of knowledge, on which he is the final authority, and it should avoid any structure he has no information for. Jeffreys noted that almost any prior smooth over the region of high likelihood gives substantially the same conclusions. Jaynes finds ferocious arguments over prior ranges silly: a valid question of principle whose pragmatic consequences are usually strictly nil.</aside>
+</section>
+
+<section id="jeffreys" class="alt">
+<div class="head">
+<p class="eyebrow">§6.15 · The Jeffreys prior</p>
+<h2>One more power in the prior is worth one more data point</h2>
+</div>
+<div class="row">
+<div class="col grow">
+<div class="eqbox"><p class="cap">Complete ignorance of a positive scale quantity: uniform in its logarithm</p><p class="eq">\[p(s|I_J) \propto \frac1s,\qquad 0 \le s &lt; \infty\]</p></div>
+<p class="note">Not normalizable, but usable when the integrals converge. It says the same thing whether we use \(s\), \(s^2\) or any power \(s^m\). Chapter 12 derives it uniquely for a scale parameter.</p>
+<div class="eqbox hi"><p class="cap">Results for the counter</p><p class="eq">\[(\hat n_1)_J = \frac{c_1 - 1 + \phi}{\phi} = 91,\qquad \langle n_1\rangle_J = \frac{c_1}{\phi} = 100\]</p></div>
+</div>
+<div class="card hi" style="flex:none;width:640px"><p class="t">Rule of thumb</p><p class="b">The likelihood has relative width about \(1/\sqrt n\). An extra power of the parameter adds a slight slope near the peak, a shift of about \(1/n\).</p><p class="b">Ten counts: uniform against Jeffreys moves the answer just under 10%. A hundred counts: under 1%, against an inevitable error near 10%.</p></div>
+</div>
+<p class="footer">Jaynes, §6.15 · equations (6.120) to (6.122) · pp. 181–183</p>
+<aside>Jeffreys lowers both estimates by nine, bringing the mean back to the maximum likelihood value. Arguments over which prior correctly expresses complete ignorance usually amount, in Jaynes's phrase, to quibbling over pretty small peanuts. They matter in principle, and the Jeffreys prior is the correct one, but in practice it is a refinement that matters only for very small samples. A footnote warns that this is not true when the prior expresses definite knowledge, as the next slide shows.</aside>
+</section>
+
+<section id="point">
+<div class="head">
+<p class="eyebrow">§6.16 · The point of it all</p>
+<h2>The next second's count changes Mr B's estimate of the last</h2>
+</div>
+<p class="note">Second two: \(c_2 = 16\). Mr A sees no link between seconds, so his \(n_1\) stays at 100 and 109. Mr B now has a second route to \(n_1\), through the common source:</p>
+<div class="row center" style="gap:18px">
+<div class="node">\(c_2\)</div><div class="arrow"></div><div class="node">\(n_2\)</div><div class="arrow"></div><div class="node">\(s\)</div><div class="arrow"></div><div class="node hi">\(n_1\)</div><div class="arrow" style="transform:scaleX(-1)"></div><div class="node">\(c_1\)</div>
+</div>
+<div class="row">
+<div class="eqbox grow"><p class="cap">Mr B's posterior is the product of what each route says</p><p class="eq">\[p(n_1|\phi c_1 c_2 I_B) \propto p(n_1|\phi c_1 I_B)\,p(n_1|\phi c_2 I_B)\]</p></div>
+<div class="eqbox hi" style="flex:none;width:700px"><p class="eq">\[\hat n_1 = \frac{c_1+c_2}{2\phi} + \frac{c_1-c_2}{2} = 127\]</p><p class="cap">mean 131.5; for \(n_2\): 133 and 137.5</p></div>
+</div>
+<p class="footer">Jaynes, §6.16 · equations (6.123) to (6.136) · pp. 183–186</p>
+<aside>The exact result is not a binomial; Jaynes derives it twice, once by resolving the second count through s and once by resolving n one directly over s, and both agree, a severe test of the consistency of the rules. The product form follows because the two counts are independent given n one. The indirect route acts as a correction factor on the direct one, and suggests that many more seconds would let Mr B do as well as if he knew s exactly.</aside>
+</section>
+
+<section id="table" class="alt">
+<div class="head">
+<p class="eyebrow">§6.17 – 6.18 · Interval estimation, variances</p>
+<h2>Mr B moves his estimates and narrows them</h2>
+</div>
+<table>
+<tr class="hd"><th></th><th>Problem 1: \(n_1\)</th><th>Problem 2: \(n_1\)</th><th>Problem 2: \(n_2\)</th></tr>
+<tr><td>Mr A, most probable</td><td>100</td><td>100</td><td>160</td></tr>
+<tr class="band"><td>Mr A, mean \(\pm\) s.d.</td><td>\(109 \pm 31\)</td><td>\(109 \pm 31\)</td><td>\(169 \pm 39\)</td></tr>
+<tr><td>Mr B, most probable</td><td>100</td><td>127</td><td>133</td></tr>
+<tr class="band"><td>Mr B, mean \(\pm\) s.d.</td><td>\(109 \pm 31\)</td><td>\(131.5 \pm 25.9\)</td><td>\(137.5 \pm 25.9\)</td></tr>
+<tr><td>Jeffreys, most probable</td><td>91</td><td>121.5</td><td>127.5</td></tr>
+<tr class="band"><td>Jeffreys, mean \(\pm\) s.d.</td><td>\(100 \pm 30\)</td><td>\(127 \pm 25.4\)</td><td>\(133 \pm 25.4\)</td></tr>
+</table>
+<div class="row">
+<div class="eqbox grow"><p class="cap">Tchebycheff: whatever the distribution</p><p class="eq">\[P\big(|n - \langle n\rangle| \le t\sigma\big) \ge 1 - \frac{1}{t^2}\]</p></div>
+<div class="eqbox hi grow"><p class="cap">Mr B's variance, both counts</p><p class="eq">\[\operatorname{var}(n_1) = \frac{(c_1+c_2+1)(1-\phi^2)}{4\phi^2}\]</p></div>
+</div>
+<p class="footer">Jaynes, §6.17 – 6.18 · equations (6.137) to (6.144) · Table 6.1 · pp. 186–188</p>
+<aside>Problem 1 is one second with ten counts; problem 2 adds a second with sixteen. Methods that ignore prior information can mislead dangerously, and giving a sensible answer in one problem guarantees nothing in the next. With only the second count, Mr B's estimate of n one would be 170 plus or minus 43: the indirect route carries a factor one plus phi where the direct route has one minus phi, so the two routes are about equally reliable for a poor counter and the direct one far better for a good counter.</aside>
+</section>
+
+<section id="asymptotic">
+<div class="head">
+<p class="eyebrow">§6.19 · Generalization and asymptotic forms</p>
+<h2>With enough seconds, Mr B learns the source</h2>
+</div>
+<div class="row">
+<div class="col grow">
+<div class="eqbox"><p class="cap">After \(m\) seconds with \(c\) counts in all</p><p class="eq">\[p(s|\phi c_1\cdots c_m I_B) = \frac{(m\phi)^{c+1}}{c!}\,s^c e^{-ms\phi}\]</p><p class="eq">\[\hat s = \frac{c}{m\phi},\qquad \langle s\rangle = \frac{c+1}{m\phi},\qquad \operatorname{var}(s) = \frac{\langle s\rangle}{m\phi}\]</p></div>
+<div class="eqbox hi"><p class="cap">Expanding the log about the peak: a Gaussian</p><p class="eq">\[(s)_{\text{est}} = \hat s\left(1 \pm \frac{1}{\sqrt c}\right)\]</p></div>
+</div>
+<div class="col" style="width:640px">
+<div class="card"><p class="t">The limit</p><p class="b">Mr B's distribution for each \(n_k\) tends to the known-source Poisson, standard deviation \(\sqrt{s(1-\phi)} = 10.8\) for \(s = 130\): down from 26, against Mr A's 31.</p></div>
+<div class="card tl"><p class="t">No guarantee</p><p class="b">Had \(c_2\) been 80, Mr B should doubt his “steady source” and resurrect an alternative, as in Chapter 4.</p></div>
+</div>
+</div>
+<p class="footer">Jaynes, §6.19 · equations (6.145) to (6.157) · pp. 188–190</p>
+<aside>Posteriors go Gaussian as data accumulate because any function with a single rounded maximum, raised to a higher and higher power, does; Chapter 7 explores why. The Gaussian here is close to the exact form for all s in the sense of a small difference, not a small ratio. For finite m the estimates are the count plus the source estimate times one minus phi, generalizing the known-source result. Exercise 6.7 asks for the same conclusions as advice to a medical researcher who has only death counts.</aside>
+</section>
+
+<section id="taxicab">
+<div class="head">
+<p class="eyebrow">§6.20 – 6.22 · Rectangular sampling distribution</p>
+<h2>A taxicab numbered 27, and no small-sample pathologies</h2>
+</div>
+<div class="row center">
+<div class="col grow">
+<p class="note">From a night train you see one taxi, number 27. How many taxis has the town? Most people say 54 but cannot say why. Continuous version: \(n\) data uniform on \([0, \alpha]\), prior uniform on \([\alpha_{00}, \alpha_1]\).</p>
+<div class="eqbox hi"><p class="eq">\[p(\alpha|DI) = \frac{(n-1)\,\alpha^{-n}}{\alpha_0^{1-n} - \alpha_1^{1-n}},\qquad \alpha_0 \le \alpha \le \alpha_1\]</p><p class="cap">\(\alpha_0 = \max(\alpha_{00}, x_{\max})\); only the largest datum and \(n\) matter</p></div>
+<p class="note">At \(n = 1\) this reads \(0/0\), yet as a function of \(n\) it is entire, so the limit \(n \to 1\) gives the right answer, \(\alpha^{-1}/\log(\alpha_1/\alpha_0)\). At \(n = 0\) it returns the prior.</p>
+</div>
+<figure style="width:560px">
+<svg class="glyph" style="width:520px;height:325px"><use href="#g-taxi"/></svg>
+<figcaption>Our sketch: no width below the largest datum; above it the posterior falls off, cut at the prior bound.</figcaption>
+</figure>
+</div>
+<p class="footer">Jaynes, §6.20 – 6.22 · equations (6.158) to (6.169) · pp. 190–195</p>
+<aside>A proper prior and a bounded likelihood always give a proper posterior unless the data contradict the prior information, for instance a negative datum or one above the prior bound; then the robot crashes, as it should when the premises are inconsistent. Orthodox statistics has small-sample pathologies, such as estimates outside the parameter space, that Chapter 17 examines. Jaynes learned the analytic continuation trick from W. W. Hansen, who evaluated integrals by differentiating with respect to pi. Exercises 6.8 and 6.9 ask what happens as the prior bound goes to infinity.</aside>
+</section>
+
+<section id="comments" class="dark">
+<div class="head">
+<p class="eyebrow">§6.23 · Comments</p>
+<h2>The data cannot speak for themselves</h2>
+</div>
+<div class="row">
+<div class="card"><p class="eyebrow">Bertrand, 1889</p><p class="t">Tides and shipwrecks</p><p class="b">St Malo has long seen more deaths at high tide; the Channel, more wrecks in a north-west wind. Same evidence, yet only the wind is believed: the prior for the cause decides.</p></div>
+<div class="card hi"><p class="eyebrow">Maximum likelihood alone</p><p class="t">The sure-thing hypothesis</p><p class="b">“Every detail had to happen” gives the data probability 1 and always wins. Only its tiny prior rules it out.</p></div>
+<div class="card tl"><p class="eyebrow">Mechanisms</p><p class="t">Elves fit too</p><p class="b">Invisible elves generating the data have as high a likelihood. Only prior knowledge of physics denies them credence.</p></div>
+</div>
+<p class="lead">Mr B's results seem beyond orthodox methods, yet every step followed only the product and sum rules.</p>
+<p class="footer">Jaynes, §6.23 · pp. 195–197</p>
+<aside>Fisher's maxim was to let the data speak for themselves; Jaynes says they never have, in any real problem of inference. Fisher managed because his problems had little cogent prior information and plenty of data. Gould's account of two paleontologists reading the same Burgess shale fossil in opposite ways shows the same data with revised presuppositions. Bertrand's insight appeared the year before Fisher was born; Jaynes's remark is that the progress of scientific inference has not always been forward.</aside>
+</section>
+
+<section id="sources" class="alt">
+<div class="head">
+<p class="eyebrow">Sources</p>
+<h2>About these notes</h2>
+</div>
+<p class="note">E. T. Jaynes, Probability Theory: The Logic of Science, ed. G. Larry Bretthorst (Cambridge University Press, 2003), Chapter 6, pp. 149–197.</p>
+<p class="note">Works the chapter discusses: H. Cramér, Mathematical Methods of Statistics (1946); H. Jeffreys, Theory of Probability (1939); J. Bertrand, Calcul des probabilités (1889); S. J. Gould, Wonderful Life (1989); P. Armitage (1960) on sequential trials; S. Zabell (1989) on the rule of succession.</p>
+<p class="note">Unofficial study notes written in our own words, not affiliated with the author or publisher. Short quotations are the author's and are marked as such. Diagrams are our own schematics of ideas in the book. The book is worth buying and reading in full.</p>
+<p class="small">Notes text © the deck author, CC BY-NC-SA 4.0. Quoted passages remain © their author.</p>
+<aside>Keep this slide in every deck. It is the attribution the publishing checklist requires.</aside>
+</section>
+
+<section id="next" class="dark">
+<div class="head">
+<p class="eyebrow">Where this leads</p>
+<h2>Carry forward, and what comes next</h2>
+</div>
+<div class="row">
+<div class="card"><p class="t">Carry forward</p><ul><li>The posterior is the answer; estimates summarize it.</li><li>Mean, median and mode answer different loss questions.</li><li>Qualitative prior information can change estimates and their accuracy.</li></ul></div>
+<div class="card"><p class="t">Watch for</p><ul><li>Chapter 7: why posteriors and errors turn Gaussian.</li><li>Chapter 12: the Jeffreys prior from transformation groups.</li><li>Chapters 13, 16, 17: decisions, Fisher, orthodox pathologies.</li></ul></div>
+</div>
+<p class="footer">Jaynes, Probability Theory · next: Chapter 7, The central, Gaussian or normal distribution</p>
+<aside>Chapter 7 picks up the remark that posteriors go Gaussian as data accumulate, and asks why the Gaussian distribution is so ubiquitous: what information a Gaussian assignment actually encodes, and why it works so well even when the noise is not Gaussian.</aside>
+</section>
+
+</div>
+
+<div class="nav l" title="Previous (←)"></div>
+<div class="nav r" title="Next (→)"></div>
+<div class="hud">
+  <button id="b-prev" title="Previous (←)">‹</button>
+  <span id="counter"></span>
+  <button id="b-next" title="Next (→)">›</button>
+  <button id="b-notes" title="Speaker notes (N)">notes</button>
+  <button id="b-list" title="Slide list (?)">slides</button>
+  <button id="b-full" title="Fullscreen (F)">⛶</button>
+  <span class="decknav"><a class="home" href="ch05-queer-uses.html" title="Previous: Queer Uses for Probability Theory">‹ Ch 5</a><a class="home" href="index.html" title="This book's decks">index</a></span>
+</div>
+<div class="panel" id="notes"></div>
+<div class="list" id="list">
+  <h3>Elementary Parameter Estimation</h3>
+  <ol id="outline"></ol>
+  <p class="keys"><kbd>→</kbd> <kbd>space</kbd> next · <kbd>←</kbd> previous · <kbd>Home</kbd>/<kbd>End</kbd> · <kbd>N</kbd> notes · <kbd>?</kbd> this list · <kbd>F</kbd> fullscreen · <kbd>Esc</kbd> close. Link to a slide with <kbd>#N</kbd> in the URL.</p>
+</div>
+
+<script>
+(function () {
+  const stage = document.querySelector('.stage');
+  const slides = [...stage.querySelectorAll(':scope > section')];
+  const n = slides.length;
+  let cur = -1;
+  const esc = t => t.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+
+  function fit() {
+    const k = Math.min(innerWidth / 1920, innerHeight / 1080);
+    stage.style.transform = `translate(${-960 * k}px, ${-540 * k}px) scale(${k})`;
+  }
+  addEventListener('resize', fit); fit();
+
+  // outline from each slide's h1/h2 (or .statement)
+  const outline = document.getElementById('outline');
+  outline.innerHTML = slides.map((s, i) => {
+    const h = s.querySelector('h1, h2') || s.querySelector('.statement');
+    return `<li><a href="#${i + 1}">${esc((h ? h.textContent : '(untitled)').replace(/\s+/g, ' ').trim())}</a></li>`;
+  }).join('');
+
+  const counter = document.getElementById('counter');
+  const notes = document.getElementById('notes');
+  const list = document.getElementById('list');
+  function show(i, push = true) {
+    i = Math.max(0, Math.min(n - 1, i));
+    if (i === cur) return;
+    if (cur >= 0) slides[cur].classList.remove('active');
+    cur = i;
+    slides[cur].classList.add('active');
+    counter.textContent = `${cur + 1} / ${n}`;
+    const a = slides[cur].querySelector(':scope > aside');
+    notes.innerHTML = '<h4>SPEAKER NOTES</h4>' + (a ? esc(a.textContent) : '<i>No notes for this slide.</i>');
+    list.querySelectorAll('li').forEach((li, k) => li.classList.toggle('cur', k === cur));
+    if (push) history.replaceState(null, '', '#' + (cur + 1));
+  }
+  function fromHash() { const m = location.hash.match(/\d+/); show(m ? +m[0] - 1 : 0, false); }
+  addEventListener('hashchange', fromHash);
+
+  const toggle = el => el.classList.toggle('open');
+  addEventListener('keydown', e => {
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    switch (e.key) {
+      case 'ArrowRight': case 'ArrowDown': case 'PageDown': case ' ': case 'j': case 'l': show(cur + 1); break;
+      case 'ArrowLeft': case 'ArrowUp': case 'PageUp': case 'Backspace': case 'k': case 'h': show(cur - 1); break;
+      case 'Home': show(0); break;
+      case 'End': show(n - 1); break;
+      case 'n': case 'N': toggle(notes); break;
+      case '?': case 'o': case 'O': toggle(list); break;
+      case 'f': case 'F': document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); break;
+      case 'Escape': notes.classList.remove('open'); list.classList.remove('open'); break;
+      default: return;
+    }
+    e.preventDefault();
+  });
+  document.querySelector('.nav.l').onclick = () => show(cur - 1);
+  document.querySelector('.nav.r').onclick = () => show(cur + 1);
+  document.getElementById('b-prev').onclick = () => show(cur - 1);
+  document.getElementById('b-next').onclick = () => show(cur + 1);
+  document.getElementById('b-notes').onclick = () => toggle(notes);
+  document.getElementById('b-list').onclick = () => toggle(list);
+  document.getElementById('b-full').onclick = () => document.documentElement.requestFullscreen();
+  list.addEventListener('click', e => { if (e.target.tagName === 'A') list.classList.remove('open'); });
+  let tx = null;
+  addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, { passive: true });
+  addEventListener('touchend', e => { if (tx === null) return; const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 50) show(cur + (dx < 0 ? 1 : -1)); tx = null; });
+
+  fromHash();
+})();
+</script>
+</body>
+</html>

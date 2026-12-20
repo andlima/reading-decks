@@ -420,3 +420,560 @@ gone wrong in exactly the way Bernoulli warned.
   reinstated Arbuthnot's errors, a setback of a lifetime; (5) see §5.8.
 
 Chapter 6, Elementary parameter estimation, begins on p. 149.
+
+## Chapter 6 — Elementary parameter estimation [pp. 149–197]
+
+Epigraph: R. A. Fisher (1956), calling the split between "point" and
+"interval" estimation a distinction without a difference. Probability theory
+as logic agrees: one calculation gives both. The split between hypothesis
+testing and estimation is not real either: with very many discrete
+hypotheses H_t (1 ≤ t ≤ n), choosing a hypothesis and estimating the index t
+are the same; treat the index as the quantity of interest and you are doing
+parameter estimation. Discrete index first.
+
+### 6.1 Inversion of the urn distributions [149–150]
+- Chapter 3: N, R known, predict the sample (pre-data). Now invert (Bayes,
+  Laplace): data D ≡ (n, r) known, contents (N, R) unknown. Mathematically
+  almost trivial, conceptually full of surprises.
+- Sampling distribution is the hypergeometric (3.22):
+  p(D|NRI) = h(r|N R, n) = C(N,n)⁻¹ C(R,r) C(N−R, n−r) (6.1).
+
+### 6.2 Both N and R unknown [150–152]
+- Drawing n balls proves N ≥ n. Intuition says r and the order of drawing
+  cannot tell us more about N; that intuition hides an assumption.
+- Joint posterior p(NR|DI) = p(N|I) p(R|NI) p(D|NRI)/p(D|I) (6.2), with a
+  double-sum normalizer (6.3); marginal for N (6.4), or Bayes directly
+  p(N|DI) = p(N|I) p(D|NI)/p(D|I) (6.5).
+- Converting verbal prior information into p(NR|I) is open-ended, but usually
+  the prior is simple.
+- Intuition: data only truncate impossible values, p(N|DI) = A p(N|I) for
+  N ≥ n, 0 below (6.6). True if all we learn is Z ≡ N ≥ n (6.7–6.9):
+  relative probabilities unchanged, renormalized. Laplace took it as a
+  basic principle. But by (6.5) it holds only if p(D|NI) does not depend on
+  N for N ≥ n, and fails with prior information linking N and R: if we knew
+  R < 0.06N, then data (n, r) = (10, 6) prove N > 100.
+- Condition for data to be uninformative about N except truncation:
+  p(D|NI) = Σ_R p(D|NRI) p(R|NI) = f(n, r) for N ≥ n (6.10), i.e.
+  Σ_R C(R,r) C(N−R,n−r) p(R|NI) = f(n,r) C(N,n) (6.11): a discrete integral
+  equation the prior p(R|NI) must satisfy, the hidden assumption. Most
+  reasonable priors satisfy it, so estimating N is dull; focus on
+  p(R|NDI) = p(R|NI) p(D|NRI)/p(D|NI) (6.12–6.13). Different priors give
+  very different results.
+
+### 6.3 Uniform prior [152–154]
+- I₀: uniform p(R|NI₀) = 1/(N+1), 0 ≤ R ≤ N (6.14). Posterior
+  p(R|DNI₀) = S⁻¹ C(R,r) C(N−R,n−r) (6.15) with the summation formula
+  S = Σ_R C(R,r) C(N−R,n−r) = C(N+1, n+1) (6.16), so
+  p(R|DNI₀) = C(N+1,n+1)⁻¹ C(R,r) C(N−R,n−r) (6.17); not hypergeometric (the
+  variable is R, not r). The prior satisfies (6.11) (6.18): data say nothing
+  about N beyond N ≥ n.
+- Common-sense checks: zero when R < r or R > N − n + r (deduction); n = N
+  gives Kronecker δ(R, r); n = r = 0 returns the prior 1/(N+1); one red ball
+  (n = r = 1) gives 2R/(N(N+1)) (6.19), proportional to R as the Bernoulli
+  urn result R/N suggests, and its normalization inadvertently derives
+  Σ R = N(N+1)/2 (6.20). Probability theory as logic is an exact system:
+  exact results survive arbitrary extreme conditions.
+- Most probable R: set p(R′) = p(R′ − 1): R′ = (N+1) r/n (6.21) (compare the
+  sampling peak (3.26)); next integer below if not integral. Sample fraction
+  ≈ urn fraction, as intuition says.
+- Mean: ⟨R⟩ + 1 = (N+2)(r+1)/(n+2) (6.22–6.24); expected fraction of red
+  left in the urn ⟨F⟩ = (⟨R⟩ − r)/(N − n) = (r+1)/(n+2) (6.25).
+
+### 6.4 Predictive distributions [154–157]
+- Predict instead of estimate: R_i ≡ red on the i-th draw. p(R_{n+1}|DNI₀) =
+  Σ_R p(R_{n+1}|RDNI₀) p(R|DNI₀) (6.27–6.28) = (r+1)/(n+2) (6.29), the same
+  as (6.25): a probability is not a frequency, but the predictive
+  probability at one trial equals the expected frequency in a specified
+  class of trials.
+- (6.29) is Laplace's rule of succession: central to Bayesian history and to
+  the controversies over induction (Ch. 18 resolves them). Laplace got it
+  from a mixture of binomials (6.73); the urn derivation dates from 1799
+  (Zabell 1989), rediscovered by C. D. Broad (1918), stressed by Wrinch and
+  Jeffreys (1919), W. E. Johnson (1924, 1932), H. Jeffreys (1939). Surprise:
+  it does not depend on N.
+- Accuracy: from (6.30–6.31), with p = ⟨F⟩ = (r+1)/(n+2),
+  var(R) = p(1−p)(N+2)(N−n)/(n+3) (6.32);
+  (R)_est = r + (N−n)p ± √(p(1−p)(N+2)(N−n)/(n+3)) (6.33). Sampling all
+  (n = N) gives r ± 0. Fraction left in the urn:
+  (F)_est = p ± √(p(1−p)(N+2)/((n+3)(N−n))) (6.34), less accurate as more is
+  drawn; N → ∞ gives p ± √(p(1−p)/(n+3)) (6.35), the binomial result.
+- Poll check: 1600 voters, 41% for a candidate, "±3%" margin. Relative
+  accuracy ±0.03 needs n + 3 = (1−p)/p · 1/(0.03)² = (0.59/0.41) × 1111 =
+  1598.9 (6.36), n ≈ 1596: pollsters appear to use this theory.
+- Uniform prior matches intuition; other priors surprise, then turn out
+  right after meditation. Severer tests follow.
+
+### 6.5 Truncated uniform priors [157–158]
+- I₁: known 0 < R < N (at least one of each colour): p(R|NI₁) = 1/(N−1) for
+  1 ≤ R ≤ N−1 (6.37); summation formulas lose the R = 0, R = N terms
+  (6.38–6.41), which involve δ(r,0) and δ(r,n).
+- Surprise: for 0 < r < n the posterior is unchanged, p(R|DNI₁) =
+  p(R|DNI₀) (6.42). Any sampling-only theory would differ (the sample space
+  changed). But the data already prove by deduction that R ≠ 0, N, so
+  whether the prior says so too cannot matter (more in §6.9.1).
+- If r = 0: S = C(N+1,n+1) − C(N,n) (6.43) and
+  p(R|r=0, NI₁) = C(N, n+1)⁻¹ C(N−R, n), 1 ≤ R ≤ N−1 (6.44). Within the
+  range the relative probabilities are still unchanged: the ratio to the I₀
+  posterior is (N+1)/(N−n), independent of R (6.45). r = 0 is evidence for
+  R = 0, its most probable value under I₀; I₁ excludes it and squeezes the
+  mass into a smaller range. Different priors need not give different
+  conclusions, and whether they do depends on which data we happen to get.
+- Exercise 6.1: posterior for r = n under I₁, its mean ± s.d. versus I₀;
+  describe in words the effect of knowing 3 ≤ R ≤ N.
+
+### 6.6 A concave prior [158–160]
+- Why (r+1)/(n+2) rather than r/n? Rule of succession as a weighted average
+  (r+1)/(n+2) = [n(r/n) + 2(1/2)]/(n+2) (6.46): data weight n, prior mean 1/2
+  weight 2. The uniform prior acts like two observations, (n, r) = (2, 1).
+  Is there a still less informative "pre-prior" I₀₀ that the data (2, 1)
+  would turn into the uniform? Run Bayes backwards (6.47) with h(r = 1|N, R,
+  n = 2) = R(N−R)/(N(N−1)) (6.48): no pre-prior makes the posterior flat on
+  0 ≤ R ≤ N (it would be infinite at R = 0, N), but the truncated version
+  works since the data (2, 1) exclude the ends.
+- Concave prior p(R|I₀₀) = A/(R(N−R)), 1 ≤ R ≤ N−1 (6.49), emphasizing
+  extremes. For 1 ≤ r ≤ n−1: posterior ∝ C(R−1,r−1) C(N−R−1,n−r−1)/(r(n−r))
+  (6.50); summation formula (6.51); normalized p(R|DNI₀₀) =
+  C(N−1,n−1)⁻¹ C(R−1,r−1) C(N−R−1,n−r−1) (6.52); with n = 2, r = 1 it is
+  exactly the truncated uniform 1/(N−1) (6.53).
+- Exercise 6.2: show the integral equation holds; posterior mean fractions
+  R/N and (R−r)/(N−n) both equal the observed f = r/n (the prior gets zero
+  weight); (R)_est/N = f ± √(f(1−f)/(n+1) · (1 − n/N)) (6.54), simpler
+  than (6.33). Exercise 6.3: r = 0 or r = n need separate treatment; one
+  ball, not red, drops the estimated red fraction from 1/2 to about 1/log N
+  (uniform prior: 1/3).
+- The concave prior gives simpler results but near-instabilities growing
+  with N; as N → ∞ it tends to an improper prior, which gives absurd answers
+  to some questions, sensible ones when the data are informative enough to
+  remove the singularity.
+
+### 6.7 The binomial monkey prior [160–163]
+- I₂: monkeys filled the urn, each ball independently red with probability
+  g. Prior p(R|NI₂) = C(N,R) g^R (1−g)^(N−R) (6.55), prior estimate
+  Ng ± √(Ng(1−g)) (6.56). p(D|NI) = C(n,r) g^r (1−g)^(n−r) (6.57),
+  independent of N, so (6.11) holds (6.58). Also of interest: p(R|DI)
+  regardless of N, and how much learning R would tell about N (6.59).
+- Rearranging binomials (6.61–6.62) gives p(R|DNI₂) = C(N−n, R−r)
+  g^(R−r) (1−g)^(N−R−n+r) (6.63): (R)_est = r + (N−n)g ± √(g(1−g)(N−n))
+  (6.64); fraction left (R−r)_est/(N−n) = g ± √(g(1−g)/(N−n)) (6.65).
+- Astonishing: in (6.33) p came from the data; here g comes entirely from
+  the prior. (6.65) is the estimate we would have made with no data at all.
+  The binomial prior nullifies the data: sampling tells nothing about the
+  unsampled balls, even after 99% of the population. Survey samplers would
+  hate it, but it is correct: if your prior really is binomial, sampling is
+  futile unless you sample nearly everything. Uncertainties are smaller than
+  (6.33–6.34) by √((n+3)/(N+2)); the intriguing part is that (6.34) depends
+  on the data while (6.65) does not.
+- Why: the prior is so "loose" that it cuts the logical link between members
+  of the population, exactly what independent monkey tosses mean:
+  P(R₁R₂|I) = P(R₁|I)P(R₂|I); that independence survives into the posterior.
+  Exercise 6.4: the "law of conservation of logical independence": when is
+  P(R₁R₂|DI) = P(R₁|DI)P(R₂|DI) retained?
+- Deep question for Part 2: does the appearance of a binomial distribution
+  already imply logical independence of the events? (Ch. 3 showed causal
+  independence must be read as logical independence.)
+
+### 6.8 Metamorphosis into continuous parameter estimation [163]
+- When hypotheses are so dense that neighbours have nearly the same
+  observable consequences, no single one can be sharply favoured; treat the
+  index t as a continuous parameter θ and ask for an estimate and its
+  accuracy. Convention: Greek letters for continuous parameters, Latin for
+  discrete indices and data.
+- And back again: "θ lies in a < θ < b" is a compound hypothesis (Ch. 4),
+  so interval estimation is compound hypothesis testing. Chapter 4 already
+  slid from discrete tests to estimation (4.67) to compound tests (4.74).
+  Orthodox statistics treats estimation and testing as different, largely
+  because it cannot handle compound hypotheses or prior information (Ch. 17).
+
+### 6.9 Estimation with a binomial sampling distribution [163–167]
+- Binary outcomes everywhere (coin, battery starting the car, boy or girl,
+  cheque arriving, student passing): Bernoulli trials (James Bernoulli,
+  1713). Order of results may be meaningless (ten coins at once), meaningful
+  but irrelevant (one coin 100 times, judging honesty), or crucial (patient
+  recoveries after a new medicine a month ago: an urn whose contents may
+  have changed). Conditions say if order is meaningful/known; probability
+  theory should say if it is relevant.
+- x_i = 1 for success, 0 otherwise (6.66); I: parameter θ, each trial
+  success with probability θ independently (logical independence; causal
+  may or may not hold). p(D|θI) = ∏ p(x_i|θI) = θ^r (1−θ)^(n−r) (6.67).
+  Posterior p(θ|DI) = A p(θ|I) θ^r (1−θ)^(n−r) (6.68).
+- Uniform prior p(θ|I) = 1 on [0,1] (6.69); Eulerian integral
+  A⁻¹ = r!(n−r)!/(n+1)! (6.70); p(θ|DI) = (n+1)!/(r!(n−r)!) θ^r (1−θ)^(n−r)
+  (6.71), Bayes' original result (4.67). Moments ⟨θ^m⟩ =
+  (r+1)…(r+m)/((n+2)…(n+m+1)) (6.72); predictive p = ⟨θ⟩ = (r+1)/(n+2)
+  (6.73), Laplace's original derivation of the rule of succession;
+  (θ)_est = p ± √(p(1−p)/(n+3)) (6.74). These are the N → ∞ limits of
+  (6.29), (6.35), which do not depend on N anyway.
+- The concave pre-prior becomes the improper dθ/(θ(1−θ)) (6.75), whose
+  integrals can diverge. Correct procedure: limit of the ratio Num/Den of
+  finite sums (6.76), well behaved in general. Haldane (1932) and Jeffreys
+  (1939) advocated this prior "in the innocent days before the
+  marginalization paradox"; usually integrals converged and the ratio of
+  limits gave the right answer anyway.
+
+#### 6.9.1 Digression on optional stopping [166–167]
+- n was not in the conditioning because the data tell us n. But we might
+  fix n in advance (p(D|nθI)), or stop after r successes (p(D|rθI)) or at a
+  log-odds u = log[r/(n−r)]. Does the stopping rule matter for θ?
+- Boolean AA = A: saying a truth twice adds nothing; probability theory as
+  logic keeps this (same truth value, same probability), so redundant
+  information is never counted twice. p(nr order|nθI) = p(r order|nθI)
+  since p(n|nθI) = 1 (6.77): the likelihood is the same whether the prior
+  information or the data tell us n; and p(θ|nDI) = p(θ|DI) (6.79). Same for
+  r, n−r, u, or any part of the data also in the prior.
+- Some statisticians (Armitage 1960) say the stopping rule does matter:
+  parts of the sample space for false values of r stay relevant after r is
+  known. That violates AA = A. Same for any function f(D): knowing it in
+  advance changes the sample space, not rational inference. Inference must
+  depend on the data observed, not on data sets that might have been
+  observed (Ch. 8: spooky consequences, psychokinesis, real damage).
+- True but unobserved data are another matter: a big problem for orthodox
+  statistics (wrong sampling distributions), a minor detail for us; they are
+  relevant and behave like nuisance parameters.
+
+### 6.10 Compound estimation problems [167–168]
+- More than one process, not all outcomes observable; infer parameters and
+  the unobserved data. Scenarios: (A) disease incidence p, then death rate θ;
+  deaths c_k are public record, incidence n_k is not. (B) N mosquitoes bred
+  weekly, fraction p fly onto campus, fraction θ of those caught; counts c_k;
+  infer n_k and N. (C) radioactive source (²²Na, positrons): rate p of
+  particles through the counter, each counted with probability θ; counts c_k
+  per second; infer the n_k and the source strength.
+- Two binary games in succession, only the last observed: recover censored
+  data. Prior information about the process (how one catches the disease)
+  changes the answers drastically. Goals: best estimate and its accuracy
+  (Fisher's point and interval). Language of the radioactive source.
+
+### 6.11 A simple Bayesian estimate: quantitative prior information [168–177]
+- Counter efficiency φ: if φ is known, each particle passing makes a count
+  with probability φ *independently*: logical independence (knowing other
+  counts says nothing more). Causal independence holds regardless of anyone's
+  knowledge; if φ is unknown, counts stay causally independent but are no
+  longer logically independent (each tells us about φ), like sampling with
+  replacement in Ch. 3. Confusing the two causes serious errors.
+- c counts from n particles: binomial b(c|n, φ) = C(n,c) φ^c (1−φ)^(n−c)
+  (6.80). Bootstrap: φ is "given by our teacher" until we can justify how it
+  is measured; likewise r, the probability per second that a given nucleus
+  sends a particle through the counter (N nuclei, N huge, half-life long).
+- p(n|N, r) = C(N,n) r^n (1−r)^(N−n) (6.81); with N → ∞, r → 0, Nr → s
+  (6.82–6.83) this becomes the Poisson p(n|s) = e^(−s) s^n/n! (6.84); s is
+  the experimenter's "source strength", expected particles per second.
+- Counts given s: resolve c into alternatives n, p(c|φs) = Σ_n p(c|φn)
+  p(n|s) (6.85), since knowing n makes s irrelevant. Diagram (Fig. 6.1):
+  s → n → c, causal and logical influence in a chain; same logic as the
+  horse race of Ch. 5. Result p(c|φs) = e^(−sφ)(sφ)^c/c! (6.86), Poisson
+  with mean ⟨c⟩ = sφ (6.87): intuitive mean, but nobody would guess it
+  stays Poisson.
+- Practice: c known, n unknown (counter as monitor; n needed for a
+  cross-section). Bayes p(n|φcs) = p(n|s) p(c|nφ)/p(c|φs) (6.88) =
+  e^(−s(1−φ)) [s(1−φ)]^(n−c)/(n−c)! (6.89): Poisson in n − c with parameter
+  s(1−φ), shifted up by c (n ≥ c). ⟨n⟩ = c + s(1−φ) (6.90).
+
+#### 6.11.1 From posterior distribution function to estimate [172–177]
+- Which single estimate and which accuracy to report is a decision problem
+  ("what should we do?", value judgments; Chs 13, 14), beyond inference
+  ("what do we know?"). Preliminary discussion.
+- Laplace (1774): estimator α*(D, I), error e = α* − α; minimize expected
+  |e|, his "most advantageous" method. Rejected for 150 years in favour of
+  Gauss and Legendre's least squares (expected e²). Early works blurred
+  whether the expectation was over the sampling pdf of α* (ignores prior
+  information; bad consequences, Ch. 13) or over the posterior of α (what we
+  want).
+- ⟨(α − α*)²⟩ = (α* − ⟨α⟩)² + (⟨α²⟩ − ⟨α⟩²) (6.91): choose α* = ⟨α⟩
+  (6.92), the posterior mean; the remainder is var(α) (6.93), the variance
+  of the robot's distribution for α (not "of α"), which nothing can reduce.
+  Holds for any posterior with finite first two moments; mean ± s.d. is
+  the usual, easiest summary and, for sharp symmetric posteriors, not
+  pragmatically different from others. Used silently in the urn problems.
+- Against it: squared error makes an error twice as large four times as
+  serious, so the mean chases large improbable errors and is sensitive to
+  the tails: one very rich man in a poor village drags the average wealth.
+  Not invariant: for λ = λ(α) (α³, log α), ⟨λ⟩ ≠ λ(⟨α⟩) in general (6.94);
+  reparametrizing changes what "good" means.
+- Laplace's criterion: minimize E = ⟨|α⁺ − α|⟩ (6.95); dE/dα⁺ = 0 gives
+  P(α > α⁺|DI) = 1/2 (6.96): the posterior *median*. For monotonic λ(α),
+  λ⁺ = λ(α⁺); every percentile is invariant (6.97–6.98). Median plus
+  interquartile span mean the same in any parametrization, and exist even
+  when ⟨α⟩, ⟨α²⟩ diverge.
+- Median weighs an error twice as large only twice as seriously: more
+  *robust* to the tails; untouched by any change that moves no probability
+  across it (the rich man leaves the median wealth alone). Robustness is
+  often held up against Bayes, but it can always be bought by throwing away
+  cogent information, which nobody would want if aware of it (Ch. 20).
+- Laplace's estimates have two real advantages, but were hard to compute by
+  hand, so least squares won by expedience. Computers make quartiles
+  (x₂₅, x₅₀, x₇₅) trivial; only habit keeps the moments.
+- Posterior mode (peak) α̂: with a flat prior near the peak it equals the
+  maximum likelihood estimate (MLE) α′, named by Fisher in the 1920s but
+  used by Laplace and Gauss a century earlier as the "most probable value"
+  (Ch. 16 on why Fisher could not call it that; Ch. 13 on merits). Here only
+  pragmatic comparison.
+- The orthodox visitor: MLE, "the most important general method of
+  estimation so far known" (Cramér 1946, p. 498). Likelihood p(c|φn) in n
+  peaks where n(1−φ)/(n−c) = 1 (6.99): (n)_MLE = c/φ (6.100).
+- Numbers: φ = 0.1, s = 100 per second, so ⟨c⟩ = 10; this second c = 15.
+  MLE (and first instinct): each count is ten particles, 150. The robot:
+  ⟨n⟩ = 15 + 100(1 − 0.1) = 105 (6.101). In general ⟨n⟩ = s + (c − ⟨c⟩)
+  (6.102): k extra counts are evidence for k extra particles, not 10k.
+  Surprising to experimental physicists.
+- Common sense: with ⟨c⟩ = 10, fluctuations of ±3 counts are expected even
+  at a steady flux; flux fluctuations of ±√100 = ±10 particles mean only ±1
+  count. A low-efficiency counter cannot measure flux fluctuations: they are
+  mostly the counter's own. Disease version: if the disease is mild, yearly
+  death counts do not track incidence, especially with a steady cause (a
+  contaminated water supply); if nearly everyone infected dies at once,
+  deaths track incidence whatever the cause.
+- The difference is prior information in s: MLE maximizes p(c|n) alone
+  (150); Bayes multiplies by p(n|s) first. Simple prior information can
+  change conclusions greatly.
+- Exercise 6.5: dead time Δt (two particles within Δt give one count);
+  literature Bortkiewicz (1898, 1913), Takacs (1958).
+
+### 6.12 Effects of qualitative prior information [177–178]
+- Fig. 6.2, described: two robots, Mr A and Mr B, the source hidden in
+  another room. (a) Mr A's problem: separate chains n_k → c_k for each
+  second, logically independent of each other. (b) Mr B's: one node s
+  feeding every n_k, which then feeds c_k, so knowing s exists makes n₂
+  relevant to n₁.
+- Mr A knows nothing about the source (maybe an accelerator switched on and
+  off, or little men running sources to the window). Mr B knows one
+  qualitative fact: a long-lived radioactive sample in a fixed position,
+  strength unknown (but not infinite: the lab is not vaporized; Mr A is
+  assured of that too). Both know φ = 0.1. First second: c₁ = 10. Mr A:
+  p(n₁|φc₁I_A) = p(n₁|I_A) p(c₁|φn₁I_A)/p(c₁|φI_A) (6.103–6.104). What is
+  p(n₁|I_A)? For a theory of "physical" probabilities, no basis at all.
+
+### 6.13 Choice of a prior [178–179]
+- No "objectively true" probability: the prior describes Mr A's own state
+  of knowledge, on which he is the final authority (formal principles in
+  Chs 11, 12). Only that n₁ is finite and no reason for structure
+  (oscillations or jumps would claim information he lacks). Not unique, and
+  need not be: Jeffreys (1939), almost any prior smooth over the region of
+  high likelihood gives substantially the same conclusions.
+- Uniform up to a large N (6.105), ad hoc stand-in for "the lab survives";
+  N ~ 10⁶⁰ would vaporize the galaxy (about 10⁶⁰ atoms). If conclusions
+  depended on N he would have to think harder; they do not.
+
+### 6.14 On with the calculation! [179–181]
+- 1/N cancels: p(n₁|φc₁I_A) = A p(c₁|φn₁) for n₁ < N (6.106–6.107).
+  Likelihood peaks at c₁/φ = 100 and falls like n₁^c₁ e^(−n₁φ), so the sum
+  converges fast; with N a few hundred it equals the infinite sum. So pass to
+  N → ∞ *after* Bayes, not because N is infinite but because it changes
+  nothing and simplifies. Summation formula Σ C(m+a, m) mⁿ xᵐ =
+  (x d/dx)ⁿ (1−x)^(−(a+1)) (6.108); A⁻¹ ≈ 1/φ (6.109). Exercise 6.6: size
+  of the missing terms S(N) (6.110): fractional discrepancy
+  δ ≈ e^(−Nφ)(Nφ)^c₁/c₁! (6.111); with φ = 0.1, c₁ = 10, any prior detail
+  beyond n₁ ≈ 270 changes conclusions by under 1 part in 10⁴ (beyond 340,
+  10⁻⁶; beyond 400, 10⁻⁸).
+- Typical of how prior range matters: a valid question of principle with
+  pragmatic consequences usually strictly nil at finite decimal places, yet
+  some claim a qualitative change between N = 10¹⁰ and N = ∞. If prior
+  information encroached on n₁ < 270 it would matter, rightly, being cogent.
+- Mr A's posterior p(n₁|φc₁I_A) = φ p(c₁|φn₁) = C(n₁, c₁) φ^(c₁+1)
+  (1−φ)^(n₁−c₁) (6.112): mode = MLE = c₁/φ = 100 (6.113); mean via
+  (6.114–6.115) ⟨n₁⟩_A = c₁ + (c₁+1)(1−φ)/φ = (c₁ + 1 − φ)/φ = 109 (6.116).
+- Mr B: fixed source of unknown strength s < S₀, uniform prior for s:
+  p(n₁|I_B) = (1/S₀)∫₀^S₀ s^n₁ e^(−s)/n₁! ds (6.117) ≈ 1/S₀, constant for
+  n₁ well below S₀ (6.118). Unless S₀ is below ~300, his posterior and
+  estimates are the same as Mr A's (6.119): his extra knowledge has not
+  helped, yet.
+
+### 6.15 The Jeffreys prior [181–183]
+- Jeffreys (1939, ch. 3): complete ignorance of a positive continuous
+  quantity is uniform in its logarithm, p(s|I_J) ∝ 1/s on 0 ≤ s < ∞ (6.120).
+  Not normalizable but usable when integrals converge, or as the limit of
+  proper priors; if even that leaves an improper posterior, the robot is
+  warning that the data say too little about very large or very small s.
+- Jeffreys's reason: invariance. Uniform in s differs from uniform in s² or
+  s³, but 1/s says the same thing for every power s^m. Proper justification
+  later (Ch. 12, transformation groups): consistency (equivalent states of
+  knowledge, equivalent assignments) uniquely gives Jeffreys's rule for a
+  scale parameter; marginalization theory derives it as the only prior for
+  a scale parameter uninformative about other parameters. The open question
+  is only whether s is a scale parameter here.
+- Results: p(n₁|I_J) = 1/n₁, p(c₁|I_J) = 1/c₁, p(n₁|φc₁I_J) =
+  (c₁/n₁) p(c₁|φn₁) (6.121); mode (c₁ − 1 + φ)/φ = 91, mean c₁/φ = 100
+  (6.122): Jeffreys lowers both estimates by 9, bringing the mean back to
+  the MLE.
+- Moral: a drastic change of a non-peaked prior, with meagre data, moved the
+  result under 10%, small next to the inevitable error. Rule of thumb
+  (6.113, 6.116, 6.122): one more power of α in the prior ≈ one more data
+  point. Likelihood relative width ~ 1/√n; one more power of α adds a slight
+  slope near the peak, a fractional shift ~ 1/n against an inevitable error
+  ~ 1/√n. Ten counts: uniform vs Jeffreys just under 10%; 100 counts: error
+  ~10%, prior difference under 1%. Arguments over "complete ignorance"
+  priors, like prior ranges, are pragmatically "quibbling over pretty small
+  peanuts"; in principle they matter (Ch. 12). Jeffreys is theoretically
+  right but a small-sample refinement; old debates ignored actual
+  performance.
+
+### 6.16 The point of it all [183–186]
+- Next second: c₂ = 16. Mr A sees no link between intervals: n̂₂ = 160,
+  ⟨n₂⟩ = (c₂ + 1 − φ)/φ = 169 (6.123–6.124); his n₁ estimate is unchanged.
+- Mr B's qualitative fact now pays: p(n₁|φc₂c₁I_B) = p(n₁|φc₁I_B)
+  p(c₂|φn₁I_B)/p(c₂|φc₁I_B) (6.125). Resolve c₂ through s (6.126), with
+  p(s|φn₁I_B) = p(n₁|φs) for n₁ ≪ S₀ (6.127): p(c₂|φn₁I_B) =
+  C(n₁+c₂, c₂) φ^c₂/(1+φ)^(n₁+c₂+1) (6.128). Result, not binomial:
+  p(n₁|φc₂c₁I_B) = C(n₁+c₂, c₁+c₂) (2φ/(1+φ))^(c₁+c₂+1) ((1−φ)/(1+φ))^(n₁−c₁)
+  (6.129). Same result by resolving over s directly (6.130): a severe
+  consistency test passed.
+- Mode: n̂₁ = c₁/φ + (c₂ − c₁)(1−φ)/(2φ) = (c₁+c₂)/(2φ) + (c₁−c₂)/2 = 127
+  (6.131–6.132); mean ⟨n₁⟩_B = (c₁+c₂+1−φ)/(2φ) + (c₁−c₂)/2 = 131.5 (6.133);
+  for n₂ by symmetry 133 and 137.5 (6.134). Both raised; mode–mean gap
+  halved (narrower posterior).
+- Why: knowing c₁ and c₂ improves his estimate of s, relevant to n₁. Mr A
+  has one route c₁ → n₁; Mr B also has c₂ → n₂ → s → n₁. That route alone
+  gives (6.135); his final distribution is the product of the two routes'
+  distributions, up to normalization (6.136), because
+  p(c₁c₂|φn₁) = p(c₁|φn₁)p(c₂|φn₁): the indirect route is a correction
+  factor. More seconds c₃ … c_m should do better still, perhaps as well as
+  knowing s exactly in the limit.
+
+### 6.17 Interval estimation [186]
+- Best: show whole posteriors and say "90% of the probability lies in
+  α < n₁ < β"; here standard deviations. Tchebycheff: probability within
+  ⟨n⟩ ± tσ is at least 1 − 1/t² (6.139): at least 3/4 within 2σ, 8/9
+  within 3σ, for any distribution with finite ⟨n⟩, ⟨n²⟩.
+
+### 6.18 Calculation of variance [186–188]
+- var(n₁|φc₁I_A) = (c₁+1)(1−φ)/φ² (6.140); var(n₁|φc₂c₁I_B) =
+  (c₁+c₂+1)(1−φ²)/(4φ²) (6.141); Jeffreys c₁(1−φ)/φ² (6.142).
+- Table 6.1 (problem 1: c₁ = 10; problem 2: c₁ = 10, c₂ = 16), most probable
+  and mean ± s.d.:
+  A: n₁ 100, 109 ± 31 | n₁ 100, 109 ± 31 | n₂ 160, 169 ± 39.
+  B: n₁ 100, 109 ± 31 | n₁ 127, 131.5 ± 25.9 | n₂ 133, 137.5 ± 25.9.
+  Jeffreys: n₁ 91, 100 ± 30 | n₁ 121.5, 127 ± 25.4 | n₂ 127.5, 133 ± 25.4.
+- Mr B changed estimates and reduced the probable error. Purely
+  qualitative prior information, nothing to do with frequencies, can
+  greatly alter conclusions from a data set; nearly every real problem has
+  such information, so methods ignoring prior information can mislead
+  dangerously, and working once guarantees nothing next time.
+- Mr B with only c₂ (indirect route, 6.135): n̂₁ = c₂/φ = 160,
+  (c₂+1)/φ ± √((c₂+1)(φ+1))/φ = 170 ± 43.3 (6.143–6.144): slightly worse
+  than the direct route at equal counts ((1+φ) replaces (1−φ)); equal for
+  low efficiency, direct route far better as φ → 1. As common sense says.
+
+### 6.19 Generalization and asymptotic forms [188–190]
+- With s known exactly, s.d. of (6.89) is √(s(1−φ)) = 10.8 for s = 130; Mr B
+  is about 2.5 times that. With more intervals c₁ … c_m:
+  p(n_k|φc₁…c_mI_B) = ∫ ds p(n_k|φsc_kI_B) p(s|φc₁…c_mI_B) (6.145) (given s,
+  other c_i are irrelevant to n_k). Bayes: p(s|φc₁…c_mI_B) ∝ p(s|I_B)
+  Π p(c_i|φsI_B) (6.146) → (mφ)^(c+1) s^c e^(−msφ)/c! (6.147), c = total
+  counts. Mode c/(mφ), mean (c+1)/(mφ), var = ⟨s⟩/(mφ) (6.148): sharpens to
+  δ(s − s′), s′ = lim c/(mφ) (6.149–6.150).
+- How the limit is approached: expand log of (6.147) about ŝ to second
+  order: Gaussian A exp{−c(s−ŝ)²/(2ŝ²)} (6.151), small *difference* from the
+  exact form for all s (not small ratio); estimate ŝ(1 ± 1/√c) (6.152).
+  Generally posteriors go Gaussian as data grow: any function with a single
+  rounded maximum, raised to a high power, does (Ch. 7 on why).
+- Then p(n_k|c₁…c_mI_B) (6.153–6.154) generalizes (6.135); as m, c → ∞
+  with c/(mφ) → s′ it becomes the Poisson (6.155) = (6.89): Mr B's s.d.
+  falls from 26 to 10.8, vs Mr A's 31. Finite m: ⟨n_k⟩ = c_k + ⟨s⟩(1−φ)
+  (6.156; compare 6.90), n̂_k = c_k + ŝ(1−φ) (6.157).
+- Mr B's revised estimates lie within Mr A's error bars; disconcerting if
+  not, but no theorem guarantees it. If c₂ had jumped to 80, Mr B should
+  doubt I_B: a "something else" hypothesis at −100 db resurrected, as in
+  Ch. 4.
+- Exercise 6.7: restate for a medical researcher judging public-health
+  measures from death counts only, including when the model fits reality.
+
+### 6.20 Rectangular sampling distribution [190–192]
+- The taxicab problem (oral folklore, absent from orthodox literature): on a
+  night train stopped at an unknown town you see a taxi numbered 27. How many
+  taxis N? Intuition says 2 × 27 = 54, without a rationale. Model: taxis
+  1 … N, the one seen equally likely any; deductively N ≥ 27; beyond that it
+  depends on one's statistical indoctrination.
+- Continuous version, possibly several taxis: data D = {x₁ … x_n}, each
+  independently uniform on [0, α]; estimate the width α. Exercise: the
+  discrete taxicab solution and its exact relation to the continuous one.
+- p(x_i|αI) = 1/α on 0 ≤ x_i ≤ α (6.158); p(D|αI) = α^(−n) when all data lie
+  in [0, α], else zero (6.159). Trivial-looking problems reveal deep things.
+- Posterior p(α|DI) = p(α|I) p(D|αI)/p(D|I) (6.160). A proper prior and a
+  bounded likelihood always give a proper posterior unless data contradict
+  other information: a negative datum contradicts the model (the I that
+  chose it), and the robot crashes (both vanish identically). Data can fit
+  the model yet contradict the prior: with prior uniform on
+  [α₀₀, α₁] (6.161), a datum above α₁. As anticipated in Chs 1–2: D and I
+  are conjunctions of many propositions; a hidden contradiction anywhere
+  leaves the empty set. Assume consistency; then the rules give the exact
+  answer.
+- p(D|I) = ∫_R (α₁ − α₀₀)^(−1) α^(−n) dα (6.162), R: α₀₀ ≤ α ≤ α₁ and
+  x_max ≤ α ≤ α₁ (6.163). If x_max ≤ α₀₀ the data values are irrelevant
+  (only n matters); if α₀₀ ≤ x_max the prior lower bound is superseded.
+  Result for n > 1: p(α|DI) = (n−1)α^(−n)/(α₀^(1−n) − α₁^(1−n)) on
+  α₀ ≤ α ≤ α₁, α₀ = max(α₀₀, x_max) (6.164).
+
+### 6.21 Small samples [192–193]
+- Orthodox small-n pathologies (Ch. 17: estimators outside the parameter
+  space, deductively impossible) are passed over rather than taken as signs
+  of error. Bayesian analysis has no pathological exceptions given no
+  outright contradictions and proper priors.
+- n = 1: (6.164) looks like 0/0, but a fresh derivation gives
+  α^(−1)/log(α₁/α₀) (6.165). n = 0: no data, p(D|αI) = p(D|I) = 1, the
+  posterior is the prior (6.166), as common sense demands.
+
+### 6.22 Mathematical trickery [193–195]
+- Both results are already inside (6.164): in the real problem n is a
+  non-negative integer, but the expression is well defined for complex n
+  and, with α₁ finite, an entire function of n. Mathematics may use any
+  analytic property. Limit n → 1: (n−1)/(α₀^(1−n) − α₁^(1−n)) →
+  1/log(α₁/α₀) (6.167) gives (6.165); n = 0 forces α₀ = α₀₀ and gives
+  (6.166). Moments and percentiles are entire in n too: compute once for
+  all n, taking limits at 0/0 or ∞/∞; this always agrees with redoing the
+  calculation for that n.
+- α₁ finite: all moments exist, ⟨α^m⟩ = (n−1)/(n−m−1) ·
+  (α₀^(1+m−n) − α₁^(1+m−n))/(α₀^(1−n) − α₁^(1−n)) (6.168); limits at n = 1
+  and m = n − 1 give the explicit forms (6.169). No singular results.
+- Exercise 6.8: explicit estimates and accuracy vs common sense.
+  Exercise 6.9: α₁ → ∞: some moments cease to exist; when do mean ± s.d.
+  or median ± interquartile span survive, especially for small n?
+
+### 6.23 Comments [195–197]
+- (6.129) and (6.152) need prior and posterior probabilities and
+  integrating out a nuisance parameter with respect to a prior: Mr B's
+  results seem beyond orthodox methods. Probability as logic followed only
+  the product and sum rules and gave sensible, useful results; sometimes
+  merely qualitative prior information was essential.
+- Not new: Bertrand (1889). St Malo: for a century more deaths at high
+  tide than at low; Channel shipwrecks more frequent with a north-west
+  wind. Same form of evidence, but we accept the wind and demand far more
+  before the tide affects the Malouins' last hour: the prior probability of
+  the cause matters. So against Fisher's "let the data speak for
+  themselves": they cannot, and never have.
+- MLE takes one factor only; without prior judgment it always favours the
+  "sure thing" hypothesis H_S (every detail inevitable, p(D|H_S) = 1), the
+  maximum-likelihood hypothesis over all hypotheses; only its tiny prior
+  rejects it. Specifying a model is partial prior information (the
+  parameter space) but gives no prior over it, e.g. that the parameter is
+  almost surely in some finite domain.
+- Jaynes as a student saw Fisherians treat any use of prior information as
+  a breach of objectivity; Fisher could manage because his problems had
+  little cogent prior information and plenty of data.
+- Gould (1989), Burgess shale: two paleontologists read the same fossil
+  *Aysheaia* oppositely; Gould calls it a controlled psychological
+  experiment: same data, revised presupposition.
+- Mechanism: data cannot say whether a hypothesis supplies a physical
+  mechanism consistent with known physics; only prior information can. A
+  fantasy of invisible elves generating the data has just as high a
+  likelihood but no credence.
+- Lovecraft called common sense a lack of imagination; rather, accumulated
+  unchanging prior information about the world is what lets a mature person
+  reject arbitrary fantasies.
+- Whether evidence supports a causal effect is now a bitter policy question
+  (courts, legislatures), yet orthodox "expert witnesses" have no place for
+  cogent prior information. Bertrand saw it the year before Fisher was born.
+  The chapter begins and ends with Fisher (Ch. 16).
+- Footnotes worth keeping: (8) robustness is wanted only when unsure of the
+  model; full Bayesian analysis over all candidate models gets it
+  automatically (jackknife, redescending psi functions are first-order
+  approximations). (10) MLE fails outright with a flat-topped likelihood
+  (generalized inverse problems). (11) a prior changes conclusions much only
+  by modulating the likelihood near its peak. (12) the 1/√n rule fails for
+  locating a discontinuity and for strongly correlated data. (14)
+  Tchebycheff proof (6.138), see Savage (1961). (15) sharp bounds are ideal
+  limiting cases, like geometry's perfect triangles. (17) analytic
+  continuation trick, from W. W. Hansen (differentiating with respect to π).
+  (18) children invent sure-thing hypotheses for a milk puddle; (19)
+  "correlation does not imply causation"; (20) Gardner (1957, 1981):
+  suppressing inconvenient prior information is the charlatan's tool.
+- Chapter 7 (p. 198), The central, Gaussian or normal distribution, opens
+  with de Morgan (1838).

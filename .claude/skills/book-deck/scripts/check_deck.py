@@ -10,6 +10,8 @@ Checks the publishing rules (publishing.md) and the layout budgets (slide-patter
   FAIL  external resources other than Google Fonts and pinned, SRI-checked KaTeX on jsDelivr
   FAIL  TeX delimiters without KaTeX loaded, or TeX in speaker notes
   FAIL  leftover {{PLACEHOLDER}} or template filler text
+  FAIL  duplicate id (a slide id equal to a control id such as "counter" blanks the slide)
+  WARN  TeX inside an eyebrow (eyebrows are upper-cased, which garbles the maths)
   WARN  quoted passage longer than QUOTE_WARN words
   WARN  a raw '<' inside TeX (write &lt;; plain-text maths: find_plain_math.py)
   WARN  a slide with more than SLIDE_WORDS visible words (overflow risk)
@@ -78,6 +80,13 @@ def check(path: Path) -> bool:
     for f in FILLER:
         if f in src:
             fails.append(f"template filler text left in: “{f[:40]}…”")
+    ids = re.findall(r'\bid="([^"]+)"', re.sub(r"<svg\b.*?</svg>", " ", src, count=1, flags=re.S))
+    dup = sorted({i for i in ids if ids.count(i) > 1})
+    if dup:
+        fails.append(f"duplicate id(s) {', '.join(dup)}: rename the slide's section id")
+    eyebrow_tex = [m for m in re.findall(r'<p class="eyebrow">(.*?)</p>', body, re.S) if "\\(" in m]
+    if eyebrow_tex:
+        warns.append(f"TeX inside an eyebrow (upper-cased, garbles maths): {eyebrow_tex[0][:50]}")
     if not re.search(r'<section[^>]+id="sources"', src):
         fails.append('no sources slide (section id="sources")')
 
