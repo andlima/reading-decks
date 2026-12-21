@@ -1,0 +1,581 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Redemption of the Body</title>
+<!-- Theology of the Body for Beginners · study deck. Self-contained: one file, no build step. Fonts load from
+     Google Fonts when online and fall back to system fonts offline. -->
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&amp;family=Source+Sans+3:wght@400;600&amp;display=swap">
+<style>
+/* ===== THEME (per book; see templates/themes/) ===== */
+/* fonts: https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Source+Sans+3:wght@400;600&display=swap */
+/* Theology of the Body for Beginners · Cana: deep wine, warm linen, a gold accent on dark slides */
+:root {
+  --display: 'Cormorant Garamond', Georgia, 'Liberation Serif', serif;
+  --body: 'Source Sans 3', Arial, sans-serif;
+  --paper: #F7F2EB; --paper-alt: #EFE7DC; --card: #FFFCF7; --line: #D9CCBF;
+  --navy: #3D1420; --ink: #2E1A1F; --ink-soft: #4A3A3E; --muted: #6E5F62;
+  --accent: #8C2B3C; --accent-soft: #F5E1E1; --accent-2: #4F6450; --accent-2-soft: #E2EADF;
+  --ink-on-dark: #F1E8E2; --muted-on-dark: #CDB8B9; --card-on-dark: #52222F; --line-on-dark: #7A4A55;
+  --chart-1: #8C2B3C; --chart-2: #4F6450;
+  --chrome-bg: #24090F; --chrome-fg: #DCCACB; --chrome-line: #5E3540; --chrome-kbd: #3D1420; --chrome-overlay: rgba(36,9,15,.97);
+  --gold: #E3BE72;
+}
+.dark { --accent: var(--gold); }
+.stage h1, .stage h2 { font-weight: 600; letter-spacing: .2px; }
+.stage .head { padding-bottom: 26px; border-bottom: 2px solid var(--line); }
+.stage .dark .head { border-color: var(--line-on-dark); }
+.stage .card { border-width: 0 0 0 5px; border-radius: 0; }
+.stage .card .t { font: 600 40px/1.12 var(--display); }
+.stage .quote, .stage .statement { font-style: italic; }
+.stage .footer { padding-top: 14px; border-top: 1px solid var(--line); }
+.stage .dark .footer { border-color: var(--line-on-dark); }
+.stage .card .b { font-size: 30px; }
+.stage .note { font-size: 30px; }
+.stage .steps { gap: 28px; }
+.stage .step .n { width: 170px; font-size: 38px; white-space: nowrap; }
+.stage .step .b { font-size: 30px; }
+.stage .step .b strong { color: var(--navy); }
+.stage th, .stage td { font-size: 30px; padding: 18px 22px; }
+.stage .card ul { font-size: 30px; }
+
+/* ===== SLIDE CONTENT (1920x1080 stage, px units are stage pixels) ===== */
+* { margin: 0; box-sizing: border-box; }
+body { font-family: var(--body); color: var(--ink); background: var(--chrome-bg); }
+.stage > section { width: 1920px; height: 1080px; overflow: hidden; position: relative; isolation: isolate;
+  padding: 128px 128px 160px; background: var(--paper); display: none; flex-direction: column; gap: 32px; }
+.stage > section.active { display: flex; animation: fadein .35s ease-out both; }
+@keyframes fadein { from { opacity: 0; } }
+.stage > section > aside { display: none; }
+section.alt { background: var(--paper-alt); }
+section.dark { background: var(--navy); }
+p, li, h1, h2, h3, td, th { overflow-wrap: break-word; text-wrap: pretty; }
+
+h1 { font-family: var(--display); font-size: 120px; font-weight: 600; line-height: 1.05; color: var(--navy); }
+h2 { font-family: var(--display); font-size: 64px; font-weight: 600; line-height: 1.1; color: var(--navy); }
+h3 { font-family: var(--display); font-size: 36px; font-weight: 600; line-height: 1.2; color: var(--navy); }
+p { font-size: 32px; line-height: 1.4; color: var(--ink-soft); }
+ul, ol { font-size: 28px; line-height: 1.4; color: var(--ink-soft); padding-left: 36px; }
+.dark h1, .dark h2, .dark h3, .dark .statement, .dark .quote, .dark .eq { color: var(--paper); }
+.dark p, .dark ul, .dark ol, .dark .lead { color: var(--ink-on-dark); }
+
+.head { display: flex; flex-direction: column; gap: 8px; }
+.eyebrow { font-size: 24px; font-weight: 600; letter-spacing: 3px; color: var(--accent); text-transform: uppercase; }
+.lead { font-size: 36px; line-height: 1.35; color: var(--ink); }
+.small { font-size: 24px; line-height: 1.35; color: var(--muted); }
+.dark .small { color: var(--muted-on-dark); }
+.note { font-size: 28px; line-height: 1.4; color: var(--ink-soft); }
+.statement { font-family: var(--display); font-size: 48px; line-height: 1.25; color: var(--navy); }
+.quote { font-family: var(--display); font-size: 40px; line-height: 1.3; color: var(--navy); border-left: 6px solid var(--accent); padding-left: 32px; }
+.accent { color: var(--accent); }
+.teal { color: var(--accent-2); }
+.grow { flex: 1; }
+
+.row { display: flex; gap: 32px; align-items: stretch; }
+.col { display: flex; flex-direction: column; gap: 24px; }
+.center { align-items: center; }
+
+.card { flex: 1; background: var(--card); border: 2px solid var(--line); border-radius: 16px; padding: 28px 32px; display: flex; flex-direction: column; gap: 14px; }
+.card .t { font-size: 30px; font-weight: 600; line-height: 1.25; color: var(--navy); }
+.card .b { font-size: 27px; line-height: 1.4; color: var(--ink-soft); }
+.card .sym { font-family: var(--display); font-size: 56px; line-height: 1.1; color: var(--navy); }
+.card.hi { border-color: var(--accent); background: var(--accent-soft); }
+.card.tl { border-color: var(--accent-2); background: var(--accent-2-soft); }
+.dark .card { background: var(--card-on-dark); border-color: var(--line-on-dark); }
+.dark .card .t, .dark .card .sym { color: var(--paper); }
+.dark .card .b { color: var(--ink-on-dark); }
+
+.node { background: var(--card); border: 2px solid var(--navy); border-radius: 16px; padding: 24px 32px; font-size: 30px; line-height: 1.3; font-weight: 600; color: var(--navy); text-align: center; }
+.node.hi { background: var(--navy); color: var(--paper); }
+.dark .node { background: var(--card-on-dark); border-color: var(--ink-on-dark); color: var(--paper); }
+.dark .node.hi { background: var(--accent); border-color: var(--accent); }
+.pill { font-size: 24px; font-weight: 600; line-height: 1.2; color: var(--paper); background: var(--accent-2); padding: 10px 24px; border-radius: 40px; }
+.pill.or { background: var(--accent); }
+.arrow { align-self: center; flex: none; width: 64px; height: 32px; background: var(--accent);
+  clip-path: polygon(0 25%, 60% 25%, 60% 0, 100% 50%, 60% 100%, 60% 75%, 0 75%); }
+.varrow { align-self: center; flex: none; width: 32px; height: 56px; background: var(--accent);
+  clip-path: polygon(25% 0, 75% 0, 75% 60%, 100% 60%, 50% 100%, 0 60%, 25% 60%); }
+.plus { font-family: var(--display); font-size: 64px; line-height: 1; color: var(--accent); align-self: center; }
+
+.eq { font-family: var(--display); font-size: 40px; line-height: 1.3; color: var(--navy); text-align: center; }
+.eq.big { font-size: 52px; }
+.eq.left { text-align: left; }
+.eqbox { background: var(--card); border: 2px solid var(--line); border-radius: 16px; padding: 24px 32px; display: flex; flex-direction: column; gap: 10px; }
+.eqbox.hi { border-color: var(--accent); background: var(--accent-soft); }
+.eqbox .cap { font-size: 24px; line-height: 1.35; color: var(--muted); text-align: center; }
+.dark .eqbox { background: var(--card-on-dark); border-color: var(--line-on-dark); }
+.dark .eqbox .cap { color: var(--muted-on-dark); }
+
+table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 28px; line-height: 1.3; color: var(--ink); }
+th, td { padding: .35em .6em; text-align: left; border-bottom: 2px solid var(--line); }
+tr.hd { background: var(--navy); }
+tr.hd th { color: var(--paper); font-weight: 600; }
+tr.band { background: var(--paper-alt); }
+
+.steps { display: flex; flex-direction: column; gap: 16px; }
+.step { display: flex; gap: 24px; align-items: flex-start; }
+.step .n { font-family: var(--display); font-size: 44px; line-height: 1; color: var(--accent); width: 56px; flex: none; }
+.step .b { font-size: 28px; line-height: 1.4; color: var(--ink-soft); flex: 1; }
+.dark .step .b { color: var(--ink-on-dark); }
+
+/* glyphs: book diagrams redrawn as our own schematic <symbol>s, used with <use> */
+.glyph { display: block; width: 320px; height: 320px; color: var(--navy); flex: none; }
+.glyph.sm { width: 200px; height: 200px; }
+.dark .glyph { color: var(--paper); }
+figure { display: flex; flex-direction: column; gap: 12px; align-items: center; }
+figcaption { font-size: 24px; line-height: 1.35; color: var(--muted); text-align: center; max-width: 520px; }
+
+/* bar chart as painted divs (series colours must pass the dataviz validator: use --chart-1/--chart-2) */
+.chart { display: flex; align-items: flex-end; gap: 12px; height: 300px; border-bottom: 2px solid var(--line); }
+.chart .g { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; gap: 6px; height: 100%; }
+.chart .bar { width: 100%; background: var(--chart-1); border-radius: 4px 4px 0 0; }
+.chart .bar.or { background: var(--chart-2); }
+.chart .v { font-size: 24px; line-height: 1.1; color: var(--ink-soft); text-align: center; }
+.xl { display: flex; gap: 12px; }
+.xl p { flex: 1; font-size: 24px; line-height: 1.2; color: var(--muted); text-align: center; }
+.legend { display: flex; gap: 32px; align-items: center; }
+.legend .sw { width: 28px; height: 28px; border-radius: 6px; background: var(--chart-1); }
+.legend .sw.or { background: var(--chart-2); }
+.legend p { font-size: 24px; color: var(--ink-soft); }
+
+.footer { position: absolute; left: 128px; bottom: 64px; width: 1664px; font-size: 24px; color: var(--muted); }
+.dark .footer { color: var(--muted-on-dark); }
+
+/* ===== VIEWER CHROME ===== */
+html, body { height: 100%; }
+body { overflow: hidden; }
+.stage { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px;
+  transform-origin: 0 0; box-shadow: 0 8px 48px rgba(0,0,0,.45); }
+.hud { position: fixed; right: 20px; bottom: 14px; font: 14px/1.4 var(--body); color: var(--chrome-fg);
+  display: flex; gap: 16px; align-items: center; user-select: none; }
+.hud button { background: none; border: 1px solid var(--chrome-line); color: var(--chrome-fg); border-radius: 6px;
+  padding: 2px 10px; font: inherit; cursor: pointer; }
+.hud button:hover, .hud a:hover { color: var(--paper); border-color: var(--chrome-fg); }
+.hud .decknav { display: flex; gap: 8px; }
+.hud a { color: var(--chrome-fg); text-decoration: none; border: 1px solid var(--chrome-line); border-radius: 6px; padding: 2px 10px; }
+.nav { position: fixed; top: 0; bottom: 0; width: 20%; cursor: pointer; }
+.nav.l { left: 0; } .nav.r { right: 0; }
+.panel { position: fixed; left: 0; right: 0; bottom: 0; max-height: 40vh; overflow: auto; display: none;
+  background: var(--paper); color: var(--ink); border-top: 4px solid var(--accent); padding: 20px 32px 28px;
+  font: 18px/1.5 var(--body); }
+.panel.open { display: block; }
+.panel h4 { font: 600 13px/1 var(--body); letter-spacing: 2px; color: var(--accent); margin-bottom: 10px; }
+.list { position: fixed; inset: 0; background: var(--chrome-overlay); color: var(--paper); overflow: auto; display: none;
+  padding: 48px 64px; font: 18px/1.5 var(--body); }
+.list.open { display: block; }
+.list h3 { font: 600 28px/1.2 var(--display); color: var(--paper); margin-bottom: 20px; }
+.list ol { columns: 2; column-gap: 48px; padding-left: 28px; color: var(--paper); font-size: 18px; }
+.list li { margin-bottom: 6px; break-inside: avoid; }
+.list a { color: var(--paper); text-decoration: none; }
+.list a:hover, .list li.cur a { color: var(--accent); }
+.list li.cur a { font-weight: 600; }
+.list .keys { margin-top: 28px; color: var(--chrome-fg); font-size: 15px; }
+.list kbd { background: var(--chrome-kbd); border: 1px solid var(--chrome-line); border-radius: 4px; padding: 1px 6px; font: inherit; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="g-well" viewBox="0 0 260 340">
+    <line x1="20" y1="30" x2="240" y2="30" stroke="currentColor" stroke-width="5"/>
+    <line x1="60" y1="30" x2="60" y2="320" stroke="currentColor" stroke-width="5"/>
+    <line x1="200" y1="30" x2="200" y2="320" stroke="currentColor" stroke-width="5"/>
+    <line x1="60" y1="320" x2="200" y2="320" stroke="currentColor" stroke-width="5"/>
+    <rect x="63" y="90" width="134" height="38" fill="var(--line)"/>
+    <rect x="63" y="136" width="134" height="38" fill="var(--line)"/>
+    <rect x="63" y="182" width="134" height="38" fill="var(--line)"/>
+    <rect x="63" y="236" width="134" height="81" fill="var(--accent-2-soft)"/>
+    <path d="M90 290 q15 -24 30 0 q15 24 30 0 q10 -16 20 0" fill="none" stroke="var(--accent-2)" stroke-width="5"/>
+    <text x="130" y="115" text-anchor="middle" font-size="20" font-family="var(--body)" fill="currentColor">lust</text>
+    <text x="130" y="161" text-anchor="middle" font-size="20" font-family="var(--body)" fill="currentColor">habit</text>
+    <text x="130" y="207" text-anchor="middle" font-size="20" font-family="var(--body)" fill="currentColor">wounds</text>
+    <text x="130" y="262" text-anchor="middle" font-size="20" font-family="var(--body)" fill="var(--accent-2)">spring</text>
+  </symbol>
+</svg>
+<div class="stage">
+
+<section id="cover" class="dark">
+<p class="eyebrow">Christopher West · Theology of the Body for Beginners · Chapter 3</p>
+<h1>The Redemption of the Body</h1>
+<p class="lead" style="width:1300px">Christ's second appeal, to the heart, confronts lust. West follows John Paul II through the fall, shame and the battle in the heart to the claim that desire can be redeemed, not just restrained.</p>
+<div class="grow"></div>
+<div class="col" style="gap:8px">
+<p class="statement" style="width:1400px">“The upward impulse of the human spirit toward what is true, good, and beautiful.”</p>
+<p class="small">St. John Paul II on redeemed eros, TOB 48:1, quoted by West</p>
+</div>
+<p class="footer">West, Theology of the Body for Beginners · Chapter 3 · pp. 40–59</p>
+<aside>Chapter 3 is the longest in the book. It covers the second of Christ's three appeals, the words of the Sermon on the Mount about looking lustfully (Mt 5:27-28). John Paul II calls the human being after the fall "historical man". West's thesis is that Christ's words do not condemn desire but call it back to what it was made for.</aside>
+</section>
+
+<section id="roadmap">
+<div class="head">
+<p class="eyebrow">The plan of the chapter</p>
+<h2>From misdirected desire to redeemed desire</h2>
+</div>
+<div class="row center">
+<div class="card"><p class="eyebrow">pp. 40–46</p><p class="t">Eros and lust</p><p class="b">What desire is for, and how lust looks.</p></div>
+<div class="arrow"></div>
+<div class="card"><p class="eyebrow">pp. 47–50</p><p class="t">The fall</p><p class="b">Doubting the gift; shame and the cover-up.</p></div>
+<div class="arrow"></div>
+<div class="card"><p class="eyebrow">pp. 50–54</p><p class="t">A new heart</p><p class="b">Ethos, freedom from the law, grace.</p></div>
+<div class="arrow"></div>
+<div class="card hi"><p class="eyebrow">pp. 54–59</p><p class="t">Mature purity</p><p class="b">Neither indulge nor repress: redeem.</p></div>
+</div>
+<p class="note">West's epigraph, from James K. A. Smith: even misdirected desire shows we are creatures who long for God.</p>
+<p class="footer">West, Theology of the Body for Beginners · Chapter 3</p>
+<aside>The chapter moves in four stages: a diagnosis of desire, an account of how it went wrong in the fall, the remedy of a transformed heart through grace, and a practical account of purity as the freedom to see the body rightly.</aside>
+</section>
+
+<section id="beauty">
+<div class="head">
+<p class="eyebrow">Chapter 3 · pp. 40–41</p>
+<h2>Small-b beauty, capital-B Beauty</h2>
+</div>
+<div class="row center">
+<div class="node">Beauty in creation</div><div class="arrow"></div>
+<div class="node">Read as a sign</div><div class="arrow"></div>
+<div class="node hi">Its Maker</div>
+</div>
+<div class="row">
+<div class="card tl"><p class="eyebrow">When the sign is not read</p><p class="t">Eros gets stuck</p><p class="b">It asks the finite to do what only the infinite can. That is the shape of both idolatry and lust (Rom 1:22-25).</p></div>
+<div class="card hi"><p class="eyebrow">West's hope</p><p class="t">A desire gone awry</p><p class="b">Behind every false god is the desire for the true God, pointed the wrong way.</p></div>
+</div>
+<p class="footer">West, Theology of the Body for Beginners · Chapter 3 · pp. 40–41</p>
+<aside>Wisdom 13 calls foolish those who admire creation's beauty without recognizing its Maker. Paul links idolatry and sexual disorder in Romans 1. West reads them as one pattern: treating a sign as if it were the destination. That diagnosis is also a hope, because the desire itself is good.</aside>
+</section>
+
+<section id="cana">
+<div class="head">
+<p class="eyebrow">Chapter 3 · pp. 41–43</p>
+<h2>When eros runs out of wine</h2>
+</div>
+<div class="row">
+<div class="card"><p class="eyebrow">The longing</p><p class="t">Made for fullness</p><p class="b">Eros yearns to be filled with the fullness of God (Eph 3:19). Benedict XVI: it can lead us to the mystery of existence.</p></div>
+<div class="card tl"><p class="eyebrow">Since sin</p><p class="t">No wine left</p><p class="b">West reads wine as agape: desire still burns but has lost the self-giving love that should fill it.</p></div>
+<div class="card hi"><p class="eyebrow">Cana</p><p class="t">New wine, in plenty</p><p class="b">Christ's first sign restores the wine, and the best is kept till last (Jn 2).</p></div>
+</div>
+<p class="note">Cantalamessa: Christ saves the world beginning from eros, its dominant force. West's goal: a holy intoxication, as at Pentecost (Acts 2:13-15).</p>
+<p class="footer">West, Theology of the Body for Beginners · Chapter 3 · pp. 41–43</p>
+<aside>The gospel, for West, does not tell us to want less but to let our longing go as deep as possible, all the way to God. The wedding at Cana is his key image for the whole book: the fall left desire without love, and Christ restores the wine. Even the onlookers at Pentecost thought the apostles were drunk.</aside>
+</section>
+
+<section id="heart">
+<div class="head">
+<p class="eyebrow">Chapter 3 · Matthew 5:27-28 · pp. 43–44</p>
+<h2>The appeal to the heart</h2>
+</div>
+<div class="row">
+<div class="card"><p class="eyebrow">Who is addressed</p><p class="t">“Historical man”</p><p class="b">Every human being after the fall, whose history begins with sin.</p></div>
+<div class="card"><p class="eyebrow">How lust shows</p><p class="t">Two tendencies</p><p class="b">In West's account, men lean to physical gratification, women more often to emotional. Both use the other.</p></div>
+<div class="card tl"><p class="eyebrow">West on same-sex attraction</p><p class="t">One inclination among many</p><p class="b">Not chosen, he says; but all of us choose whether to foster or resist our inclinations.</p></div>
+</div>
+<p class="note">West: “it's okay that we're broken … it's not okay to call our brokenness health.” This is his position; many readers, Christian ones included, contest it.</p>
+<p class="footer">West, Theology of the Body for Beginners · Chapter 3 · pp. 43–44</p>
+<aside>The second appeal is Christ's saying that whoever looks at a woman lustfully has already committed adultery in his heart. West stresses that the TOB speaks to everyone, and that everyone needs to be re-oriented toward the original plan. His treatment of same-sex attraction is reported here as his own view, without endorsement.</aside>
+</section>
+
+<section id="looking">
+<div class="head">
+<p class="eyebrow">Chapter 3 · pp. 44–46</p>
+<h2>Looking with lust</h2>
+</div>
+<div class="steps">
+<div class="step"><p class="n">Feeling</p><p class="b"><strong>Not yet sin.</strong> Feeling the pull is not the problem; indulging it is.</p></div>
+<div class="step"><p class="n">Using</p><p class="b"><strong>Lust treats a person as an object.</strong> The opposite of love here is not hate but use.</p></div>
+<div class="step"><p class="n">Marriage</p><p class="b"><strong>No exemption.</strong> Christ says “a woman”, not “another man's wife”: a husband can commit adultery in his heart with his own wife (TOB 43:2).</p></div>
+<div class="step"><p class="n">Men</p><p class="b"><strong>A special responsibility.</strong> Both sexes are disordered, but John Paul II gives men a particular task (TOB 33:2): to love as Christ loves the Church.</p></div>
+</div>
+<p class="footer">West, Theology of the Body for Beginners · Chapter 3 · pp. 44–46</p>
+<aside>West criticizes purity programmes for men that simply redirect desire toward the wife without asking what kind of desire it is. He says Ephesians 5 and 1 Corinthians 7 cannot be used to license a husband's use of his wife. John Paul II wants the heart to become the place where the law of love is fulfilled (TOB 43:5).</aside>
+</section>
+
+<section id="well">
+<div class="head">
+<p class="eyebrow">Chapter 3 · pp. 46–47</p>
+<h2>Words that save, not condemn</h2>
+</div>
+<div class="row center" style="gap:64px">
+<figure><svg class="glyph" style="width:300px;height:390px"><use href="#g-well"/></svg><figcaption>Our sketch of West's image</figcaption></figure>
+<div class="col grow">
+<p class="lead">West's image is a well choked with layers of sludge. Beneath them a spring still runs: the deeper heritage of the heart, which Christ's words reactivate (TOB 46:6).</p>
+<p class="note">Should we fear Christ's words, or trust their power to save (TOB 43:7)? He came not to condemn but to save (Jn 3:17).</p>
+<p class="note">Christ did not die to give us coping mechanisms but new life (Rom 6:4).</p>
+</div>
+</div>
+<p class="footer">West, Theology of the Body for Beginners · Chapter 3 · pp. 46–47</p>
+<aside>The diagram is our own sketch of the image West describes in words. The point is that the appeal to the heart is not a verdict but an invitation. Under the layers left by sin and habit lies the original goodness of desire, and Christ's words reach down to it. The Catechism even says we have, in a way, already risen with Christ (CCC 1002).</aside>
+</section>
+
+<section id="gift">
+<div class="head">
+<p class="eyebrow">Chapter 3 · the fall · pp. 47–48</p>
+<h2>Original sin: questioning the gift</h2>
+</div>
+<div class="steps">
+<div class="step"><p class="n">Gift</p><p class="b"><strong>God gives first.</strong> As Bridegroom he initiates the gift; humanity, as Bride, receives.</p></div>
+<div class="step"><p class="n">Doubt</p><p class="b"><strong>The serpent's lie.</strong> God is a tyrant holding out on you; it attacks the unity of man and woman (TOB 20:1).</p></div>
+<div class="step"><p class="n">Grasp</p><p class="b"><strong>Take it before it is given.</strong> West's son snatches a cookie his father was about to hand him.</p></div>
+<div class="step"><p class="n">Ex-pired</p><p class="b"><strong>The breath goes out.</strong> Inspired bodies lose the Spirit; eros runs out of agape.</p></div>
+</div>
+<p class="footer">West, Theology of the Body for Beginners · Chapter 3 · pp. 47–48</p>
+<aside>John Paul II describes original sin as "the questioning of the gift". The serpent persuades the first couple that God cannot be trusted to give, so they must grasp. West's cookie story makes the point domestic: the child grabs what was already going to be his. The pun on inspired and ex-pired connects the loss of grace with the Spirit as breath.</aside>
+</section>
+
+<section id="shame">
+<div class="head">
+<p class="eyebrow">Chapter 3 · pp. 48–50</p>
+<h2>The second discovery of sex</h2>
+</div>
+<div class="row">
+<div class="card tl"><p class="eyebrow">Gift to grab</p><p class="t">Appropriation</p><p class="b">The “relationship of the gift” becomes one of taking (TOB 32:6). You can't give what you don't have.</p></div>
+<div class="card"><p class="eyebrow">Shame, two ways</p><p class="t">Loss and protection</p><p class="b">It shows we lost sight of the body's meaning, and that we must guard it from lust (TOB 40:4).</p></div>
+<div class="card hi"><p class="eyebrow">West's reversal</p><p class="t">Lust is less desire</p><p class="b">Not an intensified desire but a reduced one: fast food mistaken for a false eternity.</p></div>
+</div>
+<p class="note">“I was afraid, because I was naked” (Gen 3:10). Fig leaves cover the very parts that call to union, a literal cover-up. The heart becomes a battlefield between love and lust (TOB 32:3).</p>
+<p class="footer">West, Theology of the Body for Beginners · Chapter 3 · pp. 48–50</p>
+<aside>After the fall the man and woman see sexuality again, but now through lust. John Paul II reads shame as ambivalent: a sign of loss and a healthy defence of the person against being used. West's key claim is that lust wants too little, not too much, since eros was meant to give a foretaste of beatitude.</aside>
+</section>
+
+<section id="ethos">
+<div class="head">
+<p class="eyebrow">Chapter 3 · Matthew 5:20 · pp. 50–51</p>
+<h2>Ethic or ethos?</h2>
+</div>
+<table>
+<tr class="hd"><th></th><th>An ethic</th><th>An ethos</th></tr>
+<tr><td>Where it lives</td><td>Outside: a norm to conform to</td><td>Inside: the values that draw or repel us</td></tr>
+<tr class="band"><td>Its risk</td><td>Legalism, the scribes and Pharisees</td><td>None: it fulfils the law from within</td></tr>
+<tr><td>How it comes</td><td>As a task</td><td>As a gift as well as a task (CCC 2764)</td></tr>
+<tr class="band"><td>What it changes</td><td>Behaviour</td><td>Desire itself, given new form by the Spirit</td></tr>
+</table>
+<p class="note">John Paul II calls this a “living morality” (TOB 24:3). Francis: passions can serve self-giving without giving up intense enjoyment.</p>
+<p class="footer">West, Theology of the Body for Beginners · Chapter 3 · pp. 50–51</p>
+<aside>Jesus says our righteousness must exceed that of the scribes and Pharisees. West reads this as a call from ethic to ethos: from rule-following to a heart that values the body as the Creator meant (TOB 45:3). Christian ethos is bound up with liberation from lust (TOB 43:6).</aside>
+</section>
+
+<section id="law">
+<div class="head">
+<p class="eyebrow">Chapter 3 · pp. 51–52</p>
+<h2>Freedom from the law</h2>
+</div>
+<div class="row center grow">
+<div class="col grow">
+<p class="lead">You do not need a commandment against murdering your best friend: you have no wish to. That, for West, is freedom from the law. Not freedom to break it, but freedom to fulfil it without strain.</p>
+<p class="note">The old law convicts (Rom 7:7) but gives no strength to obey (CCC 1963); the gospel reforms the heart (CCC 1968). Someone who cannot say no to lust is not free, any more than a drinker who cannot leave the bottle (Gal 5:1).</p>
+</div>
+<div class="card hi" style="flex:0 0 520px"><p class="eyebrow">West's test</p><p class="t">Which laws still chafe?</p><p class="b">The cure is surrender, not dropping the law. Drop it and we turn lawless; grip it and we turn self-righteous.</p></div>
+</div>
+<p class="footer">West, Theology of the Body for Beginners · Chapter 3 · pp. 51–52</p>
+<aside>West, with Pope Francis, rejects both stoicism and a catalogue of sins as pictures of Christian morality. The laws we still feel as impositions show where the heart is not yet transformed. The answer is to bring that area to Christ, not to reject the law or white-knuckle it.</aside>
+</section>
+
+<section id="grace">
+<div class="head">
+<p class="eyebrow">Chapter 3 · pp. 52–54</p>
+<h2>From the grace of creation to the grace of redemption</h2>
+</div>
+<div class="row">
+<div class="card"><p class="eyebrow">In the beginning</p><p class="t">Grace to give</p><p class="b">Original grace made the sincere, mutual gift of self possible (TOB 16:3).</p></div>
+<div class="card"><p class="eyebrow">In Christ</p><p class="t">Breath restored</p><p class="b">He breathes the Spirit back (Jn 20:22) and pours agape into eros again (TOB 46:5).</p></div>
+<div class="card hi"><p class="eyebrow">West's image</p><p class="t">The bank account</p><p class="b">A trillion dollars deposited at baptism, and we withdraw seventy-five cents (Rom 5:5).</p></div>
+</div>
+<p class="note">Faith, at its deepest, is opening the heart to God's self-gift. Christ answers the serpent's lie of a tyrant God by taking the form of a slave (Phil 2:7).</p>
+<p class="footer">West, Theology of the Body for Beginners · Chapter 3 · pp. 52–54</p>
+<aside>"Repent and believe" here means turning from the suspicion that God holds out on us. Grace flows chiefly through the sacraments (TOB 117b:2), and West's bank account image is a challenge to draw on what has already been given. The Spirit fills desire with "everything that is noble and beautiful".</aside>
+</section>
+
+<section id="spirit">
+<div class="head">
+<p class="eyebrow">Chapter 3 · Galatians 5 · p. 54</p>
+<h2>Flesh and Spirit</h2>
+</div>
+<div class="row center">
+<div class="card tl"><p class="eyebrow">What Paul means by “flesh”</p><p class="t">Not the body</p><p class="b">The whole person cut off from the Spirit (Gal 5:16-17).</p></div>
+<div class="arrow"></div>
+<div class="card hi"><p class="eyebrow">Life in the Spirit</p><p class="t">Eyes opened</p><p class="b">The spousal meaning of the body becomes visible again (TOB 101:5).</p></div>
+</div>
+<p class="note">This begins the redemption of the body (Rom 8:23) now, not only at the end: lusts are “crucified” (Gal 5:24) and sexuality shares in the resurrection.</p>
+<p class="footer">West, Theology of the Body for Beginners · Chapter 3 · p. 54</p>
+<aside>A common misreading of Paul's flesh-spirit contrast is that the body is bad and the soul good. West, following John Paul II, insists that "flesh" in Paul names a whole way of living closed to God. Life in the Spirit includes the body; it is the condition for living in the truth (TOB 43:6).</aside>
+</section>
+
+<section id="purity">
+<div class="head">
+<p class="eyebrow">Chapter 3 · Matthew 5:8 · pp. 54–56</p>
+<h2>Purity is not prudishness</h2>
+</div>
+<div class="row">
+<div class="card"><p class="eyebrow">Negative purity</p><p class="t">Guarding the eyes</p><p class="b">Avoiding occasions (Sir 9:8): a necessary first step, not the goal.</p></div>
+<div class="card hi"><p class="eyebrow">Mature purity</p><p class="t">Seeing rightly</p><p class="b">Quick to affirm the person's value; enjoys the victory with simplicity and joy (TOB 58:7).</p></div>
+<div class="card"><p class="eyebrow">West's example</p><p class="t">The Sistine Chapel</p><p class="b">John Paul II restored its nudes and called it “the sanctuary of the theology of the body”.</p></div>
+</div>
+<p class="note">“Blessed are the pure in heart, for they shall see God”: in the body they see God's mystery (TOB 57:3). Art and pornography differ in intention and manner of portrayal, not in the object (TOB 63:5).</p>
+<p class="footer">West, Theology of the Body for Beginners · Chapter 3 · pp. 54–56</p>
+<aside>West distinguishes a defensive, beginner's purity from a mature purity that is free to look at the body and see a person. During the restoration of the Sistine Chapel, loincloths added to Michelangelo's figures after his death were removed. Alexander Men tells of Pharisees so set on avoiding the sight of women that they walked into walls.</aside>
+</section>
+
+<section id="suspicion">
+<div class="head">
+<p class="eyebrow">Chapter 3 · pp. 56–57</p>
+<h2>The interpretation of suspicion</h2>
+</div>
+<div class="row center">
+<div class="card tl"><p class="eyebrow">One pole</p><p class="t">Puritanism</p><p class="b">Lust is all there is, so repress it.</p></div>
+<div class="plus">≈</div>
+<div class="card tl"><p class="eyebrow">Other pole</p><p class="t">Permissiveness</p><p class="b">Lust is all there is, so indulge it.</p></div>
+<div class="arrow"></div>
+<div class="card hi"><p class="eyebrow">The question</p><p class="t">“Of which man?”</p><p class="b">The one ruled by lust, or the one redeemed by Christ?</p></div>
+</div>
+<p class="note">Both poles share one premise (TOB 44:4). Offered a starvation diet or fast food, people choose fast food; offered a real banquet, the banquet wins. Redemption calls “with effectiveness” (TOB 46:4).</p>
+<p class="footer">West, Theology of the Body for Beginners · Chapter 3 · pp. 56–57</p>
+<aside>Suspicion projects one's own bondage onto everyone and assumes nobody can look at the body without lust. John Paul II calls the meaning of life the antithesis of that suspicion (TOB 46:6). West warns, with Paul, against emptying the cross of its power (1 Cor 1:17) by denying that the heart can really change.</aside>
+</section>
+
+<section id="redeem">
+<div class="head">
+<p class="eyebrow">Chapter 3 · pp. 57–58</p>
+<h2>Three options, not two</h2>
+</div>
+<div class="row">
+<div class="card tl"><p class="eyebrow">Option 1</p><p class="t">Indulge</p><p class="b">Feed lust and let it rule.</p></div>
+<div class="card tl"><p class="eyebrow">Option 2</p><p class="t">Repress</p><p class="b">Clamp down by willpower; the pressure stays.</p></div>
+<div class="card hi"><p class="eyebrow">Option 3</p><p class="t">Redeem</p><p class="b">Surrender lust to Christ, let it be crucified, and let love rise.</p></div>
+</div>
+<p class="note">Self-control grows like a muscle, from the simplest gestures (TOB 128:1), such as fasting. C. S. Lewis's ghost lets the angel kill his lizard of lust, and it rises as a stallion: dying to lust loses nothing.</p>
+<p class="footer">West, Theology of the Body for Beginners · Chapter 3 · pp. 57–58</p>
+<aside>West grants that discipline is necessary but says the muscle analogy is only half right. The real alternative to indulgence is not repression but redemption, which passes through a kind of death. He offers a short prayer of surrender and warns against "coming down from the cross" too soon. The lizard and stallion come from Lewis's The Great Divorce.</aside>
+</section>
+
+<section id="discern">
+<div class="head">
+<p class="eyebrow">Chapter 3 · pp. 58–59</p>
+<h2>Discerning the movements of the heart</h2>
+</div>
+<div class="row">
+<div class="card"><p class="eyebrow">Not a licence</p><p class="t">Know your limits</p><p class="b">Honest people know them. West's update of Mt 5:29: if your phone causes you to sin, throw it away.</p></div>
+<div class="card"><p class="eyebrow">Self-mastery</p><p class="t">The ability to orient</p><p class="b">Directing reactions toward the true, good and beautiful (TOB 129:5, 48:1).</p></div>
+<div class="card hi"><p class="eyebrow">The promise</p><p class="t">It can be done</p><p class="b">A “science” of the heart learned by perseverance, not only from books (TOB 48:4).</p></div>
+</div>
+<p class="note">Lust can pass for love. We need not distrust the heart, but we must stay in charge of it (TOB 32:3).</p>
+<p class="footer">West, Theology of the Body for Beginners · Chapter 3 · pp. 58–59</p>
+<aside>West closes with practical cautions. Mature purity is not permission to test boundaries. The goal is self-mastery, which John Paul II defines positively as an ability to orient desire. The result, he promises, is sexuality lived with "a depth, simplicity, and beauty hitherto altogether unknown" (TOB 117b:5).</aside>
+</section>
+
+<section id="sources" class="alt">
+<div class="head">
+<p class="eyebrow">Sources</p>
+<h2>Where this comes from</h2>
+</div>
+<p class="note">Christopher West, <em>Theology of the Body for Beginners: Rediscovering the Meaning of Life, Love, Sex and Gender</em>, St. John Paul II Edition (North Palm Beach, FL: Beacon Publishing, 2018). Chapter 3, pp. 40–59. West cites John Paul II, <em>Man and Woman He Created Them: A Theology of the Body</em> (TOB, by audience and paragraph), and the <em>Catechism of the Catholic Church</em> (CCC).</p>
+<p class="note">Unofficial study notes written in our own words, not affiliated with the author or publisher. Short quotations are the author's and are marked as such. Positions on contested questions are reported as the author's. Diagrams are our own schematics. The book is worth buying and reading in full.</p>
+<p class="small">Notes text © the deck author, CC BY-NC-SA 4.0. Quoted passages remain © their author.</p>
+<p class="footer">West, Theology of the Body for Beginners · sources</p>
+<aside>Page numbers are the print pages the Kindle edition reports; inside a chapter they are approximate.</aside>
+</section>
+
+<section id="next" class="dark">
+<div class="head">
+<p class="eyebrow">Where this leads</p>
+<h2>Next: the resurrection of the body</h2>
+</div>
+<div class="row">
+<div class="card"><p class="t">Carry forward</p><ul><li>Lust as a reduction of desire</li><li>Ethos: a heart that loves the good</li><li>Indulge, repress, or redeem</li></ul></div>
+<div class="card"><p class="t">Watch for in Chapter 4</p><ul><li>Christ's appeal to the resurrection (Mt 22)</li><li>No marrying in heaven: why</li><li>The marriage of the Lamb</li></ul></div>
+</div>
+<p class="footer">Theology of the Body for Beginners · next: Chapter 4, The Resurrection of the Body (p. 60)</p>
+<aside>Chapter 4 takes up the third appeal: Christ's answer to the Sadducees about marriage in the resurrection, and what it reveals about our ultimate destiny.</aside>
+</section>
+
+</div>
+
+<div class="nav l" title="Previous (←)"></div>
+<div class="nav r" title="Next (→)"></div>
+<div class="hud">
+  <button id="b-prev" title="Previous (←)">‹</button>
+  <span id="counter"></span>
+  <button id="b-next" title="Next (→)">›</button>
+  <button id="b-notes" title="Speaker notes (N)">notes</button>
+  <button id="b-list" title="Slide list (?)">slides</button>
+  <button id="b-full" title="Fullscreen (F)">⛶</button>
+  <span class="decknav"><a class="home" href="ch02-creation-of-the-body.html" title="Previous: The Creation of the Body">‹ Ch 2</a><a class="home" href="index.html" title="This book's decks">index</a></span>
+</div>
+<div class="panel" id="notes"></div>
+<div class="list" id="list">
+  <h3>The Redemption of the Body</h3>
+  <ol id="outline"></ol>
+  <p class="keys"><kbd>→</kbd> <kbd>space</kbd> next · <kbd>←</kbd> previous · <kbd>Home</kbd>/<kbd>End</kbd> · <kbd>N</kbd> notes · <kbd>?</kbd> this list · <kbd>F</kbd> fullscreen · <kbd>Esc</kbd> close. Link to a slide with <kbd>#N</kbd> in the URL.</p>
+</div>
+
+<script>
+(function () {
+  const stage = document.querySelector('.stage');
+  const slides = [...stage.querySelectorAll(':scope > section')];
+  const n = slides.length;
+  let cur = -1;
+  const esc = t => t.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+
+  function fit() {
+    const k = Math.min(innerWidth / 1920, innerHeight / 1080);
+    stage.style.transform = `translate(${-960 * k}px, ${-540 * k}px) scale(${k})`;
+  }
+  addEventListener('resize', fit); fit();
+
+  // outline from each slide's h1/h2 (or .statement)
+  const outline = document.getElementById('outline');
+  outline.innerHTML = slides.map((s, i) => {
+    const h = s.querySelector('h1, h2') || s.querySelector('.statement');
+    return `<li><a href="#${i + 1}">${esc((h ? h.textContent : '(untitled)').replace(/\s+/g, ' ').trim())}</a></li>`;
+  }).join('');
+
+  const counter = document.getElementById('counter');
+  const notes = document.getElementById('notes');
+  const list = document.getElementById('list');
+  function show(i, push = true) {
+    i = Math.max(0, Math.min(n - 1, i));
+    if (i === cur) return;
+    if (cur >= 0) slides[cur].classList.remove('active');
+    cur = i;
+    slides[cur].classList.add('active');
+    counter.textContent = `${cur + 1} / ${n}`;
+    const a = slides[cur].querySelector(':scope > aside');
+    notes.innerHTML = '<h4>SPEAKER NOTES</h4>' + (a ? esc(a.textContent) : '<i>No notes for this slide.</i>');
+    list.querySelectorAll('li').forEach((li, k) => li.classList.toggle('cur', k === cur));
+    if (push) history.replaceState(null, '', '#' + (cur + 1));
+  }
+  function fromHash() { const m = location.hash.match(/\d+/); show(m ? +m[0] - 1 : 0, false); }
+  addEventListener('hashchange', fromHash);
+
+  const toggle = el => el.classList.toggle('open');
+  addEventListener('keydown', e => {
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    switch (e.key) {
+      case 'ArrowRight': case 'ArrowDown': case 'PageDown': case ' ': case 'j': case 'l': show(cur + 1); break;
+      case 'ArrowLeft': case 'ArrowUp': case 'PageUp': case 'Backspace': case 'k': case 'h': show(cur - 1); break;
+      case 'Home': show(0); break;
+      case 'End': show(n - 1); break;
+      case 'n': case 'N': toggle(notes); break;
+      case '?': case 'o': case 'O': toggle(list); break;
+      case 'f': case 'F': document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); break;
+      case 'Escape': notes.classList.remove('open'); list.classList.remove('open'); break;
+      default: return;
+    }
+    e.preventDefault();
+  });
+  document.querySelector('.nav.l').onclick = () => show(cur - 1);
+  document.querySelector('.nav.r').onclick = () => show(cur + 1);
+  document.getElementById('b-prev').onclick = () => show(cur - 1);
+  document.getElementById('b-next').onclick = () => show(cur + 1);
+  document.getElementById('b-notes').onclick = () => toggle(notes);
+  document.getElementById('b-list').onclick = () => toggle(list);
+  document.getElementById('b-full').onclick = () => document.documentElement.requestFullscreen();
+  list.addEventListener('click', e => { if (e.target.tagName === 'A') list.classList.remove('open'); });
+  let tx = null;
+  addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, { passive: true });
+  addEventListener('touchend', e => { if (tx === null) return; const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 50) show(cur + (dx < 0 ? 1 : -1)); tx = null; });
+
+  fromHash();
+})();
+</script>
+</body>
+</html>

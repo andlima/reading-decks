@@ -17,6 +17,7 @@ West's or John Paul II's, not endorsed or disputed by the notes.
 |---|---|
 | Introduction and 1 What Is the Theology of the Body? | [Open deck](ch01-what-is-tob.html) |
 | 2 The Creation of the Body | [Open deck](ch02-creation-of-the-body.html) |
+| 3 The Redemption of the Body | [Open deck](ch03-redemption-of-the-body.html) |
 
 The [reading notes](notes.md) cover the whole book and follow the
 [print-page map](toc.md). Page numbers are the print pages the Kindle edition
