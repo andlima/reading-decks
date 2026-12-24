@@ -104,21 +104,13 @@ axes as `<line>`s. Series colours `--chart-1`, `--chart-2`, and `#7A5AA6` as a
 third (all pass the dataviz validator). Used for Jaynes Fig. 4.1 and the
 evidence walk in chapter 4.
 
-## Layout check for the responsive Pageau deck (part 4)
+## Slides with controls
 
-Those decks are fluid, not a fixed stage, so screenshots alone miss collisions.
-`scripts/deck-check.js` walks every slide (via the `#sN` hash) and reports SVG
-labels that leave their box (`svgClip`), SVG or HTML text blocks that collide
-(`svgOverlap`, `htmlOverlap`) and content wider than its container
-(`overflowX`); `scrolls` is informational. Serve the book folder over HTTP,
-open the deck, then in the browser console:
-
-```js
-const s = document.createElement('script'); s.src = '/path/to/deck-check.js';
-await new Promise(r => { s.onload = r; document.head.appendChild(s) });
-await deckCheck();
-```
-
-Run at desktop width and in a 430px iframe; aim for `totalIssues: 0`. Keep SVG
-labels short, and give every `<svg>` `overflow: visible` so a stray label spills
-instead of being cut. Fixed-stage decks made from the template do not need this.
+A slide can show one of several panes: `<button class="tab" data-switch="group"
+data-v="x" aria-pressed="true">` buttons and `data-pane="group" data-v="x"`
+elements (HTML or SVG), all but the first `hidden`, with the small script the
+Pageau decks carry after the viewer script. Write every pane out in the HTML so
+the lint and readers without scripts see it. Then run
+`scripts/check_controls.sh <deck.html>`: it clicks every button and chapter link
+and checks that each state fits the slide. `DARK=1 scripts/shoot.sh ...` takes
+the screenshots in dark mode.

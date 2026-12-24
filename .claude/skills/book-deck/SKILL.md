@@ -28,7 +28,7 @@ Existing books (the root `README.md` and `index.html` list them all):
 | `didache/` | `didache` | part | Public-domain text, no Kindle. Trilingual (EN, PT-BR, ES): `templates/languages.html`, `notes.<lang>.md`, `README.<lang>.md` |
 | `imitation-of-christ/` | `didache` | book (of four) | No maths. Public-domain Benham translation: check quotes against Project Gutenberg #1653 |
 | `jaynes-decks/` | `jaynes` | chapter | KaTeX maths. Ch 1–4 predate the template: their own slide CSS (x-shape glyphs, `section.foot`), but the shared theme and viewer. `archive/` holds retired Slides-artifact sources, ignore it |
-| `language-of-creation/` | `pageau` | part | Print replica. Parts 1 to 3 are on the template and are the model for the series: diagram glyphs, `.verse`, `.route` chapter list, `.card.spirit` / `.card.matter`, dark mode and slides with controls (`data-switch` buttons, `data-pane` panes, small script at the end). Part 4 still predates the template: own responsive viewer (`#sN` hashes, N toggles notes), not touched by `sync_viewer.py`. Part V onward uses the template |
+| `language-of-creation/` | `pageau` | part | Print replica. Parts 1 to 4 are the model for the series: diagram glyphs, `.verse`, `.route` chapter list, `.card.spirit` / `.card.matter`, dark mode and slides with controls (`data-switch` buttons, `data-pane` panes, small script at the end). Check the controls with `scripts/check_controls.sh` |
 | `statistical-rethinking/` | `jaynes` | chapter | KaTeX maths, print replica |
 | `theology-of-the-body/` | `tob` | chapter | No maths. Contested positions are attributed to West or John Paul II |
 
@@ -59,8 +59,7 @@ do) and may override. CSS that only one deck needs goes in a
 the shared blocks is overwritten by the next sync. Jaynes 1 to 4 keep their own
 slide CSS because their `SLIDE CONTENT` comment says "kept per deck". A
 language switch (`templates/languages.html`) talks to the viewer through the
-`decklanguage` event. Pageau part 4 predates the template and is
-skipped until they are rebuilt on it.
+`decklanguage` event.
 
 ## Workflow
 

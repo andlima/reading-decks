@@ -31,8 +31,8 @@ Deck-specific parts stay untouched: a <style id="deck-extra"> block (CSS only on
 deck needs, placed after viewer-extra), the HUD markup (build_index.py
 fills its decknav slot), KaTeX bootstrap, and a language switch
 (templates/languages.html), which talks to the viewer through the
-'decklanguage' event. Decks without the template's viewer script (the Pageau
-part 4 built from Slides artifacts) are reported and skipped.
+'decklanguage' event. Decks without the template's viewer script are
+reported and skipped (none at the moment).
 """
 import re
 import sys

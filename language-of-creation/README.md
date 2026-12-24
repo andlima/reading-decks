@@ -6,12 +6,10 @@ Genesis* (2018). Theme: `pageau` (see
 
 Section: Faith and Symbolism
 
-One self-contained HTML deck per part of the book. Parts I to III use the
-`book-deck` skill template, with the theme's dark mode and a few interactive
-slides. Part IV predates it: it keeps its own responsive layout and uses `#sN`
-slide hashes. Every slide has speaker notes; press N or the notes button to show
-them. `notes.md` is the chapter digest in our own words and `toc.md` the map of all 84
-chapters.
+One self-contained HTML deck per part of the book, made with the `book-deck` skill
+template, with the theme's dark mode and a few interactive slides. Every slide has
+speaker notes; press N or the notes button to show them. `notes.md` is the chapter
+digest in our own words and `toc.md` the map of all 84 chapters.
 
 | Part | Deck |
 |---|---|

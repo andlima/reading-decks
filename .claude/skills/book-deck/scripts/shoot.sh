@@ -2,7 +2,7 @@
 # Screenshot slides of a single-file deck with headless Chromium for layout checks.
 #
 # Usage: shoot.sh <deck.html> <out-dir> [slide numbers...]   (default: every slide)
-# Decks made before the template (Pageau part 4) use #sN hashes: HASH_PREFIX=s shoot.sh ...
+# Dark mode (themes with a prefers-color-scheme block, such as pageau): DARK=1 shoot.sh ...
 #
 # Serves the deck's directory on localhost (Chromium will not open file:// decks
 # reliably) and saves <out-dir>/<deck>-NN.png at 1920x1080. Inside Claude Code's
@@ -22,7 +22,7 @@ sleep 0.4
 for n in "${slides[@]}"; do
   printf -v f "%s/%s-%02d.png" "$out" "$name" "$n"
   chromium --headless=new --disable-gpu --hide-scrollbars --window-size=1920,1080 \
-    --virtual-time-budget=2500 --screenshot="$f" \
-    "http://127.0.0.1:$port/$name.html#${HASH_PREFIX:-}$n" >/dev/null 2>&1
+    ${DARK:+--blink-settings=preferredColorScheme=0} --virtual-time-budget=2500 --screenshot="$f" \
+    "http://127.0.0.1:$port/$name.html#$n" >/dev/null 2>&1
   echo "$f"
 done
