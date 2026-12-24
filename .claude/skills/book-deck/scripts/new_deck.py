@@ -2,7 +2,7 @@
 """Scaffold a single-file study deck from the template.
 
 Usage:
-  new_deck.py <book-dir> <unit-slug> --title "..." --eyebrow "..." --book "..." --citation "..." [--theme jaynes|pageau|<path.css>]
+  new_deck.py <book-dir> <unit-slug> --title "..." --eyebrow "..." --book "..." --citation "..." [--theme jaynes|pageau|didache|tob|<path.css>]
 
 Writes <book-dir>/<unit-slug>.html with the chosen theme inlined and the
 placeholder slides (cover, roadmap, concept, sources, next) ready to edit.
@@ -26,7 +26,14 @@ def load_theme(name: str) -> tuple[str, str]:
     m = re.match(r"\s*/\*\s*fonts:\s*(.*?)\*/", css, re.S)
     hrefs = [h.strip() for h in m.group(1).split("|")] if m else []
     links = "\n".join(f'<link rel="stylesheet" href="{html.escape(h)}">' for h in hrefs if h)
-    return css.strip(), links
+    s = re.search(r"/\*\s*style:\s*([\w-]+)\s*\*/\n?", css)
+    css = css.strip()
+    if s:  # a shared layout style goes first, so the theme's own rules win
+        style = TEMPLATES / "styles" / f"{s.group(1)}.css"
+        if not style.exists():
+            sys.exit(f"style not found: {style}")
+        css = style.read_text(encoding="utf-8").strip() + "\n" + css
+    return css, links
 
 
 def main() -> None:

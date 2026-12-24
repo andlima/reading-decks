@@ -11,5 +11,3 @@
   --chart-1: #1A8CA8; --chart-2: #B8622A; --chart-3: #7A5AA6; --line-strong: #B5AB95;
   --chrome-bg: #0E1626; --chrome-fg: #8E9AAD; --chrome-line: #3A4D70; --chrome-kbd: #1E3050; --chrome-overlay: rgba(14,22,38,.94);
 }
-.dark { --accent: var(--accent-on-dark); }
-.stage .dark .pill.or, .stage .dark .node.hi { color: var(--navy); }  /* dark text on the light accent */

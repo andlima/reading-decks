@@ -33,23 +33,30 @@ Existing books (the root `README.md` and `index.html` list them all):
 | `theology-of-the-body/` | `tob` | chapter | No maths. Contested positions are attributed to West or John Paul II |
 
 A new deck in an existing series may start as a copy of the series' latest
-deck instead of `new_deck.py`, since that copy already carries the series'
-slide CSS additions (and lacks KaTeX when the book has no maths). Replace
+deck instead of `new_deck.py`, since that copy already carries any
+`deck-extra` CSS (and lacks KaTeX when the book has no maths). Replace
 everything from `<body>` up to the `<div class="nav l"` line, then the
 `<title>` and the slide-list `<h3>`.
 
-**The viewer and the themes are shared.** The controls, keys, scaling,
+**The viewer, the slide CSS and the themes are shared.** The controls, keys, scaling,
 speaker-notes panel, slide list and `<x-connector>` drawing live in two marked
 blocks of `templates/deck.html` (`<style id="viewer-extra">` and the viewer
-`<script>`); each theme lives in `templates/themes/<name>.css`, and a deck's
-theme block starts with `/* ===== THEME: <name> ... */`. Change the viewer or a
-theme only there, never inside a deck, then run `python3 scripts/sync_viewer.py`
+`<script>`); the slide CSS runs from the `SLIDE CONTENT` comment to the end of
+that `<style>`; each theme lives in `templates/themes/<name>.css`, and a deck's
+theme block starts with `/* ===== THEME: <name> ... */`. Change any of
+them only there, never inside a deck, then run `python3 scripts/sync_viewer.py`
 to copy them (and the theme's Google Fonts links) into every deck;
 `sync_viewer.py --check` lists decks that have drifted. A colour a series needs
 goes into its theme as a variable, not into a deck as a hex value. Every theme
 defines `--accent` (at least 4.5:1 on `--paper`, `--paper-alt` and
 `--accent-soft`) and a lighter `--accent-on-dark` (4.5:1 on `--navy`), which
-`.dark` slides use as their `--accent`. A
+`.dark` slides use as their `--accent`. Themes are otherwise mostly variables:
+layout rules that several themes want live in `templates/styles/<name>.css`,
+which a theme pulls in with a `/* style: ruled */` comment (`didache` and `tob`
+do) and may override. CSS that only one deck needs goes in a
+`<style id="deck-extra">` right after the `viewer-extra` block; anything added to
+the shared blocks is overwritten by the next sync. Jaynes 1 to 4 keep their own
+slide CSS because their `SLIDE CONTENT` comment says "kept per deck". A
 language switch (`templates/languages.html`) talks to the viewer through the
 `decklanguage` event. The Pageau parts 1 to 4 predate the template and are
 skipped until they are rebuilt on it.

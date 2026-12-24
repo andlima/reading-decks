@@ -4,7 +4,7 @@
 Usage: check_all.py [--maths]
 
   1. check_deck.py on every deck              (fails on any FAIL; warnings shown)
-  2. sync_viewer.py --check                   (fails if a deck's viewer or theme
+  2. sync_viewer.py --check                   (fails if a deck's viewer, slide CSS or theme
                                                differs from the templates)
   3. build_index.py on a scratch copy         (fails if the index pages or a deck's
                                                decknav links are out of date, that
@@ -56,7 +56,7 @@ def viewer_and_themes():
         if line.startswith(('stale', 'warn')):
             print(line.replace(str(ROOT) + '/', ''))
     ok = r.returncode == 0
-    print('viewer and themes in sync' if ok else 'run sync_viewer.py to fix the stale decks')
+    print('viewer, slide CSS and themes in sync' if ok else 'run sync_viewer.py to fix the stale decks')
     return ok
 
 

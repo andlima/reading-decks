@@ -1,27 +1,34 @@
 #!/usr/bin/env python3
 """Copy the shared viewer (controls, keys, fit, speaker notes, slide list) from
-templates/deck.html, and each deck's theme from templates/themes/, into every
-deck, so decks never drift apart again.
+templates/deck.html, the slide CSS from the same file, and each deck's theme from
+templates/themes/, into every deck, so decks never drift apart again.
 
 Usage: sync_viewer.py [--check] [<deck.html> ...]
   With no deck arguments, every deck under the repo root (any top-level *.html
   in a book folder, except index.html) is processed.
-  --check   change nothing; list decks whose viewer differs from the template
+  --check   change nothing; list decks that differ from the templates
             and exit 1 if there are any.
 
-Four parts are managed:
+Five parts are managed:
   the THEME block                         from the line
                                           /* ===== THEME: <name> (...) ===== */
                                           to the SLIDE CONTENT comment; <name>
                                           picks templates/themes/<name>.css. A
                                           marker without a name is named from
-                                          the theme's description comment.
+                                          the theme's description comment. A
+                                          theme with a "style: <name>" comment
+                                          brings templates/styles/<name>.css.
+  the slide CSS                           from the SLIDE CONTENT comment to the
+                                          end of that <style>. A deck whose
+                                          comment says "kept per deck" (Jaynes
+                                          1-4) keeps its own.
   the Google Fonts <link> lines           rebuilt from the theme's fonts comment
   <style id="viewer-extra">...</style>   chrome rules shared by every deck
                                           (inserted before </head> if missing)
   <script>(function () { ... const stage = ... })();</script>
                                           the viewer script itself
-Deck-specific parts stay untouched: the slide CSS, the HUD markup (build_index.py
+Deck-specific parts stay untouched: a <style id="deck-extra"> block (CSS only one
+deck needs, placed after viewer-extra), the HUD markup (build_index.py
 fills its decknav slot), KaTeX bootstrap, and a language switch
 (templates/languages.html), which talks to the viewer through the
 'decklanguage' event. Decks without the template's viewer script (the Pageau
@@ -47,6 +54,7 @@ SCRIPT_RE = re.compile(
 
 THEME_RE = re.compile(
     r'(/\* ===== THEME(?:: ([\w-]+))?[^\n]*\*/\n)(.*?)(\n\n/\* ===== SLIDE CONTENT)', re.S)
+SLIDE_RE = re.compile(r'/\* ===== SLIDE CONTENT([^\n]*)\*/\n.*?(?=</style>)', re.S)
 FONT_LINKS_RE = re.compile(
     r'(?:<link rel="stylesheet" href="https://fonts\.googleapis\.com/[^"]*">\n)+')
 
@@ -79,6 +87,14 @@ def sync_theme(text, p):
     return text, name
 
 
+def sync_slide_css(text, slide_css):
+    """Return text with the template's slide CSS, and whether the deck keeps its own."""
+    m = SLIDE_RE.search(text)
+    if not m or 'kept per deck' in m.group(1):
+        return text, True
+    return text[:m.start()] + slide_css + text[m.end():], False
+
+
 def blocks(text):
     style, script = STYLE_RE.search(text), SCRIPT_RE.search(text)
     return (style.group(0) if style else None), (script.group(0) if script else None)
@@ -92,9 +108,11 @@ def decks():
 def main(argv):
     check = '--check' in argv
     paths = [Path(a) for a in argv if a != '--check'] or list(decks())
-    style, script = blocks(TEMPLATE.read_text())
-    if not (style and script):
-        sys.exit(f'{TEMPLATE}: viewer-extra style or viewer script not found')
+    template = TEMPLATE.read_text()
+    style, script = blocks(template)
+    slide = SLIDE_RE.search(template)
+    if not (style and script and slide):
+        sys.exit(f'{TEMPLATE}: slide CSS, viewer-extra style or viewer script not found')
     stale = []
     for p in paths:
         text = p.read_text()
@@ -103,12 +121,15 @@ def main(argv):
             print(f'skip   {p}: no template viewer script (older markup)')
             continue
         new, theme = sync_theme(text, p)
+        new, own_css = sync_slide_css(new, slide.group(0))
         new = new.replace(old_script, script, 1)
         if old_style is None:
             new = new.replace('</head>', style + '</head>', 1)
         else:
             new = new.replace(old_style, style, 1)
         tag = f' (theme {theme})' if theme else ' (no theme block)'
+        if own_css:
+            tag += ' (own slide CSS)'
         if new == text:
             print(f'ok     {p}{tag}')
             continue
