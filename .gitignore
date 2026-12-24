@@ -13,3 +13,5 @@ jaynes-decks/archive/
 .claude/settings.local.json
 .claude/*.local.*
 __pycache__/
+# worktrees, one per task (see the book-deck skill)
+.claude/worktrees/

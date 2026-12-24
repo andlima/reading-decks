@@ -48,6 +48,16 @@ skipped until they are rebuilt on it.
 
 ## Workflow
 
+**Work in a git worktree, never in the main checkout.** Other sessions may be
+building another book in `~/Work/kindle` at the same time. Start each task
+with a worktree on a fresh branch from `origin/main` (Claude Code's
+`EnterWorktree` puts it under `.claude/worktrees/<name>`, which is gitignored).
+The scripts find the repo root from their own location, so they work there
+unchanged. To publish, when the user asks: commit on the branch, rebase it on
+`origin/main` if `main` moved, re-run `build_index.py` if decks were added
+elsewhere meanwhile, then `git push origin HEAD:main`. Remove the worktree
+once the branch is in `main`.
+
 Step 1 and 2 can happen in a different session from 3 to 6; `notes.md` is the
 hand-off.
 
@@ -85,7 +95,7 @@ hand-off.
    `python3 scripts/build_index.py` to regenerate the book's `index.html` and
    the root one, and to refill the `<span class="decknav">` slot in every
    deck's control bar with previous / index / next links to the neighbouring
-   decks. Run it again whenever a deck is added, renamed or removed. Commit and push to `main` of `andlima/reading-decks` when the user asks;
+   decks. Run it again whenever a deck is added, renamed or removed. Commit on the worktree branch and push it to `main` of `andlima/reading-decks` when the user asks (see the worktree paragraph above);
    GitHub Pages serves https://andlima.github.io/reading-decks/ from it.
    Publish as a claude.ai artifact only if the user wants that too. Record the artifact URL and the next unit in
    the project memory. READMEs are public (the index pages link to them): no
