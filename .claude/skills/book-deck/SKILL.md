@@ -21,10 +21,22 @@ fragments. Sources of truth are the files in the book folder.
   <unit-slug>.html   one deck per unit (e.g. ch04-hypothesis-testing.html, part4-time-and-space.html)
 ```
 
-Existing books: `jaynes-decks/` (theme `jaynes`, one deck per chapter; `archive/`
-holds the retired Slides-artifact sources, ignore it) and `language-of-creation/`
-(theme `pageau`, one deck per part; parts 1 to 3 predate this template and keep
-their own markup).
+Existing books (the root `README.md` and `index.html` list them all):
+
+| Folder | Theme | Unit | Notes |
+|---|---|---|---|
+| `didache/` | `didache` | part | Public-domain text, no Kindle. Trilingual (EN, PT-BR, ES): `templates/languages.html`, `notes.<lang>.md`, `README.<lang>.md` |
+| `jaynes-decks/` | `jaynes` | chapter | KaTeX maths. Ch 1–4 predate the template; `archive/` holds retired Slides-artifact sources, ignore it |
+| `language-of-creation/` | `pageau` | part | Print replica. Parts 1–4 predate the template: no speaker notes, no `toc.md` |
+| `statistical-rethinking/` | `jaynes` | chapter | KaTeX maths, print replica |
+| `theology-of-the-body/` | `tob` | chapter | No maths. Contested positions are attributed to West or John Paul II |
+
+A new deck in an existing series may start as a copy of the series' latest
+deck instead of `new_deck.py`, since that copy already carries the series'
+inlined theme tweaks (and lacks KaTeX when the book has no maths). Replace
+everything from `<body>` up to the `<div class="nav l"` line, then the
+`<title>` and the slide-list `<h3>`. The copy keeps that deck's viewer script,
+so check it has not fallen behind `templates/deck.html`.
 
 ## Workflow
 
