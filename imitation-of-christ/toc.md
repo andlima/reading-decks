@@ -13,8 +13,8 @@ Mount St. Agnes.
 | — | Introductory Note | Loc. 3 (0%) | Read |
 | **I** | **Admonitions Profitable for the Spiritual Life** | **Loc. 21 – 20% (ch. 1–25)** | **Processed** |
 | **II** | **Admonitions Concerning the Inner Life** | **21% – 32% (ch. 1–12)** | **Processed** |
-| III | On Inward Consolation | 33% onward | Next |
-| IV | Of the Sacrament of the Altar | — | Pending |
+| **III** | **On Inward Consolation** | **33% onward (ch. 1–59; Gutenberg #1653)** | **Processed** |
+| IV | Of the Sacrament of the Altar | ch. 1–18 | Next |
 
 ## Book I — chapters (25)
 
@@ -62,3 +62,69 @@ Mount St. Agnes.
 | X | Of gratitude for the Grace of God | 28–29% | [Slide 13](book2-inner-life.html#13) |
 | XI | Of the fewness of those who love the Cross of Jesus | 29% | [Slide 14](book2-inner-life.html#14) |
 | XII | Of the royal way of the Holy Cross | 30–32% | [Slide 15](book2-inner-life.html#15) |
+
+## Book III — chapters (59)
+
+Digested from Project Gutenberg #1653 (Benham translation, matching the Kindle edition).
+
+| Ch. | Title | Start in deck |
+|---|---|---|
+| I | Of the inward voice of Christ to the faithful soul | [Slide 3](book3-inward-consolation.html#3) |
+| II | What the truth saith inwardly without noise of words | [Slide 3](book3-inward-consolation.html#3) |
+| III | How all the words of God are to be heard with humility, and how many consider them not | [Slide 3](book3-inward-consolation.html#3) |
+| IV | How we must walk in truth and humility before God | [Slide 3](book3-inward-consolation.html#3) |
+| V | Of the wonderful power of the Divine Love | [Slide 4](book3-inward-consolation.html#4) |
+| VI | Of the proving of the true lover | [Slide 4](book3-inward-consolation.html#4) |
+| VII | Of hiding our grace under the guard of humility | [Slide 5](book3-inward-consolation.html#5) |
+| VIII | Of a low estimation of self in the sight of God | [Slide 5](book3-inward-consolation.html#5) |
+| IX | That all things are to be referred to God, as the final end | [Slide 5](book3-inward-consolation.html#5) |
+| X | That it is sweet to despise the world and to serve God | [Slide 5](book3-inward-consolation.html#5) |
+| XI | That the desires of the heart are to be examined and governed | [Slide 6](book3-inward-consolation.html#6) |
+| XII | Of the inward growth of patience, and of the struggle against evil desires | [Slide 6](book3-inward-consolation.html#6) |
+| XIII | Of the obedience of one in lowly subjection after the example of Jesus Christ | [Slide 6](book3-inward-consolation.html#6) |
+| XIV | Of meditation upon the hidden judgments of God, that we may not be lifted up because of our well-doing | [Slide 6](book3-inward-consolation.html#6) |
+| XV | How we must stand and speak, in everything that we desire | [Slide 7](book3-inward-consolation.html#7) |
+| XVI | That true solace is to be sought in God alone | [Slide 7](book3-inward-consolation.html#7) |
+| XVII | That all care is to be cast upon God | [Slide 7](book3-inward-consolation.html#7) |
+| XVIII | That temporal miseries are to be borne patiently after the example of Christ | [Slide 7](book3-inward-consolation.html#7) |
+| XIX | Of bearing injuries, and who shall be approved as truly patient | [Slide 7](book3-inward-consolation.html#7) |
+| XX | Of confession of our infirmity and of the miseries of this life | [Slide 8](book3-inward-consolation.html#8) |
+| XXI | That we must rest in God above all goods and gifts | [Slide 8](book3-inward-consolation.html#8) |
+| XXII | Of the recollection of God’s manifold benefits | [Slide 8](book3-inward-consolation.html#8) |
+| XXIII | Of four things which bring great peace | [Slide 9](book3-inward-consolation.html#9) |
+| XXIV | Of avoiding of curious inquiry into the life of another | [Slide 9](book3-inward-consolation.html#9) |
+| XXV | Wherein firm peace of heart and true profit consist | [Slide 9](book3-inward-consolation.html#9) |
+| XXVI | Of the exaltation of a free spirit, which humble prayer more deserveth than doth frequent reading | [Slide 10](book3-inward-consolation.html#10) |
+| XXVII | That personal love greatly hindereth from the highest good | [Slide 10](book3-inward-consolation.html#10) |
+| XXVIII | Against the tongues of detractors | [Slide 10](book3-inward-consolation.html#10) |
+| XXIX | How when tribulation cometh we must call upon and bless God | [Slide 10](book3-inward-consolation.html#10) |
+| XXX | Of seeking divine help, and the confidence of obtaining grace | [Slide 10](book3-inward-consolation.html#10) |
+| XXXI | Of the neglect of every creature, that the Creator may be found | [Slide 11](book3-inward-consolation.html#11) |
+| XXXII | Of self-denial and the casting away all selfishness | [Slide 11](book3-inward-consolation.html#11) |
+| XXXIII | Of instability of the heart, and of directing the aim towards God | [Slide 11](book3-inward-consolation.html#11) |
+| XXXIV | That to him who loveth God is sweet above all things and in all things | [Slide 11](book3-inward-consolation.html#11) |
+| XXXV | That there is no security against temptation in this life | [Slide 11](book3-inward-consolation.html#11) |
+| XXXVI | Against vain judgments of men | [Slide 12](book3-inward-consolation.html#12) |
+| XXXVII | Of pure and entire resignation of self, for the obtaining liberty of heart | [Slide 12](book3-inward-consolation.html#12) |
+| XXXVIII | Of a good government in external things, and of having recourse to God in dangers | [Slide 12](book3-inward-consolation.html#12) |
+| XXXIX | That man must not be immersed in business | [Slide 12](book3-inward-consolation.html#12) |
+| XL | That man hath no good in himself, and nothing whereof to glory | [Slide 13](book3-inward-consolation.html#13) |
+| XLI | Of contempt of all temporal honour | [Slide 13](book3-inward-consolation.html#13) |
+| XLII | That our peace is not to be placed in men | [Slide 13](book3-inward-consolation.html#13) |
+| XLIII | Against vain and worldly knowledge | [Slide 13](book3-inward-consolation.html#13) |
+| XLIV | Of not troubling ourselves about outward things | [Slide 13](book3-inward-consolation.html#13) |
+| XLV | That we must not believe everyone, and that we are prone to fall in our words | [Slide 13](book3-inward-consolation.html#13) |
+| XLVI | Of having confidence in God when evil words are cast at us | [Slide 13](book3-inward-consolation.html#13) |
+| XLVII | That all troubles are to be endured for the sake of eternal life | [Slide 14](book3-inward-consolation.html#14) |
+| XLVIII | Of the day of eternity and of the straitnesses of this life | [Slide 14](book3-inward-consolation.html#14) |
+| XLIX | Of the desire after eternal life, and how great blessings are promised to those who strive | [Slide 14](book3-inward-consolation.html#14) |
+| L | How a desolate man ought to commit himself into the hands of God | [Slide 14](book3-inward-consolation.html#14) |
+| LI | That we must give ourselves to humble works when we are unequal to those that are lofty | [Slide 14](book3-inward-consolation.html#14) |
+| LII | That a man ought not to reckon himself worthy of consolation, but more worthy of chastisement | [Slide 15](book3-inward-consolation.html#15) |
+| LIII | That the Grace of God doth not join itself to those who mind earthly things | [Slide 15](book3-inward-consolation.html#15) |
+| LIV | Of the diverse motions of Nature and of Grace | [Slide 15](book3-inward-consolation.html#15) |
+| LV | Of the corruption of Nature and the efficacy of Divine Grace | [Slide 15](book3-inward-consolation.html#15) |
+| LVI | That we ought to deny ourselves, and to imitate Christ by means of the Cross | [Slide 16](book3-inward-consolation.html#16) |
+| LVII | That a man must not be too much cast down when he falleth into some faults | [Slide 16](book3-inward-consolation.html#16) |
+| LVIII | Of deeper matters, and God’s hidden judgments which are not to be inquired into | [Slide 17](book3-inward-consolation.html#17) |
+| LIX | That all hope and trust is to be fixed in God alone | [Slide 17](book3-inward-consolation.html#17) |
