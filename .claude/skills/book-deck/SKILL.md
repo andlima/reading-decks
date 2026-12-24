@@ -50,7 +50,8 @@ to copy them (and the theme's Google Fonts links) into every deck;
 goes into its theme as a variable, not into a deck as a hex value. Every theme
 defines `--accent` (at least 4.5:1 on `--paper`, `--paper-alt` and
 `--accent-soft`) and a lighter `--accent-on-dark` (4.5:1 on `--navy`), which
-`.dark` slides use as their `--accent`. Themes are otherwise mostly variables:
+`.dark` slides use as their `--accent`; `scripts/check_themes.py` checks this,
+the other text colours and that no shared variable is missing. Themes are otherwise mostly variables:
 layout rules that several themes want live in `templates/styles/<name>.css`,
 which a theme pulls in with a `/* style: ruled */` comment (`didache` and `tob`
 do) and may override. CSS that only one deck needs goes in a
@@ -96,7 +97,7 @@ hand-off.
    cover quote and any other quote to a sentence or two and attribute it.
 5. **Lint and look.** `python3 scripts/sync_viewer.py --check <deck.html>` must
    report `ok` (run it without `--check` to fix a copied deck). Before
-   publishing, `python3 scripts/check_all.py` runs the lint, the sync check and
+   publishing, `python3 scripts/check_all.py` runs the lint, the sync check, the theme check and
    a dry run of `build_index.py` over the whole repo; the GitHub workflow
    `.github/workflows/check.yml` runs the same script on every push, so a red
    commit on GitHub means one of them failed.

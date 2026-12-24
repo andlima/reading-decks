@@ -6,7 +6,10 @@ Usage: check_all.py [--maths]
   1. check_deck.py on every deck              (fails on any FAIL; warnings shown)
   2. sync_viewer.py --check                   (fails if a deck's viewer, slide CSS or theme
                                                differs from the templates)
-  3. build_index.py on a scratch copy         (fails if the index pages or a deck's
+  3. check_themes.py on every theme and deck  (fails if a theme lacks a shared variable
+                                               or a text colour is under 4.5:1, or a
+                                               deck uses a variable it never defines)
+  4. build_index.py on a scratch copy         (fails if the index pages or a deck's
                                                decknav links are out of date, that
                                                is, someone forgot to run it)
   --maths  also lists, per deck, how many plain-text formula candidates
@@ -60,6 +63,17 @@ def viewer_and_themes():
     return ok
 
 
+def themes(paths):
+    section('check_themes.py')
+    r = run(SCRIPTS / 'check_themes.py', *paths)
+    for line in (r.stdout + r.stderr).splitlines():
+        if not line.startswith('ok  '):
+            print(line.replace(str(ROOT) + '/', ''))
+    ok = r.returncode == 0
+    print('themes complete and readable' if ok else 'fix the themes or decks above')
+    return ok
+
+
 def index_fresh():
     section('build_index.py (dry run on a copy)')
     with tempfile.TemporaryDirectory() as tmp:
@@ -87,7 +101,7 @@ def maths(paths):
 
 def main(argv):
     paths = list(decks())
-    results = [lint(paths), viewer_and_themes(), index_fresh()]
+    results = [lint(paths), viewer_and_themes(), themes(paths), index_fresh()]
     if '--maths' in argv:
         maths(paths)
     print('\nall checks passed' if all(results) else '\nSOME CHECKS FAILED')

@@ -1,5 +1,5 @@
 # Runs the book-deck checks on every push and pull request: deck lint, shared
-# viewer, slide CSS and themes in sync with the templates, index pages up to date.
+# viewer, slide CSS and themes in sync with the templates, theme contrast, index pages up to date.
 # Same as running .claude/skills/book-deck/scripts/check_all.py locally.
 name: check decks
 
