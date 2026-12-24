@@ -104,7 +104,7 @@ axes as `<line>`s. Series colours `--chart-1`, `--chart-2`, and `#7A5AA6` as a
 third (all pass the dataviz validator). Used for Jaynes Fig. 4.1 and the
 evidence walk in chapter 4.
 
-## Layout check for the responsive Pageau decks (parts 1 to 4)
+## Layout check for the responsive Pageau deck (part 4)
 
 Those decks are fluid, not a fixed stage, so screenshots alone miss collisions.
 `scripts/deck-check.js` walks every slide (via the `#sN` hash) and reports SVG
