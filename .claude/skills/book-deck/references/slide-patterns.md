@@ -84,7 +84,10 @@ hidden `<svg>` at the top of the body (circles, lines, text, `currentColor`),
 used with `<svg class="glyph"><use href="#g-id"/></svg>` inside a `figure` with a
 `figcaption`. This is the Pageau convention and keeps diagrams theme-aware and
 re-usable across slides. Never trace or embed the author's artwork; describe it
-in `notes.md` and draw the idea.
+in `notes.md` and draw the idea. The `pageau` theme has fills for these
+(`--heaven`, `--earth`, `--ring`, `--axis`, `--surface`) that follow dark slides
+and dark mode. Draw arrowheads as polygons, not `<marker>`s: a marker takes its
+colours from where it is defined, not from the slide that uses it.
 
 ## Verifying
 

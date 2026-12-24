@@ -32,7 +32,7 @@ deck needs, placed after viewer-extra), the HUD markup (build_index.py
 fills its decknav slot), KaTeX bootstrap, and a language switch
 (templates/languages.html), which talks to the viewer through the
 'decklanguage' event. Decks without the template's viewer script (the Pageau
-parts 1-4 built from Slides artifacts) are reported and skipped.
+parts 2-4 built from Slides artifacts) are reported and skipped.
 """
 import re
 import sys

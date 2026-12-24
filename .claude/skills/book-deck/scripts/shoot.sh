@@ -2,7 +2,7 @@
 # Screenshot slides of a single-file deck with headless Chromium for layout checks.
 #
 # Usage: shoot.sh <deck.html> <out-dir> [slide numbers...]   (default: every slide)
-# Decks made before the template (Pageau parts 1 to 4) use #sN hashes: HASH_PREFIX=s shoot.sh ...
+# Decks made before the template (Pageau parts 2 to 4) use #sN hashes: HASH_PREFIX=s shoot.sh ...
 #
 # Serves the deck's directory on localhost (Chromium will not open file:// decks
 # reliably) and saves <out-dir>/<deck>-NN.png at 1920x1080. Inside Claude Code's

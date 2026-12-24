@@ -7,7 +7,9 @@ For each templates/themes/*.css:
   - it defines every variable that templates/deck.html and its style
     (templates/styles/) use;
   - each text/background pair in PAIRS reaches 4.5:1, the WCAG AA contrast for
-    normal text. Colours in PAIRS must be plain #RRGGBB values.
+    normal text. Colours in PAIRS must be plain #RRGGBB values. A theme with a
+    prefers-color-scheme: dark block (pageau) is checked again with those values
+    on its light slides.
 For each deck given: no var(--x) without a fallback names a variable the deck
 never defines (a renamed theme variable leaves such orphans behind).
 
@@ -71,7 +73,19 @@ def check_theme(path, verbose):
     problems = [f'{v} is not defined' for v in
                 sorted(used(strip_comments((TEMPLATES / 'deck.html').read_text()) + css) - defined(css))]
     values = dict(re.findall(r'--([\w-]+)\s*:\s*([^;}]+?)\s*[;}]', re.search(r':root\s*\{.*?\}', css, re.S).group(0)))
-    for text, backgrounds in PAIRS:
+    problems += check_pairs(path.stem, values, PAIRS, verbose)
+    dark = re.search(r'@media \(prefers-color-scheme: dark\)\s*\{[^{}]*(\{.*?\})', css, re.S)
+    if dark:  # .dark slides keep the normal values, so only the pairs on light slides change
+        values |= dict(re.findall(r'--([\w-]+)\s*:\s*([^;}]+?)\s*[;}]', dark.group(1)))
+        light = [(t, tuple(b for b in bs if b in LIGHT + ('accent', 'accent-2', 'accent-soft', 'accent-2-soft')))
+                 for t, bs in PAIRS if not t.endswith('-on-dark')]
+        problems += [f'dark mode: {p}' for p in check_pairs(f'{path.stem} (dark mode)', values, light, verbose)]
+    return problems
+
+
+def check_pairs(name, values, pairs, verbose):
+    problems = []
+    for text, backgrounds in pairs:
         for back in backgrounds:
             bad = [n for n in (text, back) if not re.fullmatch(r'#[0-9a-fA-F]{6}', values.get(n, ''))]
             if bad:
@@ -81,7 +95,7 @@ def check_theme(path, verbose):
             if ratio < MINIMUM:
                 problems.append(f'--{text} on --{back} is {ratio:.2f}:1, needs {MINIMUM}:1')
             elif verbose:
-                print(f'  {path.stem}: --{text} on --{back} {ratio:.2f}')
+                print(f'  {name}: --{text} on --{back} {ratio:.2f}')
     return list(dict.fromkeys(problems))
 
 
