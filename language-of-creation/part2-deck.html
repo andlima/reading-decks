@@ -158,6 +158,17 @@ tr:last-child td{border-bottom:1px solid var(--line)}
 .lg b{display:block;font-weight:600}
 .lg span{color:var(--muted)}
 .formula{font-family:var(--font-display);font-size:clamp(1.3rem,3vw,1.9rem);font-weight:300;border-left:3px solid var(--accent);padding-left:1rem;max-width:36ch}
+
+/* speaker notes (added 2026-12-24 to match the template decks: N toggles the panel) */
+.slide > aside{display:none}
+.ctl button.home{background:none;cursor:pointer}
+.notes{position:fixed;left:0;right:0;bottom:58px;max-height:40vh;overflow:auto;display:none;z-index:7;
+  background:var(--surface);color:var(--ink);border-top:3px solid var(--accent);padding:1rem 1.5rem 1.25rem;font:15px/1.55 var(--font-body)}
+.notes.open{display:block}
+.notes h4{font:600 11px/1 var(--font-mono);letter-spacing:.12em;color:var(--accent);margin:0 0 .5rem}
+@media (max-width:480px){.ctl{gap:.4rem}.ctl .nav{gap:.3rem}.ctl .decknav{gap:.25rem}.ctl .home{padding:.3rem .5rem;font-size:11px}.ctl .count{min-width:0;white-space:nowrap}}
+@media (max-width:480px){.ctl .where{display:none}}
+@media (max-width:400px){.ctl .count{display:none}.ctl .btn{width:34px;height:34px}}
 </style>
 <style>
 /* Part II additions */
@@ -307,6 +318,7 @@ tr:last-child td{border-bottom:1px solid var(--line)}
       <figcaption>Knowledge, the joining of heaven and earth. The most fundamental notion of the cosmology, from chapter 5.</figcaption>
     </figure>
   </div>
+  <aside>Part II takes the heaven and earth of Part I and makes them the book's primary polarity: meaning over matter. Its second contribution is a reusable template for reading symbols, which the rest of the book applies to cosmos, humanity, nations and temples. The diagram shows knowledge as the joining of the two halves.</aside>
 </section>
 
 <!-- 2 contents -->
@@ -326,6 +338,7 @@ tr:last-child td{border-bottom:1px solid var(--line)}
     </ol>
     <p class="prose" style="color:var(--muted)">Three chapters set the polarity, two give the grammar, and four work examples. Click a chapter to jump.</p>
   </div>
+  <aside>Three chapters set up the polarity and the idea of the universe as a language. Two give the grammar of symbolism. Four work examples: Ezekiel's cherubim, light and darkness, Nebuchadnezzar's statue, and wisdom and understanding. The chapter cards are links.</aside>
 </section>
 
 <!-- 3 ch5 -->
@@ -349,6 +362,7 @@ tr:last-child td{border-bottom:1px solid var(--line)}
       </div>
     </div>
   </div>
+  <aside>Pageau's polarity is not physics. Heaven is meaning and earth is matter, and the two interact in both directions: heaven informs and covers, earth supports and expresses. That two-way action is what he calls knowledge, and it is the most basic notion in his cosmology. Proverbs 3:19 pairs the two with wisdom and understanding, which return in chapter 13.</aside>
 </section>
 
 <!-- 4 ch6 -->
@@ -376,6 +390,7 @@ tr:last-child td{border-bottom:1px solid var(--line)}
       </div>
     </div>
   </div>
+  <aside>The ladder runs from scattered marks to a sentence: alphabet orders marks into letters, vocabulary orders letters into words, grammar orders words into meaning. Pageau's claim is that the cosmos is ordered the same way, with facts and events in place of ink. He grants that the mechanical view is not wrong, only incomplete.</aside>
 </section>
 
 <!-- 5 ch7 -->
@@ -406,6 +421,7 @@ tr:last-child td{border-bottom:1px solid var(--line)}
       <div class="card"><h3>Two mistakes to avoid</h3><p>Calling everything "metaphorical" to shed doubt on the facts, or abolishing higher meaning to protect the facts. The framework needs both at once.</p></div>
     </div>
   </div>
+  <aside>A symbol in this book is a fact that embodies a truth, not a figure of speech. A microcosm is a small re-presentation of the whole, as when Moses divides the sea in a miniature of God dividing the waters in Genesis 1. Pageau warns against two errors: dissolving the facts into metaphor, or denying any higher meaning to protect them.</aside>
 </section>
 
 <!-- 6 ch8 template -->
@@ -440,6 +456,7 @@ tr:last-child td{border-bottom:1px solid var(--line)}
       </div>
     </div>
   </div>
+  <aside>This is the book's master template: an abstract principle above, a pair of concrete examples below, and the symbol at the fork where they meet. Moving down is specializing, moving up is generalizing, and meeting is symbolizing. Unlike the sounds of a spoken language, the pairings are not arbitrary; they follow the shape of knowledge.</aside>
 </section>
 
 <!-- 7 ch8-9 interactive -->
@@ -468,6 +485,7 @@ tr:last-child td{border-bottom:1px solid var(--line)}
       </div>
     </div>
   </div>
+  <aside>An interactive slide: pick a filling to see the same Y template carry different contents. Vehicle over boat and chariot is the simplest. Ezekiel's cherub puts the eagle at the top, the human at the fork and the bull and lion below. The inclined plane and wisdom with understanding come from chapters 10 and 13.</aside>
 </section>
 
 <!-- 8 ch10 -->
@@ -518,6 +536,7 @@ tr:last-child td{border-bottom:1px solid var(--line)}
       <p style="font-size:.98rem">Matter is 'dark' when cut off from a principle, yet it is also a cause of revelation: some principles are too abstract and simple to grasp without examples. We usually say a thing is too complicated to understand. The flip side, an idea too abstract to grasp, is the one this cosmology keeps in view.</p>
     </div>
   </div>
+  <aside>Pageau reads darkness as the obscurity of matter cut off from a principle, not as the mere absence of light. A blade and a stairway look unrelated until the principle of the inclined plane names what they share. Darkness is a question and light its answer; some principles are too simple to grasp without examples.</aside>
 </section>
 
 <!-- 9 ch11-12 -->
@@ -555,6 +574,7 @@ tr:last-child td{border-bottom:1px solid var(--line)}
       </div>
     </div>
   </div>
+  <aside>Chapters 11 and 12 stack the same hierarchy twice: light, air, water and earth in Genesis, then gold, silver, brass and iron in the statue of Daniel 2. Higher layers are simpler, brighter and rarer; lower layers more complex, darker and common. The dots in the diagram stand for density of tangible stuff, nothing atomic.</aside>
 </section>
 
 <!-- 10 ch13 -->
@@ -584,6 +604,7 @@ tr:last-child td{border-bottom:1px solid var(--line)}
       </div>
     </div>
   </div>
+  <aside>Wisdom is the seed, a self-evident first principle that contains everything in point form. Understanding unfolds it into knowable detail, as soil grows a seed or a builder realizes a plan. The two pillars, like Yakin and Boaz at the Temple, support the principle as opposites. Pageau's footnote names this Y structure the cosmic tree, developed in Part IV.</aside>
 </section>
 
 <!-- 11 carry forward -->
@@ -596,6 +617,7 @@ tr:last-child td{border-bottom:1px solid var(--line)}
       <p class="hint">Notes text © the deck author, CC BY-NC-SA 4.0. Quoted passages remain © their copyright holders.</p>
     </div>
   </div>
+  <aside>Page and chapter numbers refer to the print edition, which the Kindle print replica reproduces. The text is a summary in our own words; the diagrams are our own drawings of what the book describes.</aside>
 </section>
 
 <section class="slide" data-where="Carry forward">
@@ -615,6 +637,7 @@ tr:last-child td{border-bottom:1px solid var(--line)}
       </div>
     </div>
   </div>
+  <aside>Part III, from chapter 14 on page 46, applies the heaven and earth polarity at human scale. Adam is breath from heaven in a body from earth, and human activities, from eating to building the Temple, become ways of lowering meaning and raising matter.</aside>
 </section>
 
 </main>
@@ -623,11 +646,13 @@ tr:last-child td{border-bottom:1px solid var(--line)}
   <span class="where" id="where"></span>
   <span class="decknav"><a class="home" href="part1-deck.html" title="Previous: Salvaging Creation">‹ Part 1</a><a class="home" href="index.html" title="This book's decks">index</a><a class="home" href="part3-deck.html" title="Next: The Human Scale">Part 3 ›</a></span>
   <div class="nav">
+    <button type="button" class="home" id="b-notes" title="Speaker notes (N)">notes</button>
     <button type="button" class="btn" id="prev" aria-label="Previous slide"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 2 L4 8 L10 14" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
     <span class="count" id="count"></span>
     <button type="button" class="btn" id="next" aria-label="Next slide"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2 L12 8 L6 14" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
   </div>
 </div>
+<div class="notes" id="notes"></div>
 
 <script>
 (function(){
@@ -689,6 +714,14 @@ tr:last-child td{border-bottom:1px solid var(--line)}
   var n = slides.length, cur = -1;
   var bar = document.getElementById('bar'), where = document.getElementById('where'), count = document.getElementById('count');
   var prev = document.getElementById('prev'), next = document.getElementById('next');
+  var notes = document.getElementById('notes'), ctl = document.querySelector('.ctl');
+  function fillNotes(){
+    var a = slides[cur].querySelector(':scope > aside');
+    notes.innerHTML = '<h4>SPEAKER NOTES</h4>';
+    notes.appendChild(a ? document.createTextNode(a.textContent.trim()) : Object.assign(document.createElement('i'), { textContent: 'No notes for this slide.' }));
+  }
+  function toggleNotes(){ notes.style.bottom = ctl.offsetHeight + 'px'; notes.classList.toggle('open'); }
+  document.getElementById('b-notes').addEventListener('click', toggleNotes);
   function show(i, silent){
     i = Math.max(0, Math.min(n - 1, i));
     if (i === cur) return;
@@ -698,6 +731,7 @@ tr:last-child td{border-bottom:1px solid var(--line)}
     where.textContent = slides[i].dataset.where || '';
     count.textContent = String(i + 1).padStart(2, '0') + ' / ' + String(n).padStart(2, '0');
     prev.disabled = (i === 0); next.disabled = (i === n - 1);
+    fillNotes();
     if (!silent) { try { location.hash = 's' + (i + 1); } catch (e) {} }
   }
   function fromHash(){
@@ -712,9 +746,11 @@ tr:last-child td{border-bottom:1px solid var(--line)}
     if (e.metaKey || e.ctrlKey || e.altKey) return;
     if (e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
     var k = e.key;
-    if (k === 'ArrowRight' || k === 'PageDown' || k === ' ' || k === 'j' || k === 'l' || k === 'n') { e.preventDefault(); show(cur + 1); }
-    else if (k === 'ArrowLeft' || k === 'PageUp' || k === 'Backspace' || k === 'k' || k === 'h' || k === 'p') { e.preventDefault(); show(cur - 1); }
+    if (k === 'ArrowRight' || k === 'PageDown' || k === ' ' || k === 'j' || k === 'l') { e.preventDefault(); show(cur + 1); }
+    else if (k === 'ArrowLeft' || k === 'PageUp' || k === 'Backspace' || k === 'k' || k === 'h') { e.preventDefault(); show(cur - 1); }
     else if (k === 'Home') { e.preventDefault(); show(0); }
+    else if (k === 'n' || k === 'N') { e.preventDefault(); toggleNotes(); }
+    else if (k === 'Escape') { notes.classList.remove('open'); }
     else if (k === 'End') { e.preventDefault(); show(n - 1); }
   });
   var tx = null, ty = null;

@@ -27,7 +27,7 @@ Existing books (the root `README.md` and `index.html` list them all):
 |---|---|---|---|
 | `didache/` | `didache` | part | Public-domain text, no Kindle. Trilingual (EN, PT-BR, ES): `templates/languages.html`, `notes.<lang>.md`, `README.<lang>.md` |
 | `jaynes-decks/` | `jaynes` | chapter | KaTeX maths. Ch 1–4 predate the template; `archive/` holds retired Slides-artifact sources, ignore it |
-| `language-of-creation/` | `pageau` | part | Print replica. Parts 1–4 predate the template: no speaker notes, no `toc.md` |
+| `language-of-creation/` | `pageau` | part | Print replica. Parts 1–4 predate the template: own responsive viewer (`#sN` hashes, N toggles notes), not touched by `sync_viewer.py`. Part V onward uses the template |
 | `statistical-rethinking/` | `jaynes` | chapter | KaTeX maths, print replica |
 | `theology-of-the-body/` | `tob` | chapter | No maths. Contested positions are attributed to West or John Paul II |
 

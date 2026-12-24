@@ -158,6 +158,17 @@ tr:last-child td{border-bottom:1px solid var(--line)}
 .lg b{display:block;font-weight:600}
 .lg span{color:var(--muted)}
 .formula{font-family:var(--font-display);font-size:clamp(1.3rem,3vw,1.9rem);font-weight:300;border-left:3px solid var(--accent);padding-left:1rem;max-width:36ch}
+
+/* speaker notes (added 2026-12-24 to match the template decks: N toggles the panel) */
+.slide > aside{display:none}
+.ctl button.home{background:none;cursor:pointer}
+.notes{position:fixed;left:0;right:0;bottom:58px;max-height:40vh;overflow:auto;display:none;z-index:7;
+  background:var(--surface);color:var(--ink);border-top:3px solid var(--accent);padding:1rem 1.5rem 1.25rem;font:15px/1.55 var(--font-body)}
+.notes.open{display:block}
+.notes h4{font:600 11px/1 var(--font-mono);letter-spacing:.12em;color:var(--accent);margin:0 0 .5rem}
+@media (max-width:480px){.ctl{gap:.4rem}.ctl .nav{gap:.3rem}.ctl .decknav{gap:.25rem}.ctl .home{padding:.3rem .5rem;font-size:11px}.ctl .count{min-width:0;white-space:nowrap}}
+@media (max-width:480px){.ctl .where{display:none}}
+@media (max-width:400px){.ctl .count{display:none}.ctl .btn{width:34px;height:34px}}
 </style>
 <style>
 /* Part II additions */
@@ -441,6 +452,7 @@ tr:last-child td{border-bottom:1px solid var(--line)}
       <figcaption>The two glyphs of Part IV. The ring of time turns around a hidden point; the square of space radiates from a revealed one.</figcaption>
     </figure>
   </div>
+  <aside>Part IV opens the second half of the book. Parts II and III built everything on heaven and earth; Part IV adds time and space, which Pageau treats not as a second pair of halves but as two ways of joining them. The ring of time turns around a hidden centre; the square of space radiates from a revealed one.</aside>
 </section>
 
 <!-- 1 contents -->
@@ -471,8 +483,9 @@ tr:last-child td{border-bottom:1px solid var(--line)}
       <li><span class="n">Ch 51</span><button type="button" data-go="20">Seals and Ornaments</button><span class="pg">p. 161</span></li>
       <li><span class="n">Ch 52</span><button type="button" data-go="21">Example: Nebuchadnezzar's Dreams IV</button><span class="pg">p. 164</span></li>
     </ol>
-    <p class="note">Chapters 47 to 52 are new since you stopped at chapter 46. The lexicon of opposites sits on slide 23.</p>
+    <p class="note">The lexicon of opposites on slide 23 collects every pair in one table.</p>
   </div>
+  <aside>Twenty-two chapters is the longest stretch in the book, so the deck groups some of them onto shared slides. The pattern is the same as before: principle chapters interleaved with examples from Daniel, Ezekiel, Deuteronomy, Leviticus and Joshua. The chapter cards are links.</aside>
 </section>
 
 <!-- 2 ch31 -->
@@ -492,6 +505,7 @@ tr:last-child td{border-bottom:1px solid var(--line)}
       </div>
     </div>
   </div>
+  <aside>Pageau redefines both terms. Time is not a coordinate but a cause of cyclical change that turns things into their opposites; space is the power that resists change and holds identity. Near the centre things stay themselves; at the rim they flip. The rest of Part IV gives this pair a long series of names.</aside>
 </section>
 
 <!-- 3 ch32 -->
@@ -518,6 +532,7 @@ tr:last-child td{border-bottom:1px solid var(--line)}
       </div>
     </div>
   </div>
+  <aside>The two stages of Genesis 1 become the book's picture of time and space: first a flooded, placeless world, then dry land raised by dividing the waters. Water stands for change, and the mountain and tree for the axis that holds a place. Pageau stresses that dry land is artificial: it has to be maintained against the tide.</aside>
 </section>
 
 <!-- 4 ch33-34 -->
@@ -550,6 +565,7 @@ tr:last-child td{border-bottom:1px solid var(--line)}
       </div>
     </div>
   </div>
+  <aside>On dry land meaning and fact agree, so knowledge can become law; in the flood they blur, and knowledge becomes reading of signs and circumstances. Space is a house on a visible pillar, time a wheel on a hidden axle. Exile is the passage from space into time, and the return home the reverse.</aside>
 </section>
 
 <!-- 5 ch35 -->
@@ -581,6 +597,7 @@ tr:last-child td{border-bottom:1px solid var(--line)}
       </div>
     </div>
   </div>
+  <aside>Every ordered space leaves something out. Pageau calls it the remainder. The foundation stone orders the space; the stumbling stone is the fact that will not fit, and if it is strong enough it topples the structure and forces a new foundation. He gives phlogiston as a scientific example of such a stone.</aside>
 </section>
 
 <!-- 6 ch36-37 -->
@@ -594,6 +611,7 @@ tr:last-child td{border-bottom:1px solid var(--line)}
       <div class="card"><h3>What stability costs</h3><p>Consistency is bought with incompleteness. The ambiguous cases are exiled as remainders: the scapegoat of Leviticus 16 carries them into the wilderness.</p><p>Exile is simply the logical consequence of living by the laws of time inside a space built on the laws of space.</p></div>
     </div>
   </div>
+  <aside>Formation is becoming more fully oneself, as a seed grows into its tree; transformation is becoming something else. Space forms and time transforms. The laws separating linen from wool or milk from meat are read as acts of spatial purity. The cost is completeness: ambiguous cases are sent away, like the scapegoat into the wilderness.</aside>
 </section>
 
 <!-- 7 ch38 -->
@@ -616,6 +634,7 @@ tr:last-child td{border-bottom:1px solid var(--line)}
       </div>
     </div>
   </div>
+  <aside>God creates both. Revelation, as at Horeb, founds dry land with clear agreement; concealment, as in Esther, turns a hidden wheel of fortune. Pageau's summary is that space gives consistency without completeness and time gives completeness without consistency. Fire, which clarifies and dries, and water, which confuses, are their elements.</aside>
 </section>
 
 <!-- 8 ch39 -->
@@ -635,6 +654,7 @@ tr:last-child td{border-bottom:1px solid var(--line)}
       </div>
     </div>
   </div>
+  <aside>The stone cut without hands plays both roles: it is the stumbling stone that destroys the statue, then the foundation stone that grows into a mountain. For Pageau that one stone can be both is the key metaphysical point of Part IV: God is the creator of time as well as of space.</aside>
 </section>
 
 <!-- 9 ch40 -->
@@ -663,6 +683,7 @@ tr:last-child td{border-bottom:1px solid var(--line)}
       </div>
     </div>
   </div>
+  <aside>Ezekiel's vision returns a third time. The four faces at the cardinal points make the creatures a proper space, an answered riddle; the wheels full of eyes express what remains hidden. Round shapes belong to change and pointed, square ones to stability, which is why altar, ark and tablets are square.</aside>
 </section>
 
 <!-- 10 ch41 -->
@@ -690,6 +711,7 @@ tr:last-child td{border-bottom:1px solid var(--line)}
       </div>
     </div>
   </div>
+  <aside>Work builds space at every scale, even for God. Rest lets the primitive state creep back: the wild vine over the abandoned house. Time therefore destroys, but it also renews a land that needs it, and at human scale its returns are recreation, sleep and death.</aside>
 </section>
 
 <!-- 11 ch42 -->
@@ -722,6 +744,7 @@ tr:last-child td{border-bottom:1px solid var(--line)}
       </div>
     </div>
   </div>
+  <aside>Pillar and axle are passive; their active forms are tools and musical instruments. A pointed tool concentrates power into a point, and all technology is one large tool. The horn, hollowed and curved, is the oldest instrument of time. Music makes the world turn: rest and diversion, but also reawakening.</aside>
 </section>
 
 <!-- 12 ch43 -->
@@ -748,6 +771,7 @@ tr:last-child td{border-bottom:1px solid var(--line)}
       </div>
     </div>
   </div>
+  <aside>Repeat a negation and you return to the start, so change taken to its limit runs in a circle: plus one, minus one, zero. Ecclesiastes' vanity is life under that law. Space is additive and never contradicts itself, like a tree. Pageau notes that in graph theory a tree has no cycles, so the association is structural.</aside>
 </section>
 
 <!-- 13 ch44 -->
@@ -790,6 +814,7 @@ tr:last-child td{border-bottom:1px solid var(--line)}
       </div>
     </div>
   </div>
+  <aside>A straight path is set by its destination; a crooked one wastes effort; a full circle wastes it all. Measuring a circle by its radius gives six and a little more, and that seventh part, where the end becomes a beginning, is the place of Sabbath, Jubilee and carnival.</aside>
 </section>
 
 <!-- 14 ch45 -->
@@ -809,6 +834,7 @@ tr:last-child td{border-bottom:1px solid var(--line)}
       </div>
     </div>
   </div>
+  <aside>"I Am what I Am" is the principle of space: outward fact expresses inward meaning exactly. Its negation is the principle of time, in which every expression hides its opposite. Right and wrong become cosmological terms. Pageau reads the flood as a divine retraction and finds cases where two wrongs make a right, such as Tamar and Esther.</aside>
 </section>
 
 <!-- 15 ch46 -->
@@ -840,17 +866,18 @@ tr:last-child td{border-bottom:1px solid var(--line)}
       </div>
     </div>
   </div>
+  <aside>Wisdom builds the house on a revealed first point; folly is founded on nothing and consumes itself. But folly also renews: the jester, the clown and the carnival keep the flood's symbols alive. Pageau counts all entertainment as cyclical to some degree. Intoxication waits for chapter 80.</aside>
 </section>
 
 <!-- 16 ch47 -->
 <section class="slide" data-where="Ch 47 · Mount Gerizim and Mount Ebal · p. 147">
   <div class="in">
-    <div class="head"><p class="eyebrow">Chapter 47 · p. 147 · new since you stopped</p><h2>Two mountains, one law stated twice</h2>
+    <div class="head"><p class="eyebrow">Chapter 47 · p. 147</p><h2>Two mountains, one law stated twice</h2>
       <p class="verse">You shall set up these stones on Mount Ebal and write upon them all the words of this law very clearly. (Deuteronomy 27:4)</p></div>
     <div class="three">
       <div class="prose">
         <p>Gerizim, the mount of blessing, is the spatial pillar that upholds stability and reason in the land. Ebal, the mount of the curse, is the axle of time: instability and exile. The ritual of Deuteronomy 27 negates Ebal's natural symbolism and affirms Gerizim's, so that <strong>both</strong> mountains become pillars of space, one positive and one negative.</p>
-        <p>"Thou shalt be true" is a natural law of space; "thou shalt be false" a natural law of time. Invert the second into "thou shalt not be false" and you have a negative expression of the law of space. The cursed landmark-mover, incest, idolatry and perverted justice are all negations of cyclical time.</p>
+        <p>"Thou shalt not be false" negates a law of time and so states the law of space negatively. The curses on moving landmarks, incest, idolatry and perverted justice work the same way.</p>
       </div>
       <div class="cols">
         <div class="t"><h3>The curse</h3><p>Turning from the law · the dominion of time · sickness and death · not benefiting from work · falling under the stranger · wandering in foreign lands · serving unknown gods</p></div>
@@ -874,8 +901,8 @@ tr:last-child td{border-bottom:1px solid var(--line)}
         <figcaption>God is the identity that raised this nation from exile and breathed the law into it. Following the law builds familiar space; turning away "serves time in exile" for the benefit of a stranger. "Do not make me contradict myself, because I will."</figcaption>
       </figure>
     </div>
-    <p class="note" style="margin-top:.5rem">The curse ends in cannibalism and "no rest for the sole of your foot": cyclical influences are only restful inside a space that still holds. Once space is fully flooded, the land rests and the inhabitants suffer every swing. "The secret things belong to the Lord, but the revealed belong to us."</p>
   </div>
+  <aside>Deuteronomy 27 sets the blessing on Gerizim and the curse on Ebal. Pageau reads the ritual as making both mountains pillars of space, one stated positively and one negatively. The curse ends in no rest for the sole of the foot: cyclical influences are restful only inside a space that still holds. "The secret things belong to the Lord, but the revealed belong to us."</aside>
 </section>
 
 <!-- 17 ch48 -->
@@ -907,6 +934,7 @@ tr:last-child td{border-bottom:1px solid var(--line)}
       </div>
     </div>
   </div>
+  <aside>The Jubilee and the fall of Jericho use the same force for opposite ends. Sevens of days, priests, horns and circuits turn time into a weapon against Jericho's wall; the Sabbath, the sabbatical year and the Jubilee release land, debts and slaves. Pageau's point is that renewal always carries some destruction.</aside>
 </section>
 
 <!-- 18 ch49 -->
@@ -939,6 +967,7 @@ tr:last-child td{border-bottom:1px solid var(--line)}
       </div>
     </div>
   </div>
+  <aside>The Sabbath balances the two: it lets time renew without flooding the land, and keeps space from absorbing all of nature into its square patterns. Because the creator of both cannot be hosted by ordinary space, the Sabbath becomes a meta-space, a place where creator and creation meet.</aside>
 </section>
 
 <!-- 19 ch50 -->
@@ -990,6 +1019,7 @@ tr:last-child td{border-bottom:1px solid var(--line)}
       </div>
     </div>
   </div>
+  <aside>An interactive slide: step through the stages from enigma to wonder. A space that reaches its limits meets the stone the builders rejected. It can cut the remainder off, dissolve into it, or rise to a higher identity that includes both. That third way is the meta-space, with the rejected stone as its pinnacle.</aside>
 </section>
 
 <!-- 20 ch51 -->
@@ -1007,15 +1037,16 @@ tr:last-child td{border-bottom:1px solid var(--line)}
         <figcaption>The Sabbath is the time in which God "completed his work". At human scale that final touch is a seal and an ornament around the edge of what was built.</figcaption>
       </figure>
       <div class="prose">
-        <p><strong>Seal.</strong> It keeps the floodwaters from leaking back into space. <strong>Ornament.</strong> It keeps reason from forcefully integrating everything pointless, fluid or strange. Carpentry and masonry always ended with loops and twists like wild vines: primitive nature preserved at the margins of artificial space, a final touch of vanity that admits the limits of reason.</p>
+        <p><strong>Seal.</strong> It keeps the floodwaters from leaking back into space. <strong>Ornament.</strong> It keeps reason from forcefully integrating everything pointless, fluid or strange. Old carpentry and masonry end in loops and twists like wild vines: nature kept at the margins, admitting the limits of reason.</p>
         <p>Festivals that mark the end of work are ornaments in the broad sense: merrymaking, games of chance, pointless distraction, a share of cyclical renewal without overturning familiar space.</p>
       </div>
       <div class="prose">
-        <p><strong>A periphery that seals itself off.</strong> The vaccine seals off disease through contact with a manageable version of it. Sabbaths and Jubilees are ancient vaccines against pointless change, exile, flooding and death. Gargoyles and grotesques guard buildings against greater monsters and channel the floodwater away; the margins of old manuscripts teem with hybrids and inversions around the box of the text; the sheepdog is a manageable wolf guarding sheep from wolves.</p>
+        <p><strong>A periphery that seals itself off.</strong> The vaccine seals off disease through contact with a manageable version of it. Sabbaths and Jubilees are ancient vaccines against pointless change, exile, flooding and death. Gargoyles channel the floodwater away; manuscript margins teem with hybrids; the sheepdog is a manageable wolf guarding sheep from wolves.</p>
         <p class="note">The strange saving the familiar, the impure the pure, the wild the tamed, the crooked the straight: the covenant between space and time is the margin that guards the meta-space against both extremes. Part V is full of this imagery.</p>
       </div>
     </div>
   </div>
+  <aside>The final touch of work is a seal and an ornament: a margin that keeps the flood out and keeps reason from absorbing everything strange. Pageau's examples are festivals, gargoyles, manuscript margins and the sheepdog, a tame wolf guarding sheep from wolves. The strange protects the familiar. Part V is full of this imagery.</aside>
 </section>
 
 <!-- 21 ch52 -->
@@ -1035,6 +1066,7 @@ tr:last-child td{border-bottom:1px solid var(--line)}
       </div>
     </div>
   </div>
+  <aside>Daniel 3 answers Daniel 2: the king builds a statue entirely of gold, so every part conforms to the head. The attempt to absorb time into space fails because there is always a remainder, and in the furnace a fourth figure appears. Pageau reads the closing decree as a recognition of the creator of both time and space.</aside>
 </section>
 
 <!-- 22 lexicon -->
@@ -1052,6 +1084,7 @@ tr:last-child td{border-bottom:1px solid var(--line)}
       </div>
     </div>
   </div>
+  <aside>An interactive look-up: each row is one chapter's name for the same pair of glyphs, with time on the left and space on the right. It is a quick way to review the vocabulary of Part IV before moving on.</aside>
 </section>
 
 <!-- 23 carry forward -->
@@ -1064,6 +1097,7 @@ tr:last-child td{border-bottom:1px solid var(--line)}
       <p class="hint">Notes text © the deck author, CC BY-NC-SA 4.0. Quoted passages remain © their copyright holders.</p>
     </div>
   </div>
+  <aside>Page and chapter numbers refer to the print edition, which the Kindle print replica reproduces. The text is a summary in our own words; the diagrams are our own drawings of what the book describes. This deck has 25 slides, one over the usual limit, because Part IV covers 22 chapters.</aside>
 </section>
 
 <section class="slide" data-where="Carry forward">
@@ -1083,6 +1117,7 @@ tr:last-child td{border-bottom:1px solid var(--line)}
       </div>
     </div>
   </div>
+  <aside>Part V, from chapter 53 on page 168, runs time and space at human scale, as Part III did for heaven and earth. Expect the garden, blood and bones, left and right, sin, nakedness and clothing, sleep and work, dreams, snakes, eyes, cooking, sexuality, giants, the rainbow and wine.</aside>
 </section>
 
 </main>
@@ -1091,11 +1126,13 @@ tr:last-child td{border-bottom:1px solid var(--line)}
   <span class="where" id="where"></span>
   <span class="decknav"><a class="home" href="part3-deck.html" title="Previous: The Human Scale">‹ Part 3</a><a class="home" href="index.html" title="This book's decks">index</a></span>
   <div class="nav">
+    <button type="button" class="home" id="b-notes" title="Speaker notes (N)">notes</button>
     <button type="button" class="btn" id="prev" aria-label="Previous slide"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 2 L4 8 L10 14" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
     <span class="count" id="count"></span>
     <button type="button" class="btn" id="next" aria-label="Next slide"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2 L12 8 L6 14" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
   </div>
 </div>
+<div class="notes" id="notes"></div>
 
 <script>
 (function(){
@@ -1184,6 +1221,14 @@ tr:last-child td{border-bottom:1px solid var(--line)}
   var n = slides.length, cur = -1;
   var bar = document.getElementById('bar'), where = document.getElementById('where'), count = document.getElementById('count');
   var prev = document.getElementById('prev'), next = document.getElementById('next');
+  var notes = document.getElementById('notes'), ctl = document.querySelector('.ctl');
+  function fillNotes(){
+    var a = slides[cur].querySelector(':scope > aside');
+    notes.innerHTML = '<h4>SPEAKER NOTES</h4>';
+    notes.appendChild(a ? document.createTextNode(a.textContent.trim()) : Object.assign(document.createElement('i'), { textContent: 'No notes for this slide.' }));
+  }
+  function toggleNotes(){ notes.style.bottom = ctl.offsetHeight + 'px'; notes.classList.toggle('open'); }
+  document.getElementById('b-notes').addEventListener('click', toggleNotes);
   function show(i, silent){
     i = Math.max(0, Math.min(n - 1, i));
     if (i === cur) return;
@@ -1193,6 +1238,7 @@ tr:last-child td{border-bottom:1px solid var(--line)}
     where.textContent = slides[i].dataset.where || '';
     count.textContent = String(i + 1).padStart(2, '0') + ' / ' + String(n).padStart(2, '0');
     prev.disabled = (i === 0); next.disabled = (i === n - 1);
+    fillNotes();
     if (!silent) { try { location.hash = 's' + (i + 1); } catch (e) {} }
   }
   function fromHash(){
@@ -1207,9 +1253,11 @@ tr:last-child td{border-bottom:1px solid var(--line)}
     if (e.metaKey || e.ctrlKey || e.altKey) return;
     if (e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
     var k = e.key;
-    if (k === 'ArrowRight' || k === 'PageDown' || k === ' ' || k === 'j' || k === 'l' || k === 'n') { e.preventDefault(); show(cur + 1); }
-    else if (k === 'ArrowLeft' || k === 'PageUp' || k === 'Backspace' || k === 'k' || k === 'h' || k === 'p') { e.preventDefault(); show(cur - 1); }
+    if (k === 'ArrowRight' || k === 'PageDown' || k === ' ' || k === 'j' || k === 'l') { e.preventDefault(); show(cur + 1); }
+    else if (k === 'ArrowLeft' || k === 'PageUp' || k === 'Backspace' || k === 'k' || k === 'h') { e.preventDefault(); show(cur - 1); }
     else if (k === 'Home') { e.preventDefault(); show(0); }
+    else if (k === 'n' || k === 'N') { e.preventDefault(); toggleNotes(); }
+    else if (k === 'Escape') { notes.classList.remove('open'); }
     else if (k === 'End') { e.preventDefault(); show(n - 1); }
   });
   var tx = null, ty = null;

@@ -5,16 +5,16 @@ Genesis* (2018). Theme: `pageau` (see
 `.claude/skills/book-deck/templates/themes/pageau.css`).
 
 One self-contained HTML deck per part of the book. Parts I to IV predate the
-`book-deck` skill template and use their own responsive markup with `#sN`
-slide hashes. `notes.md` is the chapter digest in our own words.
+`book-deck` skill template: they keep their own responsive layout (with a dark
+mode and interactive slides) and use `#sN` slide hashes. Every slide has speaker
+notes; press N or the notes button to show them. `notes.md` is the chapter
+digest in our own words and `toc.md` the map of all 84 chapters.
 
 | Part | Deck |
 |---|---|
-| I Salvaging Creation from the Scientific Worldview (ch. 1–4) | `part1-deck.html` |
-| II Heaven and Earth in Biblical Cosmology (ch. 5–13) | `part2-deck.html` |
-| III Heaven and Earth on the Human Scale (ch. 14–30) | `part3-deck.html` |
-| IV Time and Space in Biblical Cosmology (ch. 31–52) | `part4-deck.html` |
+| I Salvaging Creation from the Scientific Worldview (ch. 1–4) | [Open deck](part1-deck.html) |
+| II Heaven and Earth in Biblical Cosmology (ch. 5–13) | [Open deck](part2-deck.html) |
+| III Heaven and Earth on the Human Scale (ch. 14–30) | [Open deck](part3-deck.html) |
+| IV Time and Space in Biblical Cosmology (ch. 31–52) | [Open deck](part4-deck.html) |
 
-Earlier claude.ai artifacts of these parts predate the sources slide and the
-index links; their URLs live in the project memory. Republish from these files
-when next edited.
+Part IV has 25 slides, one over the usual limit, because it covers 22 chapters.
