@@ -1,0 +1,567 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Resurrection of the Body</title>
+<!-- Theology of the Body for Beginners · study deck. Self-contained: one file, no build step. Fonts load from
+     Google Fonts when online and fall back to system fonts offline. -->
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&amp;family=Source+Sans+3:wght@400;600&amp;display=swap">
+<style>
+/* ===== THEME (per book; see templates/themes/) ===== */
+/* fonts: https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Source+Sans+3:wght@400;600&display=swap */
+/* Theology of the Body for Beginners · Cana: deep wine, warm linen, a gold accent on dark slides */
+:root {
+  --display: 'Cormorant Garamond', Georgia, 'Liberation Serif', serif;
+  --body: 'Source Sans 3', Arial, sans-serif;
+  --paper: #F7F2EB; --paper-alt: #EFE7DC; --card: #FFFCF7; --line: #D9CCBF;
+  --navy: #3D1420; --ink: #2E1A1F; --ink-soft: #4A3A3E; --muted: #6E5F62;
+  --accent: #8C2B3C; --accent-soft: #F5E1E1; --accent-2: #4F6450; --accent-2-soft: #E2EADF;
+  --ink-on-dark: #F1E8E2; --muted-on-dark: #CDB8B9; --card-on-dark: #52222F; --line-on-dark: #7A4A55;
+  --chart-1: #8C2B3C; --chart-2: #4F6450;
+  --chrome-bg: #24090F; --chrome-fg: #DCCACB; --chrome-line: #5E3540; --chrome-kbd: #3D1420; --chrome-overlay: rgba(36,9,15,.97);
+  --gold: #E3BE72;
+}
+.dark { --accent: var(--gold); }
+.stage h1, .stage h2 { font-weight: 600; letter-spacing: .2px; }
+.stage .head { padding-bottom: 26px; border-bottom: 2px solid var(--line); }
+.stage .dark .head { border-color: var(--line-on-dark); }
+.stage .card { border-width: 0 0 0 5px; border-radius: 0; }
+.stage .card .t { font: 600 40px/1.12 var(--display); }
+.stage .quote, .stage .statement { font-style: italic; }
+.stage .footer { padding-top: 14px; border-top: 1px solid var(--line); }
+.stage .dark .footer { border-color: var(--line-on-dark); }
+.stage .card .b { font-size: 30px; }
+.stage .note { font-size: 30px; }
+.stage .steps { gap: 28px; }
+.stage .step .n { width: 170px; font-size: 38px; white-space: nowrap; }
+.stage .step .b { font-size: 30px; }
+.stage .step .b strong { color: var(--navy); }
+.stage th, .stage td { font-size: 30px; padding: 18px 22px; }
+.stage .card ul { font-size: 30px; }
+
+/* ===== SLIDE CONTENT (1920x1080 stage, px units are stage pixels) ===== */
+* { margin: 0; box-sizing: border-box; }
+body { font-family: var(--body); color: var(--ink); background: var(--chrome-bg); }
+.stage > section { width: 1920px; height: 1080px; overflow: hidden; position: relative; isolation: isolate;
+  padding: 128px 128px 160px; background: var(--paper); display: none; flex-direction: column; gap: 32px; }
+.stage > section.active { display: flex; animation: fadein .35s ease-out both; }
+@keyframes fadein { from { opacity: 0; } }
+.stage > section > aside { display: none; }
+section.alt { background: var(--paper-alt); }
+section.dark { background: var(--navy); }
+p, li, h1, h2, h3, td, th { overflow-wrap: break-word; text-wrap: pretty; }
+
+h1 { font-family: var(--display); font-size: 120px; font-weight: 600; line-height: 1.05; color: var(--navy); }
+h2 { font-family: var(--display); font-size: 64px; font-weight: 600; line-height: 1.1; color: var(--navy); }
+h3 { font-family: var(--display); font-size: 36px; font-weight: 600; line-height: 1.2; color: var(--navy); }
+p { font-size: 32px; line-height: 1.4; color: var(--ink-soft); }
+ul, ol { font-size: 28px; line-height: 1.4; color: var(--ink-soft); padding-left: 36px; }
+.dark h1, .dark h2, .dark h3, .dark .statement, .dark .quote, .dark .eq { color: var(--paper); }
+.dark p, .dark ul, .dark ol, .dark .lead { color: var(--ink-on-dark); }
+
+.head { display: flex; flex-direction: column; gap: 8px; }
+.eyebrow { font-size: 24px; font-weight: 600; letter-spacing: 3px; color: var(--accent); text-transform: uppercase; }
+.lead { font-size: 36px; line-height: 1.35; color: var(--ink); }
+.small { font-size: 24px; line-height: 1.35; color: var(--muted); }
+.dark .small { color: var(--muted-on-dark); }
+.note { font-size: 28px; line-height: 1.4; color: var(--ink-soft); }
+.statement { font-family: var(--display); font-size: 48px; line-height: 1.25; color: var(--navy); }
+.quote { font-family: var(--display); font-size: 40px; line-height: 1.3; color: var(--navy); border-left: 6px solid var(--accent); padding-left: 32px; }
+.accent { color: var(--accent); }
+.teal { color: var(--accent-2); }
+.grow { flex: 1; }
+
+.row { display: flex; gap: 32px; align-items: stretch; }
+.col { display: flex; flex-direction: column; gap: 24px; }
+.center { align-items: center; }
+
+.card { flex: 1; background: var(--card); border: 2px solid var(--line); border-radius: 16px; padding: 28px 32px; display: flex; flex-direction: column; gap: 14px; }
+.card .t { font-size: 30px; font-weight: 600; line-height: 1.25; color: var(--navy); }
+.card .b { font-size: 27px; line-height: 1.4; color: var(--ink-soft); }
+.card .sym { font-family: var(--display); font-size: 56px; line-height: 1.1; color: var(--navy); }
+.card.hi { border-color: var(--accent); background: var(--accent-soft); }
+.card.tl { border-color: var(--accent-2); background: var(--accent-2-soft); }
+.dark .card { background: var(--card-on-dark); border-color: var(--line-on-dark); }
+.dark .card .t, .dark .card .sym { color: var(--paper); }
+.dark .card .b { color: var(--ink-on-dark); }
+
+.node { background: var(--card); border: 2px solid var(--navy); border-radius: 16px; padding: 24px 32px; font-size: 30px; line-height: 1.3; font-weight: 600; color: var(--navy); text-align: center; }
+.node.hi { background: var(--navy); color: var(--paper); }
+.dark .node { background: var(--card-on-dark); border-color: var(--ink-on-dark); color: var(--paper); }
+.dark .node.hi { background: var(--accent); border-color: var(--accent); }
+.pill { font-size: 24px; font-weight: 600; line-height: 1.2; color: var(--paper); background: var(--accent-2); padding: 10px 24px; border-radius: 40px; }
+.pill.or { background: var(--accent); }
+.arrow { align-self: center; flex: none; width: 64px; height: 32px; background: var(--accent);
+  clip-path: polygon(0 25%, 60% 25%, 60% 0, 100% 50%, 60% 100%, 60% 75%, 0 75%); }
+.varrow { align-self: center; flex: none; width: 32px; height: 56px; background: var(--accent);
+  clip-path: polygon(25% 0, 75% 0, 75% 60%, 100% 60%, 50% 100%, 0 60%, 25% 60%); }
+.plus { font-family: var(--display); font-size: 64px; line-height: 1; color: var(--accent); align-self: center; }
+
+.eq { font-family: var(--display); font-size: 40px; line-height: 1.3; color: var(--navy); text-align: center; }
+.eq.big { font-size: 52px; }
+.eq.left { text-align: left; }
+.eqbox { background: var(--card); border: 2px solid var(--line); border-radius: 16px; padding: 24px 32px; display: flex; flex-direction: column; gap: 10px; }
+.eqbox.hi { border-color: var(--accent); background: var(--accent-soft); }
+.eqbox .cap { font-size: 24px; line-height: 1.35; color: var(--muted); text-align: center; }
+.dark .eqbox { background: var(--card-on-dark); border-color: var(--line-on-dark); }
+.dark .eqbox .cap { color: var(--muted-on-dark); }
+
+table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 28px; line-height: 1.3; color: var(--ink); }
+th, td { padding: .35em .6em; text-align: left; border-bottom: 2px solid var(--line); }
+tr.hd { background: var(--navy); }
+tr.hd th { color: var(--paper); font-weight: 600; }
+tr.band { background: var(--paper-alt); }
+
+.steps { display: flex; flex-direction: column; gap: 16px; }
+.step { display: flex; gap: 24px; align-items: flex-start; }
+.step .n { font-family: var(--display); font-size: 44px; line-height: 1; color: var(--accent); width: 56px; flex: none; }
+.step .b { font-size: 28px; line-height: 1.4; color: var(--ink-soft); flex: 1; }
+.dark .step .b { color: var(--ink-on-dark); }
+
+/* glyphs: book diagrams redrawn as our own schematic <symbol>s, used with <use> */
+.glyph { display: block; width: 320px; height: 320px; color: var(--navy); flex: none; }
+.glyph.sm { width: 200px; height: 200px; }
+.dark .glyph { color: var(--paper); }
+figure { display: flex; flex-direction: column; gap: 12px; align-items: center; }
+figcaption { font-size: 24px; line-height: 1.35; color: var(--muted); text-align: center; max-width: 520px; }
+
+/* bar chart as painted divs (series colours must pass the dataviz validator: use --chart-1/--chart-2) */
+.chart { display: flex; align-items: flex-end; gap: 12px; height: 300px; border-bottom: 2px solid var(--line); }
+.chart .g { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; gap: 6px; height: 100%; }
+.chart .bar { width: 100%; background: var(--chart-1); border-radius: 4px 4px 0 0; }
+.chart .bar.or { background: var(--chart-2); }
+.chart .v { font-size: 24px; line-height: 1.1; color: var(--ink-soft); text-align: center; }
+.xl { display: flex; gap: 12px; }
+.xl p { flex: 1; font-size: 24px; line-height: 1.2; color: var(--muted); text-align: center; }
+.legend { display: flex; gap: 32px; align-items: center; }
+.legend .sw { width: 28px; height: 28px; border-radius: 6px; background: var(--chart-1); }
+.legend .sw.or { background: var(--chart-2); }
+.legend p { font-size: 24px; color: var(--ink-soft); }
+
+.footer { position: absolute; left: 128px; bottom: 64px; width: 1664px; font-size: 24px; color: var(--muted); }
+.dark .footer { color: var(--muted-on-dark); }
+
+/* ===== VIEWER CHROME ===== */
+html, body { height: 100%; }
+body { overflow: hidden; }
+.stage { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px;
+  transform-origin: 0 0; box-shadow: 0 8px 48px rgba(0,0,0,.45); }
+.hud { position: fixed; right: 20px; bottom: 14px; font: 14px/1.4 var(--body); color: var(--chrome-fg);
+  display: flex; gap: 16px; align-items: center; user-select: none; }
+.hud button { background: none; border: 1px solid var(--chrome-line); color: var(--chrome-fg); border-radius: 6px;
+  padding: 2px 10px; font: inherit; cursor: pointer; }
+.hud button:hover, .hud a:hover { color: var(--paper); border-color: var(--chrome-fg); }
+.hud .decknav { display: flex; gap: 8px; }
+.hud a { color: var(--chrome-fg); text-decoration: none; border: 1px solid var(--chrome-line); border-radius: 6px; padding: 2px 10px; }
+.nav { position: fixed; top: 0; bottom: 0; width: 20%; cursor: pointer; }
+.nav.l { left: 0; } .nav.r { right: 0; }
+.panel { position: fixed; left: 0; right: 0; bottom: 0; max-height: 40vh; overflow: auto; display: none;
+  background: var(--paper); color: var(--ink); border-top: 4px solid var(--accent); padding: 20px 32px 28px;
+  font: 18px/1.5 var(--body); }
+.panel.open { display: block; }
+.panel h4 { font: 600 13px/1 var(--body); letter-spacing: 2px; color: var(--accent); margin-bottom: 10px; }
+.list { position: fixed; inset: 0; background: var(--chrome-overlay); color: var(--paper); overflow: auto; display: none;
+  padding: 48px 64px; font: 18px/1.5 var(--body); }
+.list.open { display: block; }
+.list h3 { font: 600 28px/1.2 var(--display); color: var(--paper); margin-bottom: 20px; }
+.list ol { columns: 2; column-gap: 48px; padding-left: 28px; color: var(--paper); font-size: 18px; }
+.list li { margin-bottom: 6px; break-inside: avoid; }
+.list a { color: var(--paper); text-decoration: none; }
+.list a:hover, .list li.cur a { color: var(--accent); }
+.list li.cur a { font-weight: 600; }
+.list .keys { margin-top: 28px; color: var(--chrome-fg); font-size: 15px; }
+.list kbd { background: var(--chrome-kbd); border: 1px solid var(--chrome-line); border-radius: 4px; padding: 1px 6px; font: inherit; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="g-rocket" viewBox="0 0 400 370">
+    <g id="rk">
+      <path d="M100 40 Q132 80 130 150 L130 230 L70 230 L70 150 Q68 80 100 40 Z" fill="var(--card)" stroke="currentColor" stroke-width="5"/>
+      <path d="M70 185 L42 242 L70 230 Z M130 185 L158 242 L130 230 Z" fill="currentColor"/>
+      <circle cx="100" cy="125" r="15" fill="none" stroke="currentColor" stroke-width="5"/>
+      <path d="M78 236 Q100 300 122 236 Z" fill="var(--accent)"/>
+    </g>
+    <use href="#rk" transform="rotate(180 300 170) translate(200 0)"/>
+    <path d="M100 32 L100 6 M88 18 L100 4 L112 18" fill="none" stroke="var(--accent-2)" stroke-width="5"/>
+    <line x1="220" y1="312" x2="390" y2="312" stroke="currentColor" stroke-width="5"/>
+    <text x="100" y="352" text-anchor="middle" font-size="22" font-family="var(--body)" fill="currentColor">aimed upward</text>
+    <text x="300" y="352" text-anchor="middle" font-size="22" font-family="var(--body)" fill="currentColor">engines inverted</text>
+  </symbol>
+</svg>
+<div class="stage">
+
+<section id="cover" class="dark">
+<p class="eyebrow">Christopher West · Theology of the Body for Beginners · Chapter 4</p>
+<h1>The Resurrection of the Body</h1>
+<p class="lead" style="width:1300px">Christ's third appeal points to the end of history. Heaven is bodily, the risen will be male and female, and marriage gives way to the marriage it was always a sign of.</p>
+<div class="grow"></div>
+<div class="col" style="gap:8px">
+<p class="statement" style="width:1400px">“The definitively and perfectly ‘integrated’ state of man.”</p>
+<p class="small">St. John Paul II on the life to come, TOB 66:6, quoted by West</p>
+</div>
+<p class="footer">West, Theology of the Body for Beginners · Chapter 4 · pp. 60–72</p>
+<aside>Chapter 4 covers the last of Christ's three appeals: his answer to the Sadducees that "in the resurrection they neither marry nor are given in marriage" (Mt 22:30). West's thesis is that our destiny is not an escape from the body but its fulfilment, and that marriage is a sign of an eternal marriage between Christ and his people.</aside>
+</section>
+
+<section id="roadmap">
+<div class="head">
+<p class="eyebrow">The plan of the chapter</p>
+<h2>From the trail to the wedding feast</h2>
+</div>
+<div class="row center">
+<div class="card"><p class="eyebrow">Hope</p><p class="t">The goal ahead</p><p class="b">Why the end shapes the journey.</p></div>
+<div class="arrow"></div>
+<div class="card"><p class="eyebrow">The body</p><p class="t">Heaven is bodily</p><p class="b">Risen, spiritualized, still male and female.</p></div>
+<div class="arrow"></div>
+<div class="card"><p class="eyebrow">Marriage</p><p class="t">Sign and reality</p><p class="b">Icons, idols, and the marriage of the Lamb.</p></div>
+<div class="arrow"></div>
+<div class="card hi"><p class="eyebrow">Fulfilment</p><p class="t">Face to face</p><p class="b">Vision, communion, mercy.</p></div>
+</div>
+<p class="note">West's epigraph, from Pope Francis: the wedding that awaits us, “as a bride adorned for her husband” (Rev 21:2), is real and true.</p>
+<p class="footer">West, Theology of the Body for Beginners · Chapter 4</p>
+<aside>The chapter moves from hope to the doctrine of the risen body, then to what "no marrying in heaven" means, and ends with the fulfilment of the spousal meaning of the body in God and the mercy that makes the journey possible.</aside>
+</section>
+
+<section id="trail">
+<div class="head">
+<p class="eyebrow">Chapter 4 · Romans 8</p>
+<h2>The last leg of the trail</h2>
+</div>
+<div class="row center grow">
+<div class="col grow">
+<p class="lead">An exhausted backpacker keeps walking because the campsite is certain. Benedict XVI makes the same point in <em>Spe Salvi</em>: a hard present can be lived if it leads to a goal sure enough and great enough to be worth the effort.</p>
+<p class="note">Our sufferings are nothing beside the glory to come (Rom 8:18). All creation groans as we wait for “the redemption of our bodies”, and in this hope we are saved (Rom 8:19-24).</p>
+</div>
+<div class="card hi" style="flex:0 0 520px"><p class="eyebrow">West's aim</p><p class="t">Enlightened eyes</p><p class="b">To know the hope to which we are called (Eph 1:18-19), so that the rest of the trail makes sense.</p></div>
+</div>
+<p class="footer">West, Theology of the Body for Beginners · Chapter 4 · pp. 60–72</p>
+<aside>West opens with hope because the previous chapter's demands, mature purity and the crucifixion of lust, only make sense if the goal is real. The redemption of the body that Paul names is what the whole of the Theology of the Body is moving toward.</aside>
+</section>
+
+<section id="fulcrum">
+<div class="head">
+<p class="eyebrow">Chapter 4 · Matthew 22:30</p>
+<h2>Christ, the fulcrum of history</h2>
+</div>
+<div class="row center">
+<div class="node">The beginning<br><span style="font-weight:400">before sin · Mt 19</span></div><div class="arrow"></div>
+<div class="node">History<br><span style="font-weight:400">under sin · Mt 5</span></div><div class="arrow"></div>
+<div class="node hi">The resurrection<br><span style="font-weight:400">beyond sin · Mt 22</span></div>
+</div>
+<div class="row">
+<div class="card tl"><p class="eyebrow">Where we live</p><p class="t">Between origin and destiny</p><p class="b">Historical man lives in the tension of the two (TOB 71:2).</p></div>
+<div class="card hi"><p class="eyebrow">Not a patch job</p><p class="t">Tyres give way to flight</p><p class="b">West's image: the destiny is not reinflated tyres but a new kind of motion (CCC 1027).</p></div>
+</div>
+<p class="footer">West, Theology of the Body for Beginners · Chapter 4 · pp. 60–72</p>
+<aside>Christ points back to "the beginning" when asked about divorce, inward to the heart in the Sermon on the Mount, and forward to the resurrection when the Sadducees test him with the woman married seven times. His reply, that the risen neither marry nor are given in marriage, is the third key text of the Theology of the Body.</aside>
+</section>
+
+<section id="bodily">
+<div class="head">
+<p class="eyebrow">Chapter 4 · CCC 996</p>
+<h2>Heaven is bodily</h2>
+</div>
+<div class="row center">
+<div class="card tl"><p class="eyebrow">A Platonic idea</p><p class="t">The body as shell</p><p class="b">Priests at West's seminars guess that 75 to 95 per cent of their people see the body as a shell or a prison.</p></div>
+<div class="arrow"></div>
+<div class="card hi"><p class="eyebrow">The Christian idea</p><p class="t">The whole person rises</p><p class="b">Our lowly bodies will be conformed to Christ's glorious body (Phil 3:20-21; 1 Cor 15:54).</p></div>
+</div>
+<p class="note">No doctrine meets more opposition than the resurrection of the body (CCC 996). Benedict XVI: what is Christian is the resurrection of the whole person, not only the soul's immortality.</p>
+<p class="footer">West, Theology of the Body for Beginners · Chapter 4 · pp. 60–72</p>
+<aside>West argues that many believers hold an essentially Platonic picture of heaven, with souls released from bodies. The creed says the opposite. The life to come is the "integrated" state of man, body and soul together.</aside>
+</section>
+
+<section id="soul">
+<div class="head">
+<p class="eyebrow">Chapter 4 · until the resurrection</p>
+<h2>A soul without a body is not free</h2>
+</div>
+<div class="row">
+<div class="card"><p class="eyebrow">Souls in heaven now</p><p class="t">An “in-human” state</p><p class="b">Until the resurrection they lack what makes them fully human.</p></div>
+<div class="card"><p class="eyebrow">Peter Kreeft</p><p class="t">Bound, not freed</p><p class="b">Death's separation of soul and body is obscene, not liberating.</p></div>
+<div class="card hi"><p class="eyebrow">A tell</p><p class="t">Ghosts and corpses</p><p class="b">We fear both because each is half a person.</p></div>
+</div>
+<p class="note">The separation at death is real but temporary. The creed ends not with “the immortality of the soul” but with “the resurrection of the body”.</p>
+<p class="footer">West, Theology of the Body for Beginners · Chapter 4 · pp. 60–72</p>
+<aside>West uses Kreeft to correct the popular picture of death as escape. Our instinctive horror at a ghost or a corpse is evidence that body and soul belong together. The separation at death is real but temporary; the resurrection restores the whole person.</aside>
+</section>
+
+<section id="spiritual">
+<div class="head">
+<p class="eyebrow">Chapter 4 · 1 Corinthians 15:44</p>
+<h2>Spiritualized and divinized bodies</h2>
+</div>
+<div class="steps">
+<div class="step"><p class="n">Changed</p><p class="b"><strong>Recognizable only on reflection.</strong> The disciples on the road did not know the risen Jesus at first (Lk 24:15-16).</p></div>
+<div class="step"><p class="n">Spiritual</p><p class="b"><strong>Not less bodily.</strong> “The powers of the spirit will permeate the energies of the body” (TOB 67:1).</p></div>
+<div class="step"><p class="n">Divinized</p><p class="b"><strong>Because the Spirit is the Holy Spirit.</strong> We become partakers of the divine nature (2 Pet 1:4).</p></div>
+</div>
+<p class="note">“Spiritual” here does not mean made of spirit. It means a body wholly at the service of the spirit, with no inner conflict left between them.</p>
+<p class="footer">West, Theology of the Body for Beginners · Chapter 4 · pp. 60–72</p>
+<aside>Paul's "spiritual body" is often misread as a body made of spirit. John Paul II reads it as a body fully at the service of the spirit, with no inner conflict. West adds that the Spirit in question is the Holy Spirit, so the risen body shares in God's own life.</aside>
+</section>
+
+<section id="sex">
+<div class="head">
+<p class="eyebrow">Chapter 4 · TOB 66:4</p>
+<h2>Will there be sex in heaven?</h2>
+</div>
+<div class="row">
+<div class="card hi"><p class="eyebrow">Yes, if sex means who we are</p><p class="t">Male and female</p><p class="b">Sex is first a matter of being, not doing; we rise as men and women.</p></div>
+<div class="card tl"><p class="eyebrow">No, if it means what we do</p><p class="t">A greater union</p><p class="b">Earthly union gives way to one “eye has not seen” (1 Cor 2:9).</p></div>
+</div>
+<p class="note">West's answer turns on a distinction from Chapter 2: sexuality is first an identity, the body's “spousal meaning”, and only then an act.</p>
+<p class="footer">West, Theology of the Body for Beginners · Chapter 4 · pp. 60–72</p>
+<aside>The question is a favourite of West's audiences. John Paul II says the risen keep their masculinity and femininity, because the body is not discarded. What ends is the earthly form of union, not because it was bad, but because something infinitely greater takes its place.</aside>
+</section>
+
+<section id="lamb">
+<div class="head">
+<p class="eyebrow">Chapter 4 · Revelation 19:7</p>
+<h2>The ultimate marriage</h2>
+</div>
+<div class="row center">
+<div class="node">Eden: a wedding</div><div class="arrow"></div>
+<div class="node">Marriage: the sign</div><div class="arrow"></div>
+<div class="node hi">The Lamb: the reality</div>
+</div>
+<div class="row">
+<div class="card"><p class="eyebrow">Dennis Kinlaw</p><p class="t">History ends in a royal wedding</p><p class="b">The Father gives a bride to his Son (Eph 5:31-32).</p></div>
+<div class="card hi"><p class="eyebrow">West's point</p><p class="t">No sign at the destination</p><p class="b">Once you arrive, the signpost is no longer needed. Marriage is an icon, not the be-all (TOB 69:4).</p></div>
+</div>
+<p class="footer">West, Theology of the Body for Beginners · Chapter 4 · pp. 60–72</p>
+<aside>"Not given in marriage" is, for West, not a demotion of marriage but its crowning. Earthly marriage is the primordial sacrament pointing to Christ and the Church, and in heaven the reality replaces the sign. Spouses who say yes to God will still share a communion that fulfils all that was good in their family life.</aside>
+</section>
+
+<section id="icons">
+<div class="head">
+<p class="eyebrow">Chapter 4 · icons and idols</p>
+<h2>Desire gone berserk</h2>
+</div>
+<div class="row center grow">
+<div class="col grow">
+<p class="lead">Lose sight of heaven and the icon becomes an idol: sex is asked to be our ultimate fulfilment. West reads the culture's obsession as “the desire for heaven gone berserk”.</p>
+<div class="steps">
+<div class="step"><p class="n">Desire</p><p class="b">The ache we cannot switch off.</p></div>
+<div class="step"><p class="n">Design</p><p class="b">Embraced, it shows what we are built for.</p></div>
+<div class="step"><p class="n">Destiny</p><p class="b">It points to where we are going.</p></div>
+</div>
+</div>
+<div class="card hi" style="flex:0 0 480px"><p class="eyebrow">Two words</p><p class="t">Aim and miss</p><p class="b"><em>Sin</em> is an archer's word, “missing the mark”. <em>Destiny</em> means “to aim at”.</p></div>
+</div>
+<p class="footer">West, Theology of the Body for Beginners · Chapter 4 · pp. 60–72</p>
+<aside>West's "three Ds" come from his book Fill These Hearts. The idea is that desire is not the enemy: followed honestly, it leads to the design of the body and from there to the destiny it signals. Sin is aiming at the wrong target, not wanting too much.</aside>
+</section>
+
+<section id="rocket">
+<div class="head">
+<p class="eyebrow">Chapter 4 · eros as fuel</p>
+<h2>A rocket, not a bomb</h2>
+</div>
+<div class="row center" style="gap:64px">
+<figure><svg class="glyph" style="width:460px;height:425px"><use href="#g-rocket"/></svg><figcaption>Our sketch of West's image</figcaption></figure>
+<div class="col grow">
+<p class="lead">Eros is rocket fuel meant to launch us toward the infinite. With the engines turned upside down, the same fuel drives us into the ground.</p>
+<p class="note">Even the best marriage does not satisfy the ache. West says his wife is not his ultimate fulfilment, and that hanging everything on another person crushes them.</p>
+<p class="note">There are no sacraments in heaven, because they are fulfilled, not abolished (CCC 671).</p>
+</div>
+</div>
+<p class="footer">West, Theology of the Body for Beginners · Chapter 4 · pp. 60–72</p>
+<aside>The diagram is our own sketch of an image West describes in words. Benedict XVI calls this the "pilgrimage" of eros, by which longing is freed to reach its true height. The power is the same either way; what matters is which way it is aimed.</aside>
+</section>
+
+<section id="vision">
+<div class="head">
+<p class="eyebrow">Chapter 4 · 1 Corinthians 13:12</p>
+<h2>Face to face</h2>
+</div>
+<table>
+<tr class="hd"><th></th><th>What it is like</th><th>Key text</th></tr>
+<tr><td>Original</td><td>Naked without shame, a “beatifying” freedom</td><td>TOB 16:3</td></tr>
+<tr class="band"><td>Historical</td><td>Seeing “in a mirror, dimly”, in hope</td><td>1 Cor 13:12</td></tr>
+<tr><td>Ultimate</td><td>Knowledge and love concentrated on God himself</td><td>TOB 68:4; CCC 1028</td></tr>
+</table>
+<p class="note">God became man so that we might become God (CCC 460): the very thing the serpent said God was withholding. Sin begins by grasping at what is freely given.</p>
+<p class="footer">West, Theology of the Body for Beginners · Chapter 4 · pp. 60–72</p>
+<aside>John Paul II stresses continuity across the three states of the human person. The happiness of the beginning was being "rooted in love"; the beatific vision is full participation in the life of the Trinity. West ties this back to the fall: we were always meant to share God's nature, as a gift rather than a theft.</aside>
+</section>
+
+<section id="spousal">
+<div class="head">
+<p class="eyebrow">Chapter 4 · TOB 67:5</p>
+<h2>The spousal meaning fulfilled</h2>
+</div>
+<div class="row">
+<div class="card"><p class="eyebrow">The Bridegroom gives</p><p class="t">“This is my body”</p><p class="b">Christ's self-gift in its fullest reality.</p></div>
+<div class="card"><p class="eyebrow">The bride answers</p><p class="t">A gift returned</p><p class="b">We give ourselves back in an eternal, life-giving embrace (CCC 1821).</p></div>
+<div class="card hi"><p class="eyebrow">Analogies limp</p><p class="t">Utterly new</p><p class="b">“A completely new experience”, yet not cut off from the original love (TOB 69:5-6).</p></div>
+</div>
+<p class="note">The imagery is nuptial, even erotic, as in the mystics. But God is not sexual, and the analogy shows only part of the truth.</p>
+<p class="footer">West, Theology of the Body for Beginners · Chapter 4 · pp. 60–72</p>
+<aside>John Paul II speaks of the "penetration and permeation of what is essentially human by what is essentially divine" (TOB 67:3), and of the "absolute and eternal spousal meaning of the glorified body" (TOB 75:1). West keeps the nuptial language while warning that every analogy has its limits.</aside>
+</section>
+
+<section id="saints">
+<div class="head">
+<p class="eyebrow">Chapter 4 · the communion of saints</p>
+<h2>One Bride, many members</h2>
+</div>
+<div class="row">
+<div class="card"><p class="eyebrow">Love of neighbour</p><p class="t">The human race united</p><p class="b">The unity willed from creation is completed (CCC 1045).</p></div>
+<div class="card"><p class="eyebrow">One body</p><p class="t">Many parts</p><p class="b">Masculine and feminine joined beyond earthly understanding (1 Cor 12:20).</p></div>
+<div class="card hi"><p class="eyebrow">The end</p><p class="t">God all in all</p><p class="b">Sexual union exists to prefigure this (Eph 1:23; CCC 1642).</p></div>
+</div>
+<p class="note">Because sex is meant to launch us heavenward, West says, the enemy attacks right there; curiosity left unanswered falls for the counterfeit.</p>
+<p class="footer">West, Theology of the Body for Beginners · Chapter 4 · pp. 60–72</p>
+<aside>Heaven fulfils both great commandments: love of God in the beatific vision and love of neighbour in the communion of saints. Benedict XVI describes eros as a foretaste of beatitude. West concludes that the stakes of sexual teaching are eternal, which is why the battle over it is so fierce.</aside>
+</section>
+
+<section id="mercy">
+<div class="head">
+<p class="eyebrow">Chapter 4 · rich in mercy</p>
+<h2>Mercy for the starved and the overfed</h2>
+</div>
+<div class="row">
+<div class="card tl"><p class="eyebrow">The repressed</p><p class="t">Awaken a holy eros</p><p class="b">Starvation wounds too; West prays for desire to come alive.</p></div>
+<div class="card tl"><p class="eyebrow">The indulgent</p><p class="t">Redirect desire</p><p class="b">Fast food wounds; West prays to turn from the finite to the infinite.</p></div>
+<div class="card hi"><p class="eyebrow"><em>Misericordia</em></p><p class="t">A heart for misery</p><p class="b">Mercy is a heart that gives itself to those in need.</p></div>
+</div>
+<p class="note">Pope Francis: “Lord, I have let myself be deceived …”, the prayer of anyone who wants to start again.</p>
+<p class="footer">West, Theology of the Body for Beginners · Chapter 4 · pp. 60–72</p>
+<aside>After describing the glory of the goal, West turns to those who feel far from it. Both the starvation diet of repression and the fast food of indulgence leave wounds. The answer is not shame but mercy, which the Latin word describes as a heart given to the miserable.</aside>
+</section>
+
+<section id="women">
+<div class="head">
+<p class="eyebrow">Chapter 4 · John 4 and 8</p>
+<h2>Two women, one Bridegroom</h2>
+</div>
+<div class="row">
+<div class="card"><p class="eyebrow">John 8:2-11</p><p class="t">Caught in adultery</p><p class="b">The one who could throw the stone came to save: “go, and do not sin again”.</p></div>
+<div class="card hi"><p class="eyebrow">John 4</p><p class="t">The seventh lover</p><p class="b">Five husbands and a sixth man; six is the imperfect number. Christ, the seventh, offers living water.</p></div>
+</div>
+<p class="note">Benedict XVI: being Christian is an encounter with a person. The road is “totally sustained by grace”, with painful purifications, toward the mystics' “nuptial union”.</p>
+<p class="footer">West, Theology of the Body for Beginners · Chapter 4 · pp. 60–72</p>
+<aside>West closes with two gospel scenes of women whose sexual history Christ knows completely. Neither is condemned; both are offered something better. His reading of the Samaritan woman's "seventh" partner is a traditional symbolic interpretation. Reflection questions ask where we see the body as a shell, what lies about the body and gender we have believed, and what wounds we carry.</aside>
+</section>
+
+<section id="sources" class="alt">
+<div class="head">
+<p class="eyebrow">Sources</p>
+<h2>Where this comes from</h2>
+</div>
+<p class="note">Christopher West, <em>Theology of the Body for Beginners: Rediscovering the Meaning of Life, Love, Sex and Gender</em>, St. John Paul II Edition (North Palm Beach, FL: Beacon Publishing, 2018). Chapter 4, pp. 60–72. West cites John Paul II, <em>Man and Woman He Created Them: A Theology of the Body</em> (TOB, by audience and paragraph), and the <em>Catechism of the Catholic Church</em> (CCC).</p>
+<p class="note">Unofficial study notes written in our own words, not affiliated with the author or publisher. Short quotations are the author's and are marked as such. Positions on contested questions are reported as the author's. Diagrams are our own schematics. The book is worth buying and reading in full.</p>
+<p class="small">Notes text © the deck author, CC BY-NC-SA 4.0. Quoted passages remain © their author.</p>
+<p class="footer">West, Theology of the Body for Beginners · sources</p>
+<aside>Page numbers are the print pages the Kindle edition reports.</aside>
+</section>
+
+<section id="next" class="dark">
+<div class="head">
+<p class="eyebrow">Where this leads</p>
+<h2>Next: celibacy for the kingdom</h2>
+</div>
+<div class="row">
+<div class="card"><p class="t">Carry forward</p><ul><li>Heaven is bodily</li><li>Marriage as sign, the Lamb as reality</li><li>Eros aimed at its true destiny</li></ul></div>
+<div class="card"><p class="t">Watch for in Chapter 5</p><ul><li>Celibacy as a sign of heaven now</li><li>Why it is not a rejection of sex</li><li>Two vocations, one spousal meaning</li></ul></div>
+</div>
+<p class="footer">Theology of the Body for Beginners · next: Chapter 5, Celibacy for the Kingdom (p. 73)</p>
+<aside>Chapter 5 asks what it means to anticipate the marriage of heaven in this life by forgoing earthly marriage, and why John Paul II sees celibacy and marriage as complementary.</aside>
+</section>
+
+</div>
+
+<div class="nav l" title="Previous (←)"></div>
+<div class="nav r" title="Next (→)"></div>
+<div class="hud">
+  <button id="b-prev" title="Previous (←)">‹</button>
+  <span id="counter"></span>
+  <button id="b-next" title="Next (→)">›</button>
+  <button id="b-notes" title="Speaker notes (N)">notes</button>
+  <button id="b-list" title="Slide list (?)">slides</button>
+  <button id="b-full" title="Fullscreen (F)">⛶</button>
+  <span class="decknav"><a class="home" href="ch03-redemption-of-the-body.html" title="Previous: The Redemption of the Body">‹ Ch 3</a><a class="home" href="index.html" title="This book's decks">index</a></span>
+</div>
+<div class="panel" id="notes"></div>
+<div class="list" id="list">
+  <h3>The Resurrection of the Body</h3>
+  <ol id="outline"></ol>
+  <p class="keys"><kbd>→</kbd> <kbd>space</kbd> next · <kbd>←</kbd> previous · <kbd>Home</kbd>/<kbd>End</kbd> · <kbd>N</kbd> notes · <kbd>?</kbd> this list · <kbd>F</kbd> fullscreen · <kbd>Esc</kbd> close. Link to a slide with <kbd>#N</kbd> in the URL.</p>
+</div>
+
+<script>
+(function () {
+  const stage = document.querySelector('.stage');
+  const slides = [...stage.querySelectorAll(':scope > section')];
+  const n = slides.length;
+  let cur = -1;
+  const esc = t => t.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+
+  function fit() {
+    const k = Math.min(innerWidth / 1920, innerHeight / 1080);
+    stage.style.transform = `translate(${-960 * k}px, ${-540 * k}px) scale(${k})`;
+  }
+  addEventListener('resize', fit); fit();
+
+  // outline from each slide's h1/h2 (or .statement)
+  const outline = document.getElementById('outline');
+  outline.innerHTML = slides.map((s, i) => {
+    const h = s.querySelector('h1, h2') || s.querySelector('.statement');
+    return `<li><a href="#${i + 1}">${esc((h ? h.textContent : '(untitled)').replace(/\s+/g, ' ').trim())}</a></li>`;
+  }).join('');
+
+  const counter = document.getElementById('counter');
+  const notes = document.getElementById('notes');
+  const list = document.getElementById('list');
+  function show(i, push = true) {
+    i = Math.max(0, Math.min(n - 1, i));
+    if (i === cur) return;
+    if (cur >= 0) slides[cur].classList.remove('active');
+    cur = i;
+    slides[cur].classList.add('active');
+    counter.textContent = `${cur + 1} / ${n}`;
+    const a = slides[cur].querySelector(':scope > aside');
+    notes.innerHTML = '<h4>SPEAKER NOTES</h4>' + (a ? esc(a.textContent) : '<i>No notes for this slide.</i>');
+    list.querySelectorAll('li').forEach((li, k) => li.classList.toggle('cur', k === cur));
+    if (push) history.replaceState(null, '', '#' + (cur + 1));
+  }
+  function fromHash() { const m = location.hash.match(/\d+/); show(m ? +m[0] - 1 : 0, false); }
+  addEventListener('hashchange', fromHash);
+
+  const toggle = el => el.classList.toggle('open');
+  addEventListener('keydown', e => {
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    switch (e.key) {
+      case 'ArrowRight': case 'ArrowDown': case 'PageDown': case ' ': case 'j': case 'l': show(cur + 1); break;
+      case 'ArrowLeft': case 'ArrowUp': case 'PageUp': case 'Backspace': case 'k': case 'h': show(cur - 1); break;
+      case 'Home': show(0); break;
+      case 'End': show(n - 1); break;
+      case 'n': case 'N': toggle(notes); break;
+      case '?': case 'o': case 'O': toggle(list); break;
+      case 'f': case 'F': document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); break;
+      case 'Escape': notes.classList.remove('open'); list.classList.remove('open'); break;
+      default: return;
+    }
+    e.preventDefault();
+  });
+  document.querySelector('.nav.l').onclick = () => show(cur - 1);
+  document.querySelector('.nav.r').onclick = () => show(cur + 1);
+  document.getElementById('b-prev').onclick = () => show(cur - 1);
+  document.getElementById('b-next').onclick = () => show(cur + 1);
+  document.getElementById('b-notes').onclick = () => toggle(notes);
+  document.getElementById('b-list').onclick = () => toggle(list);
+  document.getElementById('b-full').onclick = () => document.documentElement.requestFullscreen();
+  list.addEventListener('click', e => { if (e.target.tagName === 'A') list.classList.remove('open'); });
+  let tx = null;
+  addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, { passive: true });
+  addEventListener('touchend', e => { if (tx === null) return; const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 50) show(cur + (dx < 0 ? 1 : -1)); tx = null; });
+
+  fromHash();
+})();
+</script>
+</body>
+</html>
