@@ -16,8 +16,9 @@ fragment such as `#5` opens that slide directly.
 | I · Admonitions Profitable for the Spiritual Life | 1–25 | [Open deck](book1-spiritual-life.html) |
 | II · Admonitions Concerning the Inner Life | 1–12 | [Open deck](book2-inner-life.html) |
 | III · On Inward Consolation | 1–59 | [Open deck](book3-inward-consolation.html) |
+| IV · Of the Sacrament of the Altar | 1–18 | [Open deck](book4-sacrament-altar.html) |
 
 The [contents map](toc.md) lists all four books from the edition and every
-chapter of Books I–III with its deck slide reference. The
-[reading notes](notes.md) summarize Books I–III chapter by chapter in our own
-words. Book IV (*Of the Sacrament of the Altar*) follows in the final deck.
+chapter of Books I–IV with its deck slide reference. The
+[reading notes](notes.md) summarize all four books chapter by chapter in our own
+words.

@@ -1,0 +1,790 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Of the Sacrament of the Altar</title>
+<!-- The Imitation of Christ · study deck. Self-contained: one file, no build step. Fonts load from
+     Google Fonts when online and fall back to system fonts offline. -->
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600&amp;family=IBM+Plex+Sans:wght@400;600&amp;display=swap">
+<style>
+/* ===== THEME: didache (templates/themes/didache.css; scripts/sync_viewer.py copies it) ===== */
+/* Ruled style: thin rules under the header and over the footer, square cards with a left edge, display-face card titles.
+   A theme opts in with a "style: ruled" comment; its own rules come after these and win. */
+.stage .head { padding-bottom: 26px; border-bottom: 2px solid var(--line); }
+.stage .dark .head { border-color: var(--line-on-dark); }
+.stage .card { border-width: 0 0 0 5px; border-radius: 0; }
+.stage .card .t { font: 600 40px/1.12 var(--display); }
+.stage .card .b, .stage .step .b { font-size: 30px; }
+.stage .steps { gap: 28px; }
+.stage .step .n { width: 170px; font-size: 38px; white-space: nowrap; }
+.stage .step .b strong { color: var(--navy); }
+.stage .dark .step .b strong { color: var(--paper); }
+.stage th, .stage td { font-size: 30px; padding: 18px 22px; }
+.stage .footer { padding-top: 14px; border-top: 1px solid var(--line); }
+.stage .dark .footer { border-color: var(--line-on-dark); }
+/* cover with a seal beside the title; content slides centred on the stage; a closing question; a folio number */
+.stage .spread { display: flex; flex: 1; align-items: center; gap: 90px; }
+.stage .spread > .col { flex: 1; gap: 36px; }
+.stage .spread h1 { font-size: 108px; line-height: 1.02; }
+.stage .spread .lead { max-width: 1000px; }
+.stage .seal { width: 510px; height: 510px; color: var(--accent); flex: none; }
+.stage .content { display: flex; flex-direction: column; justify-content: center; flex: 1; gap: 48px; }
+.stage .question { border-left: 5px solid var(--accent); padding-left: 34px; max-width: 1540px; font: 500 45px/1.2 var(--display); color: var(--navy); }
+.stage .dark .question { color: var(--paper); }
+.stage .folio { color: var(--accent); font: 600 36px/1 var(--display); }
+/* fonts: https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600&family=IBM+Plex+Sans:wght@400;600&display=swap */
+/* Didache · olive ink, terracotta and gold */
+:root {
+  --display: 'EB Garamond', Georgia, 'Liberation Serif', serif;
+  --body: 'IBM Plex Sans', Arial, sans-serif;
+  --paper: #F8F3E7; --paper-alt: #EFEADB; --card: #FFFDF6; --line: #D2CAB6;
+  --navy: #153C37; --ink: #193631; --ink-soft: #354944; --muted: #576862;
+  --accent: #9A4126; --accent-soft: #F8E5D3; --accent-2: #3E675D; --accent-2-soft: #DFE9DC;
+  --ink-on-dark: #F0ECDC; --muted-on-dark: #BBD1C3; --card-on-dark: #204A42; --line-on-dark: #547369;
+  --chart-1: #9A4126; --chart-2: #3E675D;
+  --chrome-bg: #0C2421; --chrome-fg: #D6E0DA; --chrome-line: #526B62; --chrome-kbd: #193631; --chrome-overlay: rgba(12,36,33,.98);
+  --accent-on-dark: #ECC076;
+}
+/* style: ruled */
+.stage .dark .eyebrow { color: var(--accent-on-dark); }
+.stage .head { padding-bottom: 30px; gap: 18px; }
+.stage .card { padding: 38px 36px; gap: 22px; }
+.stage .card .t { font-size: 44px; line-height: 1.1; }
+.stage .card .b, .stage .step .b { font-size: 32px; }
+.stage .steps { gap: 26px; }
+.stage .step .n { width: 155px; }
+.stage th, .stage td { font-size: 31px; padding: 20px 24px; }
+.stage td:first-child { font-weight: 600; width: 23%; }
+.stage .footer { padding-top: 16px; }
+.stage .footer span:last-child { float: right; letter-spacing: 3px; font-size: 21px; }
+
+/* ===== SLIDE CONTENT (1920x1080 stage, px units are stage pixels) ===== */
+* { margin: 0; box-sizing: border-box; }
+body { font-family: var(--body); color: var(--ink); background: var(--chrome-bg); }
+.stage > section { width: 1920px; height: 1080px; overflow: hidden; position: relative; isolation: isolate;
+  padding: 128px 128px 160px; background: var(--paper); display: none; flex-direction: column; gap: 32px; }
+.stage > section.active { display: flex; animation: fadein .35s ease-out both; }
+@keyframes fadein { from { opacity: 0; } }
+.stage > section > aside { display: none; }
+section.alt { background: var(--paper-alt); }
+section.dark { background: var(--navy); }
+.dark { --accent: var(--accent-on-dark); }
+p, li, h1, h2, h3, td, th { overflow-wrap: break-word; text-wrap: pretty; }
+
+h1 { font-family: var(--display); font-size: 120px; font-weight: 600; line-height: 1.05; color: var(--navy); }
+h2 { font-family: var(--display); font-size: 64px; font-weight: 600; line-height: 1.1; color: var(--navy); }
+h3 { font-family: var(--display); font-size: 36px; font-weight: 600; line-height: 1.2; color: var(--navy); }
+p { font-size: 32px; line-height: 1.4; color: var(--ink-soft); }
+ul, ol { font-size: 28px; line-height: 1.4; color: var(--ink-soft); padding-left: 36px; }
+.dark h1, .dark h2, .dark h3, .dark .statement, .dark .quote, .dark .eq { color: var(--paper); }
+.dark p, .dark ul, .dark ol, .dark .lead { color: var(--ink-on-dark); }
+
+.head { display: flex; flex-direction: column; gap: 8px; }
+.eyebrow { font-size: 24px; font-weight: 600; letter-spacing: 3px; color: var(--accent); text-transform: uppercase; }
+.lead { font-size: 36px; line-height: 1.35; color: var(--ink); }
+.small { font-size: 24px; line-height: 1.35; color: var(--muted); }
+.dark .small { color: var(--muted-on-dark); }
+.note { font-size: 28px; line-height: 1.4; color: var(--ink-soft); }
+.statement { font-family: var(--display); font-size: 48px; line-height: 1.25; color: var(--navy); }
+.quote { font-family: var(--display); font-size: 40px; line-height: 1.3; color: var(--navy); border-left: 6px solid var(--accent); padding-left: 32px; }
+.accent { color: var(--accent); }
+.teal { color: var(--accent-2); }
+.grow { flex: 1; }
+
+.row { display: flex; gap: 32px; align-items: stretch; }
+.col { display: flex; flex-direction: column; gap: 24px; }
+.center { align-items: center; }
+
+.card { flex: 1; background: var(--card); border: 2px solid var(--line); border-radius: 16px; padding: 28px 32px; display: flex; flex-direction: column; gap: 14px; }
+.card .t { font-size: 30px; font-weight: 600; line-height: 1.25; color: var(--navy); }
+.card .b { font-size: 27px; line-height: 1.4; color: var(--ink-soft); }
+.card .sym { font-family: var(--display); font-size: 56px; line-height: 1.1; color: var(--navy); }
+.card.hi { border-color: var(--accent); background: var(--accent-soft); }
+.card.tl { border-color: var(--accent-2); background: var(--accent-2-soft); }
+.dark .card { background: var(--card-on-dark); border-color: var(--line-on-dark); }
+.dark .card .t, .dark .card .sym { color: var(--paper); }
+.dark .card .b { color: var(--ink-on-dark); }
+
+.node { background: var(--card); border: 2px solid var(--navy); border-radius: 16px; padding: 24px 32px; font-size: 30px; line-height: 1.3; font-weight: 600; color: var(--navy); text-align: center; }
+.node.hi { background: var(--navy); color: var(--paper); }
+.dark .node { background: var(--card-on-dark); border-color: var(--ink-on-dark); color: var(--paper); }
+.dark .node.hi { background: var(--accent); border-color: var(--accent); color: var(--navy); }
+.pill { font-size: 24px; font-weight: 600; line-height: 1.2; color: var(--paper); background: var(--accent-2); padding: 10px 24px; border-radius: 40px; }
+.pill.or { background: var(--accent); }
+.stage .dark .pill.or { color: var(--navy); }
+.arrow { align-self: center; flex: none; width: 64px; height: 32px; background: var(--accent);
+  clip-path: polygon(0 25%, 60% 25%, 60% 0, 100% 50%, 60% 100%, 60% 75%, 0 75%); }
+.varrow { align-self: center; flex: none; width: 32px; height: 56px; background: var(--accent);
+  clip-path: polygon(25% 0, 75% 0, 75% 60%, 100% 60%, 50% 100%, 0 60%, 25% 60%); }
+.plus { font-family: var(--display); font-size: 64px; line-height: 1; color: var(--accent); align-self: center; }
+
+.eq { font-family: var(--display); font-size: 40px; line-height: 1.3; color: var(--navy); text-align: center; }
+.eq.big { font-size: 52px; }
+.eq.left { text-align: left; }
+.eqbox { background: var(--card); border: 2px solid var(--line); border-radius: 16px; padding: 24px 32px; display: flex; flex-direction: column; gap: 10px; }
+.eqbox.hi { border-color: var(--accent); background: var(--accent-soft); }
+.eqbox .cap { font-size: 24px; line-height: 1.35; color: var(--muted); text-align: center; }
+.dark .eqbox { background: var(--card-on-dark); border-color: var(--line-on-dark); }
+.dark .eqbox .cap { color: var(--muted-on-dark); }
+
+table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 28px; line-height: 1.3; color: var(--ink); }
+th, td { padding: .35em .6em; text-align: left; border-bottom: 2px solid var(--line); }
+tr.hd { background: var(--navy); }
+tr.hd th { color: var(--paper); font-weight: 600; }
+tr.band { background: var(--paper-alt); }
+
+.steps { display: flex; flex-direction: column; gap: 16px; }
+.step { display: flex; gap: 24px; align-items: flex-start; }
+.step .n { font-family: var(--display); font-size: 44px; line-height: 1; color: var(--accent); width: 56px; flex: none; }
+.step .b { font-size: 28px; line-height: 1.4; color: var(--ink-soft); flex: 1; }
+.dark .step .b { color: var(--ink-on-dark); }
+
+/* glyphs: book diagrams redrawn as our own schematic <symbol>s, used with <use> */
+.glyph { display: block; width: 320px; height: 320px; color: var(--navy); flex: none; }
+.glyph.sm { width: 200px; height: 200px; }
+.dark .glyph { color: var(--paper); }
+figure { display: flex; flex-direction: column; gap: 12px; align-items: center; }
+figcaption { font-size: 24px; line-height: 1.35; color: var(--muted); text-align: center; max-width: 520px; }
+
+/* bar chart as painted divs (series colours must pass the dataviz validator: use --chart-1/--chart-2) */
+.chart { display: flex; align-items: flex-end; gap: 12px; height: 300px; border-bottom: 2px solid var(--line); }
+.chart .g { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; gap: 6px; height: 100%; }
+.chart .bar { width: 100%; background: var(--chart-1); border-radius: 4px 4px 0 0; }
+.chart .bar.or { background: var(--chart-2); }
+.chart .v { font-size: 24px; line-height: 1.1; color: var(--ink-soft); text-align: center; }
+.xl { display: flex; gap: 12px; }
+.xl p { flex: 1; font-size: 24px; line-height: 1.2; color: var(--muted); text-align: center; }
+.legend { display: flex; gap: 32px; align-items: center; }
+.legend .sw { width: 28px; height: 28px; border-radius: 6px; background: var(--chart-1); }
+.legend .sw.or { background: var(--chart-2); }
+.legend p { font-size: 24px; color: var(--ink-soft); }
+
+.footer { position: absolute; left: 128px; bottom: 64px; width: 1664px; font-size: 24px; color: var(--muted); }
+.dark .footer { color: var(--muted-on-dark); }
+
+/* ===== VIEWER CHROME ===== */
+html, body { height: 100%; }
+body { overflow: hidden; }
+.stage { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px;
+  transform-origin: 0 0; box-shadow: 0 8px 48px rgba(0,0,0,.45); }
+.hud { position: fixed; right: 20px; bottom: 14px; font: 14px/1.4 var(--body); color: var(--chrome-fg);
+  display: flex; gap: 16px; align-items: center; user-select: none; }
+.hud button { background: none; border: 1px solid var(--chrome-line); color: var(--chrome-fg); border-radius: 6px;
+  padding: 2px 10px; font: inherit; cursor: pointer; }
+.hud button:hover, .hud a:hover { color: var(--paper); border-color: var(--chrome-fg); }
+.hud .decknav { display: flex; gap: 8px; }
+.hud a { color: var(--chrome-fg); text-decoration: none; border: 1px solid var(--chrome-line); border-radius: 6px; padding: 2px 10px; }
+.nav { position: fixed; top: 0; bottom: 0; width: 20%; cursor: pointer; }
+.nav.l { left: 0; } .nav.r { right: 0; }
+.panel { position: fixed; left: 0; right: 0; bottom: 0; max-height: 40vh; overflow: auto; display: none;
+  background: var(--paper); color: var(--ink); border-top: 4px solid var(--accent); padding: 20px 32px 28px;
+  font: 18px/1.5 var(--body); }
+.panel.open { display: block; }
+.panel h4 { font: 600 13px/1 var(--body); letter-spacing: 2px; color: var(--accent); margin-bottom: 10px; }
+.list { position: fixed; inset: 0; background: var(--chrome-overlay); color: var(--paper); overflow: auto; display: none;
+  padding: 48px 64px; font: 18px/1.5 var(--body); }
+.list.open { display: block; }
+.list h3 { font: 600 28px/1.2 var(--display); color: var(--paper); margin-bottom: 20px; }
+.list ol { columns: 2; column-gap: 48px; padding-left: 28px; color: var(--paper); font-size: 18px; }
+.list li { margin-bottom: 6px; break-inside: avoid; }
+.list a { color: var(--paper); text-decoration: none; }
+.list a:hover, .list li.cur a { color: var(--accent); }
+.list li.cur a { font-weight: 600; }
+.list .keys { margin-top: 28px; color: var(--chrome-fg); font-size: 15px; }
+.list kbd { background: var(--chrome-kbd); border: 1px solid var(--chrome-line); border-radius: 4px; padding: 1px 6px; font: inherit; }
+.katex { font-size: 1.08em; }
+.eq .katex-display { margin: 0; text-align: inherit; }
+.eq .katex { font-size: 0.9em; }
+.eq .katex-display > .katex { text-align: inherit; }
+</style>
+<style id="viewer-extra">
+/* viewer chrome shared by every deck; scripts/sync_viewer.py copies this block from templates/deck.html */
+body .hud { background: var(--chrome-bg); padding: 5px 8px; border-radius: 8px; bottom: 7px; gap: 10px; }
+body .panel.open { bottom: 50px; }
+x-connector { display: block; position: absolute; left: 0; top: 0; width: 0; height: 0; border-style: solid; border-width: 2px; }
+svg.xc { position: absolute; left: 0; top: 0; width: 1px; height: 1px; overflow: visible; pointer-events: none; }
+@media (max-width: 640px) {
+  body .hud { right: 0; left: 0; justify-content: center; flex-wrap: wrap; gap: 5px; font-size: 12px; }
+  body .hud a, body .hud button { padding: 3px 6px; }
+  body .list { padding: 24px; }
+  body .list ol { columns: 1; }
+  body .panel.open { bottom: 78px; }
+}
+@media (prefers-reduced-motion: reduce) { body .stage > section.active { animation: none; } }
+</style>
+</head>
+<body>
+<!-- Glyph library: redraw the book's diagrams as simple schematics here (circles, lines, text).
+     Never trace the author's artwork. Delete this block if the deck has no diagrams. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="g-chalice" viewBox="0 0 240 240">
+    <circle cx="120" cy="120" r="108" fill="none" stroke="currentColor" stroke-width="3"/>
+    <circle cx="120" cy="64" r="24" fill="none" stroke="currentColor" stroke-width="4"/>
+    <line x1="120" y1="48" x2="120" y2="80" stroke="currentColor" stroke-width="3"/>
+    <line x1="104" y1="64" x2="136" y2="64" stroke="currentColor" stroke-width="3"/>
+    <path d="M74 102 L166 102 C164 138 144 156 120 156 C96 156 76 138 74 102 Z" fill="none" stroke="currentColor" stroke-width="4.5"/>
+    <line x1="120" y1="156" x2="120" y2="188" stroke="currentColor" stroke-width="4.5"/>
+    <line x1="88" y1="188" x2="152" y2="188" stroke="currentColor" stroke-width="4.5"/>
+  </symbol>
+  <symbol id="g-fountain" viewBox="0 0 240 220">
+    <circle cx="120" cy="48" r="10" fill="currentColor"/>
+    <path d="M120 58 Q88 70 72 114" fill="none" stroke="currentColor" stroke-width="3.5"/>
+    <path d="M120 58 Q152 70 168 114" fill="none" stroke="currentColor" stroke-width="3.5"/>
+    <line x1="120" y1="58" x2="120" y2="134" stroke="currentColor" stroke-width="4"/>
+    <path d="M52 134 C58 164 88 172 120 172 C152 172 182 164 188 134 Z" fill="none" stroke="currentColor" stroke-width="4.5"/>
+    <text x="120" y="204" text-anchor="middle" font-size="16" font-family="var(--body)" fill="currentColor">even a drop revives</text>
+  </symbol>
+  <symbol id="g-tables" viewBox="0 0 240 220">
+    <rect x="24" y="64" width="84" height="72" fill="none" stroke="currentColor" stroke-width="4"/>
+    <circle cx="66" cy="100" r="16" fill="none" stroke="currentColor" stroke-width="3.5"/>
+    <rect x="132" y="64" width="84" height="72" fill="none" stroke="currentColor" stroke-width="4"/>
+    <line x1="150" y1="86" x2="198" y2="86" stroke="currentColor" stroke-width="3"/>
+    <line x1="150" y1="100" x2="198" y2="100" stroke="currentColor" stroke-width="3"/>
+    <line x1="150" y1="114" x2="186" y2="114" stroke="currentColor" stroke-width="3"/>
+    <text x="66" y="164" text-anchor="middle" font-size="16" font-family="var(--body)" fill="currentColor">Altar · food</text>
+    <text x="174" y="164" text-anchor="middle" font-size="16" font-family="var(--body)" fill="currentColor">Scripture · light</text>
+    <text x="120" y="202" text-anchor="middle" font-size="16" font-family="var(--body)" fill="currentColor">two tables of the Church</text>
+  </symbol>
+  <symbol id="g-faith" viewBox="0 0 240 220">
+    <circle cx="120" cy="48" r="24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-dasharray="5 5"/>
+    <circle cx="120" cy="48" r="7" fill="currentColor"/>
+    <line x1="120" y1="80" x2="120" y2="158" stroke="currentColor" stroke-width="4.5"/>
+    <polygon points="120,76 110,94 130,94" fill="currentColor"/>
+    <line x1="72" y1="120" x2="168" y2="120" stroke="currentColor" stroke-width="3.5"/>
+    <text x="120" y="182" text-anchor="middle" font-size="16" font-family="var(--body)" fill="currentColor">reason follows faith</text>
+    <text x="120" y="206" text-anchor="middle" font-size="16" font-family="var(--body)" fill="currentColor">before mystery</text>
+  </symbol>
+</svg>
+
+<div class="stage">
+
+<section id="cover" class="dark">
+<div class="spread">
+  <svg class="seal" aria-hidden="true"><use href="#g-chalice"/></svg>
+  <div class="col">
+    <p class="eyebrow">The Imitation of Christ · Book IV</p>
+    <h1>Of the Sacrament of the Altar</h1>
+    <p class="lead">Eighteen chapters bringing the entire treatise to Holy Communion—reverence, self-examination, total self-offering, the two tables of Altar and Scripture, and humble faith.</p>
+    <div style="margin-top:16px">
+      <p class="statement" style="max-width:980px">“Come unto Me, all ye that labour and are heavy laden, and I will refresh you.”</p>
+      <p class="small" style="margin-top:10px">Book IV, Exhortation · citing Matthew 11:28</p>
+    </div>
+  </div>
+</div>
+<p class="footer"><span>Thomas à Kempis · Book IV (ch. 1–18)</span><span>GUTENBERG #1653</span></p>
+<aside>Book IV is the culmination of The Imitation of Christ. Like Book III, it alternates between The Voice of the Disciple and The Voice of the Beloved, focusing all prior themes—humility, detachment, the Cross, and love—around the Eucharist.</aside>
+</section>
+
+<section id="roadmap">
+<div class="head">
+  <p class="eyebrow">The plan of Book IV</p>
+  <h2>Four movements around the altar</h2>
+</div>
+<div class="content" style="gap:34px">
+  <div class="row" style="gap:24px">
+    <div class="card"><p class="eyebrow">Ch. 1–4</p><p class="t">Invitation &amp; awe</p><p class="b">Christ’s call, divine condescension, frequent Communion, and the fountain of grace.</p></div>
+    <div class="card tl"><p class="eyebrow">Ch. 5–9</p><p class="t">Audit &amp; offering</p><p class="b">Priestly dignity, examining conscience, total self-oblation, and praying for all.</p></div>
+    <div class="card"><p class="eyebrow">Ch. 10–12</p><p class="t">Perseverance</p><p class="b">Resisting delay and scruples, the two tables of Altar and Word, and watchfulness.</p></div>
+    <div class="card hi"><p class="eyebrow">Ch. 13–18</p><p class="t">Union &amp; faith</p><p class="b">Yearning for Christ, empty vessels, Mary’s fiat, and submitting reason to faith.</p></div>
+  </div>
+  <p class="question" style="font-size:40px">Books I–III prepared the heart; Book IV invites the pilgrim to the table itself.</p>
+</div>
+<p class="footer"><span>The Imitation of Christ · Book IV overview</span><span>CH. 1–18</span></p>
+<aside>Notice the symmetry of the whole treatise: Book I clears outer habits, Book II prepares the inner room, Book III trains the soul in dialogue with Christ, and Book IV unites the soul to Christ in the Sacrament.</aside>
+</section>
+
+<section id="ch01-02">
+<div class="head">
+  <p class="eyebrow">Exhortation &amp; Chapters I–II · Reverence and condescension</p>
+  <h2>The sick come to the Healer; the Lord stoops to the poor</h2>
+</div>
+<div class="content" style="gap:32px">
+  <div class="row">
+    <div class="card">
+      <p class="eyebrow">Ch. 1 · Old Covenant vs. our half-hour</p>
+      <p class="t">Do not let familiarity dull awe</p>
+      <p class="b">Noah laboured a hundred years on the ark, Solomon seven years on the temple, and David danced before the Ark—yet we barely spend half an hour preparing to receive the Lord of the Angels.</p>
+    </div>
+    <div class="card hi">
+      <p class="eyebrow">Ch. 2 · Pure mercy</p>
+      <p class="t">Not for our merits</p>
+      <p class="b">We approach as the sick to the Healer, the hungry to the Fountain of life, the creature to the Creator (John 6:51). Christ stoops to sinners out of sheer charity.</p>
+    </div>
+  </div>
+  <p class="note"><strong>Keep it fresh (ch. 2 §6):</strong> Approach every Communion as if on this very day Christ were first becoming man or hanging on the Cross for our salvation.</p>
+</div>
+<p class="footer"><span>Book IV, Exhortation &amp; ch. 1–2 · Mt 11:28; John 6:51; 1 Cor 1:30</span><span>CH. 1–2</span></p>
+<aside>Thomas remarks sharply in ch. 1 §9–13: people travel far out of curiosity to visit shrines of saints, yet grow careless because the Sacrament is celebrated in many places every day. Familiarity is the quiet enemy of reverence.</aside>
+</section>
+
+<section id="ch03-04" class="alt">
+<div class="head">
+  <p class="eyebrow">Chapters III–IV · Frequent Communion and its fruit</p>
+  <h2>Medicine for the weak, not a prize for the perfect</h2>
+</div>
+<div class="content">
+  <div class="row center" style="gap:56px">
+    <div class="col grow" style="gap:20px">
+      <div class="card" style="padding:28px 34px;gap:14px">
+        <p class="eyebrow">Ch. 3 · Lest we faint by the way</p>
+        <p class="t">Why frequent Communion matters</p>
+        <p class="b">Because human hearts slide backward quickly (Gen 8:21), Christ will not send us away fasting lest we faint (Mt 15:32). Waiting for perfection misses the point of medicine.</p>
+      </div>
+      <div class="card tl" style="padding:28px 34px;gap:14px">
+        <p class="eyebrow">Ch. 4 · Fountain and fire</p>
+        <p class="t">Even a single drop or spark</p>
+        <p class="b">Standing near a great fire warms a cold heart. Even if we cannot burn like Seraphim, setting our lips to the conduit keeps the soul from drying up.</p>
+      </div>
+    </div>
+    <figure>
+      <svg class="glyph"><use href="#g-fountain"/></svg>
+      <figcaption>An overflowing fountain and a fire that never goes out.</figcaption>
+    </figure>
+  </div>
+</div>
+<p class="footer"><span>Book IV, ch. 3–4 · Mt 15:32; Gen 8:21; Ps 68:10</span><span>CH. 3–4</span></p>
+<aside>Chapters 3 and 4 directly answer the fear of unworthiness. Notice how pastoral Thomas is: if you feel cold and lukewarm when you communicate regularly, imagine how much colder you would grow without this remedy.</aside>
+</section>
+
+<section id="ch05-06">
+<div class="head">
+  <p class="eyebrow">Chapters V–VI · Dignity and the disciple’s dilemma</p>
+  <h2>Stay away and lose life; come unworthily and fear</h2>
+</div>
+<div class="content" style="gap:32px">
+  <div class="row">
+    <div class="card">
+      <p class="eyebrow">Ch. 5 · The priestly office</p>
+      <p class="t">Minister of an invisible Author</p>
+      <p class="b">Even angelic purity would not merit this mystery. Ordained priests serve as God’s instruments while God remains the principal Author—bound to stricter holiness, remembering the Passion, and praying for living and dead.</p>
+    </div>
+    <div class="card hi">
+      <p class="eyebrow">Ch. 6 · The trembling question</p>
+      <p class="t">“What then shall I do, O my God?”</p>
+      <p class="b">Measuring God’s dignity against our own frailty leaves us torn: staying away flees from life, while presuming unworthily invites displeasure. The disciple asks for a short, practical rule of preparation.</p>
+    </div>
+  </div>
+  <p class="note">Chapters 7 through 12 give Christ’s direct answer: honest examination, total self-offering, perseverance against scruples, and quiet watchfulness.</p>
+</div>
+<p class="footer"><span>Book IV, ch. 5–6 · dignity of the altar &amp; preparation inquiry</span><span>CH. 5–6</span></p>
+<aside>Chapter 5 reflects Thomas's own life as an Augustinian canon and priest, reminding clergy that ordination tightens discipline rather than lightening it. Chapter 6 voices the tension every sincere communicant feels.</aside>
+</section>
+
+<section id="ch07" class="alt">
+<div class="head">
+  <p class="eyebrow">Chapter VII · Examination of conscience</p>
+  <h2>A candid mirror of our daily double standard</h2>
+</div>
+<div class="content" style="gap:28px">
+  <table>
+    <tr class="hd"><th style="padding:14px 20px;font-size:27px;width:50%">Where we rush (§2)</th><th style="padding:14px 20px;font-size:27px">Where we lag (§2)</th></tr>
+    <tr><td style="padding:14px 20px;font-size:27px">Prone to ease, laughter, and indulgence</td><td style="padding:14px 20px;font-size:27px">Dull to zeal, weeping, and contrition</td></tr>
+    <tr class="band"><td style="padding:14px 20px;font-size:27px">Curious for novelties and eager for tales</td><td style="padding:14px 20px;font-size:27px">Loth to embrace humble things; sleepy in prayer</td></tr>
+    <tr><td style="padding:14px 20px;font-size:27px">Quick to speak, judge, and reprove severely</td><td style="padding:14px 20px;font-size:27px">Reluctant to keep silence; seldom collected</td></tr>
+    <tr class="band"><td style="padding:14px 20px;font-size:27px">Making many brave resolutions</td><td style="padding:14px 20px;font-size:27px">Bringing them to little effect in adversity</td></tr>
+  </table>
+  <p class="note" style="font-size:28px"><strong>Mercy meets repentance (§3):</strong> Confess with contrition, resolve firmly to amend, and offer yourself on the altar of your heart—God has no pleasure in the death of a sinner (Ezek 18:22–23).</p>
+</div>
+<p class="footer"><span>Book IV, ch. 7 · §§1–3 · citing Ezekiel 18:22–23</span><span>CH. 7</span></p>
+<aside>Chapter 7 §2 is one of the sharpest examinations of conscience in devotional literature—a rapid-fire list of twenty paired contrasts that reads as fresh today as in the fifteenth century.</aside>
+</section>
+
+<section id="ch08-09">
+<div class="head">
+  <p class="eyebrow">Chapters VIII–IX · Oblation and universal intercession</p>
+  <h2>Christ asks not for our gifts, but for ourselves</h2>
+</div>
+<div class="content" style="gap:30px">
+  <p class="quote" style="max-width:1460px">“Whatsoever thou givest besides thyself, I nothing care for, for I ask not thy gift, but thee.”</p>
+  <p class="small">Book IV, ch. 8, §1 · citing Luke 14:33 (“Except a man forsake all, he cannot be My disciple”)</p>
+  <div class="row">
+    <div class="card hi">
+      <p class="eyebrow">Ch. 8 · Mutual offering</p>
+      <p class="t">Nothing held back</p>
+      <p class="b">Christ offered himself naked with outstretched hands on the Cross. Partial offerings leave union incomplete; freewill self-surrender must go before every good work.</p>
+    </div>
+    <div class="card tl">
+      <p class="eyebrow">Ch. 9 · Praying for all</p>
+      <p class="t">Including those who hurt us</p>
+      <p class="b">Offer past sins to be burned in charity, imperfect goodness to be mended, family and friends—and <em>especially</em> those who injured or spoke evil of you, and anyone you have hurt (1 Chr 29:11, 17).</p>
+    </div>
+  </div>
+</div>
+<p class="footer"><span>Book IV, ch. 8–9 · Luke 14:33; 1 Chr 29:11, 17</span><span>CH. 8–9</span></p>
+<aside>Notice how ch. 9 §6 turns the Eucharist outward into reconciliation: before receiving Christ, explicitly lift up both those who wronged you and those you have burdened or scandalized.</aside>
+</section>
+
+<section id="ch10">
+<div class="head">
+  <p class="eyebrow">Chapter X · Perseverance against delay</p>
+  <h2>Do not lightly omit Holy Communion</h2>
+</div>
+<div class="content" style="gap:24px">
+  <div class="steps" style="gap:20px">
+    <div class="step"><span class="n">§1–2</span><p class="b"><strong>Expect resistance.</strong> Satan stirs up extra distractions and fears right when you prepare for Communion (as in Job). Laugh his delusions to scorn and do not stay away.</p></div>
+    <div class="step"><span class="n">§3–4</span><p class="b"><strong>Drop scruples and delay.</strong> Putting off confession and Communion breeds torpor; tomorrow brings bigger excuses. Spit out the poison quickly and take the remedy.</p></div>
+    <div class="step"><span class="n">§5–6</span><p class="b"><strong>Spiritual communion.</strong> When legitimately hindered, keep a pure intention—any devout soul can draw near in spiritual communion every hour by recalling Christ’s Incarnation and Passion.</p></div>
+    <div class="step"><span class="n">§7</span><p class="b"><strong>Keep good custom.</strong> Neither rush nor drag out the liturgy; follow the wholesome custom of your community for the profit of others rather than private eccentricity.</p></div>
+  </div>
+</div>
+<p class="footer"><span>Book IV, ch. 10 · §§1–7 · perseverance &amp; spiritual communion</span><span>CH. 10</span></p>
+<aside>Chapter 10 is full of psychological wisdom: scrupulosity and perfectionist anxiety are just as effective at keeping people from grace as open carelessness. Notice also the clear teaching on spiritual communion in §6.</aside>
+</section>
+
+<section id="ch11" class="alt">
+<div class="head">
+  <p class="eyebrow">Chapter XI · The two tables of the Church</p>
+  <h2>Exiles need two things: food and light</h2>
+</div>
+<div class="content">
+  <div class="row center" style="gap:56px">
+    <div class="col grow" style="gap:20px">
+      <div class="card hi" style="padding:28px 34px;gap:14px">
+        <p class="eyebrow">Table 1 · The Sacred Altar</p>
+        <p class="t">Bread of life for the journey</p>
+        <p class="b">Christ hides his blinding splendour under bread and wine out of mercy for our weakness, feeding us until sacraments cease in face-to-face glory (2 Cor 3:18).</p>
+      </div>
+      <div class="card tl" style="padding:28px 34px;gap:14px">
+        <p class="eyebrow">Table 2 · The Divine Law</p>
+        <p class="t">A lantern to our feet</p>
+        <p class="b">Holy Scripture gives doctrine, comfort, and a mirror of life, guiding us steadily toward what lies within the veil (Ps 119:105; Lev 19:2).</p>
+      </div>
+    </div>
+    <figure>
+      <svg class="glyph"><use href="#g-tables"/></svg>
+      <figcaption>Altar and Scripture sustain the soul until eternity dawns.</figcaption>
+    </figure>
+  </div>
+</div>
+<p class="footer"><span>Book IV, ch. 11 · §§1–8 · Ps 119:105; 2 Cor 3:18</span><span>CH. 11</span></p>
+<aside>A classic medieval image (echoed centuries later in Vatican II's Dei Verbum): the Church sets two tables—Eucharist and Scripture—as food and light for pilgrims walking by faith before sight.</aside>
+</section>
+
+<section id="ch12">
+<div class="head">
+  <p class="eyebrow">Chapter XII · Diligent preparation</p>
+  <h2>Guard the quiet after Communion as closely as before</h2>
+</div>
+<div class="content" style="gap:34px">
+  <div class="row center" style="gap:14px">
+    <div class="node" style="flex:1">Purge the<br>old leaven</div>
+    <div class="arrow" style="width:36px"></div>
+    <div class="node" style="flex:1">Come as a<br>beggar</div>
+    <div class="arrow" style="width:36px"></div>
+    <div class="node" style="flex:1">Knock even<br>when dry</div>
+    <div class="arrow" style="width:36px"></div>
+    <div class="node" style="flex:1">Receive the<br>Beloved</div>
+    <div class="arrow" style="width:36px"></div>
+    <div class="node hi" style="flex:1">Keep quiet<br>afterwards</div>
+  </div>
+  <div class="row">
+    <div class="card">
+      <p class="eyebrow">§§1–3 · Grace supplies the lack</p>
+      <p class="t">Even a year cannot earn it</p>
+      <p class="b">Prepare the upper room diligently (Mk 14:14–15; 1 Cor 5:7), yet rely on mercy alone. You come not to sanctify Christ, but to be sanctified by him.</p>
+    </div>
+    <div class="card hi">
+      <p class="eyebrow">§4 · The neglected half</p>
+      <p class="t">Watchfulness afterwards</p>
+      <p class="b">Rushing straight from the altar into chatter and outward distractions wastes grace. Good watchfulness afterwards becomes the best preparation for next time.</p>
+    </div>
+  </div>
+</div>
+<p class="footer"><span>Book IV, ch. 12 · §§1–4 · Mk 14:14–15; 1 Cor 5:7; Ps 102:7</span><span>CH. 12</span></p>
+<aside>Chapter 12 §4 makes an unforgettable practical point: we often focus all our effort on preparing before Communion and forget the quiet gratitude afterwards—yet how we guard the aftermath shapes our readiness for the next grace.</aside>
+</section>
+
+<section id="ch13-14">
+<div class="head">
+  <p class="eyebrow">Chapters XIII–XIV · Union and honest longing</p>
+  <h2>If you lack fiery feeling, offer the desire for desire</h2>
+</div>
+<div class="content" style="gap:32px">
+  <div class="row">
+    <div class="card tl">
+      <p class="eyebrow">Ch. 13 · Mutual abiding</p>
+      <p class="t">“Thou in me, and I in Thee”</p>
+      <p class="b">The soul longs to speak alone with Christ as friend feasting with friend (John 15:4; Deut 4:7). Christ’s answer is simple: “If thou wilt be with Me, I will be with thee.”</p>
+    </div>
+    <div class="card">
+      <p class="eyebrow">Ch. 14 · Comparing coldness</p>
+      <p class="t">Burning hearts on the road</p>
+      <p class="b">Recalling fervent souls who know Christ in the breaking of bread with burning hearts (Luke 24:32) makes us blush at our own dryness—yet God’s mercy welcomes even a tiny spark.</p>
+    </div>
+  </div>
+  <p class="question" style="font-size:38px">“Although I burn not with desire so vehement as theirs… yet, through Thy grace, I have a desire after that greatly inflamed desire.”</p>
+  <p class="small">Book IV, ch. 14, §3 · A lifeline for anyone praying through dryness.</p>
+</div>
+<p class="footer"><span>Book IV, ch. 13–14 · John 15:4; Luke 24:32</span><span>CH. 13–14</span></p>
+<aside>Chapter 14 §3 is one of the most comforting sentences in the entire book: you do not need to fake intense emotion. Having a sincere desire for greater desire is already the work of grace.</aside>
+</section>
+
+<section id="ch15-16" class="alt">
+<div class="head">
+  <p class="eyebrow">Chapters XV–XVI · Humility, empty vessels, and poverty</p>
+  <h2>Where God finds empty vessels, he pours his blessing</h2>
+</div>
+<div class="content" style="gap:32px">
+  <div class="row">
+    <div class="card">
+      <p class="eyebrow">Ch. 15 §1</p>
+      <p class="t">Wait with humble hope</p>
+      <p class="b">Seek devotion earnestly, wait patiently, receive gratefully, guard humbly. God often gives in one short moment what he long deferred.</p>
+    </div>
+    <div class="card hi">
+      <p class="eyebrow">Ch. 15 §§2–4</p>
+      <p class="t">Clear small obstacles</p>
+      <p class="b">Even a seemingly small attachment can block grace. Empty the vessel (2 Kings 4): seek God’s glory above your own comfort, and the heart is enlarged (Is 60:5).</p>
+    </div>
+    <div class="card tl">
+      <p class="eyebrow">Ch. 16</p>
+      <p class="t">Stand poor and naked</p>
+      <p class="b">Lay open every weakness before Christ—coldness, blindness, temptation—asking the fire that never fails to kindle and transform you into one spirit with him.</p>
+    </div>
+  </div>
+  <p class="note">True union comes not to those chasing emotional comfort, but to those who put themselves wholly into God’s hand for his honour (ch. 15 §4).</p>
+</div>
+<p class="footer"><span>Book IV, ch. 15–16 · 2 Kings 4; Isaiah 60:5</span><span>CH. 15–16</span></p>
+<aside>Notice the paradox in ch. 15 §2: if grace were always instant at our command, weak human nature could hardly bear it without growing proud. Waiting humbles and empties the vessel so it can actually hold the gift.</aside>
+</section>
+
+<section id="ch17">
+<div class="head">
+  <p class="eyebrow">Chapter XVII · Fervent love and cosmic praise</p>
+  <h2>Join Mary’s fiat and John’s joy at the Bridegroom’s voice</h2>
+</div>
+<div class="content" style="gap:28px">
+  <div class="steps" style="gap:24px">
+    <div class="step"><span class="n">§1–2</span><p class="b"><strong>Offer the whole will.</strong> Even when feelings fall short, offer the entire affection of your heart as a free sacrifice—reserving nothing back for yourself.</p></div>
+    <div class="step"><span class="n">§2</span><p class="b"><strong>With Mary’s humility.</strong> Receive Christ with the Virgin Mary’s surrender at the Annunciation: <em>“Behold the handmaid of the Lord; be it unto me according to thy word”</em> (Luke 1:38).</p></div>
+    <div class="step"><span class="n">§3–5</span><p class="b"><strong>With John and all creation.</strong> Rejoice like John the Baptist hearing the Bridegroom’s voice (John 3:29), uniting your small prayer with the praise of angels, saints, and every nation on earth.</p></div>
+  </div>
+</div>
+<p class="footer"><span>Book IV, ch. 17 · §§1–5 · Luke 1:38; John 3:29</span><span>CH. 17</span></p>
+<aside>Chapter 17 widens the intimate personal prayer of the previous chapters into the whole communion of saints—borrowing Mary's yes and John the Baptist's humble joy to supply what our own devotion lacks.</aside>
+</section>
+
+<section id="ch18">
+<div class="head">
+  <p class="eyebrow">Chapter XVIII · The final word of the Imitation</p>
+  <h2>Submit curious reason to simple, humble faith</h2>
+</div>
+<div class="content">
+  <div class="row center" style="gap:56px">
+    <div class="col grow" style="gap:20px">
+      <div class="card" style="padding:28px 34px;gap:14px">
+        <p class="eyebrow">§§1–5 · Reason follows faith</p>
+        <p class="t">Do not dissect mystery into doubt</p>
+        <p class="b">Many lose devotion by prying into what surpasses human reason (Prov 25:27). Do not argue with temptations against faith; if God’s works were easily comprehended, they would no longer be wonderful.</p>
+      </div>
+      <p class="quote" style="font-size:36px">“Faith is required of thee, and a sincere life, not loftiness of intellect, nor deepness in the mysteries of God.”</p>
+      <p class="small">Book IV, ch. 18, §2 · God walks with the simple and reveals himself to the humble.</p>
+    </div>
+    <figure>
+      <svg class="glyph"><use href="#g-faith"/></svg>
+      <figcaption>Reason follows faith; it does not precede or break it.</figcaption>
+    </figure>
+  </div>
+</div>
+<p class="footer"><span>Book IV, ch. 18 · §§1–5 · citing Proverbs 25:27 (Vulg.)</span><span>CH. 18</span></p>
+<aside>Notice how the entire Imitation of Christ comes full circle: Book I ch. 1 opened by preferring contrition over deep arguments about the Trinity, and Book IV ch. 18 closes by preferring simple faith and a sincere life over curious dissection of the Sacrament.</aside>
+</section>
+
+<section id="sources" class="alt">
+<div class="head">
+  <p class="eyebrow">Sources</p>
+  <h2>About these notes</h2>
+</div>
+<div class="content">
+  <p class="note">Thomas à Kempis, <em>The Imitation of Christ</em>, trans. William Benham (Harvard Classics, vol. 7; Kindle edition, 2495 locations). Public-domain text read and checked against Project Gutenberg #1653.</p>
+  <p class="note">Unofficial study notes written in our own words, not affiliated with any publisher or platform. Short quotations are attributed and follow the Benham translation. Geometric diagrams are original schematics of ideas in the text. Reading the chapters slowly in full is better than any summary.</p>
+  <p class="small">Notes text CC BY-NC-SA 4.0. Quoted passages remain in their original public-domain edition.</p>
+</div>
+<p class="footer"><span>The Imitation of Christ · sources</span><span>BOOK IV</span></p>
+<aside>Required sources slide per the publishing checklist. Notes synthesized from Book IV (ch. 1–18) of the Benham translation (Project Gutenberg #1653).</aside>
+</section>
+
+<section id="next" class="dark">
+<div class="head">
+  <p class="eyebrow">Series complete</p>
+  <h2>The four-book arc of The Imitation of Christ</h2>
+</div>
+<div class="content">
+  <div class="row">
+    <div class="card">
+      <p class="t">The complete journey</p>
+      <ul>
+        <li><strong>Book I:</strong> Outer guardrails—humility, silence, vigilance, the four last things</li>
+        <li><strong>Book II:</strong> The inner room—simplicity, purity, dryness, the royal way of the Cross</li>
+        <li><strong>Book III:</strong> Dialogue with Christ—patience, detachment, Nature vs. Grace, trust</li>
+        <li><strong>Book IV:</strong> The altar—self-offering, Altar &amp; Scripture, humble faith</li>
+      </ul>
+    </div>
+    <div class="card">
+      <p class="t">Carry forward from Book IV</p>
+      <ul>
+        <li>Approach Communion as medicine for the weak</li>
+        <li>Offer yourself, not merely your gifts—and pray for all</li>
+        <li>Feed at both tables: the Sacred Altar and Holy Scripture</li>
+        <li>Guard quiet watchfulness afterwards; let reason follow faith</li>
+      </ul>
+    </div>
+  </div>
+</div>
+<p class="footer"><span>The Imitation of Christ · Books I–IV complete</span><span>END OF SERIES</span></p>
+<aside>Closing slide for the complete four-book study series of The Imitation of Christ.</aside>
+</section>
+
+</div>
+
+<div class="nav l" title="Previous (←)"></div>
+<div class="nav r" title="Next (→)"></div>
+<div class="hud">
+  <button id="b-prev" title="Previous (←)">‹</button>
+  <span id="counter"></span>
+  <button id="b-next" title="Next (→)">›</button>
+  <button id="b-notes" title="Speaker notes (N)">notes</button>
+  <button id="b-list" title="Slide list (?)">slides</button>
+  <button id="b-full" title="Fullscreen (F)">⛶</button>
+  <span class="decknav"><a class="home" href="book3-inward-consolation.html" title="Previous: On Inward Consolation">‹ prev</a><a class="home" href="index.html" title="This book's decks">index</a></span>
+</div>
+<div class="panel" id="notes"></div>
+<div class="list" id="list">
+  <h3>Of the Sacrament of the Altar</h3>
+  <ol id="outline"></ol>
+  <p class="keys"><kbd>→</kbd> <kbd>space</kbd> next · <kbd>←</kbd> previous · <kbd>Home</kbd>/<kbd>End</kbd> · <kbd>N</kbd> notes · <kbd>?</kbd> this list · <kbd>F</kbd> fullscreen · <kbd>Esc</kbd> close. Link to a slide with <kbd>#N</kbd> in the URL.</p>
+</div>
+
+<script>
+(function () {
+  // Viewer shared by every deck; scripts/sync_viewer.py copies this block from templates/deck.html.
+  const stage = document.querySelector('.stage');
+  const slides = [...stage.querySelectorAll(':scope > section')];
+  const n = slides.length;
+  let cur = -1;
+  const esc = t => t.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+
+  function fit() {
+    // Keep the slide clear of the controls on short landscape screens.
+    const available = innerHeight < 800 ? innerHeight - 86 : innerHeight;
+    const k = Math.min(innerWidth / 1920, Math.max(1, available) / 1080);
+    stage.style.transform = `translate(${-960 * k}px, ${-540 * k}px) scale(${k})`;
+  }
+  addEventListener('resize', fit); fit();
+
+  // <x-connector x1 y1 x2 y2 head route> → an SVG line with a filled head, drawn once the slide is laid out.
+  function drawConnectors(sec) {
+    sec.querySelectorAll('x-connector:not([data-drawn])').forEach(c => {
+      c.dataset.drawn = '1';
+      if (!c.hasAttribute('x1')) return;
+      const cs = getComputedStyle(c);
+      const color = cs.color, sw = parseFloat(cs.borderTopWidth) || 2, dashed = cs.borderTopStyle === 'dashed';
+      let x1 = +c.getAttribute('x1'), y1 = +c.getAttribute('y1'), x2 = +c.getAttribute('x2'), y2 = +c.getAttribute('y2');
+      const head = c.getAttribute('head') || 'end', route = c.getAttribute('route') || 'straight';
+      let pts = [[x1, y1]];
+      if (route === 'hv') pts.push([x2, y1]);
+      else if (route === 'vh') pts.push([x1, y2]);
+      else if (route === 'elbow') {
+        if (Math.abs(x2 - x1) >= Math.abs(y2 - y1)) { const mx = (x1 + x2) / 2; pts.push([mx, y1], [mx, y2]); }
+        else { const my = (y1 + y2) / 2; pts.push([x1, my], [x2, my]); }
+      }
+      pts.push([x2, y2]);
+      const hs = head === 'both' || head === 'end', hst = head === 'both' || head === 'start';
+      const shorten = (a, b, d) => { const L = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return [b[0] - (b[0] - a[0]) * d / L, b[1] - (b[1] - a[1]) * d / L]; };
+      if (hs) pts[pts.length - 1] = shorten(pts[pts.length - 2], pts[pts.length - 1], 2 * sw);
+      if (hst) pts[0] = shorten(pts[1], pts[0], 2 * sw);
+      const id = 'h' + Math.random().toString(36).slice(2, 8);
+      const ns = 'http://www.w3.org/2000/svg';
+      const svg = document.createElementNS(ns, 'svg'); svg.setAttribute('class', 'xc');
+      svg.innerHTML = `<defs><marker id="${id}" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="${color}"/></marker>` +
+        (hst ? `<marker id="${id}s" orient="auto-start-reverse" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="${color}"/></marker>` : '') + `</defs>`;
+      const p = document.createElementNS(ns, 'polyline');
+      p.setAttribute('points', pts.map(q => q.join(',')).join(' '));
+      p.setAttribute('fill', 'none'); p.setAttribute('stroke', color); p.setAttribute('stroke-width', sw);
+      p.setAttribute('stroke-linecap', 'round'); p.setAttribute('stroke-linejoin', 'round');
+      if (dashed) p.setAttribute('stroke-dasharray', `${3 * sw} ${2.5 * sw}`);
+      if (hs) p.setAttribute('marker-end', `url(#${id})`);
+      if (hst) p.setAttribute('marker-start', `url(#${id}s)`);
+      svg.appendChild(p);
+      c.replaceWith(svg);
+    });
+  }
+
+  const counter = document.getElementById('counter');
+  const notes = document.getElementById('notes');
+  const list = document.getElementById('list');
+  const outline = document.getElementById('outline');
+
+  // outline from each slide's h1/h2 (or .statement); a deck may instead ship a hand-written <ol> without the id
+  function refreshOutline() {
+    if (!outline) return;
+    outline.innerHTML = slides.map((s, i) => {
+      const h = s.querySelector('h1, h2') || s.querySelector('.statement');
+      return `<li class="${i === cur ? 'cur' : ''}"><a href="#${i + 1}">${esc((h ? h.textContent : '(untitled)').replace(/\s+/g, ' ').trim())}</a></li>`;
+    }).join('');
+  }
+  const NOTES_TITLE = { 'pt-BR': 'NOTAS DO APRESENTADOR', 'es-419': 'NOTAS DEL PRESENTADOR' };
+  function refreshNotes() {
+    const a = slides[cur].querySelector(':scope > aside');
+    notes.innerHTML = '<h4>' + (NOTES_TITLE[document.documentElement.lang] || 'SPEAKER NOTES') + '</h4>' +
+      (a ? esc(a.textContent) : '<i>No notes for this slide.</i>');
+  }
+  // A deck with a language switch (templates/languages.html) fires 'decklanguage' after swapping the text.
+  document.addEventListener('decklanguage', () => {
+    list.querySelector('h3').textContent = document.title;
+    refreshOutline();
+    if (cur >= 0) refreshNotes();
+  });
+  refreshOutline();
+
+  function show(i, push = true) {
+    i = Math.max(0, Math.min(n - 1, i));
+    if (i === cur) return;
+    if (cur >= 0) slides[cur].classList.remove('active');
+    cur = i;
+    slides[cur].classList.add('active');
+    drawConnectors(slides[cur]);
+    counter.textContent = `${cur + 1} / ${n}`;
+    refreshNotes();
+    list.querySelectorAll('li').forEach((li, k) => li.classList.toggle('cur', k === cur));
+    if (push) history.replaceState(null, '', '#' + (cur + 1));
+  }
+  function fromHash() { const m = location.hash.match(/\d+/); show(m ? +m[0] - 1 : 0, false); }
+  addEventListener('hashchange', fromHash);
+
+  const toggle = el => el.classList.toggle('open');
+  addEventListener('keydown', e => {
+    if (e.key === ' ' && e.target.closest?.('button')) return;
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    switch (e.key) {
+      case 'ArrowRight': case 'ArrowDown': case 'PageDown': case ' ': case 'j': case 'l': show(cur + 1); break;
+      case 'ArrowLeft': case 'ArrowUp': case 'PageUp': case 'Backspace': case 'k': case 'h': show(cur - 1); break;
+      case 'Home': show(0); break;
+      case 'End': show(n - 1); break;
+      case 'n': case 'N': toggle(notes); break;
+      case '?': case 'o': case 'O': toggle(list); break;
+      case 'f': case 'F': document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); break;
+      case 'Escape': notes.classList.remove('open'); list.classList.remove('open'); break;
+      default: return;
+    }
+    e.preventDefault();
+  });
+  document.querySelector('.nav.l').onclick = () => show(cur - 1);
+  document.querySelector('.nav.r').onclick = () => show(cur + 1);
+  document.getElementById('b-prev').onclick = () => show(cur - 1);
+  document.getElementById('b-next').onclick = () => show(cur + 1);
+  document.getElementById('b-notes').onclick = () => toggle(notes);
+  document.getElementById('b-list').onclick = () => toggle(list);
+  document.getElementById('b-full').onclick = () => document.documentElement.requestFullscreen();
+  list.addEventListener('click', e => { if (e.target.tagName === 'A') list.classList.remove('open'); });
+  let tx = null;
+  addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, { passive: true });
+  addEventListener('touchend', e => { if (tx === null) return; const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 50) show(cur + (dx < 0 ? 1 : -1)); tx = null; });
+
+  fromHash();
+})();
+</script>
+</body>
+</html>

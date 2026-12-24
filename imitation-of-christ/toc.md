@@ -14,7 +14,7 @@ Mount St. Agnes.
 | **I** | **Admonitions Profitable for the Spiritual Life** | **Loc. 21 – 20% (ch. 1–25)** | **Processed** |
 | **II** | **Admonitions Concerning the Inner Life** | **21% – 32% (ch. 1–12)** | **Processed** |
 | **III** | **On Inward Consolation** | **33% onward (ch. 1–59; Gutenberg #1653)** | **Processed** |
-| IV | Of the Sacrament of the Altar | ch. 1–18 | Next |
+| **IV** | **Of the Sacrament of the Altar** | **ch. 1–18 (Gutenberg #1653)** | **Processed** |
 
 ## Book I — chapters (25)
 
@@ -128,3 +128,29 @@ Digested from Project Gutenberg #1653 (Benham translation, matching the Kindle e
 | LVII | That a man must not be too much cast down when he falleth into some faults | [Slide 16](book3-inward-consolation.html#16) |
 | LVIII | Of deeper matters, and God’s hidden judgments which are not to be inquired into | [Slide 17](book3-inward-consolation.html#17) |
 | LIX | That all hope and trust is to be fixed in God alone | [Slide 17](book3-inward-consolation.html#17) |
+
+## Book IV — chapters (18)
+
+Digested from Project Gutenberg #1653 (Benham translation, matching the Kindle edition).
+
+| Ch. | Title | Start in deck |
+|---|---|---|
+| — | A devout exhortation to the Holy Communion | [Slide 3](book4-sacrament-altar.html#3) |
+| I | With how great reverence Christ must be received | [Slide 3](book4-sacrament-altar.html#3) |
+| II | That the greatness and charity of God is shown to men in the Sacrament | [Slide 3](book4-sacrament-altar.html#3) |
+| III | That it is profitable to Communicate often | [Slide 4](book4-sacrament-altar.html#4) |
+| IV | That many good gifts are bestowed upon those who Communicate devoutly | [Slide 4](book4-sacrament-altar.html#4) |
+| V | Of the dignity of this Sacrament, and of the office of the priest | [Slide 5](book4-sacrament-altar.html#5) |
+| VI | An inquiry concerning preparation for Communion | [Slide 5](book4-sacrament-altar.html#5) |
+| VII | Of the examination of conscience, and purpose of amendment | [Slide 6](book4-sacrament-altar.html#6) |
+| VIII | Of the oblation of Christ upon the cross, and of resignation of self | [Slide 7](book4-sacrament-altar.html#7) |
+| IX | That we ought to offer ourselves and all that is ours to God, and to pray for all | [Slide 7](book4-sacrament-altar.html#7) |
+| X | That Holy Communion is not lightly to be omitted | [Slide 8](book4-sacrament-altar.html#8) |
+| XI | That the Body and Blood of Christ and the Holy Scriptures are most necessary to a faithful soul | [Slide 9](book4-sacrament-altar.html#9) |
+| XII | That he who is about to Communicate with Christ ought to prepare himself with great diligence | [Slide 10](book4-sacrament-altar.html#10) |
+| XIII | That the devout soul ought with the whole heart to yearn after union with Christ in the Sacrament | [Slide 11](book4-sacrament-altar.html#11) |
+| XIV | Of the fervent desire of certain devout persons to receive the Body and Blood of Christ | [Slide 11](book4-sacrament-altar.html#11) |
+| XV | That the grace of devotion is acquired by humility and self-denial | [Slide 12](book4-sacrament-altar.html#12) |
+| XVI | That we ought to lay open our necessities to Christ and to require His Grace | [Slide 12](book4-sacrament-altar.html#12) |
+| XVII | Of fervent love and vehement desire of receiving Christ | [Slide 13](book4-sacrament-altar.html#13) |
+| XVIII | That a man should not be a curious searcher of the Sacrament, but a humble imitator of Christ, submitting his sense to holy faith | [Slide 14](book4-sacrament-altar.html#14) |
