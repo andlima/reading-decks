@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Celibacy for the Kingdom</title>
+<!-- Theology of the Body for Beginners · study deck. Self-contained: one file, no build step. Fonts load from
+     Google Fonts when online and fall back to system fonts offline. -->
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&amp;family=Source+Sans+3:wght@400;600&amp;display=swap">
+<style>
+/* ===== THEME (per book; see templates/themes/) ===== */
+/* fonts: https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Source+Sans+3:wght@400;600&display=swap */
+/* Theology of the Body for Beginners · Cana: deep wine, warm linen, a gold accent on dark slides */
+:root {
+  --display: 'Cormorant Garamond', Georgia, 'Liberation Serif', serif;
+  --body: 'Source Sans 3', Arial, sans-serif;
+  --paper: #F7F2EB; --paper-alt: #EFE7DC; --card: #FFFCF7; --line: #D9CCBF;
+  --navy: #3D1420; --ink: #2E1A1F; --ink-soft: #4A3A3E; --muted: #6E5F62;
+  --accent: #8C2B3C; --accent-soft: #F5E1E1; --accent-2: #4F6450; --accent-2-soft: #E2EADF;
+  --ink-on-dark: #F1E8E2; --muted-on-dark: #CDB8B9; --card-on-dark: #52222F; --line-on-dark: #7A4A55;
+  --chart-1: #8C2B3C; --chart-2: #4F6450;
+  --chrome-bg: #24090F; --chrome-fg: #DCCACB; --chrome-line: #5E3540; --chrome-kbd: #3D1420; --chrome-overlay: rgba(36,9,15,.97);
+  --gold: #E3BE72;
+}
+.dark { --accent: var(--gold); }
+.stage h1, .stage h2 { font-weight: 600; letter-spacing: .2px; }
+.stage .head { padding-bottom: 26px; border-bottom: 2px solid var(--line); }
+.stage .dark .head { border-color: var(--line-on-dark); }
+.stage .card { border-width: 0 0 0 5px; border-radius: 0; }
+.stage .card .t { font: 600 40px/1.12 var(--display); }
+.stage .quote, .stage .statement { font-style: italic; }
+.stage .footer { padding-top: 14px; border-top: 1px solid var(--line); }
+.stage .dark .footer { border-color: var(--line-on-dark); }
+.stage .card .b { font-size: 30px; }
+.stage .note { font-size: 30px; }
+.stage .steps { gap: 28px; }
+.stage .step .n { width: 170px; font-size: 38px; white-space: nowrap; }
+.stage .step .b { font-size: 30px; }
+.stage .step .b strong { color: var(--navy); }
+.stage th, .stage td { font-size: 30px; padding: 18px 22px; }
+.stage .card ul { font-size: 30px; }
+
+/* ===== SLIDE CONTENT (1920x1080 stage, px units are stage pixels) ===== */
+* { margin: 0; box-sizing: border-box; }
+body { font-family: var(--body); color: var(--ink); background: var(--chrome-bg); }
+.stage > section { width: 1920px; height: 1080px; overflow: hidden; position: relative; isolation: isolate;
+  padding: 128px 128px 160px; background: var(--paper); display: none; flex-direction: column; gap: 32px; }
+.stage > section.active { display: flex; animation: fadein .35s ease-out both; }
+@keyframes fadein { from { opacity: 0; } }
+.stage > section > aside { display: none; }
+section.alt { background: var(--paper-alt); }
+section.dark { background: var(--navy); }
+p, li, h1, h2, h3, td, th { overflow-wrap: break-word; text-wrap: pretty; }
+
+h1 { font-family: var(--display); font-size: 120px; font-weight: 600; line-height: 1.05; color: var(--navy); }
+h2 { font-family: var(--display); font-size: 64px; font-weight: 600; line-height: 1.1; color: var(--navy); }
+h3 { font-family: var(--display); font-size: 36px; font-weight: 600; line-height: 1.2; color: var(--navy); }
+p { font-size: 32px; line-height: 1.4; color: var(--ink-soft); }
+ul, ol { font-size: 28px; line-height: 1.4; color: var(--ink-soft); padding-left: 36px; }
+.dark h1, .dark h2, .dark h3, .dark .statement, .dark .quote, .dark .eq { color: var(--paper); }
+.dark p, .dark ul, .dark ol, .dark .lead { color: var(--ink-on-dark); }
+
+.head { display: flex; flex-direction: column; gap: 8px; }
+.eyebrow { font-size: 24px; font-weight: 600; letter-spacing: 3px; color: var(--accent); text-transform: uppercase; }
+.lead { font-size: 36px; line-height: 1.35; color: var(--ink); }
+.small { font-size: 24px; line-height: 1.35; color: var(--muted); }
+.dark .small { color: var(--muted-on-dark); }
+.note { font-size: 28px; line-height: 1.4; color: var(--ink-soft); }
+.statement { font-family: var(--display); font-size: 48px; line-height: 1.25; color: var(--navy); }
+.quote { font-family: var(--display); font-size: 40px; line-height: 1.3; color: var(--navy); border-left: 6px solid var(--accent); padding-left: 32px; }
+.accent { color: var(--accent); }
+.teal { color: var(--accent-2); }
+.grow { flex: 1; }
+
+.row { display: flex; gap: 32px; align-items: stretch; }
+.col { display: flex; flex-direction: column; gap: 24px; }
+.center { align-items: center; }
+
+.card { flex: 1; background: var(--card); border: 2px solid var(--line); border-radius: 16px; padding: 28px 32px; display: flex; flex-direction: column; gap: 14px; }
+.card .t { font-size: 30px; font-weight: 600; line-height: 1.25; color: var(--navy); }
+.card .b { font-size: 27px; line-height: 1.4; color: var(--ink-soft); }
+.card .sym { font-family: var(--display); font-size: 56px; line-height: 1.1; color: var(--navy); }
+.card.hi { border-color: var(--accent); background: var(--accent-soft); }
+.card.tl { border-color: var(--accent-2); background: var(--accent-2-soft); }
+.dark .card { background: var(--card-on-dark); border-color: var(--line-on-dark); }
+.dark .card .t, .dark .card .sym { color: var(--paper); }
+.dark .card .b { color: var(--ink-on-dark); }
+
+.node { background: var(--card); border: 2px solid var(--navy); border-radius: 16px; padding: 24px 32px; font-size: 30px; line-height: 1.3; font-weight: 600; color: var(--navy); text-align: center; }
+.node.hi { background: var(--navy); color: var(--paper); }
+.dark .node { background: var(--card-on-dark); border-color: var(--ink-on-dark); color: var(--paper); }
+.dark .node.hi { background: var(--accent); border-color: var(--accent); }
+.pill { font-size: 24px; font-weight: 600; line-height: 1.2; color: var(--paper); background: var(--accent-2); padding: 10px 24px; border-radius: 40px; }
+.pill.or { background: var(--accent); }
+.arrow { align-self: center; flex: none; width: 64px; height: 32px; background: var(--accent);
+  clip-path: polygon(0 25%, 60% 25%, 60% 0, 100% 50%, 60% 100%, 60% 75%, 0 75%); }
+.varrow { align-self: center; flex: none; width: 32px; height: 56px; background: var(--accent);
+  clip-path: polygon(25% 0, 75% 0, 75% 60%, 100% 60%, 50% 100%, 0 60%, 25% 60%); }
+.plus { font-family: var(--display); font-size: 64px; line-height: 1; color: var(--accent); align-self: center; }
+
+.eq { font-family: var(--display); font-size: 40px; line-height: 1.3; color: var(--navy); text-align: center; }
+.eq.big { font-size: 52px; }
+.eq.left { text-align: left; }
+.eqbox { background: var(--card); border: 2px solid var(--line); border-radius: 16px; padding: 24px 32px; display: flex; flex-direction: column; gap: 10px; }
+.eqbox.hi { border-color: var(--accent); background: var(--accent-soft); }
+.eqbox .cap { font-size: 24px; line-height: 1.35; color: var(--muted); text-align: center; }
+.dark .eqbox { background: var(--card-on-dark); border-color: var(--line-on-dark); }
+.dark .eqbox .cap { color: var(--muted-on-dark); }
+
+table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 28px; line-height: 1.3; color: var(--ink); }
+th, td { padding: .35em .6em; text-align: left; border-bottom: 2px solid var(--line); }
+tr.hd { background: var(--navy); }
+tr.hd th { color: var(--paper); font-weight: 600; }
+tr.band { background: var(--paper-alt); }
+
+.steps { display: flex; flex-direction: column; gap: 16px; }
+.step { display: flex; gap: 24px; align-items: flex-start; }
+.step .n { font-family: var(--display); font-size: 44px; line-height: 1; color: var(--accent); width: 56px; flex: none; }
+.step .b { font-size: 28px; line-height: 1.4; color: var(--ink-soft); flex: 1; }
+.dark .step .b { color: var(--ink-on-dark); }
+
+/* glyphs: book diagrams redrawn as our own schematic <symbol>s, used with <use> */
+.glyph { display: block; width: 320px; height: 320px; color: var(--navy); flex: none; }
+.glyph.sm { width: 200px; height: 200px; }
+.dark .glyph { color: var(--paper); }
+figure { display: flex; flex-direction: column; gap: 12px; align-items: center; }
+figcaption { font-size: 24px; line-height: 1.35; color: var(--muted); text-align: center; max-width: 520px; }
+
+/* bar chart as painted divs (series colours must pass the dataviz validator: use --chart-1/--chart-2) */
+.chart { display: flex; align-items: flex-end; gap: 12px; height: 300px; border-bottom: 2px solid var(--line); }
+.chart .g { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; gap: 6px; height: 100%; }
+.chart .bar { width: 100%; background: var(--chart-1); border-radius: 4px 4px 0 0; }
+.chart .bar.or { background: var(--chart-2); }
+.chart .v { font-size: 24px; line-height: 1.1; color: var(--ink-soft); text-align: center; }
+.xl { display: flex; gap: 12px; }
+.xl p { flex: 1; font-size: 24px; line-height: 1.2; color: var(--muted); text-align: center; }
+.legend { display: flex; gap: 32px; align-items: center; }
+.legend .sw { width: 28px; height: 28px; border-radius: 6px; background: var(--chart-1); }
+.legend .sw.or { background: var(--chart-2); }
+.legend p { font-size: 24px; color: var(--ink-soft); }
+
+.footer { position: absolute; left: 128px; bottom: 64px; width: 1664px; font-size: 24px; color: var(--muted); }
+.dark .footer { color: var(--muted-on-dark); }
+
+/* ===== VIEWER CHROME ===== */
+html, body { height: 100%; }
+body { overflow: hidden; }
+.stage { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px;
+  transform-origin: 0 0; box-shadow: 0 8px 48px rgba(0,0,0,.45); }
+.hud { position: fixed; right: 20px; bottom: 14px; font: 14px/1.4 var(--body); color: var(--chrome-fg);
+  display: flex; gap: 16px; align-items: center; user-select: none; }
+.hud button { background: none; border: 1px solid var(--chrome-line); color: var(--chrome-fg); border-radius: 6px;
+  padding: 2px 10px; font: inherit; cursor: pointer; }
+.hud button:hover, .hud a:hover { color: var(--paper); border-color: var(--chrome-fg); }
+.hud .decknav { display: flex; gap: 8px; }
+.hud a { color: var(--chrome-fg); text-decoration: none; border: 1px solid var(--chrome-line); border-radius: 6px; padding: 2px 10px; }
+.nav { position: fixed; top: 0; bottom: 0; width: 20%; cursor: pointer; }
+.nav.l { left: 0; } .nav.r { right: 0; }
+.panel { position: fixed; left: 0; right: 0; bottom: 0; max-height: 40vh; overflow: auto; display: none;
+  background: var(--paper); color: var(--ink); border-top: 4px solid var(--accent); padding: 20px 32px 28px;
+  font: 18px/1.5 var(--body); }
+.panel.open { display: block; }
+.panel h4 { font: 600 13px/1 var(--body); letter-spacing: 2px; color: var(--accent); margin-bottom: 10px; }
+.list { position: fixed; inset: 0; background: var(--chrome-overlay); color: var(--paper); overflow: auto; display: none;
+  padding: 48px 64px; font: 18px/1.5 var(--body); }
+.list.open { display: block; }
+.list h3 { font: 600 28px/1.2 var(--display); color: var(--paper); margin-bottom: 20px; }
+.list ol { columns: 2; column-gap: 48px; padding-left: 28px; color: var(--paper); font-size: 18px; }
+.list li { margin-bottom: 6px; break-inside: avoid; }
+.list a { color: var(--paper); text-decoration: none; }
+.list a:hover, .list li.cur a { color: var(--accent); }
+.list li.cur a { font-weight: 600; }
+.list .keys { margin-top: 28px; color: var(--chrome-fg); font-size: 15px; }
+.list kbd { background: var(--chrome-kbd); border: 1px solid var(--chrome-line); border-radius: 4px; padding: 1px 6px; font: inherit; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="g-stars" viewBox="0 0 560 300">
+    <line x1="20" y1="170" x2="540" y2="170" stroke="currentColor" stroke-width="4"/>
+    <circle cx="20" cy="170" r="10" fill="currentColor"/>
+    <circle cx="540" cy="170" r="10" fill="var(--accent)"/>
+    <text x="20" y="215" font-size="22" font-family="var(--body)" fill="currentColor">the beginning</text>
+    <text x="540" y="215" text-anchor="end" font-size="22" font-family="var(--body)" fill="var(--accent)">the end</text>
+    <circle cx="225" cy="110" r="16" fill="currentColor"/><circle cx="255" cy="110" r="16" fill="currentColor"/>
+    <path d="M205 150 Q240 120 275 150 Z" fill="currentColor"/>
+    <path d="M190 80 L110 80 M126 66 L108 80 L126 94" fill="none" stroke="currentColor" stroke-width="5"/>
+    <circle cx="330" cy="110" r="16" fill="var(--accent)"/>
+    <path d="M312 150 Q330 122 348 150 Z" fill="var(--accent)"/>
+    <path d="M365 80 L445 80 M429 66 L447 80 L429 94" fill="none" stroke="var(--accent)" stroke-width="5"/>
+    <text x="240" y="255" text-anchor="middle" font-size="22" font-family="var(--body)" fill="currentColor">spouses</text>
+    <text x="330" y="255" text-anchor="middle" font-size="22" font-family="var(--body)" fill="var(--accent)">celibate</text>
+    <path d="M120 30 l4 10 l10 0 l-8 6 l3 10 l-9 -6 l-9 6 l3 -10 l-8 -6 l10 0 Z M440 22 l4 10 l10 0 l-8 6 l3 10 l-9 -6 l-9 6 l3 -10 l-8 -6 l10 0 Z M290 14 l3 7 l7 0 l-6 4 l2 7 l-6 -4 l-6 4 l2 -7 l-6 -4 l7 0 Z" fill="var(--gold)"/>
+  </symbol>
+</svg>
+<div class="stage">
+
+<section id="cover" class="dark">
+<p class="eyebrow">Christopher West · Theology of the Body for Beginners · Chapter 5</p>
+<h1>Celibacy for the Kingdom</h1>
+<p class="lead" style="width:1300px">Celibacy is not a flight from sexuality but a sign of where it is going. West follows John Paul II on the “eunuchs for the kingdom”, on Paul's advice to the Corinthians, and on how marriage and celibacy explain each other.</p>
+<div class="grow"></div>
+<div class="col" style="gap:8px">
+<p class="statement" style="width:1400px">“A sign that the body … is directed to glorification.”</p>
+<p class="small">St. John Paul II on celibacy, TOB 75:1, quoted by West</p>
+</div>
+<p class="footer">West, Theology of the Body for Beginners · Chapter 5 · pp. 73–82</p>
+<aside>Chapter 5 opens the second half of the Theology of the Body, on the two vocations. John Paul II treats celibacy first, right after the resurrection, because it anticipates the state in which no one marries. West's thesis: celibacy and marriage are two full answers to the same question about the meaning of the body.</aside>
+</section>
+
+<section id="roadmap">
+<div class="head">
+<p class="eyebrow">The plan of the chapter</p>
+<h2>One call to love, two ways to live it</h2>
+</div>
+<div class="row center">
+<div class="card"><p class="eyebrow">Vocation</p><p class="t">Why two ways</p><p class="b">Origin, history and destiny all call us to communion.</p></div>
+<div class="arrow"></div>
+<div class="card"><p class="eyebrow">Matthew 19</p><p class="t">Eunuchs for the kingdom</p><p class="b">Freely chosen, from a redeemed heart.</p></div>
+<div class="arrow"></div>
+<div class="card"><p class="eyebrow">1 Corinthians 7</p><p class="t">Paul's advice</p><p class="b">“Better to marry”, and is celibacy “better”?</p></div>
+<div class="arrow"></div>
+<div class="card hi"><p class="eyebrow">Together</p><p class="t">Complementary</p><p class="b">Each explains the other; Mary and Joseph live both.</p></div>
+</div>
+<p class="note">West's epigraph, from John Paul II: celibacy signifies the risen person, in whom the body's eternal spousal meaning is revealed in union with God.</p>
+<p class="footer">West, Theology of the Body for Beginners · Chapter 5</p>
+<aside>The chapter moves from the general vocation to love, through Christ's words about eunuchs for the kingdom and Paul's discussion in 1 Corinthians 7, to the claim that the two vocations need each other.</aside>
+</section>
+
+<section id="stars">
+<div class="head">
+<p class="eyebrow">Chapter 5 · back to the opening story</p>
+<h2>Lovers and a priest under the stars</h2>
+</div>
+<div class="row center" style="gap:64px">
+<figure><svg class="glyph" style="width:600px;height:322px"><use href="#g-stars"/></svg><figcaption>Our sketch of West's image</figcaption></figure>
+<div class="col grow">
+<p class="lead">The couple looks back to God's original plan; the celibate priest looks forward to its fulfilment. Each needs the other to see the whole.</p>
+<p class="note">Both vocations give “a full answer” to what it means to be a body, male or female (TOB 85:9).</p>
+</div>
+</div>
+<p class="footer">West, Theology of the Body for Beginners · Chapter 5 · pp. 73–82</p>
+<aside>West returns to the anecdote that opened the book, of a couple in love and a priest gazing at the night sky. The diagram is our own sketch of the image he describes in words: two people on the same line of history, facing in opposite directions, both oriented by the same story.</aside>
+</section>
+
+<section id="human">
+<div class="head">
+<p class="eyebrow">Chapter 5 · Familiaris Consortio</p>
+<h2>The meaning of being human</h2>
+</div>
+<div class="row">
+<div class="card"><p class="eyebrow">The fundamental vocation</p><p class="t">Love</p><p class="b">Origin, history and destiny all say we are made for communion.</p></div>
+<div class="card"><p class="eyebrow">Two ways</p><p class="t">Marriage and celibacy</p><p class="b">Both realize the one call to love, each in its own way.</p></div>
+<div class="card hi"><p class="eyebrow">Why celibacy first</p><p class="t">A sacrament of what?</p><p class="b">Marriage cannot be understood as a sign of something until we see the reality celibacy points to.</p></div>
+</div>
+<p class="note">Pope Francis: “we are in the middle of a love story”, each of us a link in a chain of love.</p>
+<p class="footer">West, Theology of the Body for Beginners · Chapter 5 · pp. 73–82</p>
+<aside>John Paul II's apostolic exhortation Familiaris Consortio names love as the fundamental and innate vocation of every human being, realized either in marriage or in virginity or celibacy. The order of the Theology of the Body, with celibacy before marriage, follows from the logic of sign and reality developed in Chapter 4.</aside>
+</section>
+
+<section id="single">
+<div class="head">
+<p class="eyebrow">Chapter 5 · Isaiah 60:5; Revelation 7:16-17</p>
+<h2>For those who are single and did not choose it</h2>
+</div>
+<div class="row center grow">
+<div class="col grow">
+<p class="lead">The ache is real, and West says he speaks from experience. But no human being finally satisfies it. The marriage we really want is the marriage of the Lamb.</p>
+<p class="note">Bearing witness to that living hope is, for West, the essence of celibacy, and something every single person can share in.</p>
+</div>
+<div class="card hi" style="flex:0 0 520px"><p class="eyebrow">The promise</p><p class="t">Hunger no more</p><p class="b">The Lamb will lead them to springs of living water, and God will wipe away every tear (Rev 7:16-17).</p></div>
+</div>
+<p class="footer">West, Theology of the Body for Beginners · Chapter 5 · pp. 73–82</p>
+<aside>West addresses readers who want to marry but have not, without minimizing their loneliness. His point is not that singleness is easy but that marriage is not the final answer to the longing either; both married and single people are waiting for the same fulfilment.</aside>
+</section>
+
+<section id="eunuchs">
+<div class="head">
+<p class="eyebrow">Chapter 5 · Matthew 19:10-12</p>
+<h2>Eunuchs for the kingdom</h2>
+</div>
+<div class="steps">
+<div class="step"><p class="n">Context</p><p class="b"><strong>The disciples balk.</strong> If divorce is ruled out, they say, better not to marry. Jesus lifts the question to another plane.</p></div>
+<div class="step"><p class="n">Choice</p><p class="b"><strong>Freely forgoing sex now</strong> in anticipation of the state where no one marries.</p></div>
+<div class="step"><p class="n">Sign</p><p class="b"><strong>Not a rejection of sexuality</strong> but a pointer to its ultimate meaning: solitude is finally fulfilled only in God.</p></div>
+<div class="step"><p class="n">Name</p><p class="b"><strong>Say what it embraces.</strong> “Celibacy” and “eunuch” sound negative; it is a person's self-gift, wedded to God.</p></div>
+</div>
+<p class="footer">West, Theology of the Body for Beginners · Chapter 5 · pp. 73–82</p>
+<aside>Christ's words follow immediately on his teaching about indissoluble marriage. John Paul II reads the "eunuch for the kingdom" as someone who anticipates the resurrection in the body. If "it is not good for man to be alone", celibacy shows that the deepest answer to that solitude is God himself.</aside>
+</section>
+
+<section id="free">
+<div class="head">
+<p class="eyebrow">Chapter 5 · TOB 74:1; CCC 1579</p>
+<h2>Freely chosen</h2>
+</div>
+<div class="row">
+<div class="card"><p class="eyebrow">“Made themselves eunuchs”</p><p class="t">No coercion</p><p class="b">Forced celibacy would be as illegitimate as forced marriage.</p></div>
+<div class="card"><p class="eyebrow">Latin and Eastern Churches</p><p class="t">A discipline, not a doctrine</p><p class="b">Latin priests are chosen from men called to celibacy; the East has married priests. The rule could change.</p></div>
+<div class="card hi"><p class="eyebrow">West's maxim</p><p class="t">Cause and cure</p><p class="b">Celibacy does not cause sexual disorder; sin does. Marriage does not cure it; Christ does.</p></div>
+</div>
+<p class="note">Priestly celibacy is debated inside and outside the Church; West's view, reported here, is that the world needs its witness now.</p>
+<p class="footer">West, Theology of the Body for Beginners · Chapter 5 · pp. 73–82</p>
+<aside>West answers the common claim that mandatory celibacy causes clerical sexual abuse or other disorder. His position is that disorder comes from sin and healing from Christ, whichever vocation one is in. He grants that the Latin discipline of priestly celibacy is not unchangeable, while defending its value.</aside>
+</section>
+
+<section id="redeemed">
+<div class="head">
+<p class="eyebrow">Chapter 5 · TOB 77:4; 81:5</p>
+<h2>Flowing from the redemption of sexuality</h2>
+</div>
+<div class="row center">
+<div class="card tl"><p class="eyebrow">The world's view</p><p class="t">Outlet or repression</p><p class="b">Marriage is the legal outlet for lust; celibacy is lust bottled up.</p></div>
+<div class="arrow"></div>
+<div class="card hi"><p class="eyebrow">John Paul II</p><p class="t">Transformation</p><p class="b">Every vocation must flow from redemption from lust, the celibate included, “just as every other person does” (TOB 77:4).</p></div>
+</div>
+<p class="note">Raniero Cantalamessa: the first object of eros must be Christ, who exerts a stronger pull. John Climacus: the chaste person “drives out eros with Eros”. Eros and agape together are the fire Christ came to cast (Lk 12:49).</p>
+<p class="footer">West, Theology of the Body for Beginners · Chapter 5 · pp. 73–82</p>
+<aside>For someone whose desire has been redeemed, giving up the icon for the reality becomes attractive rather than grim. John Paul II says celibacy is a matter not only of formation but of transformation. West develops the theme in his book The Love That Satisfies.</aside>
+</section>
+
+<section id="paul">
+<div class="head">
+<p class="eyebrow">Chapter 5 · 1 Corinthians 7</p>
+<h2>“Better to marry than to be aflame”</h2>
+</div>
+<table>
+<tr class="hd"><th></th><th>The misreading</th><th>John Paul II's reading</th></tr>
+<tr><td>Verse 9</td><td>Marriage is for those who can't manage celibacy</td><td>Better to overcome lust by the grace of marriage than stay engulfed (TOB 101:3)</td></tr>
+<tr class="band"><td>“Aflame”</td><td>Strong sexual desire, which marriage licenses</td><td>Lust, read with Christ's words on the heart</td></tr>
+<tr><td>Marriage</td><td>A concession to weakness</td><td>A gift (v. 7); those who marry “do well” (v. 38)</td></tr>
+</table>
+<p class="note">Paul's tone is personal (TOB 82:1), and he is opposing Corinthians who thought marriage sinful: spouses should not refuse each other (v. 5).</p>
+<p class="footer">West, Theology of the Body for Beginners · Chapter 5 · pp. 73–82</p>
+<aside>West takes the verse most often quoted to belittle marriage and shows how John Paul II reads it in the light of Matthew 5. "To be aflame" refers to lust and "to marry" to the ethical order in which lust is overcome. Paul's preference for celibacy is his own counsel, not a judgement that marriage is second-rate.</aside>
+</section>
+
+<section id="better">
+<div class="head">
+<p class="eyebrow">Chapter 5 · TOB 77:6</p>
+<h2>Is celibacy “better”?</h2>
+</div>
+<div class="row">
+<div class="card"><p class="eyebrow">Objectively</p><p class="t">Yes, in the tradition</p><p class="b">Chosen for the kingdom, it gives a more direct foretaste of heaven (v. 38). The exceptional call, where marriage is the normal one.</p></div>
+<div class="card tl"><p class="eyebrow">Not because</p><p class="t">Sex is dirty</p><p class="b">That would be Manichaean. Its superiority “never means disparagement of marriage”.</p></div>
+<div class="card hi"><p class="eyebrow">Subjectively</p><p class="t">Your vocation</p><p class="b">The better path is the one God gives you (v. 7).</p></div>
+</div>
+<p class="note">The ranking is the Catholic tradition's, as West presents it; other Christian traditions do not hold it.</p>
+<p class="footer">West, Theology of the Body for Beginners · Chapter 5 · pp. 73–82</p>
+<aside>West presents the traditional teaching that consecrated celibacy is objectively the higher state, and qualifies it twice: it does not rest on any disdain for sex, and for each person the better vocation is simply the one they are called to. The Manichaeans held that matter and the body were evil.</aside>
+</section>
+
+<section id="complement">
+<div class="head">
+<p class="eyebrow">Chapter 5 · TOB 78:2</p>
+<h2>Two vocations that explain each other</h2>
+</div>
+<div class="row">
+<div class="card"><p class="eyebrow">Marriage shows celibates</p><p class="t">Fidelity and fruit</p><p class="b">Spousal fidelity models their self-gift; children remind them of spiritual fruitfulness (TOB 78:4).</p></div>
+<div class="card"><p class="eyebrow">Celibacy shows spouses</p><p class="t">Where union points</p><p class="b">The reality their union is a sign of.</p></div>
+<div class="card hi"><p class="eyebrow">West's example</p><p class="t">Pickles and beer</p><p class="b">Giving up pickles, which he dislikes, for Lent is nothing; giving up beer is something.</p></div>
+</div>
+<p class="note">A sacrifice is worth what is given up, so the celibate must know what he renounces (TOB 81:2). A culture that devalues sex devalues both vocations.</p>
+<p class="footer">West, Theology of the Body for Beginners · Chapter 5 · pp. 73–82</p>
+<aside>John Paul II says the two vocations "explain or complete each other". West's homely Lenten example makes the point that celibacy only means something if sex is a great good. If sex is cheap, giving it up is no gift, and marriage loses its meaning too.</aside>
+</section>
+
+<section id="spousal">
+<div class="head">
+<p class="eyebrow">Chapter 5 · TOB 80:5-7</p>
+<h2>Celibacy expresses the spousal meaning</h2>
+</div>
+<div class="steps">
+<div class="step"><p class="n">Ground</p><p class="b"><strong>A mature sense of the spousal meaning.</strong> The same “for” that grounds marriage grounds celibacy (TOB 80:6).</p></div>
+<div class="step"><p class="n">Not fear</p><p class="b"><strong>Not an escape.</strong> Choosing celibacy from fear of sex or sexual wounds would not answer Christ's call (TOB 80:7).</p></div>
+<div class="step"><p class="n">Spousal</p><p class="b"><strong>Every man a husband and father, every woman a wife and mother</strong>, in some way: the celibate man “marries” the Church, the celibate woman Christ.</p></div>
+<div class="step"><p class="n">Fruitful</p><p class="b"><strong>Spiritual children.</strong> Celibate love is meant to be life-giving too.</p></div>
+</div>
+<p class="footer">West, Theology of the Body for Beginners · Chapter 5 · pp. 73–82</p>
+<aside>Here West ties the chapter back to Chapter 2's "spousal meaning of the body", the body's capacity to express love as gift. Celibacy is that same capacity directed to God and the Church. This is why priests are called "Father" and religious women "Sister" or "Mother".</aside>
+</section>
+
+<section id="holyfamily">
+<div class="head">
+<p class="eyebrow">Chapter 5 · TOB 75:2-3; Matthew 1:20</p>
+<h2>The celibate marriage of Mary and Joseph</h2>
+</div>
+<div class="row">
+<div class="card"><p class="eyebrow">Both at once</p><p class="t">Earthly and heavenly</p><p class="b">Their virginal marriage served the marriage of heaven and earth: the Incarnation.</p></div>
+<div class="card"><p class="eyebrow">The new Eve</p><p class="t">Mary's yes</p><p class="b">She consents for the human race (CCC 411, 505); she draws Joseph forward.</p></div>
+<div class="card hi"><p class="eyebrow">A model, not a rule</p><p class="t">Total self-gift</p><p class="b">The Holy Family is no call for spouses to abstain.</p></div>
+</div>
+<p class="note">For Mary, West says, sex would have been a step backward: she already lived the reality to which it points. The perpetual virginity of Mary is Catholic and Orthodox teaching, reported here as such.</p>
+<p class="footer">West, Theology of the Body for Beginners · Chapter 5 · pp. 73–82</p>
+<aside>Mary and Joseph are the one couple who lived marriage and celibacy together. Their marriage was real, but at its centre was the union of God and humanity in Mary's womb. Reflection questions ask about the ultimate meaning of sexuality, why celibacy is not repression, and how the two vocations complement each other.</aside>
+</section>
+
+<section id="sources" class="alt">
+<div class="head">
+<p class="eyebrow">Sources</p>
+<h2>Where this comes from</h2>
+</div>
+<p class="note">Christopher West, <em>Theology of the Body for Beginners: Rediscovering the Meaning of Life, Love, Sex and Gender</em>, St. John Paul II Edition (North Palm Beach, FL: Beacon Publishing, 2018). Chapter 5, pp. 73–82. West cites John Paul II, <em>Man and Woman He Created Them: A Theology of the Body</em> (TOB, by audience and paragraph), and the <em>Catechism of the Catholic Church</em> (CCC).</p>
+<p class="note">Unofficial study notes written in our own words, not affiliated with the author or publisher. Short quotations are the author's and are marked as such. Positions on contested questions are reported as the author's. Diagrams are our own schematics. The book is worth buying and reading in full.</p>
+<p class="small">Notes text © the deck author, CC BY-NC-SA 4.0. Quoted passages remain © their author.</p>
+<p class="footer">West, Theology of the Body for Beginners · sources</p>
+<aside>Page numbers are the print pages the Kindle edition reports.</aside>
+</section>
+
+<section id="next" class="dark">
+<div class="head">
+<p class="eyebrow">Where this leads</p>
+<h2>Next: marriage as a divine gift</h2>
+</div>
+<div class="row">
+<div class="card"><p class="t">Carry forward</p><ul><li>One call to love, two vocations</li><li>Celibacy as a sign of the resurrection</li><li>Each vocation explains the other</li></ul></div>
+<div class="card"><p class="t">Watch for in Chapter 6</p><ul><li>Marriage as “the Sacrament”</li><li>Ephesians 5 and mutual submission</li><li>Mercy in real marriages</li></ul></div>
+</div>
+<p class="footer">Theology of the Body for Beginners · next: Chapter 6, Marriage as a Divine Gift (p. 83)</p>
+<aside>Chapter 6 turns to marriage itself, beginning with its divine dimension: how the union of man and woman and the union of Christ and the Church become one great sign in Ephesians 5.</aside>
+</section>
+
+</div>
+
+<div class="nav l" title="Previous (←)"></div>
+<div class="nav r" title="Next (→)"></div>
+<div class="hud">
+  <button id="b-prev" title="Previous (←)">‹</button>
+  <span id="counter"></span>
+  <button id="b-next" title="Next (→)">›</button>
+  <button id="b-notes" title="Speaker notes (N)">notes</button>
+  <button id="b-list" title="Slide list (?)">slides</button>
+  <button id="b-full" title="Fullscreen (F)">⛶</button>
+  <span class="decknav"><a class="home" href="ch04-resurrection-of-the-body.html" title="Previous: The Resurrection of the Body">‹ Ch 4</a><a class="home" href="index.html" title="This book's decks">index</a></span>
+</div>
+<div class="panel" id="notes"></div>
+<div class="list" id="list">
+  <h3>Celibacy for the Kingdom</h3>
+  <ol id="outline"></ol>
+  <p class="keys"><kbd>→</kbd> <kbd>space</kbd> next · <kbd>←</kbd> previous · <kbd>Home</kbd>/<kbd>End</kbd> · <kbd>N</kbd> notes · <kbd>?</kbd> this list · <kbd>F</kbd> fullscreen · <kbd>Esc</kbd> close. Link to a slide with <kbd>#N</kbd> in the URL.</p>
+</div>
+
+<script>
+(function () {
+  const stage = document.querySelector('.stage');
+  const slides = [...stage.querySelectorAll(':scope > section')];
+  const n = slides.length;
+  let cur = -1;
+  const esc = t => t.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+
+  function fit() {
+    const k = Math.min(innerWidth / 1920, innerHeight / 1080);
+    stage.style.transform = `translate(${-960 * k}px, ${-540 * k}px) scale(${k})`;
+  }
+  addEventListener('resize', fit); fit();
+
+  // outline from each slide's h1/h2 (or .statement)
+  const outline = document.getElementById('outline');
+  outline.innerHTML = slides.map((s, i) => {
+    const h = s.querySelector('h1, h2') || s.querySelector('.statement');
+    return `<li><a href="#${i + 1}">${esc((h ? h.textContent : '(untitled)').replace(/\s+/g, ' ').trim())}</a></li>`;
+  }).join('');
+
+  const counter = document.getElementById('counter');
+  const notes = document.getElementById('notes');
+  const list = document.getElementById('list');
+  function show(i, push = true) {
+    i = Math.max(0, Math.min(n - 1, i));
+    if (i === cur) return;
+    if (cur >= 0) slides[cur].classList.remove('active');
+    cur = i;
+    slides[cur].classList.add('active');
+    counter.textContent = `${cur + 1} / ${n}`;
+    const a = slides[cur].querySelector(':scope > aside');
+    notes.innerHTML = '<h4>SPEAKER NOTES</h4>' + (a ? esc(a.textContent) : '<i>No notes for this slide.</i>');
+    list.querySelectorAll('li').forEach((li, k) => li.classList.toggle('cur', k === cur));
+    if (push) history.replaceState(null, '', '#' + (cur + 1));
+  }
+  function fromHash() { const m = location.hash.match(/\d+/); show(m ? +m[0] - 1 : 0, false); }
+  addEventListener('hashchange', fromHash);
+
+  const toggle = el => el.classList.toggle('open');
+  addEventListener('keydown', e => {
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    switch (e.key) {
+      case 'ArrowRight': case 'ArrowDown': case 'PageDown': case ' ': case 'j': case 'l': show(cur + 1); break;
+      case 'ArrowLeft': case 'ArrowUp': case 'PageUp': case 'Backspace': case 'k': case 'h': show(cur - 1); break;
+      case 'Home': show(0); break;
+      case 'End': show(n - 1); break;
+      case 'n': case 'N': toggle(notes); break;
+      case '?': case 'o': case 'O': toggle(list); break;
+      case 'f': case 'F': document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); break;
+      case 'Escape': notes.classList.remove('open'); list.classList.remove('open'); break;
+      default: return;
+    }
+    e.preventDefault();
+  });
+  document.querySelector('.nav.l').onclick = () => show(cur - 1);
+  document.querySelector('.nav.r').onclick = () => show(cur + 1);
+  document.getElementById('b-prev').onclick = () => show(cur - 1);
+  document.getElementById('b-next').onclick = () => show(cur + 1);
+  document.getElementById('b-notes').onclick = () => toggle(notes);
+  document.getElementById('b-list').onclick = () => toggle(list);
+  document.getElementById('b-full').onclick = () => document.documentElement.requestFullscreen();
+  list.addEventListener('click', e => { if (e.target.tagName === 'A') list.classList.remove('open'); });
+  let tx = null;
+  addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, { passive: true });
+  addEventListener('touchend', e => { if (tx === null) return; const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 50) show(cur + (dx < 0 ? 1 : -1)); tx = null; });
+
+  fromHash();
+})();
+</script>
+</body>
+</html>
