@@ -92,7 +92,8 @@ def check(path: Path) -> bool:
 
     total, no_notes = 0, []
     for i, s in enumerate(slides, 1):
-        visible = text(re.sub(r"<aside\b.*?</aside>", " ", s, flags=re.S | re.I))
+        visible = re.sub(r"<aside\b.*?</aside>", " ", s, flags=re.S | re.I)
+        visible = text(re.sub(r"<(div|p)\b[^>]*\shidden>.*?</\1>", " ", visible, flags=re.S | re.I))  # panes shown on click
         visible = re.sub(r"\\\(.*?\\\)|\\\[.*?\\\]", " math ", visible, flags=re.S)  # a formula counts as one word
         w = words(visible)
         total += w
