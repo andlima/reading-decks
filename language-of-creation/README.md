@@ -4,6 +4,8 @@ Citation: Matthieu Pageau, *The Language of Creation: Cosmic Symbolism in
 Genesis* (2018). Theme: `pageau` (see
 `.claude/skills/book-deck/templates/themes/pageau.css`).
 
+Section: Faith and Symbolism
+
 One self-contained HTML deck per part of the book. Parts I to IV predate the
 `book-deck` skill template: they keep their own responsive layout (with a dark
 mode and interactive slides) and use `#sN` slide hashes. Every slide has speaker

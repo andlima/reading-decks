@@ -2,6 +2,8 @@
 
 Citation: *The Teaching of the Twelve Apostles*, in J. B. Lightfoot and J. R. Harmer, *The Apostolic Fathers* (London, Macmillan, 1891), pp. 229–235. Theme: `didache`.
 
+Section: Faith and Symbolism
+
 Reading: [Read the English text on Wikisource](https://en.wikisource.org/wiki/Didache_%28Lightfoot_translation%29)
 
 Choose **EN**, **PT-BR** or **ES** on the [index](index.html) or any slide. English is the default. The browser remembers your selection. Direct links can include `?lang=pt-BR` or `?lang=es-419` before a slide number such as `#8`.

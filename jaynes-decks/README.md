@@ -4,6 +4,8 @@ Citation: E. T. Jaynes, *Probability Theory: The Logic of Science*, ed. G. Larry
 Bretthorst (Cambridge University Press, 2003). Theme: `jaynes` (see
 `.claude/skills/book-deck/templates/themes/jaynes.css`).
 
+Section: Probability and Statistics
+
 One self-contained HTML deck per chapter. Open in any browser. Keys: arrows,
 space, PageUp/PageDown, Home/End, N speaker notes, ? slide list, F fullscreen,
 Esc close; `#N` in the URL opens slide N. Fonts load from Google Fonts when

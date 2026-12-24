@@ -2,6 +2,8 @@
 
 Citation: Thomas à Kempis, *The Imitation of Christ*, trans. William Benham (Harvard Classics, vol. 7; Kindle edition, 2495 locations). Theme: `didache`.
 
+Section: Faith and Symbolism
+
 Reading: [Project Gutenberg #1653 (Benham translation)](https://www.gutenberg.org/ebooks/1653)
 
 One self-contained HTML deck per book of *The Imitation of Christ*. Open any

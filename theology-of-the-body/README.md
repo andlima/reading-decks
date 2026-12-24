@@ -5,6 +5,8 @@ the Meaning of Life, Love, Sex and Gender*, St. John Paul II Edition (North
 Palm Beach, FL: Beacon Publishing, 2018).
 Theme: `tob`.
 
+Section: Faith and Symbolism
+
 One self-contained HTML deck per chapter, with speaker notes and print-page
 references. Use the arrow keys to move, N for notes, ? for the slide list,
 and F for fullscreen. The URL fragment `#N` opens slide N.

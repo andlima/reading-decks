@@ -7,12 +7,13 @@ A book is any first-level folder (except hidden ones) holding at least one deck,
 i.e. a top-level *.html file other than index.html; archive/, tools/ and other
 subfolders are ignored. From the folder's README.md the script takes the book
 name (first '# ' heading, trailing ' — ...' dropped) and the citation (the
-paragraph starting with 'Citation:', up to any 'Theme:' sentence). Each deck
+paragraph starting with 'Citation:', up to any 'Theme:' sentence), and the root
+index section (the 'Section:' line, one of SECTIONS below). Each deck
 contributes its <title> and <section> count. Decks list in filename order, which
 is why unit slugs are zero-padded (ch04-..., part4-...).
 
 Outputs (self-contained, host directly on GitHub Pages):
-  <root>/index.html         the books: name, citation, deck count, link to the book page
+  <root>/index.html         the books by section: name, citation, deck count, link to the book page
   <root>/<book>/index.html  the book's decks, citation, notes links, link back to the root
 It also rewrites the <span class="decknav">...</span> slot in each deck's control
 bar with previous / index / next links to the neighbouring decks (filename order).
@@ -24,6 +25,9 @@ import sys
 from functools import cache
 from pathlib import Path
 
+# Root index sections, in display order.
+SECTIONS = ("Faith and Symbolism", "Probability and Statistics")
+
 CSS = """
 :root { --bg: #F4F2EC; --card: #FFFDF8; --ink: #1C2433; --soft: #4A5466; --muted: #7A8290; --line: #DDD6C6; --accent: #B8622A; }
 @media (prefers-color-scheme: dark) { :root { --bg: #121821; --card: #1B2330; --ink: #ECE7DA; --soft: #C9D1DC; --muted: #8E9AAD; --line: #2E3A4E; --accent: #E08A4F; } }
@@ -33,6 +37,7 @@ main { max-width: 880px; margin: 0 auto; }
 .up { display: inline-block; color: var(--muted); font-size: 14px; text-decoration: none; margin-bottom: 18px; }
 .up:hover { color: var(--accent); }
 h1 { font-family: 'EB Garamond', Georgia, serif; font-size: 44px; font-weight: 600; line-height: 1.1; }
+h2 { font-family: 'EB Garamond', Georgia, serif; font-size: 28px; font-weight: 600; line-height: 1.2; margin: 40px 0 14px; }
 .lede { color: var(--soft); margin: 10px 0 36px; max-width: 60ch; }
 .cite { color: var(--muted); font-size: 15px; margin-bottom: 18px; max-width: 70ch; }
 .cite a { color: var(--muted); }
@@ -90,6 +95,19 @@ def book_meta(folder: Path) -> tuple[str, str]:
             cite = re.sub(r"\s*Theme:.*$", "", cite)
         break
     return name, cite
+
+
+def book_section(folder: Path) -> str:
+    """The root index section named by the README's 'Section:' line."""
+    readme = folder / "README.md"
+    m = re.search(r"^Section:\s*(.+?)\s*$", readme.read_text(encoding="utf-8") if readme.is_file() else "", re.M)
+    if not m or m[1] not in SECTIONS:
+        sys.exit(f"{readme}: needs a 'Section:' line naming one of: {', '.join(SECTIONS)}")
+    return m[1]
+
+
+def deck_count(n: int) -> str:
+    return f"{n} deck" if n == 1 else f"{n} decks"
 
 
 def deck_info(p: Path) -> tuple[str, int]:
@@ -184,7 +202,7 @@ def book_page(folder: Path, decks: list[Path], name: str, cite: str) -> None:
         link_attrs = attrs("Ler o texto em inglês", "Leer el texto en inglés")
         links.append(f'<a{link_attrs} href="{html.escape(url)}">{html.escape(label_text)}</a>')
     up = attrs("← Todos os livros", "← Todos los libros")
-    count = f"{len(decks)} decks"
+    count = deck_count(len(decks))
     foot = FOOT
     if multilingual:
         counts = attrs(f"{len(decks)} apresentações", f"{len(decks)} presentaciones")
@@ -200,14 +218,17 @@ def book_page(folder: Path, decks: list[Path], name: str, cite: str) -> None:
     (folder / "index.html").write_text(page, encoding="utf-8")
 
 
-def root_page(root: Path, books: list[tuple[Path, list[Path], str, str]]) -> None:
-    items = []
-    for folder, decks, name, cite in books:
-        items.append(f'<li><a href="{html.escape(folder.name)}/index.html"><span class="t">{html.escape(name)}'
-                     f'<small>{md_inline(cite) if cite else ""}</small></span><span class="c">{len(decks)} decks</span></a></li>')
+def root_page(root: Path, books: list[tuple[Path, list[Path], str, str, str]]) -> None:
+    items = {section: [] for section in SECTIONS}
+    for folder, decks, name, cite, section in books:
+        items[section].append(f'<li><a href="{html.escape(folder.name)}/index.html"><span class="t">{html.escape(name)}'
+                     f'<small>{md_inline(cite) if cite else ""}</small></span><span class="c">{deck_count(len(decks))}</span></a></li>')
     page = HEAD.format(title="Book study decks", css=CSS)
     page += '<h1>Book study decks</h1>\n<p class="lede">Slide decks written while reading, one per chapter or part of each book. Pick a book for its decks.</p>\n'
-    page += "<ol>\n" + "\n".join(items) + "\n</ol>\n" + FOOT
+    for section, entries in items.items():
+        if entries:
+            page += f"<h2>{html.escape(section)}</h2>\n<ol>\n" + "\n".join(entries) + "\n</ol>\n"
+    page += FOOT
     (root / "index.html").write_text(page, encoding="utf-8")
 
 
@@ -220,10 +241,10 @@ def main() -> None:
         decks = sorted(p for p in folder.glob("*.html") if p.name != "index.html")
         if decks:
             name, cite = book_meta(folder)
-            books.append((folder, decks, name, cite))
+            books.append((folder, decks, name, cite, book_section(folder)))
             book_page(folder, decks, name, cite)
             fill_decknav(decks)
-            print(f"{folder / 'index.html'}: {len(decks)} decks, deck nav links refreshed")
+            print(f"{folder / 'index.html'}: {deck_count(len(decks))}, deck nav links refreshed")
     if not books:
         sys.exit(f"no decks found under {root}")
     root_page(root, books)

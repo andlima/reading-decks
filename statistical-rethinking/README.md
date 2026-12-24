@@ -4,6 +4,8 @@ Citation: Richard McElreath, *Statistical Rethinking: A Bayesian Course with
 Examples in R and Stan*, 2nd ed. (Chapman & Hall/CRC, 2020).
 Theme: `jaynes`.
 
+Section: Probability and Statistics
+
 One self-contained HTML deck per chapter, with speaker notes and print-page
 references. Use the arrow keys to move, N for notes, ? for the slide list,
 and F for fullscreen. The URL fragment `#N` opens slide N.
