@@ -51,6 +51,7 @@ def main() -> None:
     page = (TEMPLATES / "deck.html").read_text(encoding="utf-8")
     for k, v in {
         "{{THEME}}": theme,
+        "{{THEME_NAME}}": Path(a.theme).stem,
         "{{FONT_LINKS}}": links,
         "{{TITLE}}": html.escape(a.title),
         "{{EYEBROW}}": html.escape(a.eyebrow),

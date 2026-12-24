@@ -26,22 +26,26 @@ Existing books (the root `README.md` and `index.html` list them all):
 | Folder | Theme | Unit | Notes |
 |---|---|---|---|
 | `didache/` | `didache` | part | Public-domain text, no Kindle. Trilingual (EN, PT-BR, ES): `templates/languages.html`, `notes.<lang>.md`, `README.<lang>.md` |
-| `jaynes-decks/` | `jaynes` | chapter | KaTeX maths. Ch 1–4 predate the template; `archive/` holds retired Slides-artifact sources, ignore it |
+| `jaynes-decks/` | `jaynes` | chapter | KaTeX maths. Ch 1–4 predate the template: their own slide CSS (x-shape glyphs, `section.foot`), but the shared theme and viewer. `archive/` holds retired Slides-artifact sources, ignore it |
 | `language-of-creation/` | `pageau` | part | Print replica. Parts 1–4 predate the template: own responsive viewer (`#sN` hashes, N toggles notes), not touched by `sync_viewer.py`. Part V onward uses the template |
 | `statistical-rethinking/` | `jaynes` | chapter | KaTeX maths, print replica |
 | `theology-of-the-body/` | `tob` | chapter | No maths. Contested positions are attributed to West or John Paul II |
 
 A new deck in an existing series may start as a copy of the series' latest
 deck instead of `new_deck.py`, since that copy already carries the series'
-inlined theme tweaks (and lacks KaTeX when the book has no maths). Replace
+slide CSS additions (and lacks KaTeX when the book has no maths). Replace
 everything from `<body>` up to the `<div class="nav l"` line, then the
 `<title>` and the slide-list `<h3>`.
 
-**The viewer is shared.** The controls, keys, scaling, speaker-notes panel,
-slide list and `<x-connector>` drawing live in two marked blocks of
-`templates/deck.html` (`<style id="viewer-extra">` and the viewer `<script>`).
-Change the viewer only there, then run `python3 scripts/sync_viewer.py` to copy
-it into every deck; `sync_viewer.py --check` lists decks that have drifted. A
+**The viewer and the themes are shared.** The controls, keys, scaling,
+speaker-notes panel, slide list and `<x-connector>` drawing live in two marked
+blocks of `templates/deck.html` (`<style id="viewer-extra">` and the viewer
+`<script>`); each theme lives in `templates/themes/<name>.css`, and a deck's
+theme block starts with `/* ===== THEME: <name> ... */`. Change the viewer or a
+theme only there, never inside a deck, then run `python3 scripts/sync_viewer.py`
+to copy them (and the theme's Google Fonts links) into every deck;
+`sync_viewer.py --check` lists decks that have drifted. A colour a series needs
+goes into its theme as a variable, not into a deck as a hex value. A
 language switch (`templates/languages.html`) talks to the viewer through the
 `decklanguage` event. The Pageau parts 1 to 4 predate the template and are
 skipped until they are rebuilt on it.
@@ -80,7 +84,11 @@ hand-off.
    has an eyebrow, a footer citation and speaker notes in `<aside>`. Keep the
    cover quote and any other quote to a sentence or two and attribute it.
 5. **Lint and look.** `python3 scripts/sync_viewer.py --check <deck.html>` must
-   report `ok` (run it without `--check` to fix a copied deck).
+   report `ok` (run it without `--check` to fix a copied deck). Before
+   publishing, `python3 scripts/check_all.py` runs the lint, the sync check and
+   a dry run of `build_index.py` over the whole repo; the GitHub workflow
+   `.github/workflows/check.yml` runs the same script on every push, so a red
+   commit on GitHub means one of them failed.
    `python3 scripts/check_deck.py <deck.html>` must pass with
    no FAIL; fix warnings unless they are deliberate. For a book with maths,
    `python3 scripts/find_plain_math.py <deck.html>` lists formulas still

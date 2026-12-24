@@ -40,7 +40,7 @@ III). This is the user's chosen policy, agreed 2026-11-28.
 - **GitHub Pages** (the main channel since 2026-11-28): repo
   `andlima/reading-decks`, site https://andlima.github.io/reading-decks/ ,
   served from the `main` branch root with `.nojekyll`. To publish: run
-  `build_index.py`, lint, commit on the worktree branch, `git push origin HEAD:main`; the build takes about a minute. Only
+  `build_index.py`, `check_all.py`, commit on the worktree branch, `git push origin HEAD:main`; the build takes about a minute. The `check decks` workflow runs `check_all.py` on the push; check that it passed (`gh run list -L 1`). Only
   push when the user asks. `.gitignore` keeps archives, tools and images out.
 
 ## If a rights holder objects

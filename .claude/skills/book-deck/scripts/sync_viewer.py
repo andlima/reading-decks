@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Copy the shared viewer (controls, keys, fit, speaker notes, slide list) from
-templates/deck.html into every deck, so decks never drift apart again.
+templates/deck.html, and each deck's theme from templates/themes/, into every
+deck, so decks never drift apart again.
 
 Usage: sync_viewer.py [--check] [<deck.html> ...]
   With no deck arguments, every deck under the repo root (any top-level *.html
@@ -8,12 +9,19 @@ Usage: sync_viewer.py [--check] [<deck.html> ...]
   --check   change nothing; list decks whose viewer differs from the template
             and exit 1 if there are any.
 
-Two blocks are managed, both delimited in the template:
+Four parts are managed:
+  the THEME block                         from the line
+                                          /* ===== THEME: <name> (...) ===== */
+                                          to the SLIDE CONTENT comment; <name>
+                                          picks templates/themes/<name>.css. A
+                                          marker without a name is named from
+                                          the theme's description comment.
+  the Google Fonts <link> lines           rebuilt from the theme's fonts comment
   <style id="viewer-extra">...</style>   chrome rules shared by every deck
                                           (inserted before </head> if missing)
   <script>(function () { ... const stage = ... })();</script>
                                           the viewer script itself
-Deck-specific parts stay untouched: the theme CSS, the HUD markup (build_index.py
+Deck-specific parts stay untouched: the slide CSS, the HUD markup (build_index.py
 fills its decknav slot), KaTeX bootstrap, and a language switch
 (templates/languages.html), which talks to the viewer through the
 'decklanguage' event. Decks without the template's viewer script (the Pageau
@@ -23,14 +31,52 @@ import re
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from new_deck import load_theme  # noqa: E402
+
 SKILL = Path(__file__).resolve().parent.parent
 ROOT = SKILL.parent.parent.parent
 TEMPLATE = SKILL / 'templates' / 'deck.html'
+THEMES = SKILL / 'templates' / 'themes'
 
 STYLE_RE = re.compile(r'<style id="viewer-extra">.*?</style>\n?', re.S)
 SCRIPT_RE = re.compile(
     r"<script>\s*\(function \(\) \{\s*(?://[^\n]*\n\s*)?const stage = document\.querySelector\('\.stage'\);.*?\}\)\(\);\s*</script>\n?",
     re.S)
+
+
+THEME_RE = re.compile(
+    r'(/\* ===== THEME(?:: ([\w-]+))?[^\n]*\*/\n)(.*?)(\n\n/\* ===== SLIDE CONTENT)', re.S)
+FONT_LINKS_RE = re.compile(
+    r'(?:<link rel="stylesheet" href="https://fonts\.googleapis\.com/[^"]*">\n)+')
+
+
+def theme_name(m):
+    """The theme a THEME block uses: named in its marker, else found by description."""
+    if m.group(2):
+        return m.group(2)
+    for css in sorted(THEMES.glob('*.css')):
+        lines = css.read_text().strip().splitlines()
+        if len(lines) > 1 and lines[1] in m.group(3):
+            return css.stem
+    return None
+
+
+def sync_theme(text, p):
+    """Return text with the deck's theme block and font links copied from its theme."""
+    m = THEME_RE.search(text)
+    if not m:
+        return text, None
+    name = theme_name(m)
+    if name is None or not (THEMES / f'{name}.css').exists():
+        print(f'warn   {p}: theme block names no known theme')
+        return text, None
+    css, links = load_theme(name)
+    marker = f'/* ===== THEME: {name} (templates/themes/{name}.css; scripts/sync_viewer.py copies it) ===== */\n'
+    text = text[:m.start()] + marker + css + m.group(4) + text[m.end():]
+    if links:
+        text = FONT_LINKS_RE.sub(lambda _: links + '\n', text, count=1)
+    return text, name
 
 
 def blocks(text):
@@ -56,20 +102,22 @@ def main(argv):
         if old_script is None:
             print(f'skip   {p}: no template viewer script (older markup)')
             continue
-        new = text.replace(old_script, script, 1)
+        new, theme = sync_theme(text, p)
+        new = new.replace(old_script, script, 1)
         if old_style is None:
             new = new.replace('</head>', style + '</head>', 1)
         else:
             new = new.replace(old_style, style, 1)
+        tag = f' (theme {theme})' if theme else ' (no theme block)'
         if new == text:
-            print(f'ok     {p}')
+            print(f'ok     {p}{tag}')
             continue
         stale.append(p)
         if check:
-            print(f'stale  {p}')
+            print(f'stale  {p}{tag}')
         else:
             p.write_text(new)
-            print(f'synced {p}')
+            print(f'synced {p}{tag}')
     if check and stale:
         sys.exit(1)
 
