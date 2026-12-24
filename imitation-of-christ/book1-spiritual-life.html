@@ -1,0 +1,905 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admonitions Profitable for the Spiritual Life</title>
+<!-- The Imitation of Christ · study deck. Self-contained: one file, no build step. Fonts load from
+     Google Fonts when online and fall back to system fonts offline. -->
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600&amp;family=IBM+Plex+Sans:wght@400;600&amp;display=swap">
+<style>
+/* ===== THEME: didache (templates/themes/didache.css; scripts/sync_viewer.py copies it) ===== */
+/* fonts: https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600&family=IBM+Plex+Sans:wght@400;600&display=swap */
+/* Didache · olive ink, terracotta and gold */
+:root {
+  --display: 'EB Garamond', Georgia, 'Liberation Serif', serif;
+  --body: 'IBM Plex Sans', Arial, sans-serif;
+  --paper: #F8F3E7; --paper-alt: #EFEADB; --card: #FFFDF6; --line: #D2CAB6;
+  --navy: #153C37; --ink: #193631; --ink-soft: #354944; --muted: #576862;
+  --accent: #9A4126; --accent-soft: #F8E5D3; --accent-2: #3E675D; --accent-2-soft: #DFE9DC;
+  --ink-on-dark: #F0ECDC; --muted-on-dark: #BBD1C3; --card-on-dark: #204A42; --line-on-dark: #547369;
+  --chart-1: #9A4126; --chart-2: #3E675D;
+  --chrome-bg: #0C2421; --chrome-fg: #D6E0DA; --chrome-line: #526B62; --chrome-kbd: #193631; --chrome-overlay: rgba(12,36,33,.98);
+  --gold: #ECC076;
+}
+.dark { --accent: var(--gold); }
+.stage .head { padding-bottom: 30px; border-bottom: 2px solid var(--line); gap: 18px; }
+.stage .dark .head { border-color: var(--line-on-dark); }
+.stage .dark .eyebrow { color: var(--gold); }
+.stage .spread { display: flex; flex: 1; align-items: center; gap: 90px; }
+.stage .spread > .col { flex: 1; gap: 36px; }
+.stage .seal { width: 510px; height: 510px; color: var(--accent); flex: none; }
+.stage .spread h1 { font-size: 108px; line-height: 1.02; }
+.stage .spread .lead { max-width: 1000px; }
+.stage .content { display: flex; flex-direction: column; justify-content: center; flex: 1; gap: 48px; }
+.stage .card { border-width: 0 0 0 5px; border-radius: 0; padding: 38px 36px; gap: 22px; }
+.stage .card .b, .stage .step .b { font-size: 32px; }
+.stage .card .t { font: 600 44px/1.1 var(--display); }
+.stage .steps { gap: 26px; }
+.stage .step .n { width: 155px; font-size: 38px; white-space: nowrap; }
+.stage .step .b strong { color: var(--navy); }
+.stage .dark .step .b strong { color: var(--paper); }
+.stage th, .stage td { font-size: 31px; padding: 20px 24px; }
+.stage td:first-child { font-weight: 600; width: 23%; }
+.stage .question { border-left: 5px solid var(--accent); padding-left: 34px; max-width: 1540px; font: 500 45px/1.2 var(--display); color: var(--navy); }
+.stage .dark .question { color: var(--paper); }
+.stage .footer { padding-top: 16px; border-top: 1px solid var(--line); }
+.stage .dark .footer { border-color: var(--line-on-dark); }
+.stage .footer span:last-child { float: right; letter-spacing: 3px; font-size: 21px; }
+.stage .folio { color: var(--accent); font: 600 36px/1 var(--display); }
+body .hud { background: var(--chrome-bg); padding: 5px 8px; border-radius: 8px; bottom: 7px; gap: 10px; }
+body .panel.open { bottom: 50px; }
+@media (max-width: 640px) {
+  body .hud { right: 0; left: 0; justify-content: center; flex-wrap: wrap; gap: 5px; font-size: 12px; }
+  body .hud a, body .hud button { padding: 3px 6px; }
+  body .list { padding: 24px; }
+  body .list ol { columns: 1; }
+  body .panel.open { bottom: 78px; }
+}
+@media (prefers-reduced-motion: reduce) { body .stage > section.active { animation: none; } }
+
+/* ===== SLIDE CONTENT (1920x1080 stage, px units are stage pixels) ===== */
+* { margin: 0; box-sizing: border-box; }
+body { font-family: var(--body); color: var(--ink); background: var(--chrome-bg); }
+.stage > section { width: 1920px; height: 1080px; overflow: hidden; position: relative; isolation: isolate;
+  padding: 128px 128px 160px; background: var(--paper); display: none; flex-direction: column; gap: 32px; }
+.stage > section.active { display: flex; animation: fadein .35s ease-out both; }
+@keyframes fadein { from { opacity: 0; } }
+.stage > section > aside { display: none; }
+section.alt { background: var(--paper-alt); }
+section.dark { background: var(--navy); }
+p, li, h1, h2, h3, td, th { overflow-wrap: break-word; text-wrap: pretty; }
+
+h1 { font-family: var(--display); font-size: 120px; font-weight: 600; line-height: 1.05; color: var(--navy); }
+h2 { font-family: var(--display); font-size: 64px; font-weight: 600; line-height: 1.1; color: var(--navy); }
+h3 { font-family: var(--display); font-size: 36px; font-weight: 600; line-height: 1.2; color: var(--navy); }
+p { font-size: 32px; line-height: 1.4; color: var(--ink-soft); }
+ul, ol { font-size: 28px; line-height: 1.4; color: var(--ink-soft); padding-left: 36px; }
+.dark h1, .dark h2, .dark h3, .dark .statement, .dark .quote, .dark .eq { color: var(--paper); }
+.dark p, .dark ul, .dark ol, .dark .lead { color: var(--ink-on-dark); }
+
+.head { display: flex; flex-direction: column; gap: 8px; }
+.eyebrow { font-size: 24px; font-weight: 600; letter-spacing: 3px; color: var(--accent); text-transform: uppercase; }
+.lead { font-size: 36px; line-height: 1.35; color: var(--ink); }
+.small { font-size: 24px; line-height: 1.35; color: var(--muted); }
+.dark .small { color: var(--muted-on-dark); }
+.note { font-size: 28px; line-height: 1.4; color: var(--ink-soft); }
+.statement { font-family: var(--display); font-size: 48px; line-height: 1.25; color: var(--navy); }
+.quote { font-family: var(--display); font-size: 40px; line-height: 1.3; color: var(--navy); border-left: 6px solid var(--accent); padding-left: 32px; }
+.accent { color: var(--accent); }
+.teal { color: var(--accent-2); }
+.grow { flex: 1; }
+
+.row { display: flex; gap: 32px; align-items: stretch; }
+.col { display: flex; flex-direction: column; gap: 24px; }
+.center { align-items: center; }
+
+.card { flex: 1; background: var(--card); border: 2px solid var(--line); border-radius: 16px; padding: 28px 32px; display: flex; flex-direction: column; gap: 14px; }
+.card .t { font-size: 30px; font-weight: 600; line-height: 1.25; color: var(--navy); }
+.card .b { font-size: 27px; line-height: 1.4; color: var(--ink-soft); }
+.card .sym { font-family: var(--display); font-size: 56px; line-height: 1.1; color: var(--navy); }
+.card.hi { border-color: var(--accent); background: var(--accent-soft); }
+.card.tl { border-color: var(--accent-2); background: var(--accent-2-soft); }
+.dark .card { background: var(--card-on-dark); border-color: var(--line-on-dark); }
+.dark .card .t, .dark .card .sym { color: var(--paper); }
+.dark .card .b { color: var(--ink-on-dark); }
+
+.node { background: var(--card); border: 2px solid var(--navy); border-radius: 16px; padding: 24px 32px; font-size: 30px; line-height: 1.3; font-weight: 600; color: var(--navy); text-align: center; }
+.node.hi { background: var(--navy); color: var(--paper); }
+.dark .node { background: var(--card-on-dark); border-color: var(--ink-on-dark); color: var(--paper); }
+.dark .node.hi { background: var(--accent); border-color: var(--accent); }
+.pill { font-size: 24px; font-weight: 600; line-height: 1.2; color: var(--paper); background: var(--accent-2); padding: 10px 24px; border-radius: 40px; }
+.pill.or { background: var(--accent); }
+.arrow { align-self: center; flex: none; width: 64px; height: 32px; background: var(--accent);
+  clip-path: polygon(0 25%, 60% 25%, 60% 0, 100% 50%, 60% 100%, 60% 75%, 0 75%); }
+.varrow { align-self: center; flex: none; width: 32px; height: 56px; background: var(--accent);
+  clip-path: polygon(25% 0, 75% 0, 75% 60%, 100% 60%, 50% 100%, 0 60%, 25% 60%); }
+.plus { font-family: var(--display); font-size: 64px; line-height: 1; color: var(--accent); align-self: center; }
+
+.eq { font-family: var(--display); font-size: 40px; line-height: 1.3; color: var(--navy); text-align: center; }
+.eq.big { font-size: 52px; }
+.eq.left { text-align: left; }
+.eqbox { background: var(--card); border: 2px solid var(--line); border-radius: 16px; padding: 24px 32px; display: flex; flex-direction: column; gap: 10px; }
+.eqbox.hi { border-color: var(--accent); background: var(--accent-soft); }
+.eqbox .cap { font-size: 24px; line-height: 1.35; color: var(--muted); text-align: center; }
+.dark .eqbox { background: var(--card-on-dark); border-color: var(--line-on-dark); }
+.dark .eqbox .cap { color: var(--muted-on-dark); }
+
+table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 28px; line-height: 1.3; color: var(--ink); }
+th, td { padding: .35em .6em; text-align: left; border-bottom: 2px solid var(--line); }
+tr.hd { background: var(--navy); }
+tr.hd th { color: var(--paper); font-weight: 600; }
+tr.band { background: var(--paper-alt); }
+
+.steps { display: flex; flex-direction: column; gap: 16px; }
+.step { display: flex; gap: 24px; align-items: flex-start; }
+.step .n { font-family: var(--display); font-size: 44px; line-height: 1; color: var(--accent); width: 56px; flex: none; }
+.step .b { font-size: 28px; line-height: 1.4; color: var(--ink-soft); flex: 1; }
+.dark .step .b { color: var(--ink-on-dark); }
+
+/* glyphs: book diagrams redrawn as our own schematic <symbol>s, used with <use> */
+.glyph { display: block; width: 320px; height: 320px; color: var(--navy); flex: none; }
+.glyph.sm { width: 200px; height: 200px; }
+.dark .glyph { color: var(--paper); }
+figure { display: flex; flex-direction: column; gap: 12px; align-items: center; }
+figcaption { font-size: 24px; line-height: 1.35; color: var(--muted); text-align: center; max-width: 520px; }
+
+/* bar chart as painted divs (series colours must pass the dataviz validator: use --chart-1/--chart-2) */
+.chart { display: flex; align-items: flex-end; gap: 12px; height: 300px; border-bottom: 2px solid var(--line); }
+.chart .g { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; gap: 6px; height: 100%; }
+.chart .bar { width: 100%; background: var(--chart-1); border-radius: 4px 4px 0 0; }
+.chart .bar.or { background: var(--chart-2); }
+.chart .v { font-size: 24px; line-height: 1.1; color: var(--ink-soft); text-align: center; }
+.xl { display: flex; gap: 12px; }
+.xl p { flex: 1; font-size: 24px; line-height: 1.2; color: var(--muted); text-align: center; }
+.legend { display: flex; gap: 32px; align-items: center; }
+.legend .sw { width: 28px; height: 28px; border-radius: 6px; background: var(--chart-1); }
+.legend .sw.or { background: var(--chart-2); }
+.legend p { font-size: 24px; color: var(--ink-soft); }
+
+.footer { position: absolute; left: 128px; bottom: 64px; width: 1664px; font-size: 24px; color: var(--muted); }
+.dark .footer { color: var(--muted-on-dark); }
+
+/* ===== VIEWER CHROME ===== */
+html, body { height: 100%; }
+body { overflow: hidden; }
+.stage { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px;
+  transform-origin: 0 0; box-shadow: 0 8px 48px rgba(0,0,0,.45); }
+.hud { position: fixed; right: 20px; bottom: 14px; font: 14px/1.4 var(--body); color: var(--chrome-fg);
+  display: flex; gap: 16px; align-items: center; user-select: none; }
+.hud button { background: none; border: 1px solid var(--chrome-line); color: var(--chrome-fg); border-radius: 6px;
+  padding: 2px 10px; font: inherit; cursor: pointer; }
+.hud button:hover, .hud a:hover { color: var(--paper); border-color: var(--chrome-fg); }
+.hud .decknav { display: flex; gap: 8px; }
+.hud a { color: var(--chrome-fg); text-decoration: none; border: 1px solid var(--chrome-line); border-radius: 6px; padding: 2px 10px; }
+.nav { position: fixed; top: 0; bottom: 0; width: 20%; cursor: pointer; }
+.nav.l { left: 0; } .nav.r { right: 0; }
+.panel { position: fixed; left: 0; right: 0; bottom: 0; max-height: 40vh; overflow: auto; display: none;
+  background: var(--paper); color: var(--ink); border-top: 4px solid var(--accent); padding: 20px 32px 28px;
+  font: 18px/1.5 var(--body); }
+.panel.open { display: block; }
+.panel h4 { font: 600 13px/1 var(--body); letter-spacing: 2px; color: var(--accent); margin-bottom: 10px; }
+.list { position: fixed; inset: 0; background: var(--chrome-overlay); color: var(--paper); overflow: auto; display: none;
+  padding: 48px 64px; font: 18px/1.5 var(--body); }
+.list.open { display: block; }
+.list h3 { font: 600 28px/1.2 var(--display); color: var(--paper); margin-bottom: 20px; }
+.list ol { columns: 2; column-gap: 48px; padding-left: 28px; color: var(--paper); font-size: 18px; }
+.list li { margin-bottom: 6px; break-inside: avoid; }
+.list a { color: var(--paper); text-decoration: none; }
+.list a:hover, .list li.cur a { color: var(--accent); }
+.list li.cur a { font-weight: 600; }
+.list .keys { margin-top: 28px; color: var(--chrome-fg); font-size: 15px; }
+.list kbd { background: var(--chrome-kbd); border: 1px solid var(--chrome-line); border-radius: 4px; padding: 1px 6px; font: inherit; }
+.katex { font-size: 1.08em; }
+.eq .katex-display { margin: 0; text-align: inherit; }
+.eq .katex { font-size: 0.9em; }
+.eq .katex-display > .katex { text-align: inherit; }
+</style>
+<style id="viewer-extra">
+/* viewer chrome shared by every deck; scripts/sync_viewer.py copies this block from templates/deck.html */
+body .hud { background: var(--chrome-bg); padding: 5px 8px; border-radius: 8px; bottom: 7px; gap: 10px; }
+body .panel.open { bottom: 50px; }
+x-connector { display: block; position: absolute; left: 0; top: 0; width: 0; height: 0; border-style: solid; border-width: 2px; }
+svg.xc { position: absolute; left: 0; top: 0; width: 1px; height: 1px; overflow: visible; pointer-events: none; }
+@media (max-width: 640px) {
+  body .hud { right: 0; left: 0; justify-content: center; flex-wrap: wrap; gap: 5px; font-size: 12px; }
+  body .hud a, body .hud button { padding: 3px 6px; }
+  body .list { padding: 24px; }
+  body .list ol { columns: 1; }
+  body .panel.open { bottom: 78px; }
+}
+@media (prefers-reduced-motion: reduce) { body .stage > section.active { animation: none; } }
+</style>
+</head>
+<body>
+<!-- Glyph library: redraw the book's diagrams as simple schematics here (circles, lines, text).
+     Never trace the author's artwork. Delete this block if the deck has no diagrams. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="g-seal" viewBox="0 0 240 240">
+    <circle cx="120" cy="120" r="108" fill="none" stroke="currentColor" stroke-width="3"/>
+    <circle cx="120" cy="120" r="94" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 6"/>
+    <line x1="120" y1="36" x2="120" y2="204" stroke="currentColor" stroke-width="5"/>
+    <line x1="68" y1="96" x2="172" y2="96" stroke="currentColor" stroke-width="5"/>
+    <circle cx="120" cy="96" r="22" fill="none" stroke="currentColor" stroke-width="3"/>
+    <path d="M90 190 Q120 156 150 190" fill="none" stroke="currentColor" stroke-width="2.5"/>
+  </symbol>
+  <symbol id="g-scales" viewBox="0 0 240 220">
+    <line x1="120" y1="26" x2="120" y2="188" stroke="currentColor" stroke-width="6"/>
+    <line x1="80" y1="188" x2="160" y2="188" stroke="currentColor" stroke-width="6"/>
+    <line x1="36" y1="68" x2="204" y2="48" stroke="currentColor" stroke-width="5"/>
+    <path d="M36 68 L18 118 L54 118 Z" fill="none" stroke="currentColor" stroke-width="3.5"/>
+    <path d="M204 48 L186 98 L222 98 Z" fill="none" stroke="currentColor" stroke-width="3.5"/>
+    <text x="36" y="148" text-anchor="middle" font-size="18" font-family="var(--body)" fill="currentColor">others</text>
+    <text x="204" y="128" text-anchor="middle" font-size="18" font-family="var(--body)" fill="currentColor">self</text>
+  </symbol>
+  <symbol id="g-silence" viewBox="0 0 220 220">
+    <circle cx="110" cy="110" r="70" fill="none" stroke="currentColor" stroke-width="3.5" stroke-dasharray="8 8"/>
+    <circle cx="110" cy="110" r="40" fill="none" stroke="currentColor" stroke-width="4.5"/>
+    <circle cx="110" cy="110" r="8" fill="currentColor"/>
+    <text x="110" y="24" text-anchor="middle" font-size="18" font-family="var(--body)" fill="currentColor">noise</text>
+    <text x="110" y="206" text-anchor="middle" font-size="18" font-family="var(--body)" fill="currentColor">cell &amp; calm</text>
+  </symbol>
+  <symbol id="g-door" viewBox="0 0 220 220">
+    <path d="M52 196 L52 84 A58 58 0 0 1 168 84 L168 196" fill="none" stroke="currentColor" stroke-width="6"/>
+    <line x1="36" y1="196" x2="184" y2="196" stroke="currentColor" stroke-width="6"/>
+    <circle cx="144" cy="134" r="7" fill="currentColor"/>
+    <line x1="12" y1="124" x2="40" y2="124" stroke="currentColor" stroke-width="4"/>
+    <line x1="30" y1="112" x2="42" y2="124" stroke="currentColor" stroke-width="4"/>
+    <line x1="30" y1="136" x2="42" y2="124" stroke="currentColor" stroke-width="4"/>
+    <text x="110" y="96" text-anchor="middle" font-size="18" font-family="var(--body)" fill="currentColor">guard</text>
+    <text x="110" y="122" text-anchor="middle" font-size="18" font-family="var(--body)" fill="currentColor">here</text>
+  </symbol>
+</svg>
+
+<div class="stage">
+
+<section id="cover" class="dark">
+<div class="spread">
+  <svg class="seal" aria-hidden="true"><use href="#g-seal"/></svg>
+  <div class="col">
+    <p class="eyebrow">The Imitation of Christ · Book I</p>
+    <h1>Admonitions Profitable for the Spiritual Life</h1>
+    <p class="lead">Twenty-five short chapters that move the reader from empty curiosity to humility, guarded speech, patient community, and readiness for death.</p>
+    <div style="margin-top:16px">
+      <p class="statement" style="max-width:980px">“He that followeth me shall not walk in darkness, saith the Lord.”</p>
+      <p class="small" style="margin-top:10px">Book I, ch. 1 · citing John 8:12</p>
+    </div>
+  </div>
+</div>
+<p class="footer"><span>Thomas à Kempis · Book I (ch. 1–25)</span><span>LOC. 21 – 20%</span></p>
+<aside>Opening of the treatise. Note the Harvard Classics introductory note (loc. 3): written in Latin in the early fifteenth century and most likely by Thomas Haemmerlein of Kempen (1379/80–1471) of the Brethren of the Common Life at Mount St. Agnes near Utrecht. Book I sets the practical foundation before Books II–IV move further inward and toward the altar.</aside>
+</section>
+
+<section id="roadmap">
+<div class="head">
+  <p class="eyebrow">The plan of Book I</p>
+  <h2>Five movements across twenty-five chapters</h2>
+</div>
+<div class="content" style="gap:34px">
+  <div class="row" style="gap:14px;align-items:stretch">
+    <div class="card" style="padding:28px 22px;gap:14px"><p class="eyebrow" style="font-size:20px">Ch. 1–5</p><p class="t" style="font-size:34px">Learning &amp; humility</p><p class="b" style="font-size:26px">Ditch showy theory; read and act simply.</p></div>
+    <div class="arrow" style="width:28px;height:22px"></div>
+    <div class="card" style="padding:28px 22px;gap:14px"><p class="eyebrow" style="font-size:20px">Ch. 6–10</p><p class="t" style="font-size:34px">Desire &amp; restraint</p><p class="b" style="font-size:26px">Loosen craving, flattery, and excess talk.</p></div>
+    <div class="arrow" style="width:28px;height:22px"></div>
+    <div class="card" style="padding:28px 22px;gap:14px"><p class="eyebrow" style="font-size:20px">Ch. 11–13</p><p class="t" style="font-size:34px">Struggle</p><p class="b" style="font-size:26px">Use adversity and meet temptation early.</p></div>
+    <div class="arrow" style="width:28px;height:22px"></div>
+    <div class="card tl" style="padding:28px 22px;gap:14px"><p class="eyebrow" style="font-size:20px">Ch. 14–16</p><p class="t" style="font-size:34px">Charity</p><p class="b" style="font-size:26px">Stop judging; carry others’ faults.</p></div>
+    <div class="arrow" style="width:28px;height:22px"></div>
+    <div class="card hi" style="padding:28px 22px;gap:14px"><p class="eyebrow" style="font-size:20px">Ch. 17–25</p><p class="t" style="font-size:34px">Last things</p><p class="b" style="font-size:26px">Daily rule, solitude, death, and fresh zeal.</p></div>
+  </div>
+  <p class="question" style="font-size:38px">The book keeps returning to one question: does what you know actually change how you live today?</p>
+</div>
+<p class="footer"><span>The Imitation of Christ · Book I overview</span><span>CH. 1–25</span></p>
+<aside>Give learners the arc before zooming in. Book I is not a systematic textbook; it works like a pocket manual written in short aphorisms meant to be re-read slowly. Grouping the twenty-five chapters into five movements makes the progression clear: mind, appetite, trial, neighbour, and eternity.</aside>
+</section>
+
+<section id="ch01">
+<div class="head">
+  <p class="eyebrow">Chapter I · Imitating Christ and vanity</p>
+  <h2>A good life outweighs clever theory</h2>
+</div>
+<div class="content">
+  <div class="row">
+    <div class="card">
+      <p class="t">What looks impressive</p>
+      <ul>
+        <li>Debating the Trinity with finesse</li>
+        <li>Memorizing Scripture and philosophers</li>
+        <li>Riches, titles, and public honour</li>
+        <li>Chasing a long life over a good one</li>
+      </ul>
+    </div>
+    <div class="card hi">
+      <p class="t">What actually profits</p>
+      <ul>
+        <li>Feeling contrition, not defining it</li>
+        <li>Shaping life to the mind of Christ</li>
+        <li>Loving and serving God alone</li>
+        <li>Turning from passing sights to the eternal</li>
+      </ul>
+    </div>
+  </div>
+  <p class="note">Thomas anchors this opening contrast in three verses: John 8:12 (light), Revelation 2:17 (hidden manna), and Ecclesiastes 1:8 (restless eyes and ears).</p>
+</div>
+<p class="footer"><span>Book I, ch. 1 · §§1–5</span><span>1%</span></p>
+<aside>Chapter I sets the tone of the entire treatise. Thomas is not anti-intellect, yet he refuses to let theological vocabulary replace conversion. His test is stark: knowing every definition of contrition is worth less than feeling it once. Notice the four vanities listed in §4: wealth, honour, bodily indulgence, and merely counting years.</aside>
+</section>
+
+<section id="ch02">
+<div class="head">
+  <p class="eyebrow">Chapter II · Thinking humbly of oneself</p>
+  <h2>Self-knowledge cures the itch to appear wise</h2>
+</div>
+<div class="content">
+  <div class="row">
+    <div class="card">
+      <p class="eyebrow">§1–2</p>
+      <p class="t">Deeds over trivia</p>
+      <p class="b">The humble peasant serving God outranks an astronomer who forgets himself. Many words never satisfy a soul.</p>
+    </div>
+    <div class="card">
+      <p class="eyebrow">§3</p>
+      <p class="t">Accountability</p>
+      <p class="b">Greater knowledge invites stricter judgment unless life matches it. Notice how much remains unknown.</p>
+    </div>
+    <div class="card tl">
+      <p class="eyebrow">§4</p>
+      <p class="t">No superiority</p>
+      <p class="b">Even seeing someone sin openly gives no ground to look down—we cannot guarantee how long we will stand.</p>
+    </div>
+  </div>
+  <p class="quote" style="max-width:1420px">“All of us are weak and frail; hold thou no man more frail than thyself.”</p>
+  <p class="small">Book I, ch. 2, §4</p>
+</div>
+<p class="footer"><span>Book I, ch. 2 · §§1–4</span><span>2%</span></p>
+<aside>Thomas recognizes the universal curiosity to know things—and diagnoses how quickly it turns into a craving for applause. The standard flips: love to be unknown and uncounted. Even the closing moral comparison is strikingly generous: assume everyone else is steadier than you are.</aside>
+</section>
+
+<section id="ch03" class="alt">
+<div class="head">
+  <p class="eyebrow">Chapter III · The knowledge of truth</p>
+  <h2>One Word settles what endless debate multiplies</h2>
+</div>
+<div class="content">
+  <div class="steps">
+    <div class="step"><span class="n">§1–2</span><p class="b"><strong>Stop spinning theories.</strong> Scholastic talk of genus and species distracts; truth comes from listening to the one Eternal Word (Ps 94:12; John 8:25 Vulg.).</p></div>
+    <div class="step"><span class="n">§3</span><p class="b"><strong>Simplify the heart.</strong> An undisciplined inner life is its own worst obstacle. The hardest battle anyone fights is self-mastery.</p></div>
+    <div class="step"><span class="n">§4–5</span><p class="b"><strong>Remember the exam.</strong> At the Judgment we will not be asked how well we spoke or what we read, but what we did and how holily we lived.</p></div>
+    <div class="step"><span class="n">§6</span><p class="b"><strong>Redefine greatness.</strong> Greatness means great charity; wisdom means counting earthly clutter cheap; learning means doing God’s will over your own.</p></div>
+  </div>
+</div>
+<p class="footer"><span>Book I, ch. 3 · §§1–6</span><span>2–3%</span></p>
+<aside>Chapter III moves from humility to clarity. Notice Thomas's practical remark in §5 about famous teachers who once filled lecture halls: their chairs are now occupied by others, and scarcely anyone mentions their names. Reputation evaporates quickly; integrity lasts.</aside>
+</section>
+
+<section id="ch04-05">
+<div class="head">
+  <p class="eyebrow">Chapters IV–V · Prudence and Holy Scripture</p>
+  <h2>Test words carefully; read Scripture simply</h2>
+</div>
+<div class="content" style="gap:28px">
+  <table>
+    <tr class="hd"><th style="padding:14px 20px;font-size:27px">Domain</th><th style="padding:14px 20px;font-size:27px">Habits that distort</th><th style="padding:14px 20px;font-size:27px">Habits that build wisdom</th></tr>
+    <tr><td style="padding:14px 20px;font-size:27px">Listening &amp; speech (ch. 4)</td><td style="padding:14px 20px;font-size:27px">Trusting every impulse, rumour, or harsh report; speaking hastily</td><td style="padding:14px 20px;font-size:27px">Testing feelings patiently; keeping silence; asking wise counsel</td></tr>
+    <tr class="band"><td style="padding:14px 20px;font-size:27px">Self-will (ch. 4)</td><td style="padding:14px 20px;font-size:27px">Stubborn attachment to private plans and opinions</td><td style="padding:14px 20px;font-size:27px">Humility and obedience toward God—the quietest road to peace</td></tr>
+    <tr><td style="padding:14px 20px;font-size:27px">Reading Scripture (ch. 5)</td><td style="padding:14px 20px;font-size:27px">Hunting for cleverness, subtle puzzles, or author prestige</td><td style="padding:14px 20px;font-size:27px">Reading in its spirit; asking <em>what</em> is said, not <em>who</em> said it</td></tr>
+    <tr class="band"><td style="padding:14px 20px;font-size:27px">Hard passages (ch. 5)</td><td style="padding:14px 20px;font-size:27px">Arguing out of curiosity where simple faith belongs</td><td style="padding:14px 20px;font-size:27px">Passing over calmly, learning honestly, listening to elders</td></tr>
+  </table>
+  <p class="note" style="font-size:28px">Both chapters share one rule: slow down before trusting either a rumour or your own cleverness.</p>
+</div>
+<p class="footer"><span>Book I, ch. 4–5</span><span>3–4%</span></p>
+<aside>Chapter IV warns that human weakness makes it easier to believe bad reports about others than good ones—so do not broadcast everything you hear, even if you think it is true. Chapter V applies the same humility to reading: prefer simple devotional profit over showing off learning.</aside>
+</section>
+
+<section id="ch06-07">
+<div class="head">
+  <p class="eyebrow">Chapters VI–VII · Desire and fragile props</p>
+  <h2>Unchecked appetite never pays the peace it promises</h2>
+</div>
+<div class="content">
+  <div class="row">
+    <div class="card hi">
+      <p class="eyebrow">Ch. 6</p>
+      <p class="t">The restlessness trap</p>
+      <p class="b">Wanting anything out of measure unsettles the mind at once. Yielding delivers guilt instead of the peace you hoped for.</p>
+    </div>
+    <div class="card">
+      <p class="eyebrow">Ch. 7 · §1–2</p>
+      <p class="t">Brittle supports</p>
+      <p class="b">Wealth, powerful friends, beauty, and skill fade with a single illness. Do your part, then lean on God instead of creatures.</p>
+    </div>
+    <div class="card">
+      <p class="eyebrow">Ch. 7 · §3</p>
+      <p class="t">Peace vs. envy</p>
+      <p class="b">Setting yourself below others hurts nothing. Placing yourself above even one invites envy and lingering anger.</p>
+    </div>
+  </div>
+  <p class="quote" style="max-width:1440px">“For true peace of heart is to be found in resisting passion, not in yielding to it.”</p>
+  <p class="small">Book I, ch. 6, §2</p>
+</div>
+<p class="footer"><span>Book I, ch. 6–7</span><span>4%</span></p>
+<aside>Chapter VI is one of the sharpest psychological observations in Book I: we give in to a craving expecting relief, yet immediately inherit conscience-ache and more craving. Chapter VII strips away borrowed confidence—health, allies, cleverness—leaving quiet effort paired with trust in God.</aside>
+</section>
+
+<section id="ch08-09" class="alt">
+<div class="head">
+  <p class="eyebrow">Chapters VIII–IX · Company and obedience</p>
+  <h2>Choose companions wisely; hold opinions lightly</h2>
+</div>
+<div class="content">
+  <div class="row">
+    <div class="card tl">
+      <p class="eyebrow">Ch. 8 · Familiarity</p>
+      <p class="t">Love all; confide in few</p>
+      <p class="b">Avoid flattering the rich or chasing prominent circles. People praised from afar show flaws up close, and forced intimacy often exposes our own weaknesses instead of winning affection.</p>
+    </div>
+    <div class="card hi">
+      <p class="eyebrow">Ch. 9 · Obedience</p>
+      <p class="t">Freedom through yielding</p>
+      <p class="b">It is safer to be under authority than to hold it. Reluctant duty turns sour; obedience offered freely for God brings peace. Moving from place to place rarely fixes an unquiet heart.</p>
+    </div>
+  </div>
+  <p class="note">Thomas adds a practical check on stubbornness: even when your own view is good, giving it up for peace—and hearing others out when reason calls for it—profits more than winning the point.</p>
+</div>
+<p class="footer"><span>Book I, ch. 8–9</span><span>5%</span></p>
+<aside>Chapter VIII keeps a realistic distance: goodwill toward everyone, deep openness only with the wise and God-fearing. Chapter IX addresses both monks and laypeople: resentment grows when we obey only out of necessity, whereas willingly taking counsel protects us from pride and restlessness.</aside>
+</section>
+
+<section id="ch10">
+<div class="head">
+  <p class="eyebrow">Chapter X · Superfluity of words</p>
+  <h2>Chatter drains the quiet where God comforts</h2>
+</div>
+<div class="content">
+  <div class="row center">
+    <div class="col grow">
+      <p class="note">We rarely return to silence without wishing we had spoken less. Even harmless talk about worldly matters pulls the mind back toward vanity.</p>
+      <div class="card">
+        <p class="t">Why we keep talking (§1–2)</p>
+        <ul>
+          <li>To relieve boredom with fresh thoughts</li>
+          <li>To borrow comfort from others’ approval</li>
+          <li>To dwell on what we crave or resent</li>
+        </ul>
+      </div>
+      <p class="note"><strong>The exception:</strong> speak when it builds someone up—devout conversation among kindred minds strengthens fellowship in God.</p>
+    </div>
+    <figure>
+      <svg class="glyph"><use href="#g-silence"/></svg>
+      <figcaption>Outer noise crowds out inner consolation; quiet protects the conscience.</figcaption>
+    </figure>
+  </div>
+</div>
+<p class="footer"><span>Book I, ch. 10 · §§1–2</span><span>6%</span></p>
+<aside>Thomas is strikingly honest about the psychology of gossip: we chatter because we are restless and want quick mutual comfort. The problem is not friendship itself—he closes by praising spiritual conversation—but letting idle noise starve our inner attention.</aside>
+</section>
+
+<section id="ch11-12">
+<div class="head">
+  <p class="eyebrow">Chapters XI–XII · Peace, progress, and adversity</p>
+  <h2>Cut small faults early; let hardship expose your footing</h2>
+</div>
+<div class="content">
+  <div class="row">
+    <div class="card">
+      <p class="eyebrow">Ch. 11 · Spiritual progress</p>
+      <p class="t">Why zeal cools off</p>
+      <ul>
+        <li>Meddling in others’ affairs ruins peace</li>
+        <li>Outward rules never replace inner change</li>
+        <li>One fault uprooted a year would transform us</li>
+        <li>Break small habits before they harden</li>
+      </ul>
+    </div>
+    <div class="card hi">
+      <p class="eyebrow">Ch. 12 · Uses of adversity</p>
+      <p class="t">Why contradiction helps</p>
+      <ul>
+        <li>Reminds us we are strangers on earth</li>
+        <li>Shields good intentions from vainglory</li>
+        <li>Drives us to seek God’s witness, not praise</li>
+        <li>Ends the illusion of worldly safety</li>
+      </ul>
+    </div>
+  </div>
+  <p class="note">Progress feels hard at the start, Thomas notes, yet early discipline makes later obedience lighter and steadier.</p>
+</div>
+<p class="footer"><span>Book I, ch. 11–12</span><span>6–7%</span></p>
+<aside>Chapter XI's diagnostic hits close to home: many people look more fervent at the start of conversion than years later, because they coast on routine instead of conquering even one concrete fault. Chapter XII reframes trouble and unfair blame as a guardrail against vanity and self-sufficiency.</aside>
+</section>
+
+<section id="ch13" class="alt">
+<div class="head">
+  <p class="eyebrow">Chapter XIII · Resisting temptation</p>
+  <h2>Meet the enemy at the door before habit takes root</h2>
+</div>
+<div class="content">
+  <div class="row center" style="gap:16px">
+    <div class="node" style="flex:1">1. Simple<br>suggestion</div>
+    <div class="arrow" style="width:40px"></div>
+    <div class="node" style="flex:1">2. Strong<br>imagination</div>
+    <div class="arrow" style="width:40px"></div>
+    <div class="node" style="flex:1">3. Pleasure</div>
+    <div class="arrow" style="width:40px"></div>
+    <div class="node" style="flex:1">4. Evil<br>affection</div>
+    <div class="arrow" style="width:40px"></div>
+    <div class="node hi" style="flex:1">5. Assent</div>
+  </div>
+  <div class="row center" style="gap:56px">
+    <div class="col grow">
+      <p class="quote">“By flight alone we cannot overcome, but by endurance and true humility we are made stronger than all our enemies.”</p>
+      <p class="small">Book I, ch. 13, §3 · citing Job 7:1 (Vulg.) &amp; 1 Cor 10:13</p>
+      <p class="note">No place is immune because the root lives inside us. Pull it up through patience, counsel, and God’s help—not brute force alone.</p>
+    </div>
+    <figure>
+      <svg class="glyph sm"><use href="#g-door"/></svg>
+      <figcaption>Check the beginnings while resistance is still light.</figcaption>
+    </figure>
+  </div>
+</div>
+<p class="footer"><span>Book I, ch. 13 · §§1–8</span><span>7–8%</span></p>
+<aside>This is one of the best-known passages in Book I (highlighted by over 500 Kindle readers on §3). Running away alone often leaves people tangled worse than before. Thomas also quotes an old couplet on acting early and maps the five-stage slide from fleeting thought to full consent (§5), reminding readers to treat others who are tempted with gentleness.</aside>
+</section>
+
+<section id="ch14-16">
+<div class="head">
+  <p class="eyebrow">Chapters XIV–XVI · Living with imperfect people</p>
+  <h2>Drop the double standard and carry one another</h2>
+</div>
+<div class="content" style="gap:32px">
+  <div class="row center" style="gap:36px">
+    <div class="row grow" style="gap:20px">
+      <div class="card" style="padding:30px 26px;gap:14px">
+        <p class="eyebrow" style="font-size:21px">Ch. 14</p>
+        <p class="t" style="font-size:38px">Rash judgment</p>
+        <p class="b" style="font-size:27px">Personal likes and hidden self-interest skew how we read others. Examine yourself—that labour always bears fruit.</p>
+      </div>
+      <div class="card tl" style="padding:30px 26px;gap:14px">
+        <p class="eyebrow" style="font-size:21px">Ch. 15</p>
+        <p class="t" style="font-size:38px">Real charity</p>
+        <p class="b" style="font-size:27px">Never do evil, yet pause a good work to help someone suffering—that improves it. Watch for selfish motives disguised as love.</p>
+      </div>
+      <div class="card hi" style="padding:30px 26px;gap:14px">
+        <p class="eyebrow" style="font-size:21px">Ch. 16</p>
+        <p class="t" style="font-size:38px">Bearing faults</p>
+        <p class="b" style="font-size:27px">Warn once or twice, then commit the rest to God. Trouble does not make us frail; it reveals what temper we already hold.</p>
+      </div>
+    </div>
+    <figure>
+      <svg class="glyph sm" style="width:190px;height:190px"><use href="#g-scales"/></svg>
+      <figcaption style="font-size:21px;max-width:240px">Strict with others, lenient with self—the imbalance ch. 16 exposes.</figcaption>
+    </figure>
+  </div>
+  <p class="note">Because no one is self-sufficient or free of defect, God asks us to bear, comfort, teach, and correct one another patiently.</p>
+</div>
+<p class="footer"><span>Book I, ch. 14–16</span><span>9%</span></p>
+<aside>Notice how tightly these three chapters interlock: we misjudge others because of our own preferences (ch. 14), we mistake affection or expected payback for charity (ch. 15), and we demand strict rules for neighbours while refusing correction ourselves (ch. 16). Notice also the practical flexibility in ch. 15 §1: interrupting a private good work to relieve someone in need makes the work better, not worse.</aside>
+</section>
+
+<section id="ch17-18" class="alt">
+<div class="head">
+  <p class="eyebrow">Chapters XVII–XVIII · Community and example</p>
+  <h2>Measure life by the saints’ fire, not today’s comfort</h2>
+</div>
+<div class="content">
+  <div class="row">
+    <div class="card">
+      <p class="eyebrow">Ch. 17 · Religious life</p>
+      <p class="t">More than a uniform</p>
+      <p class="b">Living peacefully in community takes steady self-denial. Clothing and outward marks count for little beside changed character and purified desire.</p>
+      <p class="b">Expect refinement like gold in a furnace—not a life of ease.</p>
+    </div>
+    <div class="card hi">
+      <p class="eyebrow">Ch. 18 · Holy Fathers</p>
+      <p class="t">The cost of lukewarmness</p>
+      <p class="b">Apostles, martyrs, and desert fathers prayed through manual labour, kept strict simplicity, and counted themselves poor in the world while rich in grace.</p>
+      <p class="b">Now, Thomas sighs, someone feels impressive merely by avoiding open transgression.</p>
+    </div>
+  </div>
+</div>
+<p class="footer"><span>Book I, ch. 17–18</span><span>10%</span></p>
+<aside>Chapter XVII originally addressed monastic communities, yet its core principle—that living closely with others without complaint requires constant mortification of ego—applies to any household or team. Chapter XVIII uses the early desert ascetics as a mirror to wake up complacent comfort.</aside>
+</section>
+
+<section id="ch19-20">
+<div class="head">
+  <p class="eyebrow">Chapters XIX–XX · Daily rule and solitude</p>
+  <h2>Keep a simple rhythm and guard your chamber</h2>
+</div>
+<div class="content" style="gap:24px">
+  <div class="row" style="gap:28px">
+    <div class="col grow">
+      <table>
+        <tr class="hd"><th style="padding:13px 18px;font-size:26px">Practice (ch. 19)</th><th style="padding:13px 18px;font-size:26px">Rule of thumb</th></tr>
+        <tr><td style="padding:13px 18px;font-size:26px">Morning &amp; evening</td><td style="padding:13px 18px;font-size:26px">Set clear resolves at dawn; review word, deed, and thought at night</td></tr>
+        <tr class="band"><td style="padding:13px 18px;font-size:26px">Steady occupation</td><td style="padding:13px 18px;font-size:26px">Never stay idle—read, write, pray, meditate, or serve others</td></tr>
+        <tr><td style="padding:13px 18px;font-size:26px">Order of duties</td><td style="padding:13px 18px;font-size:26px">Keep common duties ahead of private devotions; use discretion</td></tr>
+        <tr class="band"><td style="padding:13px 18px;font-size:26px">Fresh start</td><td style="padding:13px 18px;font-size:26px">Renew vows daily as though beginning from scratch today</td></tr>
+      </table>
+    </div>
+    <div class="card hi" style="flex:0.82;padding:28px 28px;gap:14px">
+      <p class="eyebrow" style="font-size:21px">Ch. 20 · Three maxims</p>
+      <p class="t" style="font-size:38px">Solitude &amp; silence</p>
+      <ul style="font-size:26px">
+        <li>No one goes out safely who hates staying home</li>
+        <li>No one speaks safely who dislikes silence</li>
+        <li>No one rules safely who refuses to obey</li>
+      </ul>
+      <p class="b" style="font-size:26px;margin-top:4px">Solitude feels tedious at first, yet grows sweet if you stay.</p>
+    </div>
+  </div>
+  <p class="note" style="font-size:26px">Thomas cites Jer 10:23 (“man proposeth, but God disposeth”), Luke 12:43–44, Ps 4:4, and Seneca on returning from crowds diminished.</p>
+</div>
+<p class="footer"><span>Book I, ch. 19–20</span><span>11–14%</span></p>
+<aside>Chapter XIX gives the most concrete daily routine in Book I: morning intention, evening examen, useful work, adapting discipline to liturgical seasons, and never skipping ordinary responsibilities to chase unusual austerities. Chapter XX adds the interior anchor: shut the door, leave novelty behind, and stay home with Christ.</aside>
+</section>
+
+<section id="ch21-22">
+<div class="head">
+  <p class="eyebrow">Chapters XXI–XXII · Compunction and human frailty</p>
+  <h2>Face your weakness honestly instead of coasting</h2>
+</div>
+<div class="content">
+  <div class="row">
+    <div class="card">
+      <p class="eyebrow">Ch. 21 · Compunction of heart</p>
+      <p class="t">Sober joy over lightness</p>
+      <p class="b">Senseless amusement scatters attention; honest sorrow for sin restores clarity and conscience. Check yourself before advising friends, and pray for a tender heart (Ps 75:5 / 80:5).</p>
+    </div>
+    <div class="card hi">
+      <p class="eyebrow">Ch. 22 · Human misery</p>
+      <p class="t">The fragile-resolve cycle</p>
+      <p class="b">Nobody—king or pope—escapes trouble; even eating and sleeping weigh on a soul longing for wholeness. Today we confess, tomorrow repeat the same fault, an hour later forget our resolve.</p>
+    </div>
+  </div>
+  <p class="question">“Why wilt thou put off thy resolution? Arise, begin this very moment.”</p>
+  <p class="small">Book I, ch. 22, §5</p>
+</div>
+<p class="footer"><span>Book I, ch. 21–22</span><span>14–16%</span></p>
+<aside>Neither chapter is meant to produce despair; both are wake-up calls against spiritual drifting. Note the Psalm numbering difference in the Benham/Harvard Classics text: ch. 21 prints Psalm lxxv. 5 (modern English Bibles number "bread of tears" as Psalm 80:5). Ch. 22 cites Psalm 25:17 and turns self-diagnosis immediately into action: stop postponing.</aside>
+</section>
+
+<section id="ch23-24" class="alt">
+<div class="head">
+  <p class="eyebrow">Chapters XXIII–XXIV · Death and judgment</p>
+  <h2>No continuing city—and no two Paradises</h2>
+</div>
+<div class="content" style="gap:28px">
+  <table>
+    <tr class="hd"><th style="padding:14px 20px;font-size:28px">What looks winning now</th><th style="padding:14px 20px;font-size:28px">What stands at the Judgment (ch. 24)</th></tr>
+    <tr><td style="padding:14px 20px;font-size:28px">Power and gilded palaces</td><td style="padding:14px 20px;font-size:28px">Enduring patience and the humble cottage</td></tr>
+    <tr class="band"><td style="padding:14px 20px;font-size:28px">Long speeches and fine philosophy</td><td style="padding:14px 20px;font-size:28px">Kept silence and a clear conscience</td></tr>
+    <tr><td style="padding:14px 20px;font-size:28px">Treasures and lavish tables</td><td style="padding:14px 20px;font-size:28px">Contempt of excess and devout prayer</td></tr>
+    <tr class="band"><td style="padding:14px 20px;font-size:28px">Delayed repentance, trusting friends</td><td style="padding:14px 20px;font-size:28px">Living today as you wish to die (ch. 23 · Mt 24:44)</td></tr>
+  </table>
+  <p class="note" style="font-size:28px"><strong>Closing balance (ch. 24, §7):</strong> perfect love casts out fear of hell—yet while love is weak, fear of God remains a useful guardrail. No one gets two Paradises.</p>
+</div>
+<p class="footer"><span>Book I, ch. 23–24 · Wisd 5:1, Heb 13:14, Luke 16:9</span><span>16–19%</span></p>
+<aside>Chapter XXIII warns not to bank on a long life or on friends remembering to pray for you after death—people forget quickly, and "to-morrow is an uncertain day." Chapter XXIV paints the sharp reversal from Wisdom 5:1 and insists plainly that there are not two Paradises. Yet note its humane finish: love is the goal; fear only protects us while love matures.</aside>
+</section>
+
+<section id="ch25">
+<div class="head">
+  <p class="eyebrow">Chapter XXV · Zealous amendment</p>
+  <h2>Do now what you would do if perseverance were sure</h2>
+</div>
+<div class="content">
+  <div class="row center" style="gap:56px">
+    <div class="col grow">
+      <p class="note">An anxious monk prayed before the altar, wondering whether he would persevere. The answer he heard cut through the worry:</p>
+      <p class="quote">“And if thou didst know it, what wouldst thou do? Do now what thou wouldst do then, and thou shalt be very secure.”</p>
+      <p class="small">Book I, ch. 25, §2</p>
+    </div>
+    <div class="card hi" style="flex:0.95">
+      <p class="eyebrow">Two levers of growth (§4)</p>
+      <p class="t">Aim right where it hurts</p>
+      <ul>
+        <li><strong>Firmness</strong> pulling back from the sin you lean toward most</li>
+        <li><strong>Zeal</strong> pursuing the virtue you lack most</li>
+      </ul>
+      <p class="b" style="margin-top:8px">Watch the eyes of others as you watch theirs; keep the Crucified in mind; shun small faults before they grow.</p>
+    </div>
+  </div>
+  <p class="note">Closing motto (§10): time lost does not return. The more honestly you push against self-will, the more peace and progress you gain.</p>
+</div>
+<p class="footer"><span>Book I, ch. 25 · §§1–10 · citing Ps 37:3</span><span>19–20%</span></p>
+<aside>Book I closes with tremendous practical clarity. Instead of trying to guarantee the future, act decisively today. Notice the fair-minded nuance in §4: people carry different temperaments and struggles, so holiness is measured by how diligently you resist your own hardest faults, not by comparing your starting point with someone else's.</aside>
+</section>
+
+<section id="sources" class="alt">
+<div class="head">
+  <p class="eyebrow">Sources</p>
+  <h2>About these notes</h2>
+</div>
+<div class="content">
+  <p class="note">Thomas à Kempis, <em>The Imitation of Christ</em>, trans. William Benham (Harvard Classics, vol. 7; Kindle edition, 2495 locations). Public-domain text also available as Project Gutenberg #1653.</p>
+  <p class="note">Unofficial study notes written in our own words, not affiliated with any publisher or platform. Short quotations are attributed and follow the Benham translation. Geometric diagrams are original schematics of ideas in the text. Reading the chapters slowly in full is better than any summary.</p>
+  <p class="small">Notes text CC BY-NC-SA 4.0. Quoted passages remain in their original public-domain edition.</p>
+</div>
+<p class="footer"><span>The Imitation of Christ · sources</span><span>BOOK I</span></p>
+<aside>Required sources slide per the publishing checklist. Notes are synthesized from the Kindle edition (Book I, locations 21 to 20%). The Harvard Classics Introductory Note appears at location 3 (0%).</aside>
+</section>
+
+<section id="next" class="dark">
+<div class="head">
+  <p class="eyebrow">Where this leads</p>
+  <h2>Carry forward, and Book II ahead</h2>
+</div>
+<div class="content">
+  <div class="row">
+    <div class="card">
+      <p class="t">Carry forward from Book I</p>
+      <ul>
+        <li>Measure learning by life, not vocabulary</li>
+        <li>Stop temptation at the suggestion stage</li>
+        <li>Keep a light hand on others’ faults and a strict one on your own</li>
+        <li>Act today instead of waiting for certainty</li>
+      </ul>
+    </div>
+    <div class="card">
+      <p class="t">Next · Book II (from 21%)</p>
+      <ul>
+        <li><em>Admonitions Concerning the Inner Life</em></li>
+        <li>Opens with “The kingdom of God is within you”</li>
+        <li>Turns from outward discipline to quiet union with Christ</li>
+        <li>Followed by Books III (consolation) and IV (the altar)</li>
+      </ul>
+    </div>
+  </div>
+</div>
+<p class="footer"><span>The Imitation of Christ · next: Book II</span><span>21% ONWARD</span></p>
+<aside>Wrap up Book I and preview Book II, which opens right after Chapter XXV with "The kingdom of God is within you" (Luke 17:21). Restoring the Kindle reader position back to Book I Chapter I (location 21) keeps the user's spot clean.</aside>
+</section>
+
+</div>
+
+<div class="nav l" title="Previous (←)"></div>
+<div class="nav r" title="Next (→)"></div>
+<div class="hud">
+  <button id="b-prev" title="Previous (←)">‹</button>
+  <span id="counter"></span>
+  <button id="b-next" title="Next (→)">›</button>
+  <button id="b-notes" title="Speaker notes (N)">notes</button>
+  <button id="b-list" title="Slide list (?)">slides</button>
+  <button id="b-full" title="Fullscreen (F)">⛶</button>
+  <span class="decknav"><a class="home" href="index.html" title="This book's decks">index</a><a class="home" href="book2-inner-life.html" title="Next: Admonitions Concerning the Inner Life">next ›</a></span>
+</div>
+<div class="panel" id="notes"></div>
+<div class="list" id="list">
+  <h3>Admonitions Profitable for the Spiritual Life</h3>
+  <ol id="outline"></ol>
+  <p class="keys"><kbd>→</kbd> <kbd>space</kbd> next · <kbd>←</kbd> previous · <kbd>Home</kbd>/<kbd>End</kbd> · <kbd>N</kbd> notes · <kbd>?</kbd> this list · <kbd>F</kbd> fullscreen · <kbd>Esc</kbd> close. Link to a slide with <kbd>#N</kbd> in the URL.</p>
+</div>
+
+<script>
+(function () {
+  // Viewer shared by every deck; scripts/sync_viewer.py copies this block from templates/deck.html.
+  const stage = document.querySelector('.stage');
+  const slides = [...stage.querySelectorAll(':scope > section')];
+  const n = slides.length;
+  let cur = -1;
+  const esc = t => t.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+
+  function fit() {
+    // Keep the slide clear of the controls on short landscape screens.
+    const available = innerHeight < 800 ? innerHeight - 86 : innerHeight;
+    const k = Math.min(innerWidth / 1920, Math.max(1, available) / 1080);
+    stage.style.transform = `translate(${-960 * k}px, ${-540 * k}px) scale(${k})`;
+  }
+  addEventListener('resize', fit); fit();
+
+  // <x-connector x1 y1 x2 y2 head route> → an SVG line with a filled head, drawn once the slide is laid out.
+  function drawConnectors(sec) {
+    sec.querySelectorAll('x-connector:not([data-drawn])').forEach(c => {
+      c.dataset.drawn = '1';
+      if (!c.hasAttribute('x1')) return;
+      const cs = getComputedStyle(c);
+      const color = cs.color, sw = parseFloat(cs.borderTopWidth) || 2, dashed = cs.borderTopStyle === 'dashed';
+      let x1 = +c.getAttribute('x1'), y1 = +c.getAttribute('y1'), x2 = +c.getAttribute('x2'), y2 = +c.getAttribute('y2');
+      const head = c.getAttribute('head') || 'end', route = c.getAttribute('route') || 'straight';
+      let pts = [[x1, y1]];
+      if (route === 'hv') pts.push([x2, y1]);
+      else if (route === 'vh') pts.push([x1, y2]);
+      else if (route === 'elbow') {
+        if (Math.abs(x2 - x1) >= Math.abs(y2 - y1)) { const mx = (x1 + x2) / 2; pts.push([mx, y1], [mx, y2]); }
+        else { const my = (y1 + y2) / 2; pts.push([x1, my], [x2, my]); }
+      }
+      pts.push([x2, y2]);
+      const hs = head === 'both' || head === 'end', hst = head === 'both' || head === 'start';
+      const shorten = (a, b, d) => { const L = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return [b[0] - (b[0] - a[0]) * d / L, b[1] - (b[1] - a[1]) * d / L]; };
+      if (hs) pts[pts.length - 1] = shorten(pts[pts.length - 2], pts[pts.length - 1], 2 * sw);
+      if (hst) pts[0] = shorten(pts[1], pts[0], 2 * sw);
+      const id = 'h' + Math.random().toString(36).slice(2, 8);
+      const ns = 'http://www.w3.org/2000/svg';
+      const svg = document.createElementNS(ns, 'svg'); svg.setAttribute('class', 'xc');
+      svg.innerHTML = `<defs><marker id="${id}" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="${color}"/></marker>` +
+        (hst ? `<marker id="${id}s" orient="auto-start-reverse" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="${color}"/></marker>` : '') + `</defs>`;
+      const p = document.createElementNS(ns, 'polyline');
+      p.setAttribute('points', pts.map(q => q.join(',')).join(' '));
+      p.setAttribute('fill', 'none'); p.setAttribute('stroke', color); p.setAttribute('stroke-width', sw);
+      p.setAttribute('stroke-linecap', 'round'); p.setAttribute('stroke-linejoin', 'round');
+      if (dashed) p.setAttribute('stroke-dasharray', `${3 * sw} ${2.5 * sw}`);
+      if (hs) p.setAttribute('marker-end', `url(#${id})`);
+      if (hst) p.setAttribute('marker-start', `url(#${id}s)`);
+      svg.appendChild(p);
+      c.replaceWith(svg);
+    });
+  }
+
+  const counter = document.getElementById('counter');
+  const notes = document.getElementById('notes');
+  const list = document.getElementById('list');
+  const outline = document.getElementById('outline');
+
+  // outline from each slide's h1/h2 (or .statement); a deck may instead ship a hand-written <ol> without the id
+  function refreshOutline() {
+    if (!outline) return;
+    outline.innerHTML = slides.map((s, i) => {
+      const h = s.querySelector('h1, h2') || s.querySelector('.statement');
+      return `<li class="${i === cur ? 'cur' : ''}"><a href="#${i + 1}">${esc((h ? h.textContent : '(untitled)').replace(/\s+/g, ' ').trim())}</a></li>`;
+    }).join('');
+  }
+  const NOTES_TITLE = { 'pt-BR': 'NOTAS DO APRESENTADOR', 'es-419': 'NOTAS DEL PRESENTADOR' };
+  function refreshNotes() {
+    const a = slides[cur].querySelector(':scope > aside');
+    notes.innerHTML = '<h4>' + (NOTES_TITLE[document.documentElement.lang] || 'SPEAKER NOTES') + '</h4>' +
+      (a ? esc(a.textContent) : '<i>No notes for this slide.</i>');
+  }
+  // A deck with a language switch (templates/languages.html) fires 'decklanguage' after swapping the text.
+  document.addEventListener('decklanguage', () => {
+    list.querySelector('h3').textContent = document.title;
+    refreshOutline();
+    if (cur >= 0) refreshNotes();
+  });
+  refreshOutline();
+
+  function show(i, push = true) {
+    i = Math.max(0, Math.min(n - 1, i));
+    if (i === cur) return;
+    if (cur >= 0) slides[cur].classList.remove('active');
+    cur = i;
+    slides[cur].classList.add('active');
+    drawConnectors(slides[cur]);
+    counter.textContent = `${cur + 1} / ${n}`;
+    refreshNotes();
+    list.querySelectorAll('li').forEach((li, k) => li.classList.toggle('cur', k === cur));
+    if (push) history.replaceState(null, '', '#' + (cur + 1));
+  }
+  function fromHash() { const m = location.hash.match(/\d+/); show(m ? +m[0] - 1 : 0, false); }
+  addEventListener('hashchange', fromHash);
+
+  const toggle = el => el.classList.toggle('open');
+  addEventListener('keydown', e => {
+    if (e.key === ' ' && e.target.closest?.('button')) return;
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    switch (e.key) {
+      case 'ArrowRight': case 'ArrowDown': case 'PageDown': case ' ': case 'j': case 'l': show(cur + 1); break;
+      case 'ArrowLeft': case 'ArrowUp': case 'PageUp': case 'Backspace': case 'k': case 'h': show(cur - 1); break;
+      case 'Home': show(0); break;
+      case 'End': show(n - 1); break;
+      case 'n': case 'N': toggle(notes); break;
+      case '?': case 'o': case 'O': toggle(list); break;
+      case 'f': case 'F': document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); break;
+      case 'Escape': notes.classList.remove('open'); list.classList.remove('open'); break;
+      default: return;
+    }
+    e.preventDefault();
+  });
+  document.querySelector('.nav.l').onclick = () => show(cur - 1);
+  document.querySelector('.nav.r').onclick = () => show(cur + 1);
+  document.getElementById('b-prev').onclick = () => show(cur - 1);
+  document.getElementById('b-next').onclick = () => show(cur + 1);
+  document.getElementById('b-notes').onclick = () => toggle(notes);
+  document.getElementById('b-list').onclick = () => toggle(list);
+  document.getElementById('b-full').onclick = () => document.documentElement.requestFullscreen();
+  list.addEventListener('click', e => { if (e.target.tagName === 'A') list.classList.remove('open'); });
+  let tx = null;
+  addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, { passive: true });
+  addEventListener('touchend', e => { if (tx === null) return; const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 50) show(cur + (dx < 0 ? 1 : -1)); tx = null; });
+
+  fromHash();
+})();
+</script>
+</body>
+</html>
