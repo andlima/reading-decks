@@ -46,7 +46,10 @@ theme block starts with `/* ===== THEME: <name> ... */`. Change the viewer or a
 theme only there, never inside a deck, then run `python3 scripts/sync_viewer.py`
 to copy them (and the theme's Google Fonts links) into every deck;
 `sync_viewer.py --check` lists decks that have drifted. A colour a series needs
-goes into its theme as a variable, not into a deck as a hex value. A
+goes into its theme as a variable, not into a deck as a hex value. Every theme
+defines `--accent` (at least 4.5:1 on `--paper`, `--paper-alt` and
+`--accent-soft`) and a lighter `--accent-on-dark` (4.5:1 on `--navy`), which
+`.dark` slides use as their `--accent`. A
 language switch (`templates/languages.html`) talks to the viewer through the
 `decklanguage` event. The Pageau parts 1 to 4 predate the template and are
 skipped until they are rebuilt on it.

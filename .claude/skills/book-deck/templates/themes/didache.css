@@ -9,12 +9,13 @@
   --ink-on-dark: #F0ECDC; --muted-on-dark: #BBD1C3; --card-on-dark: #204A42; --line-on-dark: #547369;
   --chart-1: #9A4126; --chart-2: #3E675D;
   --chrome-bg: #0C2421; --chrome-fg: #D6E0DA; --chrome-line: #526B62; --chrome-kbd: #193631; --chrome-overlay: rgba(12,36,33,.98);
-  --gold: #ECC076;
+  --accent-on-dark: #ECC076;
 }
-.dark { --accent: var(--gold); }
+.dark { --accent: var(--accent-on-dark); }
+.stage .dark .pill.or, .stage .dark .node.hi { color: var(--navy); }  /* dark text on the light accent */
 .stage .head { padding-bottom: 30px; border-bottom: 2px solid var(--line); gap: 18px; }
 .stage .dark .head { border-color: var(--line-on-dark); }
-.stage .dark .eyebrow { color: var(--gold); }
+.stage .dark .eyebrow { color: var(--accent-on-dark); }
 .stage .spread { display: flex; flex: 1; align-items: center; gap: 90px; }
 .stage .spread > .col { flex: 1; gap: 36px; }
 .stage .seal { width: 510px; height: 510px; color: var(--accent); flex: none; }

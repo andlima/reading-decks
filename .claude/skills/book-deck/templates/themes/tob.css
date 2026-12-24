@@ -9,9 +9,10 @@
   --ink-on-dark: #F1E8E2; --muted-on-dark: #CDB8B9; --card-on-dark: #52222F; --line-on-dark: #7A4A55;
   --chart-1: #8C2B3C; --chart-2: #4F6450;
   --chrome-bg: #24090F; --chrome-fg: #DCCACB; --chrome-line: #5E3540; --chrome-kbd: #3D1420; --chrome-overlay: rgba(36,9,15,.97);
-  --gold: #E3BE72;
+  --accent-on-dark: #E3BE72;
 }
-.dark { --accent: var(--gold); }
+.dark { --accent: var(--accent-on-dark); }
+.stage .dark .pill.or, .stage .dark .node.hi { color: var(--navy); }  /* dark text on the light accent */
 .stage h1, .stage h2 { font-weight: 600; letter-spacing: .2px; }
 .stage .head { padding-bottom: 26px; border-bottom: 2px solid var(--line); }
 .stage .dark .head { border-color: var(--line-on-dark); }

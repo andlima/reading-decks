@@ -36,12 +36,15 @@ function renderMath() {
   --display: 'EB Garamond', Georgia, serif;
   --body: 'IBM Plex Sans', Arial, sans-serif;
   --paper: #F7F4EC; --paper-alt: #EDE7D9; --card: #FFFDF8; --line: #D9D0BC;
-  --navy: #152238; --ink: #1C2433; --ink-soft: #3D4756; --muted: #6B7482;
-  --accent: #B8622A; --accent-soft: #FBEFE4; --accent-2: #2B7A78; --accent-2-soft: #E6F2F1;
+  --navy: #152238; --ink: #1C2433; --ink-soft: #3D4756; --muted: #5C6573;
+  --accent: #9E4F1E; --accent-soft: #FBEFE4; --accent-2: #2B7A78; --accent-2-soft: #E6F2F1;
+  --accent-on-dark: #E08A4F;
   --ink-on-dark: #C9D1DC; --muted-on-dark: #8E9AAD; --card-on-dark: #1E3050; --line-on-dark: #3A4D70;
   --chart-1: #1A8CA8; --chart-2: #B8622A; --chart-3: #7A5AA6; --line-strong: #B5AB95;
   --chrome-bg: #0E1626; --chrome-fg: #8E9AAD; --chrome-line: #3A4D70; --chrome-kbd: #1E3050; --chrome-overlay: rgba(14,22,38,.94);
 }
+.dark { --accent: var(--accent-on-dark); }
+.stage .dark .pill.or, .stage .dark .node.hi { color: var(--navy); }  /* dark text on the light accent */
 
 /* ===== SLIDE CONTENT (older Jaynes layout, kept per deck; colours and fonts come from the theme) ===== */
 body { font-family: var(--body); color: var(--ink); }
