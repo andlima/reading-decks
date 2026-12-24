@@ -35,8 +35,16 @@ A new deck in an existing series may start as a copy of the series' latest
 deck instead of `new_deck.py`, since that copy already carries the series'
 inlined theme tweaks (and lacks KaTeX when the book has no maths). Replace
 everything from `<body>` up to the `<div class="nav l"` line, then the
-`<title>` and the slide-list `<h3>`. The copy keeps that deck's viewer script,
-so check it has not fallen behind `templates/deck.html`.
+`<title>` and the slide-list `<h3>`.
+
+**The viewer is shared.** The controls, keys, scaling, speaker-notes panel,
+slide list and `<x-connector>` drawing live in two marked blocks of
+`templates/deck.html` (`<style id="viewer-extra">` and the viewer `<script>`).
+Change the viewer only there, then run `python3 scripts/sync_viewer.py` to copy
+it into every deck; `sync_viewer.py --check` lists decks that have drifted. A
+language switch (`templates/languages.html`) talks to the viewer through the
+`decklanguage` event. The Pageau parts 1 to 4 predate the template and are
+skipped until they are rebuilt on it.
 
 ## Workflow
 
@@ -61,7 +69,9 @@ hand-off.
    (slide types, word budgets, glyph diagrams). 12 to 20 slides. Every slide
    has an eyebrow, a footer citation and speaker notes in `<aside>`. Keep the
    cover quote and any other quote to a sentence or two and attribute it.
-5. **Lint and look.** `python3 scripts/check_deck.py <deck.html>` must pass with
+5. **Lint and look.** `python3 scripts/sync_viewer.py --check <deck.html>` must
+   report `ok` (run it without `--check` to fix a copied deck).
+   `python3 scripts/check_deck.py <deck.html>` must pass with
    no FAIL; fix warnings unless they are deliberate. For a book with maths,
    `python3 scripts/find_plain_math.py <deck.html>` lists formulas still
    written as plain text; convert them to TeX (see the Mathematics section of

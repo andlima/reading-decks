@@ -12,3 +12,4 @@ jaynes-decks/archive/
 # local Claude Code state
 .claude/settings.local.json
 .claude/*.local.*
+__pycache__/
