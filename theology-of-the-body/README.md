@@ -11,6 +11,12 @@ One self-contained HTML deck per chapter, with speaker notes and print-page
 references. Use the arrow keys to move, N for notes, ? for the slide list,
 and F for fullscreen. The URL fragment `#N` opens slide N.
 
+Choose **EN**, **PT-BR** or **ES** on the [index](index.html) or any slide.
+English is the default, and the browser remembers your selection. Direct links
+can include `?lang=pt-BR` or `?lang=es-419` before a slide number such as `#8`.
+
+[Português (Brasil)](README.pt-BR.md) · [Español (Latinoamérica)](README.es-419.md)
+
 The decks summarize West's presentation of St. John Paul II's Theology of the
 Body as the book gives it. Positions on contested questions are reported as
 West's or John Paul II's, not endorsed or disputed by the notes.

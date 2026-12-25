@@ -23,6 +23,8 @@ import re
 import sys
 from pathlib import Path
 
+from translate_deck import untranslated
+
 QUOTE_WARN, QUOTE_FAIL = 40, 60
 SLIDE_WORDS, DECK_WORDS = 240, 6500
 SLIDES_MIN, SLIDES_MAX = 8, 24
@@ -114,6 +116,10 @@ def check(path: Path) -> bool:
         warns.append(f"{len(slides)} slides (expected {SLIDES_MIN} to {SLIDES_MAX})")
     if total + aside_words > DECK_WORDS:
         warns.append(f"{total + aside_words} words incl. notes (budget {DECK_WORDS}); is this a summary or a rewrite?")
+
+    left = untranslated(src)
+    if left:
+        fails.append(f"{len(left)} texts lack PT-BR / ES (translate_deck.py check lists them), first: {left[0][:60]}")
 
     status = "FAIL" if fails else ("WARN" if warns else "OK")
     print(f"{path}: {status}  {len(slides)} slides, {total} visible words + {aside_words} in notes")

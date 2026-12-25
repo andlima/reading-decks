@@ -30,7 +30,7 @@ Existing books (the root `README.md` and `index.html` list them all):
 | `jaynes-decks/` | `jaynes` | chapter | KaTeX maths. Ch 1–4 predate the template: their own slide CSS (x-shape glyphs, `section.foot`), but the shared theme and viewer. `archive/` holds retired Slides-artifact sources, ignore it |
 | `language-of-creation/` | `pageau` | part | Print replica. Parts 1 to 4 are the model for the series: diagram glyphs, `.verse`, `.route` chapter list, `.card.spirit` / `.card.matter`, dark mode and slides with controls (`data-switch` buttons, `data-pane` panes, small script at the end). Check the controls with `scripts/check_controls.sh` |
 | `statistical-rethinking/` | `jaynes` | chapter | KaTeX maths, print replica |
-| `theology-of-the-body/` | `tob` | chapter | No maths. Contested positions are attributed to West or John Paul II |
+| `theology-of-the-body/` | `tob` | chapter | No maths. Contested positions are attributed to West or John Paul II. Trilingual (EN, PT-BR, ES), `notes.md` in English only |
 
 A new deck in an existing series may start as a copy of the series' latest
 deck instead of `new_deck.py`, since that copy already carries any
@@ -120,6 +120,27 @@ hand-off.
    the project memory. READMEs are public (the index pages link to them): no
    artifact URLs, local paths or personal details in them. Memory holds state only (URLs, reading
    position, what is next); everything procedural belongs in this skill.
+
+## Languages
+
+A deck can carry PT-BR and ES next to the English: `data-pt` / `data-es` on
+each text element plus the switch from `templates/languages.html`.
+
+1. `python3 scripts/translate_deck.py list <deck.html> > <scratch>` prints the
+   text to translate; write the PT-BR and ES lines in a scratch file (format in
+   the script's docstring) and run `translate_deck.py apply`. It adds the switch
+   and converts Bible, TOB and CCC references. `check_deck.py` fails a deck that
+   has the switch and untranslated text. Text already marked is edited in the
+   deck itself.
+2. `scripts/check_languages.sh <deck.html>...` (sandbox disabled) clicks through
+   the three languages and reports overflow, wide labels and diagram labels that
+   are cut or touch. Then look at both:
+   `DECK_LANG=pt-BR scripts/shoot.sh ...`, `DECK_LANG=es-419 scripts/shoot.sh ...`.
+3. A book's index gets the switch once `README.pt-BR.md` and `README.es-419.md`
+   exist; every deck must then be translated, and `toc.<lang>.md` written.
+   `notes.<lang>.md` is optional: without it the link says the notes are in English.
+
+Any later change to a translated deck touches all three languages.
 
 ## Revising an existing deck
 

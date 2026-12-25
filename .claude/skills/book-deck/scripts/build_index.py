@@ -188,7 +188,11 @@ def book_page(folder: Path, decks: list[Path], name: str, cite: str) -> None:
                          ("notes", "Notas de leitura", "Notas de lectura")]:
         if (folder / f"{file}.md").exists():
             if multilingual and not all((folder / f"{file}.{lang}.md").is_file() for lang in ("pt-BR", "es-419")):
-                sys.exit(f"{folder}: missing translations for {file}.md")
+                if file != "notes":
+                    sys.exit(f"{folder}: missing translations for {file}.md")
+                # Long reading notes may stay in English; the link says so.
+                links.append(f'<a href="{file}.md" data-english{attrs(pt + " (em inglês)", es + " (en inglés)")}>{file}.md</a>')
+                continue
             links.append(f'<a href="{file}.md"{attrs(pt, es)}>{file}.md</a>')
     # Optional link to a public-domain edition in the book's README.
     readme = folder / "README.md"

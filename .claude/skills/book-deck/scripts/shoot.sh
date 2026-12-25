@@ -2,6 +2,7 @@
 # Screenshot slides of a single-file deck with headless Chromium for layout checks.
 #
 # Usage: shoot.sh <deck.html> <out-dir> [slide numbers...]   (default: every slide)
+# Another language (decks with the language switch): DECK_LANG=pt-BR shoot.sh ... (or es-419)
 # Dark mode (themes with a prefers-color-scheme block, such as pageau): DARK=1 shoot.sh ...
 #
 # Serves the deck's directory on localhost (Chromium will not open file:// decks
@@ -23,6 +24,6 @@ for n in "${slides[@]}"; do
   printf -v f "%s/%s-%02d.png" "$out" "$name" "$n"
   chromium --headless=new --disable-gpu --hide-scrollbars --window-size=1920,1080 \
     ${DARK:+--blink-settings=preferredColorScheme=0} --virtual-time-budget=2500 --screenshot="$f" \
-    "http://127.0.0.1:$port/$name.html#$n" >/dev/null 2>&1
+    "http://127.0.0.1:$port/$name.html${DECK_LANG:+?lang=$DECK_LANG}#$n" >/dev/null 2>&1
   echo "$f"
 done

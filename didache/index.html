@@ -83,7 +83,8 @@ body:has(.list.open) .languages { display:none; }
     translations.push(lang => { node[field] = values[lang]; });
   }
   document.querySelectorAll('[data-pt]').forEach(el => {
-    bind(el, 'textContent', el.dataset.pt, el.dataset.es);
+    // Text with inline markup (<em>, <strong>, <br>) carries it in the translations too.
+    bind(el, el.childElementCount ? 'innerHTML' : 'textContent', el.dataset.pt, el.dataset.es);
   });
   document.querySelectorAll('[data-pt-label]').forEach(el => {
     bind(el, 'ariaLabel', el.dataset.ptLabel, el.dataset.esLabel);
@@ -94,12 +95,15 @@ body:has(.list.open) .languages { display:none; }
   if (!isDeck) document.querySelector('main').prepend(group);
   if (isDeck) {
     for (const link of document.querySelectorAll('.decknav a')) {
-      const part = link.textContent.replace('Part ', 'Parte ');
+      const chapter = link.textContent.includes('Ch ');
+      const part = link.textContent.replace('Part ', 'Parte ').replace('Ch ', 'Cap. ');
       const index = link.textContent === 'index';
       const prev = part.includes('‹');
       bind(link, 'textContent', index ? 'índice' : part, index ? 'índice' : part);
-      bind(link, 'title', index ? 'Índice do livro' : prev ? 'Parte anterior' : 'Próxima parte',
-                         index ? 'Índice del libro' : prev ? 'Parte anterior' : 'Parte siguiente');
+      bind(link, 'title', index ? 'Índice do livro' : prev ? (chapter ? 'Capítulo anterior' : 'Parte anterior')
+                                                       : (chapter ? 'Próximo capítulo' : 'Próxima parte'),
+                         index ? 'Índice del libro' : prev ? (chapter ? 'Capítulo anterior' : 'Parte anterior')
+                                                        : (chapter ? 'Capítulo siguiente' : 'Parte siguiente'));
     }
     for (const [selector, pt, es] of [
       ['.nav.l, #b-prev', 'Anterior (←)', 'Anterior (←)'],
@@ -108,9 +112,11 @@ body:has(.list.open) .languages { display:none; }
       ['#b-list', 'Lista de slides (?)', 'Lista de diapositivas (?)'],
       ['#b-full', 'Tela cheia (F)', 'Pantalla completa (F)']
     ]) document.querySelectorAll(selector).forEach(el => bind(el, 'title', pt, es));
+    bind(document.querySelector('#b-notes'), 'textContent', 'notas', 'notas');
+    bind(document.querySelector('#b-list'), 'textContent', 'slides', 'diapositivas');
   }
   const links = document.querySelectorAll('.decknav a, main li a');
-  const files = document.querySelectorAll('main .cite a[href$=".md"]');
+  const files = document.querySelectorAll('main .cite a[href$=".md"]:not([data-english])');
   const originalFiles = [...files].map(a => a.getAttribute('href'));
   function apply(lang) {
     document.documentElement.lang = lang;
