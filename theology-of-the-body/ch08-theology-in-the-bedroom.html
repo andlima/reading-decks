@@ -744,14 +744,15 @@ body:has(.list.open) .languages { display:none; }
   if (isDeck) {
     for (const link of document.querySelectorAll('.decknav a')) {
       const chapter = link.textContent.includes('Ch ');
+      const book = link.textContent.includes('Book ');
       const part = link.textContent.replace('Part ', 'Parte ').replace('Ch ', 'Cap. ');
       const index = link.textContent === 'index';
       const prev = part.includes('‹');
-      bind(link, 'textContent', index ? 'índice' : part, index ? 'índice' : part);
-      bind(link, 'title', index ? 'Índice do livro' : prev ? (chapter ? 'Capítulo anterior' : 'Parte anterior')
-                                                       : (chapter ? 'Próximo capítulo' : 'Próxima parte'),
-                         index ? 'Índice del libro' : prev ? (chapter ? 'Capítulo anterior' : 'Parte anterior')
-                                                        : (chapter ? 'Capítulo siguiente' : 'Parte siguiente'));
+      bind(link, 'textContent', index ? 'índice' : part.replace('Book ', 'Livro '), index ? 'índice' : part.replace('Book ', 'Libro '));
+      bind(link, 'title', index ? 'Índice do livro' : prev ? (chapter ? 'Capítulo anterior' : book ? 'Livro anterior' : 'Parte anterior')
+                                                       : (chapter ? 'Próximo capítulo' : book ? 'Próximo livro' : 'Próxima parte'),
+                         index ? 'Índice del libro' : prev ? (chapter ? 'Capítulo anterior' : book ? 'Libro anterior' : 'Parte anterior')
+                                                        : (chapter ? 'Capítulo siguiente' : book ? 'Libro siguiente' : 'Parte siguiente'));
     }
     for (const [selector, pt, es] of [
       ['.nav.l, #b-prev', 'Anterior (←)', 'Anterior (←)'],

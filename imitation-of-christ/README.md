@@ -11,6 +11,12 @@ deck in a browser: arrow keys or Space move between slides, **N** toggles
 speaker notes, **?** opens the slide list, and **F** toggles fullscreen. A URL
 fragment such as `#5` opens that slide directly.
 
+Choose **EN**, **PT-BR** or **ES** on the [index](index.html) or any slide.
+English is the default, and the browser remembers your selection. Direct links
+can include `?lang=pt-BR` or `?lang=es-419` before a slide number such as `#8`.
+
+[Português (Brasil)](README.pt-BR.md) · [Español (Latinoamérica)](README.es-419.md)
+
 | Book | Chapters | Deck |
 |---|---|---|
 | I · Admonitions Profitable for the Spiritual Life | 1–25 | [Open deck](book1-spiritual-life.html) |

@@ -20,7 +20,7 @@ import sys
 from pathlib import Path
 
 BLOCKS = "p|h1|h2|td|th|li|aside|figcaption|div|text"
-UNIT = re.compile(rf"<({BLOCKS})\b([^>]*)>((?:(?!</?(?:{BLOCKS}|svg|section|ul|table|tr)\b).)*)</\1>", re.S)
+UNIT = re.compile(rf"<({BLOCKS}|span(?=[^>]*class=\"n\"))\b([^>]*)>((?:(?!</?(?:{BLOCKS}|svg|section|ul|table|tr)\b).)*)</\1>", re.S)
 MARKED = re.compile(r"<(\w+)\b[^>]*\bdata-pt=[^>]*>.*?</\1>", re.S)
 SLOT = "<!-- languages:start --><!-- languages:end -->"
 TEMPLATE = Path(__file__).resolve().parent.parent / "templates" / "languages.html"
@@ -31,7 +31,10 @@ REFS = {
     "Isaiah": ("Isaías", "Isaías"), "Hosea": ("Oseias", "Oseas"), "Hos": ("Os", "Os"), "Ezekiel": ("Ezequiel", "Ezequiel"),
     "Psalm": ("Salmo", "Salmo"), "Ps": ("Sl", "Sal"), "Song of Songs": ("Cântico dos Cânticos", "Cantar de los Cantares"),
     "Song": ("Ct", "Ct"), "Tobit": ("Tobias", "Tobías"), "Tob": ("Tb", "Tb"),
-    "Wisdom": ("Sabedoria", "Sabiduría"), "Sir": ("Eclo", "Eclo"),
+    "Wisdom": ("Sabedoria", "Sabiduría"), "Wisd": ("Sb", "Sb"), "Sir": ("Eclo", "Eclo"),
+    "Lev": ("Lv", "Lv"), "Deut": ("Dt", "Dt"), "Josh": ("Js", "Jos"), "Sam": ("Sm", "S"), "Kings": ("Reis", "Reyes"),
+    "Chr": ("Cr", "Cr"), "Job": ("Jó", "Job"), "Proverbs": ("Provérbios", "Proverbios"), "Prov": ("Pr", "Pr"),
+    "Ecclesiastes": ("Eclesiastes", "Eclesiastés"), "Jer": ("Jr", "Jr"), "Ezek": ("Ez", "Ez"), "Nah": ("Na", "Na"),
     "Matthew": ("Mateus", "Mateo"), "Mark": ("Marcos", "Marcos"), "Mk": ("Mc", "Mc"), "Luke": ("Lucas", "Lucas"),
     "Lk": ("Lc", "Lc"), "John": ("João", "Juan"), "Jn": ("Jo", "Jn"), "Acts": ("At", "Hch"),
     "Romans": ("Romanos", "Romanos"), "Rom": ("Rm", "Rm"), "Corinthians": ("Coríntios", "Corintios"), "Cor": ("Cor", "Co"),
@@ -46,8 +49,9 @@ REF = re.compile(r"\b(" + "|".join(sorted(map(re.escape, REFS), key=len, reverse
 
 def refs(s: str, lang: int) -> str:
     s = REF.sub(lambda m: REFS[m[1]][lang], s)
+    s = re.sub(r"(\d:\d+), (\d+)(?![\d:])", r"\1.\2", s)  # Jn 6:63, 68 is Jo 6,63.68
     s = re.sub(r"(\d[ab]?):(\d)", r"\1,\2", s)
-    s = re.sub(r"\b([12]) (?=(?:Cor|Co|Jo|Jn|Pd|P|Tm|Ts|Sm|Re|Rs) \d)", r"\1&nbsp;", s)  # keep "1 Jo" together
+    s = re.sub(r"\b([12]) (?=(?:Cor|Co|Jo|Jn|Pd|P|Tm|Ts|Sm|S|Cr|Reis|Reyes) \d)", r"\1&nbsp;", s)  # keep "1 Jo" together
     return s.replace("pp. ", "p. ") if lang == 0 else s
 
 

@@ -117,8 +117,8 @@ def deck_info(p: Path) -> tuple[str, int]:
 
 
 def label(stem: str) -> str:
-    m = re.match(r"(ch|part)0*(\d+)", stem)
-    return "" if not m else ("Ch " if m.group(1) == "ch" else "Part ") + m.group(2)
+    m = re.match(r"(ch|part|book)0*(\d+)", stem)
+    return "" if not m else {"ch": "Ch ", "part": "Part ", "book": "Book "}[m.group(1)] + m.group(2)
 
 
 @cache
@@ -172,6 +172,8 @@ def book_page(folder: Path, decks: list[Path], name: str, cite: str) -> None:
         title, n = deck_info(d)
         number = label(d.stem)
         part = number.replace("Part ", "Parte ").replace("Ch ", "Cap. ")
+        part_es = part.replace("Book ", "Libro ")
+        part = part.replace("Book ", "Livro ")
         title_attrs = ""
         if multilingual:
             cover = re.search(r'<h1( data-pt="[^"]*" data-es="[^"]*")>', d.read_text(encoding="utf-8"))
@@ -179,7 +181,7 @@ def book_page(folder: Path, decks: list[Path], name: str, cite: str) -> None:
                 sys.exit(f"{d}: missing translated cover title")
             title_attrs = cover[1]
         count_attrs = attrs(f"{n} slides", f"{n} diapositivas")
-        items.append(f'<li><a href="{html.escape(d.name)}"><span class="n"{attrs(part, part)}>{number}</span>'
+        items.append(f'<li><a href="{html.escape(d.name)}"><span class="n"{attrs(part, part_es)}>{number}</span>'
                      f'<span class="t"{title_attrs}>{html.escape(title)}</span>'
                      f'<span class="c"{count_attrs}>{n} slides</span></a></li>')
     links = []

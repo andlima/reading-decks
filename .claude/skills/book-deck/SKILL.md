@@ -26,7 +26,7 @@ Existing books (the root `README.md` and `index.html` list them all):
 | Folder | Theme | Unit | Notes |
 |---|---|---|---|
 | `didache/` | `didache` | part | Public-domain text, no Kindle. Trilingual (EN, PT-BR, ES): `templates/languages.html`, `notes.<lang>.md`, `README.<lang>.md` |
-| `imitation-of-christ/` | `didache` | book (of four) | No maths. Public-domain Benham translation: check quotes against Project Gutenberg #1653 |
+| `imitation-of-christ/` | `didache` | book (of four) | No maths. Trilingual (EN, PT-BR, ES; `notes.md` in English only). Public-domain Benham translation: check quotes against Project Gutenberg #1653 |
 | `jaynes-decks/` | `jaynes` | chapter | KaTeX maths. Ch 1–4 predate the template: their own slide CSS (x-shape glyphs, `section.foot`), but the shared theme and viewer. `archive/` holds retired Slides-artifact sources, ignore it |
 | `language-of-creation/` | `pageau` | part | Print replica. Parts 1 to 4 are the model for the series: diagram glyphs, `.verse`, `.route` chapter list, `.card.spirit` / `.card.matter`, dark mode and slides with controls (`data-switch` buttons, `data-pane` panes, small script at the end). Check the controls with `scripts/check_controls.sh` |
 | `statistical-rethinking/` | `jaynes` | chapter | KaTeX maths, print replica |
