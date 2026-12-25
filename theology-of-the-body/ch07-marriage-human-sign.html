@@ -1,0 +1,685 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marriage as a Human Sign of Divine Love</title>
+<!-- Theology of the Body for Beginners · study deck. Self-contained: one file, no build step. Fonts load from
+     Google Fonts when online and fall back to system fonts offline. -->
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&amp;family=Source+Sans+3:wght@400;600&amp;display=swap">
+<style>
+/* ===== THEME: tob (templates/themes/tob.css; scripts/sync_viewer.py copies it) ===== */
+/* Ruled style: thin rules under the header and over the footer, square cards with a left edge, display-face card titles.
+   A theme opts in with a "style: ruled" comment; its own rules come after these and win. */
+.stage .head { padding-bottom: 26px; border-bottom: 2px solid var(--line); }
+.stage .dark .head { border-color: var(--line-on-dark); }
+.stage .card { border-width: 0 0 0 5px; border-radius: 0; }
+.stage .card .t { font: 600 40px/1.12 var(--display); }
+.stage .card .b, .stage .step .b { font-size: 30px; }
+.stage .steps { gap: 28px; }
+.stage .step .n { width: 170px; font-size: 38px; white-space: nowrap; }
+.stage .step .b strong { color: var(--navy); }
+.stage .dark .step .b strong { color: var(--paper); }
+.stage th, .stage td { font-size: 30px; padding: 18px 22px; }
+.stage .footer { padding-top: 14px; border-top: 1px solid var(--line); }
+.stage .dark .footer { border-color: var(--line-on-dark); }
+/* cover with a seal beside the title; content slides centred on the stage; a closing question; a folio number */
+.stage .spread { display: flex; flex: 1; align-items: center; gap: 90px; }
+.stage .spread > .col { flex: 1; gap: 36px; }
+.stage .spread h1 { font-size: 108px; line-height: 1.02; }
+.stage .spread .lead { max-width: 1000px; }
+.stage .seal { width: 510px; height: 510px; color: var(--accent); flex: none; }
+.stage .content { display: flex; flex-direction: column; justify-content: center; flex: 1; gap: 48px; }
+.stage .question { border-left: 5px solid var(--accent); padding-left: 34px; max-width: 1540px; font: 500 45px/1.2 var(--display); color: var(--navy); }
+.stage .dark .question { color: var(--paper); }
+.stage .folio { color: var(--accent); font: 600 36px/1 var(--display); }
+/* fonts: https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Source+Sans+3:wght@400;600&display=swap */
+/* Theology of the Body for Beginners · Cana: deep wine, warm linen, a gold accent on dark slides */
+:root {
+  --display: 'Cormorant Garamond', Georgia, 'Liberation Serif', serif;
+  --body: 'Source Sans 3', Arial, sans-serif;
+  --paper: #F7F2EB; --paper-alt: #EFE7DC; --card: #FFFCF7; --line: #D9CCBF;
+  --navy: #3D1420; --ink: #2E1A1F; --ink-soft: #4A3A3E; --muted: #6E5F62;
+  --accent: #8C2B3C; --accent-soft: #F5E1E1; --accent-2: #4F6450; --accent-2-soft: #E2EADF;
+  --ink-on-dark: #F1E8E2; --muted-on-dark: #CDB8B9; --card-on-dark: #52222F; --line-on-dark: #7A4A55;
+  --chart-1: #8C2B3C; --chart-2: #4F6450;
+  --chrome-bg: #24090F; --chrome-fg: #DCCACB; --chrome-line: #5E3540; --chrome-kbd: #3D1420; --chrome-overlay: rgba(36,9,15,.97);
+  --accent-on-dark: #E3BE72;
+}
+/* style: ruled */
+.stage h1, .stage h2 { font-weight: 600; letter-spacing: .2px; }
+.stage .quote, .stage .statement { font-style: italic; }
+.stage .note, .stage .card ul { font-size: 30px; }
+
+/* ===== SLIDE CONTENT (1920x1080 stage, px units are stage pixels) ===== */
+* { margin: 0; box-sizing: border-box; }
+body { font-family: var(--body); color: var(--ink); background: var(--chrome-bg); }
+.stage > section { width: 1920px; height: 1080px; overflow: hidden; position: relative; isolation: isolate;
+  padding: 128px 128px 160px; background: var(--paper); display: none; flex-direction: column; gap: 32px; }
+.stage > section.active { display: flex; animation: fadein .35s ease-out both; }
+@keyframes fadein { from { opacity: 0; } }
+.stage > section > aside { display: none; }
+section.alt { background: var(--paper-alt); }
+section.dark { background: var(--navy); }
+.dark { --accent: var(--accent-on-dark); }
+p, li, h1, h2, h3, td, th { overflow-wrap: break-word; text-wrap: pretty; }
+
+h1 { font-family: var(--display); font-size: 120px; font-weight: 600; line-height: 1.05; color: var(--navy); }
+h2 { font-family: var(--display); font-size: 64px; font-weight: 600; line-height: 1.1; color: var(--navy); }
+h3 { font-family: var(--display); font-size: 36px; font-weight: 600; line-height: 1.2; color: var(--navy); }
+p { font-size: 32px; line-height: 1.4; color: var(--ink-soft); }
+ul, ol { font-size: 28px; line-height: 1.4; color: var(--ink-soft); padding-left: 36px; }
+.dark h1, .dark h2, .dark h3, .dark .statement, .dark .quote, .dark .eq { color: var(--paper); }
+.dark p, .dark ul, .dark ol, .dark .lead { color: var(--ink-on-dark); }
+
+.head { display: flex; flex-direction: column; gap: 8px; }
+.eyebrow { font-size: 24px; font-weight: 600; letter-spacing: 3px; color: var(--accent); text-transform: uppercase; }
+.lead { font-size: 36px; line-height: 1.35; color: var(--ink); }
+.small { font-size: 24px; line-height: 1.35; color: var(--muted); }
+.dark .small { color: var(--muted-on-dark); }
+.note { font-size: 28px; line-height: 1.4; color: var(--ink-soft); }
+.statement { font-family: var(--display); font-size: 48px; line-height: 1.25; color: var(--navy); }
+.quote { font-family: var(--display); font-size: 40px; line-height: 1.3; color: var(--navy); border-left: 6px solid var(--accent); padding-left: 32px; }
+.accent { color: var(--accent); }
+.teal { color: var(--accent-2); }
+.grow { flex: 1; }
+
+.row { display: flex; gap: 32px; align-items: stretch; }
+.col { display: flex; flex-direction: column; gap: 24px; }
+.center { align-items: center; }
+
+.card { flex: 1; background: var(--card); border: 2px solid var(--line); border-radius: 16px; padding: 28px 32px; display: flex; flex-direction: column; gap: 14px; }
+.card .t { font-size: 30px; font-weight: 600; line-height: 1.25; color: var(--navy); }
+.card .b { font-size: 27px; line-height: 1.4; color: var(--ink-soft); }
+.card .sym { font-family: var(--display); font-size: 56px; line-height: 1.1; color: var(--navy); }
+.card.hi { border-color: var(--accent); background: var(--accent-soft); }
+.card.tl { border-color: var(--accent-2); background: var(--accent-2-soft); }
+.dark .card { background: var(--card-on-dark); border-color: var(--line-on-dark); }
+.dark .card .t, .dark .card .sym { color: var(--paper); }
+.dark .card .b { color: var(--ink-on-dark); }
+
+.node { background: var(--card); border: 2px solid var(--navy); border-radius: 16px; padding: 24px 32px; font-size: 30px; line-height: 1.3; font-weight: 600; color: var(--navy); text-align: center; }
+.node.hi { background: var(--navy); color: var(--paper); }
+.dark .node { background: var(--card-on-dark); border-color: var(--ink-on-dark); color: var(--paper); }
+.dark .node.hi { background: var(--accent); border-color: var(--accent); color: var(--navy); }
+.pill { font-size: 24px; font-weight: 600; line-height: 1.2; color: var(--paper); background: var(--accent-2); padding: 10px 24px; border-radius: 40px; }
+.pill.or { background: var(--accent); }
+.stage .dark .pill.or { color: var(--navy); }
+.arrow { align-self: center; flex: none; width: 64px; height: 32px; background: var(--accent);
+  clip-path: polygon(0 25%, 60% 25%, 60% 0, 100% 50%, 60% 100%, 60% 75%, 0 75%); }
+.varrow { align-self: center; flex: none; width: 32px; height: 56px; background: var(--accent);
+  clip-path: polygon(25% 0, 75% 0, 75% 60%, 100% 60%, 50% 100%, 0 60%, 25% 60%); }
+.plus { font-family: var(--display); font-size: 64px; line-height: 1; color: var(--accent); align-self: center; }
+
+.eq { font-family: var(--display); font-size: 40px; line-height: 1.3; color: var(--navy); text-align: center; }
+.eq.big { font-size: 52px; }
+.eq.left { text-align: left; }
+.eqbox { background: var(--card); border: 2px solid var(--line); border-radius: 16px; padding: 24px 32px; display: flex; flex-direction: column; gap: 10px; }
+.eqbox.hi { border-color: var(--accent); background: var(--accent-soft); }
+.eqbox .cap { font-size: 24px; line-height: 1.35; color: var(--muted); text-align: center; }
+.dark .eqbox { background: var(--card-on-dark); border-color: var(--line-on-dark); }
+.dark .eqbox .cap { color: var(--muted-on-dark); }
+
+table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 28px; line-height: 1.3; color: var(--ink); }
+th, td { padding: .35em .6em; text-align: left; border-bottom: 2px solid var(--line); }
+tr.hd { background: var(--navy); }
+tr.hd th { color: var(--paper); font-weight: 600; }
+tr.band { background: var(--paper-alt); }
+
+.steps { display: flex; flex-direction: column; gap: 16px; }
+.step { display: flex; gap: 24px; align-items: flex-start; }
+.step .n { font-family: var(--display); font-size: 44px; line-height: 1; color: var(--accent); width: 56px; flex: none; }
+.step .b { font-size: 28px; line-height: 1.4; color: var(--ink-soft); flex: 1; }
+.dark .step .b { color: var(--ink-on-dark); }
+
+/* glyphs: book diagrams redrawn as our own schematic <symbol>s, used with <use> */
+.glyph { display: block; width: 320px; height: 320px; color: var(--navy); flex: none; }
+.glyph.sm { width: 200px; height: 200px; }
+.dark .glyph { color: var(--paper); }
+figure { display: flex; flex-direction: column; gap: 12px; align-items: center; }
+figcaption { font-size: 24px; line-height: 1.35; color: var(--muted); text-align: center; max-width: 520px; }
+
+/* bar chart as painted divs (series colours must pass the dataviz validator: use --chart-1/--chart-2) */
+.chart { display: flex; align-items: flex-end; gap: 12px; height: 300px; border-bottom: 2px solid var(--line); }
+.chart .g { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; gap: 6px; height: 100%; }
+.chart .bar { width: 100%; background: var(--chart-1); border-radius: 4px 4px 0 0; }
+.chart .bar.or { background: var(--chart-2); }
+.chart .v { font-size: 24px; line-height: 1.1; color: var(--ink-soft); text-align: center; }
+.xl { display: flex; gap: 12px; }
+.xl p { flex: 1; font-size: 24px; line-height: 1.2; color: var(--muted); text-align: center; }
+.legend { display: flex; gap: 32px; align-items: center; }
+.legend .sw { width: 28px; height: 28px; border-radius: 6px; background: var(--chart-1); }
+.legend .sw.or { background: var(--chart-2); }
+.legend p { font-size: 24px; color: var(--ink-soft); }
+
+.footer { position: absolute; left: 128px; bottom: 64px; width: 1664px; font-size: 24px; color: var(--muted); }
+.dark .footer { color: var(--muted-on-dark); }
+
+/* ===== VIEWER CHROME ===== */
+html, body { height: 100%; }
+body { overflow: hidden; }
+.stage { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px;
+  transform-origin: 0 0; box-shadow: 0 8px 48px rgba(0,0,0,.45); }
+.hud { position: fixed; right: 20px; bottom: 14px; font: 14px/1.4 var(--body); color: var(--chrome-fg);
+  display: flex; gap: 16px; align-items: center; user-select: none; }
+.hud button { background: none; border: 1px solid var(--chrome-line); color: var(--chrome-fg); border-radius: 6px;
+  padding: 2px 10px; font: inherit; cursor: pointer; }
+.hud button:hover, .hud a:hover { color: var(--paper); border-color: var(--chrome-fg); }
+.hud .decknav { display: flex; gap: 8px; }
+.hud a { color: var(--chrome-fg); text-decoration: none; border: 1px solid var(--chrome-line); border-radius: 6px; padding: 2px 10px; }
+.nav { position: fixed; top: 0; bottom: 0; width: 20%; cursor: pointer; }
+.nav.l { left: 0; } .nav.r { right: 0; }
+.panel { position: fixed; left: 0; right: 0; bottom: 0; max-height: 40vh; overflow: auto; display: none;
+  background: var(--paper); color: var(--ink); border-top: 4px solid var(--accent); padding: 20px 32px 28px;
+  font: 18px/1.5 var(--body); }
+.panel.open { display: block; }
+.panel h4 { font: 600 13px/1 var(--body); letter-spacing: 2px; color: var(--accent); margin-bottom: 10px; }
+.list { position: fixed; inset: 0; background: var(--chrome-overlay); color: var(--paper); overflow: auto; display: none;
+  padding: 48px 64px; font: 18px/1.5 var(--body); }
+.list.open { display: block; }
+.list h3 { font: 600 28px/1.2 var(--display); color: var(--paper); margin-bottom: 20px; }
+.list ol { columns: 2; column-gap: 48px; padding-left: 28px; color: var(--paper); font-size: 18px; }
+.list li { margin-bottom: 6px; break-inside: avoid; }
+.list a { color: var(--paper); text-decoration: none; }
+.list a:hover, .list li.cur a { color: var(--accent); }
+.list li.cur a { font-weight: 600; }
+.list .keys { margin-top: 28px; color: var(--chrome-fg); font-size: 15px; }
+.list kbd { background: var(--chrome-kbd); border: 1px solid var(--chrome-line); border-radius: 4px; padding: 1px 6px; font: inherit; }
+.katex { font-size: 1.08em; }
+.eq .katex-display { margin: 0; text-align: inherit; }
+.eq .katex { font-size: 0.9em; }
+.eq .katex-display > .katex { text-align: inherit; }
+</style>
+<style id="viewer-extra">
+/* viewer chrome shared by every deck; scripts/sync_viewer.py copies this block from templates/deck.html */
+body .hud { background: var(--chrome-bg); padding: 5px 8px; border-radius: 8px; bottom: 7px; gap: 10px; }
+body .panel.open { bottom: 50px; }
+x-connector { display: block; position: absolute; left: 0; top: 0; width: 0; height: 0; border-style: solid; border-width: 2px; }
+svg.xc { position: absolute; left: 0; top: 0; width: 1px; height: 1px; overflow: visible; pointer-events: none; }
+@media (max-width: 640px) {
+  body .hud { right: 0; left: 0; justify-content: center; flex-wrap: wrap; gap: 5px; font-size: 12px; }
+  body .hud a, body .hud button { padding: 3px 6px; }
+  body .list { padding: 24px; }
+  body .list ol { columns: 1; }
+  body .panel.open { bottom: 78px; }
+}
+@media (prefers-reduced-motion: reduce) { body .stage > section.active { animation: none; } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="g-target" viewBox="0 0 640 432">
+    <circle cx="450" cy="180" r="160" fill="none" stroke="currentColor" stroke-width="4"/>
+    <circle cx="450" cy="180" r="105" fill="none" stroke="currentColor" stroke-width="4"/>
+    <circle cx="450" cy="180" r="50" fill="var(--accent)"/>
+    <line x1="30" y1="180" x2="380.0" y2="180.0" stroke="var(--accent)" stroke-width="5"/><polygon points="402,180 380.0,190.0 380.0,170.0" fill="var(--accent)"/>
+    <line x1="30" y1="205" x2="250.0" y2="359.4" stroke="currentColor" stroke-width="5"/><polygon points="268,372 244.2,367.5 255.7,351.2" fill="currentColor"/>
+    <text x="30" y="160" text-anchor="start" font-size="24" font-family="var(--body)" fill="var(--accent)">on the mark</text>
+    <text x="286" y="392" text-anchor="start" font-size="24" font-family="var(--body)" fill="currentColor">missing the mark</text>
+    <text x="30" y="60" text-anchor="start" font-size="24" font-family="var(--body)" fill="currentColor">free · total</text>
+    <text x="30" y="92" text-anchor="start" font-size="24" font-family="var(--body)" fill="currentColor">faithful · fruitful</text>
+  </symbol>
+</svg>
+<div class="stage">
+
+<section id="cover" class="dark">
+<p class="eyebrow">Christopher West · Theology of the Body for Beginners · Chapter 7</p>
+<h1>Marriage as a Human Sign of Divine Love</h1>
+<p class="lead" style="width:1300px">Chapter 6 looked at the gift; this chapter looks at the sign. West follows John Paul II on the “language of the body”: how spouses can speak it truthfully, and what two biblical couples, the lovers of the Song of Songs and Tobias and Sarah, teach about it.</p>
+<div class="grow"></div>
+<div class="col" style="gap:8px">
+<p class="statement" style="width:1400px">“Love is strong as death … many waters cannot quench love.”</p>
+<p class="small">Song of Songs 8:6-7, which John Paul II calls “the peak” of the Song (TOB 111:6)</p>
+</div>
+<p class="footer">West, Theology of the Body for Beginners · Chapter 7 · pp. 96–111</p>
+<aside>This is the second of two chapters on marriage as a sacrament. The epigraph, from the Second Vatican Council's Gaudium et Spes, says that authentic married love is caught up into divine love. The chapter asks how that becomes visible: in vows, in bodies, in prayer, over a lifetime.</aside>
+</section>
+
+<section id="roadmap">
+<div class="head">
+<p class="eyebrow">The plan of the chapter</p>
+<h2>From hiding to a love song</h2>
+</div>
+<div class="row center">
+<div class="card"><p class="eyebrow">The sign</p><p class="t">Vows and bodies</p><p class="b">What makes a marriage a sacramental sign.</p></div>
+<div class="arrow"></div>
+<div class="card"><p class="eyebrow">The language</p><p class="t">True or false</p><p class="b">The body speaks, and it can lie.</p></div>
+<div class="arrow"></div>
+<div class="card"><p class="eyebrow">Two couples</p><p class="t">Song and Tobit</p><p class="b">The ecstasy and the agony of love.</p></div>
+<div class="arrow"></div>
+<div class="card hi"><p class="eyebrow">The goal</p><p class="t">Prayer</p><p class="b">The language of the body becomes liturgy.</p></div>
+</div>
+<p class="note">First comes prayer, the place where masks fall (CCC 2711-12). Only someone who has received divine love, West says, can become a human sign of it.</p>
+<p class="footer">West, Theology of the Body for Beginners · Chapter 7 · pp. 96–111</p>
+<aside>In Chapter 6 the couple received a gift; here they give it visible form. West says the way to love redemptively runs through learning to pray redemptively, so prayer frames the chapter: it is where he begins, and the last sections return to it.</aside>
+</section>
+
+<section id="nohide">
+<div class="head">
+<p class="eyebrow">Chapter 7 · 1 John 4:18; TOB 13:1</p>
+<h2>No need to hide</h2>
+</div>
+<div class="row center">
+<div class="card tl"><p class="eyebrow">After the fall (Gen 3:10)</p><p class="t">Hiding</p><p class="b">“I was afraid, because I was naked; so I hid.”</p></div>
+<div class="arrow"></div>
+<div class="card hi"><p class="eyebrow">After mercy, in West's words</p><p class="t">Peace</p><p class="b">“I was at peace, because God loves me in my nakedness.”</p></div>
+</div>
+<p class="note">West never wrote <em>Loving Her Rightly</em>. Raised with a crippling perfectionism, he learned in marriage that he need not hide his faults to be lovable. Benedict XVI: holiness is not never having erred, but the capacity for conversion, reconciliation and forgiveness.</p>
+<p class="footer">West, Theology of the Body for Beginners · Chapter 7 · pp. 96–111</p>
+<aside>This picks up the story that opened Chapter 6. If he ever does write that book, West says, his wife Wendy will be its co-author. He sees confession as the reversal of the hiding in Genesis 3. He also cites Love and Responsibility: true love is not put off by the other person's faults, and loves all the more when the beloved stumbles.</aside>
+</section>
+
+<section id="consent">
+<div class="head">
+<p class="eyebrow">Chapter 7 · TOB 103:2-3; 105:6</p>
+<h2>What makes the sign?</h2>
+</div>
+<div class="row center">
+<div class="card"><p class="eyebrow">Begun</p><p class="t">Consent</p><p class="b">The vows, the “language of the heart”.</p></div>
+<div class="arrow"></div>
+<div class="card"><p class="eyebrow">Consummated</p><p class="t">Intercourse</p><p class="b">“I take you” is fulfilled in the body.</p></div>
+<div class="arrow"></div>
+<div class="card hi"><p class="eyebrow">Lived</p><p class="t">A whole life</p><p class="b">The spouses bear the sign all their days.</p></div>
+</div>
+<p class="note">One school placed the sign in the vows, another in consummation. John Paul II says both, held together (TOB 103:3): the sign has “manifold contents” (TOB 105:6). It “transmits in the visible world the invisible mystery hidden in God” (TOB 19:4).</p>
+<p class="footer">West, Theology of the Body for Beginners · Chapter 7 · pp. 96–111</p>
+<aside>The question is an old one in Catholic theology. By holding consent and consummation together, John Paul II can say that the words of the vows need a matching language in the body. The quotation from audience 19 is the thesis of the whole book, first met in Chapter 1.</aside>
+</section>
+
+<section id="language">
+<div class="head">
+<p class="eyebrow">Chapter 7 · TOB 92:7; 123:4</p>
+<h2>The body speaks</h2>
+</div>
+<div class="row center grow">
+<div class="col grow">
+<p class="lead">A wave, a shrug, a raised fist: we say things with our bodies all the time. In intercourse too, “man, the person, ‘speaks’”.</p>
+<p class="note">He speaks through masculinity and femininity, and what bodily love is meant to say is “the language of agape”: the love that gives itself.</p>
+</div>
+<div class="card hi" style="flex:0 0 600px"><p class="eyebrow">The new commandment</p><p class="t">Written in the body</p><p class="b">“Love one another as I have loved you” (Jn&nbsp;15:12) is inscribed, West says, not on stone but in our bodies as male and female.</p></div>
+</div>
+<p class="footer">West, Theology of the Body for Beginners · Chapter 7 · pp. 96–111</p>
+<aside>The language of the body is one of John Paul II's best-known phrases. The claim is that the body has a meaning before we decide to give it one, so that a bodily act can say something true or something false. The next two slides take these in turn: what the language says, and how it can be falsified.</aside>
+</section>
+
+<section id="marks">
+<div class="head">
+<p class="eyebrow">Chapter 7 · Luke 22:19-20; the marriage rite</p>
+<h2>The four marks of Christ's love</h2>
+</div>
+<table>
+<tr class="hd"><th>Christ's love is</th><th>Where it is seen</th><th>What the couple is asked at the wedding</th></tr>
+<tr><td><strong>Free</strong></td><td>He lays down his life of himself (Jn 10:18)</td><td>Have you come freely?</td></tr>
+<tr class="band"><td><strong>Total</strong></td><td>He loves to the end (Jn 13:1)</td><td>Without reservation?</td></tr>
+<tr><td><strong>Faithful</strong></td><td>He is with us always (Mt 28:20)</td><td>Will you be faithful until death?</td></tr>
+<tr class="band"><td><strong>Fruitful</strong></td><td>He came to give life (Jn 10:10)</td><td>Will you accept children?</td></tr>
+</table>
+<p class="note">Christ makes his vows at the Last Supper and enacts them on the “marriage bed of the cross”. For spouses, sex is meant to renew the wedding vows each time.</p>
+<p class="footer">West, Theology of the Body for Beginners · Chapter 7 · pp. 96–111</p>
+<aside>The questions in the last column are paraphrased from the Catholic marriage rite. These four words carry the argument for the rest of the book: Chapter 8 applies them to contraception. West quotes Pope Francis calling the sexual union of spouses a path of growth in the life of grace, and says Church teaching is not a list of prohibitions but a call to our own greatness.</aside>
+</section>
+
+<section id="prophets">
+<div class="head">
+<p class="eyebrow">Chapter 7 · TOB 106:4; 115:2-3</p>
+<h2>True and false prophets</h2>
+</div>
+<div class="row">
+<div class="card"><p class="eyebrow">The body is “prophetic”</p><p class="t">It speaks for God</p><p class="b">A prophet proclaims a divine mystery. Spouses do so with their bodies.</p></div>
+<div class="card tl"><p class="eyebrow">But it can lie</p><p class="t">The false prophet</p><p class="b">The used-car salesman's friendly handshake; the kiss of Judas.</p></div>
+<div class="card hi"><p class="eyebrow">What is at stake</p><p class="t">“The whole weight”</p><p class="b">Their acts “take on the whole weight of human existence” (TOB 115:2-3).</p></div>
+</div>
+<p class="note">For West there is a battle over this language: the “father of lies” wants us to speak his with our bodies. Spouses stand where good and evil fight.</p>
+<p class="footer">West, Theology of the Body for Beginners · Chapter 7 · pp. 96–111</p>
+<aside>To say the body is prophetic is to say that it speaks on behalf of another. The prophet's task is to speak truthfully, and Scripture knows false prophets as well as true ones. The handshake and the kiss are West's examples of a gesture that says one thing while the person means another.</aside>
+</section>
+
+<section id="hidden">
+<div class="head">
+<p class="eyebrow">Chapter 7 · Hebrews 12:2; TOB 108–116</p>
+<h2>The ecstasy and the agony</h2>
+</div>
+<div class="row">
+<div class="card hi"><p class="eyebrow">The Song of Songs</p><p class="t">The ecstasy</p><p class="b">Two lovers sing of desire, tenderness and delight in each other.</p></div>
+<div class="card tl"><p class="eyebrow">The Book of Tobit</p><p class="t">The agony</p><p class="b">A bride and groom face death on their wedding night.</p></div>
+</div>
+<p class="note">A realistic view needs both: “for the joy set before him” Christ endured the cross (Heb 12:2). John Paul II gave these reflections only in shortened form; the full text came out in English in 2006, and West wrote <em>Heaven's Song</em> about these “hidden talks”.</p>
+<p class="footer">West, Theology of the Body for Beginners · Chapter 7 · pp. 96–111</p>
+<aside>Without Tobit the Song could sound naive; without the Song, Tobit could sound grim. Tobit belongs to the Catholic and Orthodox Old Testament; Protestant Bibles place it among the Apocrypha or leave it out. That note is ours, not West's.</aside>
+</section>
+
+<section id="song">
+<div class="head">
+<p class="eyebrow">Chapter 7 · TOB 108</p>
+<h2>How to read the Song of Songs</h2>
+</div>
+<div class="row">
+<div class="card tl"><p class="eyebrow">Ignore the sacred</p><p class="t">A secular poem</p><p class="b">Erotic verse that got into the Bible by accident.</p></div>
+<div class="card hi"><p class="eyebrow">Read both together</p><p class="t">Grace through our humanity</p><p class="b">“A song of human love” that opens onto the divine.</p></div>
+<div class="card tl"><p class="eyebrow">Ignore the sexual</p><p class="t">Allegorism</p><p class="b">Only Christ and the soul, with the lovers explained away.</p></div>
+</div>
+<p class="note">Gregory of Nyssa held that nothing is greater than the mystery in the Song. Benedict XVI said that it expresses the essence of biblical faith. For John Paul II, whoever must ask forgiveness for the body cannot rise higher (TOB 108, n. 96).</p>
+<p class="footer">West, Theology of the Body for Beginners · Chapter 7 · pp. 96–111</p>
+<aside>The Song has a long history of allegorical reading, and West does not reject it. His point, following John Paul II, is that the spiritual meaning comes through the human one and not in place of it. Pope Francis says something similar about family life, which he calls a path to mystical union.</aside>
+</section>
+
+<section id="sister">
+<div class="head">
+<p class="eyebrow">Chapter 7 · Song 4:9-10; TOB 109:4; 110:1-2; 114:3</p>
+<h2>“My sister, my bride”</h2>
+</div>
+<div class="row center grow">
+<div class="col grow">
+<p class="lead">Why does the lover call his bride “sister”? As if they had come from the same family hearth: an echo of Adam's “bone of my bones”.</p>
+<p class="note">The word asks something of him. It calls for “a disinterested tenderness” (TOB 110:2).</p>
+</div>
+<div class="card hi" style="flex:0 0 600px"><p class="eyebrow">West's test</p><p class="t">Lust or love?</p><p class="b">A man recoils at the thought of lusting after his sister. He should recoil in the same way from lusting after his bride.</p></div>
+</div>
+<p class="footer">West, Theology of the Body for Beginners · Chapter 7 · pp. 96–111</p>
+<aside>Sister comes before bride. The lover first recognizes a person who shares his humanity, and only then a woman to be desired as his wife. That is the order of Genesis 2 described in Chapter 2 of the book: a common humanity first, then the difference. Disinterested here means free of self-seeking, not lacking in interest.</aside>
+</section>
+
+<section id="garden">
+<div class="head">
+<p class="eyebrow">Chapter 7 · Song 4:12; TOB 110:7-9; 111:1-4</p>
+<h2>A garden closed, a fountain sealed</h2>
+</div>
+<div class="steps">
+<div class="step"><p class="n">Dignity</p><p class="b"><strong>She is “master of her own mystery”.</strong> The locked garden stands for the personal dignity of the woman (TOB 110:7-8).</p></div>
+<div class="step"><p class="n">Knock</p><p class="b"><strong>He may not break in.</strong> He cannot force the door, or manipulate her into handing over the key (Song 5:2-4).</p></div>
+<div class="step"><p class="n">Wait</p><p class="b"><strong>Her yes must be free.</strong> Only then does she invite him into the garden (Song 4:16; 5:1).</p></div>
+<div class="step"><p class="n">Enter</p><p class="b"><strong>Love does not violate the mystery.</strong> This is “authentic love” (TOB 110:9) and “an essential sign of holiness” (TOB 109:2).</p></div>
+</div>
+<p class="note">Spouses who love like this, West says, are not only speaking God's love song but <em>singing</em> it.</p>
+<p class="footer">West, Theology of the Body for Beginners · Chapter 7 · pp. 96–111</p>
+<aside>The images of the garden and the fountain say that a person can be entered into only by invitation. A person belongs to herself, and so can give herself. For West this rules out not only force but also the subtler pressure by which a man gets a woman to give up the key against her own heart.</aside>
+</section>
+
+<section id="seal">
+<div class="head">
+<p class="eyebrow">Chapter 7 · Song 8:6-7; TOB 111:5-6</p>
+<h2>“Set me as a seal”</h2>
+</div>
+<div class="row center grow">
+<div class="col grow">
+<p class="lead">Sex does not merely belong <em>in</em> marriage. For West it has a <em>marital</em> meaning of its own: it says “I am totally yours unto death”.</p>
+<p class="note">Consummation puts a “seal on their whole life”: the bond can then be dissolved only by death.</p>
+</div>
+<div class="card hi" style="flex:0 0 600px"><p class="eyebrow">Imposed from outside?</p><p class="t">What every love song wants</p><p class="b">Permanence is what the heart longs for, not a rule laid on it. The Catechism speaks of a “promise of immortality” (CCC 2347).</p></div>
+</div>
+<p class="footer">West, Theology of the Body for Beginners · Chapter 7 · pp. 96–111</p>
+<aside>John Paul II calls these verses the peak of the Song and compares them to final chords. The teaching on indissolubility is the Catholic one: a sacramental marriage that has been consummated can be ended only by death. West's argument is that this matches what lovers already say to each other when they sing that they will love forever.</aside>
+</section>
+
+<section id="tobit">
+<div class="head">
+<p class="eyebrow">Chapter 7 · Tobit 6–8; TOB 114:6; 115:2</p>
+<h2>A test of life or death</h2>
+</div>
+<div class="steps">
+<div class="step"><p class="n">Threat</p><p class="b"><strong>Seven husbands have died.</strong> A demon has killed each of Sarah's bridegrooms on the wedding night (Tob 6:13-14).</p></div>
+<div class="step"><p class="n">Fear</p><p class="b"><strong>Her father digs a grave.</strong> He expects Tobias to be the eighth (Tob 8:9).</p></div>
+<div class="step"><p class="n">Prayer</p><p class="b"><strong>The couple pray first.</strong> They ask for mercy before they come together (Tob 8:5-8).</p></div>
+<div class="step"><p class="n">Life</p><p class="b"><strong>Tobias lives.</strong> Love supported by prayer “is revealed as stronger than death” (TOB 114:6).</p></div>
+</div>
+<p class="note">West sees in Tobias a figure of Christ, who faced death on the marriage bed of the cross: “where, O death, is your victory?” (1&nbsp;Cor&nbsp;15:55).</p>
+<p class="footer">West, Theology of the Body for Beginners · Chapter 7 · pp. 96–111</p>
+<aside>The Song says that love is as strong as death; Tobit puts the claim to the test. The lovers of the Song seem to have no enemy, while Tobias and Sarah must fight for their marriage from the first hour. For John Paul II, every couple is in some way in this situation, choosing between good and evil, life and death.</aside>
+</section>
+
+<section id="creed">
+<div class="head">
+<p class="eyebrow">Chapter 7 · Tobit 8:5-8; TOB 116:2</p>
+<h2>The “conjugal creed”</h2>
+</div>
+<div class="row">
+<div class="card"><p class="eyebrow">They begin with</p><p class="t">Praise</p><p class="b">They bless God before asking for anything.</p></div>
+<div class="card"><p class="eyebrow">They remember</p><p class="t">The beginning</p><p class="b">God's original plan for man and woman.</p></div>
+<div class="card"><p class="eyebrow">He promises</p><p class="t">Sincerity</p><p class="b">He takes “this sister of mine” not out of lust.</p></div>
+<div class="card hi"><p class="eyebrow">They ask for</p><p class="t">Mercy</p><p class="b">And to grow old together. Sarah answers “Amen”.</p></div>
+</div>
+<p class="note">In one short prayer Tobias and Sarah touch most themes of the book: the appeal to the beginning, the bride as sister, love against lust, and mercy.</p>
+<p class="footer">West, Theology of the Body for Beginners · Chapter 7 · pp. 96–111</p>
+<aside>John Paul II calls the prayer a creed because the couple profess together what they believe about marriage before they live it. The summary note linking it with the themes of the book is ours. The word sister connects this prayer directly with the Song of Songs.</aside>
+</section>
+
+<section id="liturgy">
+<div class="head">
+<p class="eyebrow">Chapter 7 · TOB 116:5; 117:2; Romans 12:1</p>
+<h2>When the body's language becomes liturgy</h2>
+</div>
+<table>
+<tr class="hd"><th></th><th>The Song of Songs</th><th>Ephesians 5</th></tr>
+<tr><td>What it gives</td><td>The subjective side: what love feels like</td><td>The objective side: what love means</td></tr>
+<tr class="band"><td>The lifelong task</td><td>Let what the spouses experience</td><td>come to confirm what their union signifies</td></tr>
+</table>
+<p class="note">Prayer is “the moment of purification” (TOB 116:3). Through it the language of the body becomes “the language of the Church's liturgy”: a share in the work of God, and a living sacrifice. West: the sexual revolution made sex something <em>worshipped</em>; the Christian revolution makes it <em>worship</em>.</p>
+<p class="footer">West, Theology of the Body for Beginners · Chapter 7 · pp. 96–111</p>
+<aside>Being married is the prerequisite, but it is not enough; ethos, the inner life of the heart, has to follow. West quotes Familiaris Consortio, where spouses are called the permanent reminder of what happened on the cross, and he compares the marriage bed to an altar. The line about the two revolutions comes from his book Heaven's Song.</aside>
+</section>
+
+<section id="nuptial">
+<div class="head">
+<p class="eyebrow">Chapter 7 · TOB 12:5, n. 22</p>
+<h2>Prayer as nuptial union</h2>
+</div>
+<div class="row">
+<div class="card tl"><p class="eyebrow">The objection</p><p class="t">“That's a turn-off”</p><p class="b">Who wants to think of prayer in bed?</p></div>
+<div class="card"><p class="eyebrow">West's answer</p><p class="t">It depends what is on</p><p class="b">Prayer should turn off lust and turn on genuine eros.</p></div>
+<div class="card hi"><p class="eyebrow">The mystics</p><p class="t">“Get naked” before God</p><p class="b">They describe prayer itself in erotic language.</p></div>
+</div>
+<p class="note">Benedict XVI: the one who prays seeks a nuptial union with God. For West the order is decisive: only by living that union can spouses live an authentic union with each other.</p>
+<p class="footer">West, Theology of the Body for Beginners · Chapter 7 · pp. 96–111</p>
+<aside>If prayer seems to spoil sex, West says, we should ask what we think prayer is and what we think sex is. This also answers the question of the beginning of the chapter, how a person becomes a human sign of divine love: by first receiving it, without a mask. The objection on the slide is our paraphrase.</aside>
+</section>
+
+<section id="aim">
+<div class="head">
+<p class="eyebrow">Chapter 7 · the question behind sexual morality</p>
+<h2>One question, not a hundred rules</h2>
+</div>
+<div class="row center" style="gap:64px">
+<figure><svg class="glyph" style="width:680px;height:459px"><use href="#g-target"/></svg><figcaption>Our sketch of West's image</figcaption></figure>
+<div class="col grow">
+<p class="lead">Does this act image God's free, total, faithful, fruitful love, or does it miss the mark?</p>
+<p class="note">If it misses, do we move the target, or adjust our aim?</p>
+<p class="note">West adds a second question: how healthy is a marriage whose spouses regularly break their vows?</p>
+</div>
+</div>
+<p class="footer">West, Theology of the Body for Beginners · Chapter 7 · pp. 96–111</p>
+<aside>West says that all questions of sexual morality come down to this one. He is preparing Chapter 8, where he applies it to contraception and other questions. This is his presentation of Catholic teaching, and readers who do not share its premises about the meaning of the body will reach different conclusions.</aside>
+</section>
+
+<section id="patience">
+<div class="head">
+<p class="eyebrow">Chapter 7 · Amoris Laetitia; Romans 5:5</p>
+<h2>A patient apprenticeship</h2>
+</div>
+<div class="row center grow">
+<div class="col grow">
+<p class="lead">No couple images Christ and the Church perfectly, and nobody can do it alone.</p>
+<p class="note">Pope Francis warns against laying that burden on two limited persons. The sign advances gradually, through prayer and the sacraments, as God pours his love into our hearts (Rom 5:5).</p>
+</div>
+<div class="card hi" style="flex:0 0 600px"><p class="eyebrow">For reflection</p><ul><li>How does the union of spouses express the great mystery?</li><li>How could I live my own vocation more fully?</li><li>What do the Song and Tobit show me?</li></ul></div>
+</div>
+<p class="footer">West, Theology of the Body for Beginners · Chapter 7 · pp. 96–111</p>
+<aside>The chapter ends where it began, with mercy for people who fall short. A patient apprenticeship is Pope Francis's phrase in Amoris Laetitia. The three questions are West's reflection questions in our wording.</aside>
+</section>
+
+<section id="sources" class="alt">
+<div class="head">
+<p class="eyebrow">Sources</p>
+<h2>Where this comes from</h2>
+</div>
+<p class="note">Christopher West, <em>Theology of the Body for Beginners: Rediscovering the Meaning of Life, Love, Sex and Gender</em>, St. John Paul II Edition (North Palm Beach, FL: Beacon Publishing, 2018). Chapter 7, pp. 96–111. West cites John Paul II, <em>Man and Woman He Created Them: A Theology of the Body</em> (TOB, by audience and paragraph), Pope Francis, <em>Amoris Laetitia</em>, and the <em>Catechism of the Catholic Church</em> (CCC).</p>
+<p class="note">Unofficial study notes written in our own words, not affiliated with the author or publisher. Short quotations are the author's and are marked as such. Positions on contested questions are reported as the author's. Diagrams are our own schematics. The book is worth buying and reading in full.</p>
+<p class="small">Notes text © the deck author, CC BY-NC-SA 4.0. Quoted passages remain © their author.</p>
+<p class="footer">West, Theology of the Body for Beginners · sources</p>
+<aside>Page numbers are the print pages the Kindle edition reports.</aside>
+</section>
+
+<section id="next" class="dark">
+<div class="head">
+<p class="eyebrow">Where this leads</p>
+<h2>Next: theology in the bedroom</h2>
+</div>
+<div class="row">
+<div class="card"><p class="t">Carry forward</p><ul><li>The body speaks, truly or falsely</li><li>Free, total, faithful, fruitful</li><li>Prayer purifies love</li></ul></div>
+<div class="card"><p class="t">Watch for in Chapter 8</p><ul><li>Beauty before rules</li><li>The teaching of <em>Humanae Vitae</em></li><li>Christ saves “beginning from eros”</li></ul></div>
+</div>
+<p class="footer">Theology of the Body for Beginners · next: Chapter 8, Theology in the Bedroom (p. 112)</p>
+<aside>Chapter 8 is the last chapter. It takes the four marks of love into the most debated part of the teaching, contraception, after first setting it in the context of beauty and mercy.</aside>
+</section>
+
+</div>
+
+<div class="nav l" title="Previous (←)"></div>
+<div class="nav r" title="Next (→)"></div>
+<div class="hud">
+  <button id="b-prev" title="Previous (←)">‹</button>
+  <span id="counter"></span>
+  <button id="b-next" title="Next (→)">›</button>
+  <button id="b-notes" title="Speaker notes (N)">notes</button>
+  <button id="b-list" title="Slide list (?)">slides</button>
+  <button id="b-full" title="Fullscreen (F)">⛶</button>
+  <span class="decknav"><a class="home" href="ch06-marriage-divine-gift.html" title="Previous: Marriage as a Divine Gift">‹ Ch 6</a><a class="home" href="index.html" title="This book's decks">index</a></span>
+</div>
+<div class="panel" id="notes"></div>
+<div class="list" id="list">
+  <h3>Marriage as a Human Sign of Divine Love</h3>
+  <ol id="outline"></ol>
+  <p class="keys"><kbd>→</kbd> <kbd>space</kbd> next · <kbd>←</kbd> previous · <kbd>Home</kbd>/<kbd>End</kbd> · <kbd>N</kbd> notes · <kbd>?</kbd> this list · <kbd>F</kbd> fullscreen · <kbd>Esc</kbd> close. Link to a slide with <kbd>#N</kbd> in the URL.</p>
+</div>
+
+<script>
+(function () {
+  // Viewer shared by every deck; scripts/sync_viewer.py copies this block from templates/deck.html.
+  const stage = document.querySelector('.stage');
+  const slides = [...stage.querySelectorAll(':scope > section')];
+  const n = slides.length;
+  let cur = -1;
+  const esc = t => t.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+
+  function fit() {
+    // Keep the slide clear of the controls on short landscape screens.
+    const available = innerHeight < 800 ? innerHeight - 86 : innerHeight;
+    const k = Math.min(innerWidth / 1920, Math.max(1, available) / 1080);
+    stage.style.transform = `translate(${-960 * k}px, ${-540 * k}px) scale(${k})`;
+  }
+  addEventListener('resize', fit); fit();
+
+  // <x-connector x1 y1 x2 y2 head route> → an SVG line with a filled head, drawn once the slide is laid out.
+  function drawConnectors(sec) {
+    sec.querySelectorAll('x-connector:not([data-drawn])').forEach(c => {
+      c.dataset.drawn = '1';
+      if (!c.hasAttribute('x1')) return;
+      const cs = getComputedStyle(c);
+      const color = cs.color, sw = parseFloat(cs.borderTopWidth) || 2, dashed = cs.borderTopStyle === 'dashed';
+      let x1 = +c.getAttribute('x1'), y1 = +c.getAttribute('y1'), x2 = +c.getAttribute('x2'), y2 = +c.getAttribute('y2');
+      const head = c.getAttribute('head') || 'end', route = c.getAttribute('route') || 'straight';
+      let pts = [[x1, y1]];
+      if (route === 'hv') pts.push([x2, y1]);
+      else if (route === 'vh') pts.push([x1, y2]);
+      else if (route === 'elbow') {
+        if (Math.abs(x2 - x1) >= Math.abs(y2 - y1)) { const mx = (x1 + x2) / 2; pts.push([mx, y1], [mx, y2]); }
+        else { const my = (y1 + y2) / 2; pts.push([x1, my], [x2, my]); }
+      }
+      pts.push([x2, y2]);
+      const hs = head === 'both' || head === 'end', hst = head === 'both' || head === 'start';
+      const shorten = (a, b, d) => { const L = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return [b[0] - (b[0] - a[0]) * d / L, b[1] - (b[1] - a[1]) * d / L]; };
+      if (hs) pts[pts.length - 1] = shorten(pts[pts.length - 2], pts[pts.length - 1], 2 * sw);
+      if (hst) pts[0] = shorten(pts[1], pts[0], 2 * sw);
+      const id = 'h' + Math.random().toString(36).slice(2, 8);
+      const ns = 'http://www.w3.org/2000/svg';
+      const svg = document.createElementNS(ns, 'svg'); svg.setAttribute('class', 'xc');
+      svg.innerHTML = `<defs><marker id="${id}" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="${color}"/></marker>` +
+        (hst ? `<marker id="${id}s" orient="auto-start-reverse" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="${color}"/></marker>` : '') + `</defs>`;
+      const p = document.createElementNS(ns, 'polyline');
+      p.setAttribute('points', pts.map(q => q.join(',')).join(' '));
+      p.setAttribute('fill', 'none'); p.setAttribute('stroke', color); p.setAttribute('stroke-width', sw);
+      p.setAttribute('stroke-linecap', 'round'); p.setAttribute('stroke-linejoin', 'round');
+      if (dashed) p.setAttribute('stroke-dasharray', `${3 * sw} ${2.5 * sw}`);
+      if (hs) p.setAttribute('marker-end', `url(#${id})`);
+      if (hst) p.setAttribute('marker-start', `url(#${id}s)`);
+      svg.appendChild(p);
+      c.replaceWith(svg);
+    });
+  }
+
+  const counter = document.getElementById('counter');
+  const notes = document.getElementById('notes');
+  const list = document.getElementById('list');
+  const outline = document.getElementById('outline');
+
+  // outline from each slide's h1/h2 (or .statement); a deck may instead ship a hand-written <ol> without the id
+  function refreshOutline() {
+    if (!outline) return;
+    outline.innerHTML = slides.map((s, i) => {
+      const h = s.querySelector('h1, h2') || s.querySelector('.statement');
+      return `<li class="${i === cur ? 'cur' : ''}"><a href="#${i + 1}">${esc((h ? h.textContent : '(untitled)').replace(/\s+/g, ' ').trim())}</a></li>`;
+    }).join('');
+  }
+  const NOTES_TITLE = { 'pt-BR': 'NOTAS DO APRESENTADOR', 'es-419': 'NOTAS DEL PRESENTADOR' };
+  function refreshNotes() {
+    const a = slides[cur].querySelector(':scope > aside');
+    notes.innerHTML = '<h4>' + (NOTES_TITLE[document.documentElement.lang] || 'SPEAKER NOTES') + '</h4>' +
+      (a ? esc(a.textContent) : '<i>No notes for this slide.</i>');
+  }
+  // A deck with a language switch (templates/languages.html) fires 'decklanguage' after swapping the text.
+  document.addEventListener('decklanguage', () => {
+    list.querySelector('h3').textContent = document.title;
+    refreshOutline();
+    if (cur >= 0) refreshNotes();
+  });
+  refreshOutline();
+
+  function show(i, push = true) {
+    i = Math.max(0, Math.min(n - 1, i));
+    if (i === cur) return;
+    if (cur >= 0) slides[cur].classList.remove('active');
+    cur = i;
+    slides[cur].classList.add('active');
+    drawConnectors(slides[cur]);
+    counter.textContent = `${cur + 1} / ${n}`;
+    refreshNotes();
+    list.querySelectorAll('li').forEach((li, k) => li.classList.toggle('cur', k === cur));
+    if (push) history.replaceState(null, '', '#' + (cur + 1));
+  }
+  function fromHash() { const m = location.hash.match(/\d+/); show(m ? +m[0] - 1 : 0, false); }
+  addEventListener('hashchange', fromHash);
+
+  const toggle = el => el.classList.toggle('open');
+  addEventListener('keydown', e => {
+    if (e.key === ' ' && e.target.closest?.('button')) return;
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    switch (e.key) {
+      case 'ArrowRight': case 'ArrowDown': case 'PageDown': case ' ': case 'j': case 'l': show(cur + 1); break;
+      case 'ArrowLeft': case 'ArrowUp': case 'PageUp': case 'Backspace': case 'k': case 'h': show(cur - 1); break;
+      case 'Home': show(0); break;
+      case 'End': show(n - 1); break;
+      case 'n': case 'N': toggle(notes); break;
+      case '?': case 'o': case 'O': toggle(list); break;
+      case 'f': case 'F': document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); break;
+      case 'Escape': notes.classList.remove('open'); list.classList.remove('open'); break;
+      default: return;
+    }
+    e.preventDefault();
+  });
+  document.querySelector('.nav.l').onclick = () => show(cur - 1);
+  document.querySelector('.nav.r').onclick = () => show(cur + 1);
+  document.getElementById('b-prev').onclick = () => show(cur - 1);
+  document.getElementById('b-next').onclick = () => show(cur + 1);
+  document.getElementById('b-notes').onclick = () => toggle(notes);
+  document.getElementById('b-list').onclick = () => toggle(list);
+  document.getElementById('b-full').onclick = () => document.documentElement.requestFullscreen();
+  list.addEventListener('click', e => { if (e.target.tagName === 'A') list.classList.remove('open'); });
+  let tx = null;
+  addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, { passive: true });
+  addEventListener('touchend', e => { if (tx === null) return; const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 50) show(cur + (dx < 0 ? 1 : -1)); tx = null; });
+
+  fromHash();
+})();
+</script>
+</body>
+</html>
