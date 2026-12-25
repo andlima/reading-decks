@@ -1,0 +1,695 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Theology in the Bedroom</title>
+<!-- Theology of the Body for Beginners · study deck. Self-contained: one file, no build step. Fonts load from
+     Google Fonts when online and fall back to system fonts offline. -->
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&amp;family=Source+Sans+3:wght@400;600&amp;display=swap">
+<style>
+/* ===== THEME: tob (templates/themes/tob.css; scripts/sync_viewer.py copies it) ===== */
+/* Ruled style: thin rules under the header and over the footer, square cards with a left edge, display-face card titles.
+   A theme opts in with a "style: ruled" comment; its own rules come after these and win. */
+.stage .head { padding-bottom: 26px; border-bottom: 2px solid var(--line); }
+.stage .dark .head { border-color: var(--line-on-dark); }
+.stage .card { border-width: 0 0 0 5px; border-radius: 0; }
+.stage .card .t { font: 600 40px/1.12 var(--display); }
+.stage .card .b, .stage .step .b { font-size: 30px; }
+.stage .steps { gap: 28px; }
+.stage .step .n { width: 170px; font-size: 38px; white-space: nowrap; }
+.stage .step .b strong { color: var(--navy); }
+.stage .dark .step .b strong { color: var(--paper); }
+.stage th, .stage td { font-size: 30px; padding: 18px 22px; }
+.stage .footer { padding-top: 14px; border-top: 1px solid var(--line); }
+.stage .dark .footer { border-color: var(--line-on-dark); }
+/* cover with a seal beside the title; content slides centred on the stage; a closing question; a folio number */
+.stage .spread { display: flex; flex: 1; align-items: center; gap: 90px; }
+.stage .spread > .col { flex: 1; gap: 36px; }
+.stage .spread h1 { font-size: 108px; line-height: 1.02; }
+.stage .spread .lead { max-width: 1000px; }
+.stage .seal { width: 510px; height: 510px; color: var(--accent); flex: none; }
+.stage .content { display: flex; flex-direction: column; justify-content: center; flex: 1; gap: 48px; }
+.stage .question { border-left: 5px solid var(--accent); padding-left: 34px; max-width: 1540px; font: 500 45px/1.2 var(--display); color: var(--navy); }
+.stage .dark .question { color: var(--paper); }
+.stage .folio { color: var(--accent); font: 600 36px/1 var(--display); }
+/* fonts: https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Source+Sans+3:wght@400;600&display=swap */
+/* Theology of the Body for Beginners · Cana: deep wine, warm linen, a gold accent on dark slides */
+:root {
+  --display: 'Cormorant Garamond', Georgia, 'Liberation Serif', serif;
+  --body: 'Source Sans 3', Arial, sans-serif;
+  --paper: #F7F2EB; --paper-alt: #EFE7DC; --card: #FFFCF7; --line: #D9CCBF;
+  --navy: #3D1420; --ink: #2E1A1F; --ink-soft: #4A3A3E; --muted: #6E5F62;
+  --accent: #8C2B3C; --accent-soft: #F5E1E1; --accent-2: #4F6450; --accent-2-soft: #E2EADF;
+  --ink-on-dark: #F1E8E2; --muted-on-dark: #CDB8B9; --card-on-dark: #52222F; --line-on-dark: #7A4A55;
+  --chart-1: #8C2B3C; --chart-2: #4F6450;
+  --chrome-bg: #24090F; --chrome-fg: #DCCACB; --chrome-line: #5E3540; --chrome-kbd: #3D1420; --chrome-overlay: rgba(36,9,15,.97);
+  --accent-on-dark: #E3BE72;
+}
+/* style: ruled */
+.stage h1, .stage h2 { font-weight: 600; letter-spacing: .2px; }
+.stage .quote, .stage .statement { font-style: italic; }
+.stage .note, .stage .card ul { font-size: 30px; }
+
+/* ===== SLIDE CONTENT (1920x1080 stage, px units are stage pixels) ===== */
+* { margin: 0; box-sizing: border-box; }
+body { font-family: var(--body); color: var(--ink); background: var(--chrome-bg); }
+.stage > section { width: 1920px; height: 1080px; overflow: hidden; position: relative; isolation: isolate;
+  padding: 128px 128px 160px; background: var(--paper); display: none; flex-direction: column; gap: 32px; }
+.stage > section.active { display: flex; animation: fadein .35s ease-out both; }
+@keyframes fadein { from { opacity: 0; } }
+.stage > section > aside { display: none; }
+section.alt { background: var(--paper-alt); }
+section.dark { background: var(--navy); }
+.dark { --accent: var(--accent-on-dark); }
+p, li, h1, h2, h3, td, th { overflow-wrap: break-word; text-wrap: pretty; }
+
+h1 { font-family: var(--display); font-size: 120px; font-weight: 600; line-height: 1.05; color: var(--navy); }
+h2 { font-family: var(--display); font-size: 64px; font-weight: 600; line-height: 1.1; color: var(--navy); }
+h3 { font-family: var(--display); font-size: 36px; font-weight: 600; line-height: 1.2; color: var(--navy); }
+p { font-size: 32px; line-height: 1.4; color: var(--ink-soft); }
+ul, ol { font-size: 28px; line-height: 1.4; color: var(--ink-soft); padding-left: 36px; }
+.dark h1, .dark h2, .dark h3, .dark .statement, .dark .quote, .dark .eq { color: var(--paper); }
+.dark p, .dark ul, .dark ol, .dark .lead { color: var(--ink-on-dark); }
+
+.head { display: flex; flex-direction: column; gap: 8px; }
+.eyebrow { font-size: 24px; font-weight: 600; letter-spacing: 3px; color: var(--accent); text-transform: uppercase; }
+.lead { font-size: 36px; line-height: 1.35; color: var(--ink); }
+.small { font-size: 24px; line-height: 1.35; color: var(--muted); }
+.dark .small { color: var(--muted-on-dark); }
+.note { font-size: 28px; line-height: 1.4; color: var(--ink-soft); }
+.statement { font-family: var(--display); font-size: 48px; line-height: 1.25; color: var(--navy); }
+.quote { font-family: var(--display); font-size: 40px; line-height: 1.3; color: var(--navy); border-left: 6px solid var(--accent); padding-left: 32px; }
+.accent { color: var(--accent); }
+.teal { color: var(--accent-2); }
+.grow { flex: 1; }
+
+.row { display: flex; gap: 32px; align-items: stretch; }
+.col { display: flex; flex-direction: column; gap: 24px; }
+.center { align-items: center; }
+
+.card { flex: 1; background: var(--card); border: 2px solid var(--line); border-radius: 16px; padding: 28px 32px; display: flex; flex-direction: column; gap: 14px; }
+.card .t { font-size: 30px; font-weight: 600; line-height: 1.25; color: var(--navy); }
+.card .b { font-size: 27px; line-height: 1.4; color: var(--ink-soft); }
+.card .sym { font-family: var(--display); font-size: 56px; line-height: 1.1; color: var(--navy); }
+.card.hi { border-color: var(--accent); background: var(--accent-soft); }
+.card.tl { border-color: var(--accent-2); background: var(--accent-2-soft); }
+.dark .card { background: var(--card-on-dark); border-color: var(--line-on-dark); }
+.dark .card .t, .dark .card .sym { color: var(--paper); }
+.dark .card .b { color: var(--ink-on-dark); }
+
+.node { background: var(--card); border: 2px solid var(--navy); border-radius: 16px; padding: 24px 32px; font-size: 30px; line-height: 1.3; font-weight: 600; color: var(--navy); text-align: center; }
+.node.hi { background: var(--navy); color: var(--paper); }
+.dark .node { background: var(--card-on-dark); border-color: var(--ink-on-dark); color: var(--paper); }
+.dark .node.hi { background: var(--accent); border-color: var(--accent); color: var(--navy); }
+.pill { font-size: 24px; font-weight: 600; line-height: 1.2; color: var(--paper); background: var(--accent-2); padding: 10px 24px; border-radius: 40px; }
+.pill.or { background: var(--accent); }
+.stage .dark .pill.or { color: var(--navy); }
+.arrow { align-self: center; flex: none; width: 64px; height: 32px; background: var(--accent);
+  clip-path: polygon(0 25%, 60% 25%, 60% 0, 100% 50%, 60% 100%, 60% 75%, 0 75%); }
+.varrow { align-self: center; flex: none; width: 32px; height: 56px; background: var(--accent);
+  clip-path: polygon(25% 0, 75% 0, 75% 60%, 100% 60%, 50% 100%, 0 60%, 25% 60%); }
+.plus { font-family: var(--display); font-size: 64px; line-height: 1; color: var(--accent); align-self: center; }
+
+.eq { font-family: var(--display); font-size: 40px; line-height: 1.3; color: var(--navy); text-align: center; }
+.eq.big { font-size: 52px; }
+.eq.left { text-align: left; }
+.eqbox { background: var(--card); border: 2px solid var(--line); border-radius: 16px; padding: 24px 32px; display: flex; flex-direction: column; gap: 10px; }
+.eqbox.hi { border-color: var(--accent); background: var(--accent-soft); }
+.eqbox .cap { font-size: 24px; line-height: 1.35; color: var(--muted); text-align: center; }
+.dark .eqbox { background: var(--card-on-dark); border-color: var(--line-on-dark); }
+.dark .eqbox .cap { color: var(--muted-on-dark); }
+
+table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 28px; line-height: 1.3; color: var(--ink); }
+th, td { padding: .35em .6em; text-align: left; border-bottom: 2px solid var(--line); }
+tr.hd { background: var(--navy); }
+tr.hd th { color: var(--paper); font-weight: 600; }
+tr.band { background: var(--paper-alt); }
+
+.steps { display: flex; flex-direction: column; gap: 16px; }
+.step { display: flex; gap: 24px; align-items: flex-start; }
+.step .n { font-family: var(--display); font-size: 44px; line-height: 1; color: var(--accent); width: 56px; flex: none; }
+.step .b { font-size: 28px; line-height: 1.4; color: var(--ink-soft); flex: 1; }
+.dark .step .b { color: var(--ink-on-dark); }
+
+/* glyphs: book diagrams redrawn as our own schematic <symbol>s, used with <use> */
+.glyph { display: block; width: 320px; height: 320px; color: var(--navy); flex: none; }
+.glyph.sm { width: 200px; height: 200px; }
+.dark .glyph { color: var(--paper); }
+figure { display: flex; flex-direction: column; gap: 12px; align-items: center; }
+figcaption { font-size: 24px; line-height: 1.35; color: var(--muted); text-align: center; max-width: 520px; }
+
+/* bar chart as painted divs (series colours must pass the dataviz validator: use --chart-1/--chart-2) */
+.chart { display: flex; align-items: flex-end; gap: 12px; height: 300px; border-bottom: 2px solid var(--line); }
+.chart .g { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; gap: 6px; height: 100%; }
+.chart .bar { width: 100%; background: var(--chart-1); border-radius: 4px 4px 0 0; }
+.chart .bar.or { background: var(--chart-2); }
+.chart .v { font-size: 24px; line-height: 1.1; color: var(--ink-soft); text-align: center; }
+.xl { display: flex; gap: 12px; }
+.xl p { flex: 1; font-size: 24px; line-height: 1.2; color: var(--muted); text-align: center; }
+.legend { display: flex; gap: 32px; align-items: center; }
+.legend .sw { width: 28px; height: 28px; border-radius: 6px; background: var(--chart-1); }
+.legend .sw.or { background: var(--chart-2); }
+.legend p { font-size: 24px; color: var(--ink-soft); }
+
+.footer { position: absolute; left: 128px; bottom: 64px; width: 1664px; font-size: 24px; color: var(--muted); }
+.dark .footer { color: var(--muted-on-dark); }
+
+/* ===== VIEWER CHROME ===== */
+html, body { height: 100%; }
+body { overflow: hidden; }
+.stage { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px;
+  transform-origin: 0 0; box-shadow: 0 8px 48px rgba(0,0,0,.45); }
+.hud { position: fixed; right: 20px; bottom: 14px; font: 14px/1.4 var(--body); color: var(--chrome-fg);
+  display: flex; gap: 16px; align-items: center; user-select: none; }
+.hud button { background: none; border: 1px solid var(--chrome-line); color: var(--chrome-fg); border-radius: 6px;
+  padding: 2px 10px; font: inherit; cursor: pointer; }
+.hud button:hover, .hud a:hover { color: var(--paper); border-color: var(--chrome-fg); }
+.hud .decknav { display: flex; gap: 8px; }
+.hud a { color: var(--chrome-fg); text-decoration: none; border: 1px solid var(--chrome-line); border-radius: 6px; padding: 2px 10px; }
+.nav { position: fixed; top: 0; bottom: 0; width: 20%; cursor: pointer; }
+.nav.l { left: 0; } .nav.r { right: 0; }
+.panel { position: fixed; left: 0; right: 0; bottom: 0; max-height: 40vh; overflow: auto; display: none;
+  background: var(--paper); color: var(--ink); border-top: 4px solid var(--accent); padding: 20px 32px 28px;
+  font: 18px/1.5 var(--body); }
+.panel.open { display: block; }
+.panel h4 { font: 600 13px/1 var(--body); letter-spacing: 2px; color: var(--accent); margin-bottom: 10px; }
+.list { position: fixed; inset: 0; background: var(--chrome-overlay); color: var(--paper); overflow: auto; display: none;
+  padding: 48px 64px; font: 18px/1.5 var(--body); }
+.list.open { display: block; }
+.list h3 { font: 600 28px/1.2 var(--display); color: var(--paper); margin-bottom: 20px; }
+.list ol { columns: 2; column-gap: 48px; padding-left: 28px; color: var(--paper); font-size: 18px; }
+.list li { margin-bottom: 6px; break-inside: avoid; }
+.list a { color: var(--paper); text-decoration: none; }
+.list a:hover, .list li.cur a { color: var(--accent); }
+.list li.cur a { font-weight: 600; }
+.list .keys { margin-top: 28px; color: var(--chrome-fg); font-size: 15px; }
+.list kbd { background: var(--chrome-kbd); border: 1px solid var(--chrome-line); border-radius: 4px; padding: 1px 6px; font: inherit; }
+.katex { font-size: 1.08em; }
+.eq .katex-display { margin: 0; text-align: inherit; }
+.eq .katex { font-size: 0.9em; }
+.eq .katex-display > .katex { text-align: inherit; }
+</style>
+<style id="viewer-extra">
+/* viewer chrome shared by every deck; scripts/sync_viewer.py copies this block from templates/deck.html */
+body .hud { background: var(--chrome-bg); padding: 5px 8px; border-radius: 8px; bottom: 7px; gap: 10px; }
+body .panel.open { bottom: 50px; }
+x-connector { display: block; position: absolute; left: 0; top: 0; width: 0; height: 0; border-style: solid; border-width: 2px; }
+svg.xc { position: absolute; left: 0; top: 0; width: 1px; height: 1px; overflow: visible; pointer-events: none; }
+@media (max-width: 640px) {
+  body .hud { right: 0; left: 0; justify-content: center; flex-wrap: wrap; gap: 5px; font-size: 12px; }
+  body .hud a, body .hud button { padding: 3px 6px; }
+  body .list { padding: 24px; }
+  body .list ol { columns: 1; }
+  body .panel.open { bottom: 78px; }
+}
+@media (prefers-reduced-motion: reduce) { body .stage > section.active { animation: none; } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="g-knot" viewBox="0 0 560 402">
+    <circle cx="280" cy="124" r="112" fill="none" stroke="currentColor" stroke-width="7"/><circle cx="205" cy="270" r="112" fill="none" stroke="currentColor" stroke-width="7"/><circle cx="355" cy="270" r="112" fill="none" stroke="var(--accent)" stroke-width="7"/>
+    <text x="280" y="84" text-anchor="middle" font-size="26" font-family="var(--body)" fill="currentColor">marriage</text>
+    <text x="162" y="310" text-anchor="middle" font-size="26" font-family="var(--body)" fill="currentColor">sex</text>
+    <text x="400" y="310" text-anchor="middle" font-size="26" font-family="var(--body)" fill="var(--accent)">babies</text>
+  </symbol>
+</svg>
+<div class="stage">
+
+<section id="cover" class="dark">
+<p class="eyebrow">Christopher West · Theology of the Body for Beginners · Chapter 8 and Conclusion</p>
+<h1>Theology in the Bedroom</h1>
+<p class="lead" style="width:1300px">The last chapter brings the vision to its most disputed point: the Catholic teaching on contraception. West argues that it stands or falls with everything said before about the body as a sign. The Conclusion then returns to where the book began, with the Word made flesh.</p>
+<div class="grow"></div>
+<div class="col" style="gap:8px">
+<p class="statement" style="width:1400px">“Not a never falling down but an always getting up again.”</p>
+<p class="small">Pope Francis on Christian morality, quoted by West</p>
+</div>
+<p class="footer">West, Theology of the Body for Beginners · Chapter 8 and Conclusion · pp. 112–130</p>
+<aside>The epigraph of Chapter 8, from John Paul II, says that every man and woman finds fulfilment through the sincere gift of self, and that for spouses conjugal union is a very particular expression of this. These slides report the argument as West makes it. It is one of the most contested teachings of the Catholic Church, and many people, Catholics among them, disagree with it.</aside>
+</section>
+
+<section id="roadmap">
+<div class="head">
+<p class="eyebrow">The plan of the chapter</p>
+<h2>Beauty first, then the hard teaching</h2>
+</div>
+<div class="row center">
+<div class="card"><p class="eyebrow">Context</p><p class="t">Beauty and mercy</p><p class="b">Without them, West says, the teaching makes no sense.</p></div>
+<div class="arrow"></div>
+<div class="card"><p class="eyebrow">The sign</p><p class="t">True or false</p><p class="b">What <em>Humanae Vitae</em> has to do with the vows.</p></div>
+<div class="arrow"></div>
+<div class="card"><p class="eyebrow">In practice</p><p class="t">Planning a family</p><p class="b">Abstaining and contraception: is there a difference?</p></div>
+<div class="arrow"></div>
+<div class="card hi"><p class="eyebrow">The goal</p><p class="t">Life in the Spirit</p><p class="b">Chastity as freedom, and the Word made flesh.</p></div>
+</div>
+<p class="note">West follows Pope Francis's warning about moral questions taken out of the context that gives them meaning. The seven chapters before this one were meant to supply “the full background”.</p>
+<p class="footer">West, Theology of the Body for Beginners · Chapter 8 · pp. 112–126</p>
+<aside>The order is deliberate. If one opened the book at this chapter, West believes, the teaching would look like an arbitrary rule. He has spent the book building the premises: the body as sign, the spousal meaning, redeemed desire, the four marks of love.</aside>
+</section>
+
+<section id="beauty">
+<div class="head">
+<p class="eyebrow">Chapter 8 · small-b beauty, capital-B Beauty</p>
+<h2>A beauty that pierces</h2>
+</div>
+<div class="row center grow">
+<div class="col grow">
+<p class="lead">At Cascade Falls in British Columbia, West felt an ache that turned into prayer. Pope Francis speaks of “a kind of salvation which occurs in beauty”.</p>
+<p class="note">Moral teaching makes sense only there, he says, where desire has found what it was really looking for.</p>
+</div>
+<div class="card hi" style="flex:0 0 600px"><p class="eyebrow">The priest under the stars</p><p class="t">An invitation</p><p class="b">The old priest was inviting the couple to lift their desire from small-b beauty to the Beauty that alone can satisfy it.</p></div>
+</div>
+<p class="footer">West, Theology of the Body for Beginners · Chapter 8 · pp. 112–126</p>
+<aside>This is the opening story of the book for the last time: a couple in love, a priest, and the question of what their passion has to do with the stars. The pair small-b beauty and capital-B Beauty comes from Chapter 3. Desire turned in on itself asks of a creature what only God can give.</aside>
+</section>
+
+<section id="greatness">
+<div class="head">
+<p class="eyebrow">Chapter 8 · CCC 1691; Matthew 11:30; Romans 5:5</p>
+<h2>A call to greatness, not a burden</h2>
+</div>
+<div class="row">
+<div class="card"><p class="eyebrow">If you fall short</p><p class="t">Welcome to the human race</p><p class="b">The message is salvation, not condemnation. Christ saves us “beginning from eros”.</p></div>
+<div class="card"><p class="eyebrow">If it feels heavy</p><p class="t">Whose strength?</p><p class="b">The yoke is meant to be easy. If it is not, West says, we are relying on ourselves.</p></div>
+<div class="card hi"><p class="eyebrow">Where the power is</p><p class="t">Love poured in</p><p class="b">The Spirit plants in the heart the love that makes this life possible (Rom&nbsp;5:5; TOB 126:5).</p></div>
+</div>
+<p class="note">The Catechism opens its section on life in Christ with “Christian, recognize your dignity” (CCC 1691). For Pope Francis, morality is not a titanic effort of will but a response to an “unjust” mercy.</p>
+<p class="footer">West, Theology of the Body for Beginners · Chapter 8 · pp. 112–126</p>
+<aside>Before naming a single act as wrong, West wants mercy in place. Unjust mercy means mercy beyond what is deserved. Pope Francis adds that God asks for honesty and a willingness to grow. The line on the cover, about always getting up again, belongs to this section.</aside>
+</section>
+
+<section id="principle">
+<div class="head">
+<p class="eyebrow">Chapter 8 · applying the basic principle</p>
+<h2>One question for every case</h2>
+</div>
+<div class="row center grow">
+<div class="col grow">
+<p class="lead">Does this act image God's free, total, faithful and fruitful love, or does it miss the mark?</p>
+<p class="note">Keep God's mercy in view, West says; otherwise we either despair or rationalize. The one sin to fear is refusing to call sin sin.</p>
+</div>
+<div class="card" style="flex:0 0 660px"><p class="eyebrow">What West says misses the mark</p><ul><li>Masturbation, and lust after pornography</li><li>Fornication and adultery</li><li>Homosexual behaviour</li><li>Intercourse that is intentionally sterilized</li></ul></div>
+</div>
+<p class="footer">West, Theology of the Body for Beginners · Chapter 8 · pp. 112–126</p>
+<aside>The question was set out in Chapter 7. The list is West's and follows Catholic teaching, which judges acts and not the worth of persons; many readers will not accept some or all of it. His book Good News about Sex and Marriage applies the same question to 115 cases. He suggests that resistance to the teaching may come from hardness of heart, the phrase Jesus uses in Matthew 19:8.</aside>
+</section>
+
+<section id="knot">
+<div class="head">
+<p class="eyebrow">Chapter 8 · sex and marriage redefined</p>
+<h2>West's knot: marriage, sex, babies</h2>
+</div>
+<div class="row center" style="gap:64px">
+<figure><svg class="glyph" style="width:640px;height:460px"><use href="#g-knot"/></svg><figcaption>Our sketch of West's “knot”</figcaption></figure>
+<div class="col grow">
+<p class="lead">West's summary of the teaching: “marriage, sex, and babies belong together … and in that order”.</p>
+<p class="note">He calls it a knot that God tied to show his covenant love and his fatherhood. Sexual sin tries to untie it.</p>
+<p class="note">Once sex is cut off from fertility, he argues, its meaning is lost, and within a few generations sex, marriage and family are all redefined.</p>
+</div>
+</div>
+<p class="footer">West, Theology of the Body for Beginners · Chapter 8 · pp. 112–126</p>
+<aside>West says that sterilized sex disorients the act: when climax is the point, intercourse becomes one way among many of reaching it. He also cites Freud, who saw the abandoning of the reproductive function as the common feature of all perversions. That the separation of sex and fertility caused the later changes is West's reading of history; other explanations are possible.</aside>
+</section>
+
+<section id="history">
+<div class="head">
+<p class="eyebrow">Chapter 8 · the background to Humanae Vitae</p>
+<h2>How one Church came to stand alone</h2>
+</div>
+<div class="steps">
+<div class="step"><p class="n">To 1930</p><p class="b"><strong>A shared position.</strong> In West's account, Catholics, Orthodox and Protestants all condemned contraception.</p></div>
+<div class="step"><p class="n">1930</p><p class="b"><strong>The Lambeth Conference.</strong> The Anglican bishops were the first to break with that position.</p></div>
+<div class="step"><p class="n">1960s</p><p class="b"><strong>The Pill.</strong> By its arrival, he says, only the Catholic Church still held the old teaching.</p></div>
+<div class="step"><p class="n">1968</p><p class="b"><strong><em>Humanae Vitae</em>.</strong> Paul VI reaffirmed it. The encyclical “fell like a bomb”, and dissent has not ceased.</p></div>
+</div>
+<p class="footer">West, Theology of the Body for Beginners · Chapter 8 · pp. 112–126</p>
+<aside>This is West's outline of the history. Two details of our own: the Lambeth resolution of 1930 allowed contraception only in limited circumstances, and positions within the Orthodox Churches vary. Humanae Vitae also went against the majority of the commission that had been set up to advise the pope, which is part of the reason the reaction was so strong.</aside>
+</section>
+
+<section id="vision">
+<div class="head">
+<p class="eyebrow">Chapter 8 · HV 7; TOB 133:2</p>
+<h2>A “total vision of man”</h2>
+</div>
+<div class="row center grow">
+<div class="col grow">
+<p class="lead">West admits that he nearly left the Church over this teaching. It seemed “like denying people toothpaste”.</p>
+<p class="note">Paul VI had asked for a view of the human person “beyond partial perspectives” (HV 7). John Paul II calls his whole Theology of the Body “an extensive commentary” on <em>Humanae Vitae</em> (TOB 133:2).</p>
+</div>
+<div class="card hi" style="flex:0 0 600px"><p class="eyebrow">“Be not afraid”</p><p class="t">Ask the questions</p><ul><li>What is responsible parenthood?</li><li>Why natural methods but not contraception?</li><li>Is there any real difference?</li></ul></div>
+</div>
+<p class="footer">West, Theology of the Body for Beginners · Chapter 8 · pp. 112–126</p>
+<aside>The truth is not afraid of questions, West says, and he had struggled with these himself. The remark by John Paul II changes how the whole series of talks looks: what can seem a broad meditation on the body is also meant as a foundation for Humanae Vitae.</aside>
+</section>
+
+<section id="truthful">
+<div class="head">
+<p class="eyebrow">Chapter 8 · TOB 118:3; 37:6; 123:2</p>
+<h2>The ethics of the sign</h2>
+</div>
+<div class="row">
+<div class="card"><p class="eyebrow">A sacrament</p><p class="t">Must signify truly</p><p class="b">Baptizing with mud instead of water would be a counter-sign.</p></div>
+<div class="card"><p class="eyebrow">The conjugal act</p><p class="t">“A truthful sign”</p><p class="b">It is meant to say that God is life-giving love (TOB 37:6).</p></div>
+<div class="card tl"><p class="eyebrow">If sterilized</p><p class="t">The sign is falsified</p><p class="b">In West's words it says that God is <em>not</em> life-giving love.</p></div>
+</div>
+<p class="note">Philosophy can argue the case, West says, but this is the deepest theological reason. The spouses become “false prophets”: the body is made to say something untrue about God.</p>
+<p class="footer">West, Theology of the Body for Beginners · Chapter 8 · pp. 112–126</p>
+<aside>This is the centre of the argument, and it rests on Chapters 6 and 7: marriage as sacrament, and the body as a language that can be true or false. Someone who does not accept that intercourse has a meaning given in advance will not find the conclusion compelling, which is why West spent seven chapters on the premise.</aside>
+</section>
+
+<section id="vows">
+<div class="head">
+<p class="eyebrow">Chapter 8 · TOB 105:6; 106:3; 118:4</p>
+<h2>“I do” in the language of the body</h2>
+</div>
+<div class="row">
+<div class="card hi"><p class="eyebrow">At the altar</p><p class="t">“Yes”</p><p class="b">“Are you ready to accept children lovingly from God?”</p></div>
+<div class="card tl"><p class="eyebrow">With contraception, for West</p><p class="t">“I do not”</p><p class="b">The body takes back what the words promised.</p></div>
+<div class="card"><p class="eyebrow">But not every act?</p><p class="t">Try it with fidelity</p><p class="b">Would anyone promise to be faithful, but not every time?</p></div>
+</div>
+<p class="note">Naming an act as wrong is not judging the person: West says that most couples who use contraception do not know what they are saying. He holds that it does harm all the same.</p>
+<p class="footer">West, Theology of the Body for Beginners · Chapter 8 · pp. 112–126</p>
+<aside>West also links the rise in divorce to the spread of contraception, and a pleasure-centred culture to what John Paul II called the culture of death. These are his claims; a link in time does not by itself show a cause. In Catholic law, deliberately excluding children when making the vows would make the marriage null.</aside>
+</section>
+
+<section id="parenthood">
+<div class="head">
+<p class="eyebrow">Chapter 8 · Humanae Vitae 10</p>
+<h2>Responsible parenthood</h2>
+</div>
+<div class="row">
+<div class="card"><p class="eyebrow">A generous yes</p><p class="t">A large family</p><p class="b">Parents may decide on it, prudently and generously.</p></div>
+<div class="card"><p class="eyebrow">For “serious reasons”</p><p class="t">Avoiding a birth</p><p class="b">For a time, or indefinitely, while respecting the moral law.</p></div>
+<div class="card hi"><p class="eyebrow">How</p><p class="t">Abstain when fertile</p><p class="b">For West, the only way of avoiding a birth that keeps the vows.</p></div>
+</div>
+<p class="note">Natural family planning (NFP) tracks the signs of fertility day by day, unlike the old rhythm method, so it also works with irregular cycles. West puts modern NFP at 98–99% effective when used properly.</p>
+<p class="footer">West, Theology of the Body for Beginners · Chapter 8 · pp. 112–126</p>
+<aside>The teaching does not say that couples must have as many children as possible, nor that they should leave family size to chance. A note of our own on the figure: it is for correct and consistent use. In typical use, pregnancy rates are higher and differ widely from one method to another, so anyone relying on it should look at current medical guidance.</aside>
+</section>
+
+<section id="difference">
+<div class="head">
+<p class="eyebrow">Chapter 8 · Familiaris Consortio 32</p>
+<h2>“Isn't the result the same?”</h2>
+</div>
+<table>
+<tr class="hd"><th></th><th>Natural family planning</th><th>Contraception</th></tr>
+<tr><td>What the couple does</td><td>Abstains when conception is possible</td><td>Has intercourse and makes it sterile</td></tr>
+<tr class="band"><td>Who makes the act infertile</td><td>Nature, and so God</td><td>The couple</td></tr>
+<tr><td>West's comparison</td><td>Waiting for Grandma's natural death</td><td>Killing Grandma</td></tr>
+</table>
+<p class="note">Avoiding a child is not wrong in itself, but the end does not justify the means. John Paul II sees “two irreconcilable concepts of the human person” here. For West, to sterilize the act is to take over the powers of life, to be “like God” (Gen 3:5).</p>
+<p class="footer">West, Theology of the Body for Beginners · Chapter 8 · pp. 112–126</p>
+<aside>The Grandma comparison is deliberately blunt: the result is the same, and the acts are not. Contraception is defined here by the choice to have intercourse and then to render it sterile, by devices, hormones, surgery or withdrawal. Intercourse after menopause is therefore not contraceptive. Critics reply that the intention to avoid a child is the same in both cases, and that this matters more than the method.</aside>
+</section>
+
+<section id="lust">
+<div class="head">
+<p class="eyebrow">Chapter 8 · Gaudium et Spes 51; TOB 123:6; Galatians 5:1</p>
+<h2>Love or lust?</h2>
+</div>
+<div class="row center grow">
+<div class="col grow">
+<p class="lead">Does abstaining get in the way of love? It depends on the reason. Out of spite, it harms. For an illness or after childbirth, it is an act of love.</p>
+<p class="note">If you cannot say no, West asks, what does your yes mean?</p>
+</div>
+<div class="card hi" style="flex:0 0 660px"><p class="eyebrow">West's thesis</p><p class="t">What was it invented for?</p><p class="b">Not to prevent pregnancy, since abstinence already did that, but to spare us the difficulty of abstaining. So, he argues, it serves lust and not love.</p></div>
+</div>
+<p class="footer">West, Theology of the Body for Beginners · Chapter 8 · pp. 112–126</p>
+<aside>West puts it provocatively: we neuter our pets because they cannot abstain, and he thinks contraception treats us in the same way, denying the freedom that set Adam apart from the animals. John Paul II says that such an act ceases to be an act of love (TOB 123:6). West quotes Greg Popcak, who calls the frustration of abstaining the growing pain of virtue. Many couples who use contraception would say that they do so out of love.</aside>
+</section>
+
+<section id="chastity">
+<div class="head">
+<p class="eyebrow">Chapter 8 · CCC 2339; TOB 128:3; 129:5</p>
+<h2>Chastity is a yes</h2>
+</div>
+<div class="row">
+<div class="card"><p class="eyebrow">Not repression</p><p class="t">Death and resurrection</p><p class="b">It takes “asceticism”, but desire is raised up, not buried.</p></div>
+<div class="card"><p class="eyebrow">Self-mastery</p><p class="t">“The ability to orient”</p><p class="b">To direct one's reactions, not merely to block them (TOB 129:5).</p></div>
+<div class="card hi"><p class="eyebrow">The fruit</p><p class="t">A richer affection</p><p class="b">It “enriches” the couple and opens meanings of the body that lust never sees (TOB 128:3).</p></div>
+</div>
+<p class="note">The Catechism calls chastity “an apprenticeship in self-mastery which is training in human freedom” (CCC 2339).</p>
+<p class="footer">West, Theology of the Body for Beginners · Chapter 8 · pp. 112–126</p>
+<aside>Chastity is often heard as a list of refusals. West, following John Paul II, presents it as the power that frees love from the tendency to use the other person. This is the same argument as in Chapter 3, where purity was distinguished from prudishness, now applied to married couples.</aside>
+</section>
+
+<section id="spirit">
+<div class="head">
+<p class="eyebrow">Chapter 8 · TOB 101:6; 126:5; 131–132</p>
+<h2>Marital spirituality</h2>
+</div>
+<div class="steps">
+<div class="step"><p class="n">Centre</p><p class="b"><strong>Chastity, lived by the Spirit.</strong> Sexual union itself can be an expression of life in the Spirit (TOB 101:6; 131:2).</p></div>
+<div class="step"><p class="n">Means</p><p class="b"><strong>Prayer, the Eucharist, penance.</strong> John Paul II calls them “infallible and indispensable” (TOB 126:5).</p></div>
+<div class="step"><p class="n">Attitude</p><p class="b"><strong>Veneration.</strong> Reverence for “the essential values of conjugal union” (TOB 131:5).</p></div>
+<div class="step"><p class="n">Opposite</p><p class="b"><strong>Forgetting what the act means.</strong> For West, contraception closes the body to the Spirit, “the Lord, the Giver of Life” (TOB 132:2).</p></div>
+</div>
+<p class="note">Without the Spirit, West says, <em>Humanae Vitae</em> is unbearable. It is addressed to people whom the Spirit has set free, and Pope Francis adds that such maturity takes time and patience.</p>
+<p class="footer">West, Theology of the Body for Beginners · Chapter 8 · pp. 112–126</p>
+<aside>Spirituality here does not mean leaving the body behind. The Spirit who gives life is, for West, present in the union of spouses. That is why he sees the refusal of fertility as a refusal of the Giver of Life, and not only as the breaking of a rule.</aside>
+</section>
+
+<section id="mercy">
+<div class="head">
+<p class="eyebrow">Chapter 8 · TOB 107:3; Luke 23:34; John 3:17</p>
+<h2>It is always possible to turn back</h2>
+</div>
+<div class="row center grow">
+<div class="col grow">
+<p class="lead">For West the tragedy is not to have sinned, or to have been “sold a ‘Pill’ of goods”. It is to refuse to admit it.</p>
+<p class="note">“Father, forgive them; they know not what they do.” Christ came not to condemn the world but to save it, and the way from sin to chastity stays open.</p>
+</div>
+<div class="card hi" style="flex:0 0 600px"><p class="eyebrow">For reflection</p><ul><li>Do I hear this teaching as a burden or as freedom?</li><li>What are right and wrong reasons to abstain?</li><li>How would I explain the difference between contraception and NFP?</li></ul></div>
+</div>
+<p class="footer">West, Theology of the Body for Beginners · Chapter 8 · pp. 112–126</p>
+<aside>The chapter closes as it opened, with mercy. The three questions are West's reflection questions in our wording. They work as a check on understanding whether or not one agrees: can I state the argument in a way its defenders would recognize?</aside>
+</section>
+
+<section id="logos">
+<div class="head">
+<p class="eyebrow">Conclusion · John 1:14; 2 Peter 1:4</p>
+<h2>The Word became flesh</h2>
+</div>
+<div class="row center">
+<div class="card"><p class="eyebrow"><em>Logos</em></p><p class="t">The meaning of everything</p><p class="b">The logic behind the universe.</p></div>
+<div class="arrow"></div>
+<div class="card"><p class="eyebrow">Became flesh</p><p class="t">Meaning in a body</p><p class="b">West's pun: “the ultimate en-meaning-ment of the flesh”.</p></div>
+<div class="arrow"></div>
+<div class="card hi"><p class="eyebrow">For us</p><p class="t">Sharing in God</p><p class="b">So that we may partake of the divine nature.</p></div>
+</div>
+<p class="note">Our bodies, then, are bio-logical and theo-logical: they proclaim a “Gospel of the body”. Msgr Lorenzo Albacete: where the gospel is missing, it shows first in how people treat the body, and care for suffering bodies is the proof that it has arrived.</p>
+<p class="footer">West, Theology of the Body for Beginners · Conclusion · pp. 127–130</p>
+<aside>The Conclusion returns to the starting point of the book. If the Word became flesh, then the body has entered theology by the main door, as John Paul II put it. Albacete adds that the greatest enemy of the gospel has always been the attempt to separate Jesus from the flesh, and points to the second letter of John, verse 7.</aside>
+</section>
+
+<section id="wonder">
+<div class="head">
+<p class="eyebrow">Conclusion · Genesis 2:23; Song of Songs 2:11-13; 4:9</p>
+<h2>The diagnosis and the cure</h2>
+</div>
+<div class="row center">
+<div class="card tl"><p class="eyebrow">West's diagnosis</p><p class="t">A “new Manichaeism”</p><p class="b">Body and soul set against each other: first gender cut off from generation, now identity from gender. The “great mystery” becomes a “great misery”.</p></div>
+<div class="arrow"></div>
+<div class="card hi"><p class="eyebrow">His cure</p><p class="t">Wonder</p><p class="b">Adam's “bone of my bones”, the lover's “you have ravished my heart”: sexuality as “a treasure proper to the person”.</p></div>
+</div>
+<p class="note">That treasure is given away in marriage, or in celibacy for the kingdom. West expects a springtime: “the light shines in the darkness” (Jn 1:5).</p>
+<p class="footer">West, Theology of the Body for Beginners · Conclusion · pp. 127–130</p>
+<aside>The Manichaeans held that matter was evil. John Paul II uses the phrase new Manichaeism in his Letter to Families for a culture that treats the body as raw material and no longer as part of the person. West's application to gender identity is his own position in a live debate, and people with experience of the question will often see it differently.</aside>
+</section>
+
+<section id="person">
+<div class="head">
+<p class="eyebrow">Conclusion · John 2:1; Revelation 22:17</p>
+<h2>Not a formula but a Person</h2>
+</div>
+<div class="row center grow">
+<div class="col grow">
+<p class="lead">We are not saved by a formula, John Paul II wrote, but by a Person who says “I am with you”.</p>
+<p class="note">West sees the meaning of the body mocked and crucified today. But “on the third day there was a marriage at Cana”: where the wine has run out, Christ can restore it.</p>
+</div>
+<div class="card hi" style="flex:0 0 560px"><p class="eyebrow">The last word</p><p class="t">“Come!”</p><p class="b">“The Spirit and the Bride say, ‘Come!’” (Rev 22:17). The Bible's love story ends with an invitation, and so does the book.</p></div>
+</div>
+<p class="footer">West, Theology of the Body for Beginners · Conclusion · pp. 127–130</p>
+<aside>The quotation is from Novo Millennio Ineunte, the letter John Paul II wrote at the end of the Jubilee of 2000. West hears the resurrection in the words "on the third day" that open the story of Cana. The image of running out of wine has run through the book since Chapter 3.</aside>
+</section>
+
+<section id="sources" class="alt">
+<div class="head">
+<p class="eyebrow">Sources</p>
+<h2>Where this comes from</h2>
+</div>
+<p class="note">Christopher West, <em>Theology of the Body for Beginners: Rediscovering the Meaning of Life, Love, Sex and Gender</em>, St. John Paul II Edition (North Palm Beach, FL: Beacon Publishing, 2018). Chapter 8 and Conclusion, pp. 112–130. West cites John Paul II, <em>Man and Woman He Created Them: A Theology of the Body</em> (TOB, by audience and paragraph) and <em>Familiaris Consortio</em>, Paul VI, <em>Humanae Vitae</em> (HV), and the <em>Catechism of the Catholic Church</em> (CCC).</p>
+<p class="note">Unofficial study notes written in our own words, not affiliated with the author or publisher. Short quotations are the author's and are marked as such. Positions on contested questions are reported as the author's. Diagrams are our own schematics. The book is worth buying and reading in full.</p>
+<p class="small">Notes text © the deck author, CC BY-NC-SA 4.0. Quoted passages remain © their author. Nothing here is medical advice.</p>
+<p class="footer">West, Theology of the Body for Beginners · sources</p>
+<aside>Page numbers are the print pages the Kindle edition reports.</aside>
+</section>
+
+<section id="next" class="dark">
+<div class="head">
+<p class="eyebrow">The end of the book</p>
+<h2>Where to go from here</h2>
+</div>
+<div class="row">
+<div class="card"><p class="t">The book in four lines</p><ul><li>The body makes the invisible visible</li><li>Desire can be redeemed, not only restrained</li><li>Marriage and celibacy explain each other</li><li>Love is free, total, faithful, fruitful</li></ul></div>
+<div class="card"><p class="t">What West suggests next</p><ul><li>John Paul II, <em>Man and Woman He Created Them</em> (Pauline, 2006)</li><li>West, <em>Theology of the Body Explained</em> (2007), as a companion to it</li><li>Other authors on the Theology of the Body</li></ul></div>
+</div>
+<p class="footer">West, Theology of the Body for Beginners · end of the series</p>
+<aside>This is the last deck of the series. West ends with the parable of the sower: the reader has received a seed and should tend it. He also points to his own organizations, the Cor Project and the Theology of the Body Institute. The four lines are our summary of the book.</aside>
+</section>
+
+</div>
+
+<div class="nav l" title="Previous (←)"></div>
+<div class="nav r" title="Next (→)"></div>
+<div class="hud">
+  <button id="b-prev" title="Previous (←)">‹</button>
+  <span id="counter"></span>
+  <button id="b-next" title="Next (→)">›</button>
+  <button id="b-notes" title="Speaker notes (N)">notes</button>
+  <button id="b-list" title="Slide list (?)">slides</button>
+  <button id="b-full" title="Fullscreen (F)">⛶</button>
+  <span class="decknav"><a class="home" href="ch07-marriage-human-sign.html" title="Previous: Marriage as a Human Sign of Divine Love">‹ Ch 7</a><a class="home" href="index.html" title="This book's decks">index</a></span>
+</div>
+<div class="panel" id="notes"></div>
+<div class="list" id="list">
+  <h3>Theology in the Bedroom</h3>
+  <ol id="outline"></ol>
+  <p class="keys"><kbd>→</kbd> <kbd>space</kbd> next · <kbd>←</kbd> previous · <kbd>Home</kbd>/<kbd>End</kbd> · <kbd>N</kbd> notes · <kbd>?</kbd> this list · <kbd>F</kbd> fullscreen · <kbd>Esc</kbd> close. Link to a slide with <kbd>#N</kbd> in the URL.</p>
+</div>
+
+<script>
+(function () {
+  // Viewer shared by every deck; scripts/sync_viewer.py copies this block from templates/deck.html.
+  const stage = document.querySelector('.stage');
+  const slides = [...stage.querySelectorAll(':scope > section')];
+  const n = slides.length;
+  let cur = -1;
+  const esc = t => t.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+
+  function fit() {
+    // Keep the slide clear of the controls on short landscape screens.
+    const available = innerHeight < 800 ? innerHeight - 86 : innerHeight;
+    const k = Math.min(innerWidth / 1920, Math.max(1, available) / 1080);
+    stage.style.transform = `translate(${-960 * k}px, ${-540 * k}px) scale(${k})`;
+  }
+  addEventListener('resize', fit); fit();
+
+  // <x-connector x1 y1 x2 y2 head route> → an SVG line with a filled head, drawn once the slide is laid out.
+  function drawConnectors(sec) {
+    sec.querySelectorAll('x-connector:not([data-drawn])').forEach(c => {
+      c.dataset.drawn = '1';
+      if (!c.hasAttribute('x1')) return;
+      const cs = getComputedStyle(c);
+      const color = cs.color, sw = parseFloat(cs.borderTopWidth) || 2, dashed = cs.borderTopStyle === 'dashed';
+      let x1 = +c.getAttribute('x1'), y1 = +c.getAttribute('y1'), x2 = +c.getAttribute('x2'), y2 = +c.getAttribute('y2');
+      const head = c.getAttribute('head') || 'end', route = c.getAttribute('route') || 'straight';
+      let pts = [[x1, y1]];
+      if (route === 'hv') pts.push([x2, y1]);
+      else if (route === 'vh') pts.push([x1, y2]);
+      else if (route === 'elbow') {
+        if (Math.abs(x2 - x1) >= Math.abs(y2 - y1)) { const mx = (x1 + x2) / 2; pts.push([mx, y1], [mx, y2]); }
+        else { const my = (y1 + y2) / 2; pts.push([x1, my], [x2, my]); }
+      }
+      pts.push([x2, y2]);
+      const hs = head === 'both' || head === 'end', hst = head === 'both' || head === 'start';
+      const shorten = (a, b, d) => { const L = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return [b[0] - (b[0] - a[0]) * d / L, b[1] - (b[1] - a[1]) * d / L]; };
+      if (hs) pts[pts.length - 1] = shorten(pts[pts.length - 2], pts[pts.length - 1], 2 * sw);
+      if (hst) pts[0] = shorten(pts[1], pts[0], 2 * sw);
+      const id = 'h' + Math.random().toString(36).slice(2, 8);
+      const ns = 'http://www.w3.org/2000/svg';
+      const svg = document.createElementNS(ns, 'svg'); svg.setAttribute('class', 'xc');
+      svg.innerHTML = `<defs><marker id="${id}" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="${color}"/></marker>` +
+        (hst ? `<marker id="${id}s" orient="auto-start-reverse" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="${color}"/></marker>` : '') + `</defs>`;
+      const p = document.createElementNS(ns, 'polyline');
+      p.setAttribute('points', pts.map(q => q.join(',')).join(' '));
+      p.setAttribute('fill', 'none'); p.setAttribute('stroke', color); p.setAttribute('stroke-width', sw);
+      p.setAttribute('stroke-linecap', 'round'); p.setAttribute('stroke-linejoin', 'round');
+      if (dashed) p.setAttribute('stroke-dasharray', `${3 * sw} ${2.5 * sw}`);
+      if (hs) p.setAttribute('marker-end', `url(#${id})`);
+      if (hst) p.setAttribute('marker-start', `url(#${id}s)`);
+      svg.appendChild(p);
+      c.replaceWith(svg);
+    });
+  }
+
+  const counter = document.getElementById('counter');
+  const notes = document.getElementById('notes');
+  const list = document.getElementById('list');
+  const outline = document.getElementById('outline');
+
+  // outline from each slide's h1/h2 (or .statement); a deck may instead ship a hand-written <ol> without the id
+  function refreshOutline() {
+    if (!outline) return;
+    outline.innerHTML = slides.map((s, i) => {
+      const h = s.querySelector('h1, h2') || s.querySelector('.statement');
+      return `<li class="${i === cur ? 'cur' : ''}"><a href="#${i + 1}">${esc((h ? h.textContent : '(untitled)').replace(/\s+/g, ' ').trim())}</a></li>`;
+    }).join('');
+  }
+  const NOTES_TITLE = { 'pt-BR': 'NOTAS DO APRESENTADOR', 'es-419': 'NOTAS DEL PRESENTADOR' };
+  function refreshNotes() {
+    const a = slides[cur].querySelector(':scope > aside');
+    notes.innerHTML = '<h4>' + (NOTES_TITLE[document.documentElement.lang] || 'SPEAKER NOTES') + '</h4>' +
+      (a ? esc(a.textContent) : '<i>No notes for this slide.</i>');
+  }
+  // A deck with a language switch (templates/languages.html) fires 'decklanguage' after swapping the text.
+  document.addEventListener('decklanguage', () => {
+    list.querySelector('h3').textContent = document.title;
+    refreshOutline();
+    if (cur >= 0) refreshNotes();
+  });
+  refreshOutline();
+
+  function show(i, push = true) {
+    i = Math.max(0, Math.min(n - 1, i));
+    if (i === cur) return;
+    if (cur >= 0) slides[cur].classList.remove('active');
+    cur = i;
+    slides[cur].classList.add('active');
+    drawConnectors(slides[cur]);
+    counter.textContent = `${cur + 1} / ${n}`;
+    refreshNotes();
+    list.querySelectorAll('li').forEach((li, k) => li.classList.toggle('cur', k === cur));
+    if (push) history.replaceState(null, '', '#' + (cur + 1));
+  }
+  function fromHash() { const m = location.hash.match(/\d+/); show(m ? +m[0] - 1 : 0, false); }
+  addEventListener('hashchange', fromHash);
+
+  const toggle = el => el.classList.toggle('open');
+  addEventListener('keydown', e => {
+    if (e.key === ' ' && e.target.closest?.('button')) return;
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    switch (e.key) {
+      case 'ArrowRight': case 'ArrowDown': case 'PageDown': case ' ': case 'j': case 'l': show(cur + 1); break;
+      case 'ArrowLeft': case 'ArrowUp': case 'PageUp': case 'Backspace': case 'k': case 'h': show(cur - 1); break;
+      case 'Home': show(0); break;
+      case 'End': show(n - 1); break;
+      case 'n': case 'N': toggle(notes); break;
+      case '?': case 'o': case 'O': toggle(list); break;
+      case 'f': case 'F': document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); break;
+      case 'Escape': notes.classList.remove('open'); list.classList.remove('open'); break;
+      default: return;
+    }
+    e.preventDefault();
+  });
+  document.querySelector('.nav.l').onclick = () => show(cur - 1);
+  document.querySelector('.nav.r').onclick = () => show(cur + 1);
+  document.getElementById('b-prev').onclick = () => show(cur - 1);
+  document.getElementById('b-next').onclick = () => show(cur + 1);
+  document.getElementById('b-notes').onclick = () => toggle(notes);
+  document.getElementById('b-list').onclick = () => toggle(list);
+  document.getElementById('b-full').onclick = () => document.documentElement.requestFullscreen();
+  list.addEventListener('click', e => { if (e.target.tagName === 'A') list.classList.remove('open'); });
+  let tx = null;
+  addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, { passive: true });
+  addEventListener('touchend', e => { if (tx === null) return; const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 50) show(cur + (dx < 0 ? 1 : -1)); tx = null; });
+
+  fromHash();
+})();
+</script>
+</body>
+</html>

@@ -24,6 +24,7 @@ West's or John Paul II's, not endorsed or disputed by the notes.
 | 5 Celibacy for the Kingdom | [Open deck](ch05-celibacy-for-the-kingdom.html) |
 | 6 Marriage as a Divine Gift | [Open deck](ch06-marriage-divine-gift.html) |
 | 7 Marriage as a Human Sign of Divine Love | [Open deck](ch07-marriage-human-sign.html) |
+| 8 Theology in the Bedroom, and Conclusion | [Open deck](ch08-theology-in-the-bedroom.html) |
 
 The [reading notes](notes.md) cover the whole book and follow the
 [print-page map](toc.md). Page numbers are the print pages the Kindle edition
