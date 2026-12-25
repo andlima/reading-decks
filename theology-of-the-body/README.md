@@ -22,6 +22,7 @@ West's or John Paul II's, not endorsed or disputed by the notes.
 | 3 The Redemption of the Body | [Open deck](ch03-redemption-of-the-body.html) |
 | 4 The Resurrection of the Body | [Open deck](ch04-resurrection-of-the-body.html) |
 | 5 Celibacy for the Kingdom | [Open deck](ch05-celibacy-for-the-kingdom.html) |
+| 6 Marriage as a Divine Gift | [Open deck](ch06-marriage-divine-gift.html) |
 
 The [reading notes](notes.md) cover the whole book and follow the
 [print-page map](toc.md). Page numbers are the print pages the Kindle edition
